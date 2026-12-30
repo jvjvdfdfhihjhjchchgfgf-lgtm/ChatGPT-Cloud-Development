@@ -49,13 +49,20 @@ jobs:
           python -m unittest discover -s tests -p 'test_delivery_bundle.py' -v
           python delivery_manifest.py --help
           python quality_gate.py --help
+      - name: Scoped batch smoke
+        working-directory: visual-engine
+        run: |
+          python scoped_delivery.py --help
+          python batch_delivery.py --help
+          python -m unittest discover -s tests -p 'test_scoped_delivery.py' -v
+          python -m unittest discover -s tests -p 'test_batch_delivery.py' -v
       - name: Package
         run: |
           mkdir -p dist
-          python -c "import shutil; shutil.make_archive('dist/visual-engine-round94', 'zip', '.', 'visual-engine')"
+          python -c "import shutil; shutil.make_archive('dist/visual-engine-round114', 'zip', '.', 'visual-engine')"
           cp visual-engine/build/test-report.txt dist/
       - uses: actions/upload-artifact@v4
         with:
-          name: visual-engine-round94
+          name: visual-engine-round114
           path: dist/
           retention-days: 7
