@@ -54,3 +54,5 @@ Test cross-conversation recovery by reading this file and repository history. Ve
 - Next: inspect CI; expand classification hierarchy and source-backed research. See visual-engine/AGENT_HANDOFF.md.
 
 - Round 2 hierarchy: 20 domains, 60 category nodes, hierarchy tests. 43 total seed records, 40 new unverified. No claim of 1,000 assets. Next: check CI and source verification.
+
+- Added source notes for two seeds (NASA gravitational lensing and Met cloisonné); remaining seeds unverified. Source notes are separate from assets. CI pending.

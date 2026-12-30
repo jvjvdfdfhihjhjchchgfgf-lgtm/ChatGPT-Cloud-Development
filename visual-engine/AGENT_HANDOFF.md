@@ -10,3 +10,5 @@ Round 1：Python 标准库、JSON 资产规范、SQLite 构建与检索、单元
 Round 2 initial batch: 20 domain registry, 40 unverified research seeds, research standard and taxonomy tests. This is a flat registry, not yet a full taxonomy tree or verified research. Next: verify CI, add hierarchical categories and sourced records before scaling.
 
 Hierarchy added: research/taxonomy.json contains 60 category nodes. Next verify CI, assign seeds to categories and add source-backed research. Round 2 is incomplete until reviewed assets are available.
+
+Source notes added for D01_1 and D12_2, with source, fact, creative translation and limits. Next: expand source-backed records and map all seeds to categories; verify CI before scaling.
