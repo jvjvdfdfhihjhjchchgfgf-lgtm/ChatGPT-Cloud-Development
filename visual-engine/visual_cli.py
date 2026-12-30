@@ -12,6 +12,7 @@ import sys
 from asset_engine import catalog, search
 from asset_quality import assess_asset
 from core import build_database, load_assets
+from cku_import import search as knowledge_search, stats as knowledge_stats
 from dimension_engine import decompose_brief
 from dimension_registry import load_dimensions
 from research_audit import audit
@@ -33,6 +34,11 @@ def status_payload(root=ROOT):
     result = audit(root)
     task_path = root / "build" / "tasks.sqlite"
     tasks = TaskStore(task_path).stats() if task_path.exists() else {"total": 0, "by_status": {}, "result_rows": 0}
+    cku_path = root / "build" / "cku-public.sqlite"
+    knowledge = knowledge_stats(cku_path) if cku_path.exists() else {
+        "available": False, "public_assets": 0,
+        "notice": "public CKU knowledge index not built",
+    }
     return {
         "version": VERSION,
         "release_status": "PARTIAL",
@@ -40,6 +46,7 @@ def status_payload(root=ROOT):
         "source_registry": result["source_registry"],
         "formal_asset_quality_gate": result["formal_asset_quality_gate"],
         "dimension_registry": result["dimension_registry"],
+        "knowledge": knowledge,
         "tasks": tasks,
         "notice": "PARTIAL development build. Counts are repository facts; they do not establish factual review, aesthetic quality, or V1.0 completion.",
     }
@@ -154,6 +161,16 @@ def build_parser():
     director_parser.add_argument("--created-at")
     director_parser.add_argument("--output", type=Path)
 
+    knowledge_parser = sub.add_parser("knowledge", help="public CKU knowledge layer")
+    knowledge_sub = knowledge_parser.add_subparsers(dest="knowledge_command", required=True)
+    knowledge_search_p = knowledge_sub.add_parser("search")
+    knowledge_search_p.add_argument("query")
+    knowledge_search_p.add_argument("--limit", type=int, default=20)
+    knowledge_search_p.add_argument("--db", type=Path, default=ROOT / "build" / "cku-public.sqlite")
+    knowledge_search_p.add_argument("--include-restricted", action="store_true")
+    knowledge_stats_p = knowledge_sub.add_parser("stats")
+    knowledge_stats_p.add_argument("--db", type=Path, default=ROOT / "build" / "cku-public.sqlite")
+
     task_parser = sub.add_parser("task", help="persistent resumable local tasks")
     task_sub = task_parser.add_subparsers(dest="task_command", required=True)
     task_list = task_sub.add_parser("list")
@@ -210,6 +227,13 @@ def main(argv=None):
                 with args.output.open("x", encoding="utf-8") as stream:
                     stream.write(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
             _print(result)
+        elif args.command == "knowledge":
+            if not args.db.exists():
+                raise ValueError(f"knowledge DB missing: {args.db}; run cku_import.py build-public --dataset data/cku-public --out-sqlite {args.db}")
+            if args.knowledge_command == "search":
+                _print(knowledge_search(args.db, args.query, args.limit, not args.include_restricted))
+            else:
+                _print(knowledge_stats(args.db))
         elif args.command == "task":
             store = TaskStore(args.db)
             if args.task_command == "list":

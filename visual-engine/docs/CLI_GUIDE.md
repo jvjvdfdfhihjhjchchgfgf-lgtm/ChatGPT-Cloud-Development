@@ -15,6 +15,8 @@ python3 visual_cli.py dimensions
 python3 visual_cli.py dimension-brief "月白色角色，浅景深"
 python3 visual_cli.py concept --subject CX009 --keyword 珐琅 --count 3
 python3 visual_cli.py director examples/creative-delivery.json --created-at 2026-12-30T19:00:00Z
+python3 visual_cli.py knowledge stats
+python3 visual_cli.py knowledge search Bacteria --limit 5
 ```
 
 ## 数据与状态
@@ -24,6 +26,7 @@ python3 visual_cli.py director examples/creative-delivery.json --created-at 2026
 - `validate` 只做结构/引用检查。`--require-formal` 在当前 0 条 formal-valid legacy 数据上会以退出码 2 失败；这不是 CLI 故障，而是真实数据门禁。
 - `doctor` 只检查本地文件、build 写权限和 36 维 registry；不检查网络、凭据或发布状态。
 - `concept`、`dimension-brief` 和 `director` 是确定性候选/文本结构工具。`director` 只输出 generic 适配标记，没有厂商专属参数。
+- `knowledge` 查询 `data/cku-public/` 构建的公开知识层；默认 `build/cku-public.sqlite`。公开子集 7,232 条、1,090 关系、12 领域、0 条 S01；知识资产不计视觉资产。
 
 ## 任务命令
 

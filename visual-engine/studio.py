@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 
 from asset_engine import catalog as full_catalog
+from cku_import import search as knowledge_search, stats as knowledge_stats
 from dimension_engine import decompose_brief, dimensions as dimension_evidence
 from research_audit import audit
 from seed_studio import catalog, compose
@@ -29,6 +30,7 @@ def page(query):
     domain = query.get("domain", [""])[0]
     selected_asset = query.get("asset", [""])[0]
     brief = query.get("brief", [""])[0]
+    knowledge_query = query.get("knowledge", [""])[0]
     domains = sorted({a["domain"] for a in seeds.values()})
 
     options = '<option value="">全部领域</option>' + "".join(
@@ -104,6 +106,29 @@ def page(query):
     task_path = ROOT / "build" / "tasks.sqlite"
     if task_path.exists():
         tasks = TaskStore(task_path).stats()
+    cku_path = ROOT / "build" / "cku-public.sqlite"
+    knowledge_section = ""
+    if cku_path.exists():
+        knowledge = knowledge_stats(cku_path)
+        knowledge_items = ""
+        if knowledge_query:
+            try:
+                found = knowledge_search(cku_path, knowledge_query, limit=5)
+                knowledge_items = "<p><strong>检索结果：</strong></p><ul>" + "".join(
+                    f"<li>{_esc(item.get('canonical_name_zh') or item.get('canonical_name_en'))} "
+                    f"<small>{_esc(item.get('asset_id'))} · {_esc(item.get('primary_domain'))} · "
+                    f"{_esc(item.get('verification_status'))}</small></li>"
+                    for item in found["items"]) + "</ul>"
+            except ValueError as exc:
+                knowledge_items = f"<p>知识检索失败：{_esc(exc)}</p>"
+        knowledge_section = f"""<section><h2>知识层 · CKU 公开子集</h2>
+<p>知识资产 {_esc(knowledge['public_assets'])} · 关系 {_esc(knowledge['counts']['cku_relations'])} · 领域 {_esc(knowledge['domains'])} · restricted 0</p>
+<p class="muted">知识资产不是视觉资产；S01 受限内容不在公开库。</p>
+<form method="get"><input name="knowledge" value="{_esc(knowledge_query)}" size="40" placeholder="检索 CKU 公开知识，例如 Bacteria"><button>检索知识</button></form>
+{knowledge_items}</section>"""
+    else:
+        knowledge_section = """<section><h2>知识层 · CKU 公开子集</h2><p class="muted">尚未构建公开知识索引。运行 <code>python cku_import.py build-public --dataset data/cku-public --out-sqlite build/cku-public.sqlite</code>。</p></section>"""
+
     status = f"""<section><h2>系统状态</h2>
 <p>资产记录 {_esc(report['assets']['records'])} · 唯一名称 {_esc(report['assets']['unique_normalized_names'])} · 领域 {_esc(report['assets']['domain_count'])}</p>
 <p>Source {_esc(report['source_registry']['registered_sources'])} · research refs {_esc(report['source_registry']['research_source_reference_count'])} · 悬空引用 {_esc(len(report['source_registry']['unresolved_research_source_ids']))}</p>
@@ -115,6 +140,7 @@ def page(query):
 <h1>全域视觉资产工作台</h1><p class="muted">本地确定性工具 · 非独立核验知识库 · 状态 PARTIAL</p>
 <form method="get"><input name="q" value="{_esc(q)}" placeholder="检索名称或视觉特征"><select name="domain">{options}</select><button>检索</button></form>
 {status}
+{knowledge_section}
 {detail}
 <section><h2>Brief 词汇拆解</h2><form method="get"><input name="brief" value="{_esc(brief)}" size="50" placeholder="例如：月白色角色，浅景深"><button>拆解</button></form>{brief_result}</section>
 <section><h2>三域概念组合</h2><form method="get">{fields}<button>生成概念</button></form>{result}</section>

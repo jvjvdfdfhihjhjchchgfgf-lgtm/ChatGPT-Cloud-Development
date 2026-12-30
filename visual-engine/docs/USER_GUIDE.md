@@ -45,6 +45,16 @@ python3 visual_cli.py task results <task_id> --db build/tasks.sqlite
 
 ID 丢失时用 `task list` 查找。当前任务只做只读资产审核，不会自动批准或生成研究资产。
 
-## 6. 已知限制
+## 6. 检索 CKU 公开知识层
+
+```bash
+python3 cku_import.py build-public --dataset data/cku-public --out-sqlite build/cku-public.sqlite
+python3 visual_cli.py knowledge stats
+python3 visual_cli.py knowledge search Bacteria --limit 5
+```
+
+公开子集包含 S02-S05 的 7,232 条知识资产、1,090 条关系、12 个 CKU 领域；不包含 S01 术语在线内容，也不包含视觉映射。知识资产不等于视觉资产。
+
+## 7. 已知限制
 
 无法在本版本中声称 10,000 条合格研究资产、完整商业导演模板、完整 18 项评估、真实图像质量判断或最终发布完成。详见 `docs/KNOWN_LIMITATIONS.md`。

@@ -13,7 +13,8 @@
 - typed Concept/DirectorPlan/Evaluation 适配器及五项确定性评估。
 - 统一 CLI、本地 loopback 页面、SQLite 任务 checkpoint/resume。
 - SQLite v2 多表索引、FTS5/短中文 fallback、备份和 18 个空分类研究队列。
-- 清洁打包：git archive 不再包含 build/cache，下载 artifact 已验证。
+- CKU 知识层公开子集 7,232 条/1,090 关系/12 领域，S01 全部排除；私有全量 36,779 条/32 视觉映射只在工作区。
+- 清洁打包：release source ZIP 由 git tracked 文件生成，下载 artifact 已验证。
 
 ### 预发布包
 

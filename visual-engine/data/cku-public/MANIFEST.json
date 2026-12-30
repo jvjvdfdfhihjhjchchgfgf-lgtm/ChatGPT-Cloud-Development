@@ -1,0 +1,43 @@
+{
+  "asset_count": 7232,
+  "bytes": 1300799,
+  "domains_covered": [
+    "03",
+    "04",
+    "05",
+    "10",
+    "11",
+    "18",
+    "26",
+    "27",
+    "28",
+    "43",
+    "47",
+    "49"
+  ],
+  "file": "knowledge_assets.public.jsonl.gz",
+  "imported_at": "2026-12-30T20:43:27Z",
+  "licenses": {
+    "S02": "NLM MeSH 为美国国立卫生研究院（NIH）公开数据，公共领域（public domain）；NLM 要求使用时注明来源与版本。",
+    "S03": "Creative Commons Attribution 4.0 Unported (CC BY 4.0)，© Gene Ontology Consortium。",
+    "S04": "PubChem 为 NIH 公开数据，公共领域（public domain）。",
+    "S05": "GBIF 平台数据按数据集许可（多为 CC0 或 CC BY 4.0）；本批仅使用物种分类骨架（species match）与俗名接口，元数据 CC BY 4.0。"
+  },
+  "mode": "public",
+  "notice": "Public CKU subset. It contains S02-S05 only; S01 TermOnline rows are excluded. Knowledge assets are not visual assets and are not expert-verified.",
+  "relations": 1090,
+  "relations_file": "relations.public.jsonl.gz",
+  "relations_sha256": "2909613a04a18e7b2b49df1370d498a4b6424af00ee25594ea04bafc1a092b16",
+  "restricted_excluded": 29547,
+  "schema_version": 1,
+  "sha256": "12a22f805416f21b7dabc22ba52580e5b7c8bda6ce86589b9ad57d5ed744bb35",
+  "source_ids": [
+    "S02",
+    "S03",
+    "S04",
+    "S05"
+  ],
+  "taxonomy_file": "taxonomy.json",
+  "taxonomy_sha256": "4229c9d0c4aedc8764a9e12ee332a91b2341c6c58b85ccb067ebe23618b77c46",
+  "visual_mappings": 0
+}

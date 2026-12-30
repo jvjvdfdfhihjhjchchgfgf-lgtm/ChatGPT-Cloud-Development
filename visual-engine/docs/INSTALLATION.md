@@ -13,7 +13,9 @@ cd visual-engine
 python3 -m unittest discover -s tests -q
 python3 build.py
 python3 database_v2.py --build --output build/visual-v2.sqlite
+python3 cku_import.py build-public --dataset data/cku-public --out-sqlite build/cku-public.sqlite
 python3 visual_cli.py status
+python3 visual_cli.py knowledge stats
 ```
 
 ## 启动本地页面

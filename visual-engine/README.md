@@ -105,6 +105,20 @@ python research_queue.py
 
 The v2 index stores 63 legacy assets as `is_formal=0`, 6 Sources, 36 dimensions and 20/60 taxonomy nodes. It uses FTS5 trigram when available and falls back to substring search for short Chinese queries; it is not semantic search. The research queue reports 18 uncovered taxonomy categories as queued targets, not assets. Actions run `52823875756` passed 286 tests and clean-artifact verification. See `docs/DATABASE.md` and `docs/RESEARCH_QUEUE.md`.
 
+## CKU knowledge layer (public/private split)
+
+The project now imports CKU as a separate **knowledge layer**. The public dataset is self-contained at `data/cku-public/`:
+
+```bash
+python cku_import.py build-public --dataset data/cku-public --out-sqlite build/cku-public.sqlite
+python visual_cli.py knowledge stats
+python visual_cli.py knowledge search Bacteria --limit 5
+```
+
+It contains 7,232 source-linked knowledge assets and 1,090 relations from public/CC sources, covering 12 CKU domains. It contains **zero S01 TermOnline rows** and **zero visual mappings**. The full 36,779-record CKU index with S01 must remain in a private workspace (`工作2区/cku-private/`), never in this public repo. Knowledge assets are not counted as visual assets.
+
+The public subset is self-contained and can rebuild its SQLite without the 94 MB original ZIP. Current local suite: 291 tests; Actions validation is pending. See `docs/CKU_INTEGRATION.md`.
+
 ## Source registry and asset evidence gate
 
 `research/sources.json` is the formal Source registry; it contains five directly accessed sources and one access-failed record. The current research batch links 12 references across research cards/notes; this does not add formal Asset `source_refs`. `source_registry.py` checks schema/IDs/reference integrity and `asset_quality.py` checks evidence/status consistency. They do not authenticate reviewers or independently verify facts. Details: [`docs/RESEARCH_WORKFLOW.md`](docs/RESEARCH_WORKFLOW.md). The gate passed 250 tests in Actions run `52814114214`; research batch 001 passed 254 tests in Actions run `52815971646`, and its artifact passed clean extraction/source-link checks.

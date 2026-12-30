@@ -69,7 +69,9 @@ Test cross-conversation recovery by reading this file and repository history. Ve
 - `is_formal=0` for 63 legacy rows; 18 queue items are research targets, not assets. The 10,000 formal-asset gate remains BLOCKED/unmet.
 - Delivery commit `557bcfff2feb5fc87533d7104f547ebfe2fb28b6`; Actions run `52825959007` passed 288 tests/artifact `18271384993`. All three ZIPs were downloaded and checked free of `/dist/`, `/build/`, `__pycache__`; data ZIP has 49 entries. Committed `dist/` packages (`PARTIAL`) match `SHA256SUMS.txt`: source `aba0b48b...`, data `11b6af0c...`, DB `29207ad9...`.
 - Final delivery commit `921331dda9c0b49116ea7e7abd20fb578b39ed14`; Actions run `52827737478` passed 288 tests, artifact `18271343651` expires `2027-01-06T19:53:23Z`. Package build remains at `557bcff...`; its local/CI clean-extraction evidence stands.
-- Still not final V1.0: 0 formal assets vs 10k, partial engines, no image evaluation/complete import-export/browser E2E. Data gate BLOCKED; repository status remains PARTIAL.
+- CKU knowledge layer imported locally: public self-contained subset `data/cku-public/` has 7,232 assets/1,090 relations/12 domains (S02-S05 only, 0 S01, 0 visual mappings); private 36,779-asset/32-visual-mapping DB is in `工作2区/cku-private/` and must never enter the public repo.
+- Current local suite 291 tests; public DB can be rebuilt from `data/cku-public` without the 94 MB archive. Knowledge assets are counted separately from visual assets and do not change the 10,000 visual-asset gap. Actions pending.
+- Still not final V1.0: 0 formal visual assets vs 10k, partial engines, no image evaluation/complete import-export/browser E2E. Data gate BLOCKED; repository status remains PARTIAL.
 
 - Round 1 CI run 52780367266 completed successfully. Artifact visual-engine-round1 ID 18251693994, expires 2027-01-06 15:25:34 UTC. Artifact contents not yet independently inspected. Next: verify artifact and expand taxonomy.
 

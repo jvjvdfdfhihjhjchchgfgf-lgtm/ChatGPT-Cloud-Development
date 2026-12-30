@@ -131,7 +131,7 @@ def create_release(root=ROOT, out_dir=None, commit=None, ci_run=None, artifact_i
     source_files = collect_files(repo_root, root.name, include_untracked)
     data_files = [
         (path, arcname) for path, arcname in source_files
-        if set(arcname.parts[1:2]) & {"assets", "research", "docs"} or arcname.name in {"README.md", "PROJECT_STATE.md", "AGENT_HANDOFF.md", "SECURITY.md"}
+        if set(arcname.parts[1:2]) & {"assets", "research", "docs", "data"} or arcname.name in {"README.md", "PROJECT_STATE.md", "AGENT_HANDOFF.md", "SECURITY.md"}
     ]
     _secret_scan(source_files)
 
