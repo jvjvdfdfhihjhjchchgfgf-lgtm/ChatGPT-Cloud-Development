@@ -5,3 +5,12 @@ Round 1: 资产规范与 SQLite 底座。仅使用 Python 3 标准库。
 运行：`cd visual-engine && python -m unittest discover -s tests -v`
 构建：`python build.py`，生成 build/assets.sqlite。
 数据：assets/*.json；原始数据为唯一事实来源。首批样本用于验证，不代表已完成万条资产。
+
+## Round 4: catalog and director sketches
+From visual-engine/:
+```bash
+python director.py --query 引力透镜
+python director.py --domain 珠宝金工 --sourced
+python director.py --compose D01_1 D12_2
+```
+Lookup is case-insensitive substring matching, not an embedding model. The sourced filter means a note exists, not that an asset has passed review. Composition requires two different domains and returns a deterministic sketch with input provenance, not a finished prompt or verified scientific result. Review the source notes and boundaries before use.
