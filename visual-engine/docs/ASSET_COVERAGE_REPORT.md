@@ -52,6 +52,8 @@
 
 ## 完整字段覆盖
 
+另有 36 条 dimension definitions 在 `research/dimensions.json`，这是系统维度目录，不是已有资产的标签覆盖。63 条旧资产的 `dimension_tags` 实际非空数仍为 0。
+
 63 条记录中以下字段非空数均为 0：`definition`、`visual_description`、`dimension_tags`、`related_assets`、`source_refs`、`quality_status`、`aliases`、`usage_scenarios`。已有的 `visual_features` 字段在旧 schema 中存在，但其内容不等价于完整定义、审核来源或 36 维结构。
 
 ## 去重和质量规则

@@ -56,6 +56,10 @@ python migration_preflight.py --output docs/MIGRATION_PREFLIGHT.json
 
 The report identifies safe draft mappings, missing formal fields, duplicate-name candidates and source-note links. It does not modify source records or database. `--strict` exits with code 2 while any record fails formal Asset v1 validation. See [`docs/MIGRATION_PREFLIGHT.md`](docs/MIGRATION_PREFLIGHT.md) and the per-record JSON report.
 
+## 36-dimension engine (local batch, Actions pending)
+
+`research/dimensions.json` defines 36 stable dimensions. `python dimension_registry.py` lists the registry; `python dimension_engine.py --brief "..."` reports literal cue matches and unknown dimensions without filling values; `--subject ... --dimension ...` compares asset feature strings. This is deterministic lexical matching, not semantic understanding. See [`docs/DIMENSION_ENGINE.md`](docs/DIMENSION_ENGINE.md).
+
 ## Source registry and asset evidence gate
 
 `research/sources.json` is the formal Source registry; it contains five directly accessed sources and one access-failed record. The current research batch links 12 references across research cards/notes; this does not add formal Asset `source_refs`. `source_registry.py` checks schema/IDs/reference integrity and `asset_quality.py` checks evidence/status consistency. They do not authenticate reviewers or independently verify facts. Details: [`docs/RESEARCH_WORKFLOW.md`](docs/RESEARCH_WORKFLOW.md). The gate passed 250 tests in Actions run `52814114214`; research batch 001 passed 254 tests in Actions run `52815971646`, and its artifact passed clean extraction/source-link checks.

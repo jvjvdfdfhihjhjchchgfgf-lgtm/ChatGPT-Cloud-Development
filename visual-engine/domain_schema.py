@@ -195,11 +195,12 @@ class Dimension(StrictModel):
     combination_limits: dict
     typical_applications: list[str]
     schema_version: int = SCHEMA_VERSION
+    lexical_cues: list[str] = field(default_factory=list)
 
     def __post_init__(self):
         for name in ("dimension_id", "name", "definition"):
             _text(getattr(self, name), f"Dimension.{name}")
-        for name in ("option_values", "related_assets", "compatibility_rules", "conflict_rules", "typical_applications"):
+        for name in ("option_values", "related_assets", "compatibility_rules", "conflict_rules", "typical_applications", "lexical_cues"):
             _strings(getattr(self, name), f"Dimension.{name}")
         _score(self.weight, "Dimension.weight")
         _mapping(self.combination_limits, "Dimension.combination_limits")

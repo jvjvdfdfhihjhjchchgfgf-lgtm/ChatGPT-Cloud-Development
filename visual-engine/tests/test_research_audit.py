@@ -83,6 +83,8 @@ class ResearchAuditTests(unittest.TestCase):
         self.assertEqual(registry["research_source_reference_count"], 12)
         self.assertEqual(registry["unresolved_research_source_ids"], [])
         self.assertEqual(registry["assets_without_source_refs"], 63)
+        self.assertEqual(result["dimension_registry"]["dimension_count"], 36)
+        self.assertEqual(result["dimension_registry"]["weights_calibrated"], False)
         self.assertEqual(result["formal_asset_quality_gate"]["promotion_count"], 0)
 
 

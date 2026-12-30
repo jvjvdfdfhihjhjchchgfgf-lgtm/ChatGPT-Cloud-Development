@@ -82,8 +82,10 @@ class DomainSchemaTests(unittest.TestCase):
             "option_values": ["smooth", "textured"], "related_assets": ["ASSET-001"],
             "compatibility_rules": [], "conflict_rules": ["avoid contradictory roughness"],
             "weight": 0.5, "combination_limits": {"max": 2}, "typical_applications": ["KV"],
+            "lexical_cues": ["表面", "纹理"],
         })
         self.assertEqual(dim.name, "表面")
+        self.assertEqual(dim.lexical_cues, ["表面", "纹理"])
 
     def test_concept_and_director_models(self):
         concept = Concept.from_dict({

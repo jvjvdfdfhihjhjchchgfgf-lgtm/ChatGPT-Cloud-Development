@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 
 from asset_quality import audit_assets
+from dimension_registry import load_dimensions
 from source_registry import audit_references, load_research_reference_records, load_sources
 
 ROOT = Path(__file__).resolve().parent
@@ -103,6 +104,7 @@ def audit(root=ROOT):
     source_links = audit_references(assets, sources)
     research_source_links = audit_references(load_research_reference_records(root), sources)
     quality = audit_assets(assets, sources)
+    dimensions = load_dimensions(root) if (root / "research" / "dimensions.json").exists() else ()
 
     # Keep the original three top-level counters as a backwards-compatible API.
     legacy = {
@@ -134,6 +136,12 @@ def audit(root=ROOT):
             "category_nodes": len(category_ids),
             "mapped_assets": len(mapped),
             "unmapped_asset_ids": sorted(asset_ids - mapped),
+        },
+        "dimension_registry": {
+            "dimension_count": len(dimensions),
+            "dimension_ids": [item.dimension_id for item in dimensions],
+            "lexical_cue_dimensions": sum(bool(item.lexical_cues) for item in dimensions),
+            "weights_calibrated": False,
         },
         "research_references": {
             "source_note_rows": len(source_notes),
