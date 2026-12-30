@@ -48,16 +48,16 @@
 - 下载 artifact 并 clean-extract 后 286 tests；v2 索引 63 assets/6 sources/36 dimensions、formal_asset_count=0、queue 18 个空分类（counts_as_asset=false）通过。
 - 最新发布包提交 `557bcfff2feb5fc87533d7104f547ebfe2fb28b6` 的 Actions run [52825959007](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52825959007) `completed/success`，288 tests；artifact ID `18271384993`，642,987 bytes，到期 `2027-01-06T19:42:36Z`。下载后确认 development/source/data ZIP 均不含 `/dist/`、`/build/`、`__pycache__`，数据包含 49 个文件。
 - 提交到 `dist/` 的预发布包（PARTIAL）：
-  - 源码 ZIP `Visual_Engine_Development_PARTIAL-src.zip` SHA-256 `051801898ecf0bc09c2e2c5c6a0d386c2a0daf2a0cc033e3aaa20239535f866d`
-  - 数据 ZIP `Visual_Asset_Data_PARTIAL.zip` SHA-256 `40e26309344a40f0e79f9b71668f28467f5a6b7be7a206809250856ae4f358c3`
+  - 源码 ZIP `Visual_Engine_Development_PARTIAL-src.zip` SHA-256 `39db369cd36de7e40a5a3322aea1b6fe9d4dc9daa3c5f91d11006c71d3b18dcb`
+  - 数据 ZIP `Visual_Asset_Data_PARTIAL.zip` SHA-256 `d9dbb8e07252343cc21f13626a98e1ab4bc85a02313880900b07f06d223347a9`
   - SQLite `visual-v2.sqlite` SHA-256 `4861c6aac18c8f5b883ef004afbc9b44d51459a396af48cd224ef25fb0715e92`
   - 这些 hash 与 `dist/SHA256SUMS.txt` 一致；包内 `RELEASE_INFO.json` 明确 `release_status: PARTIAL`。
 - 最终交付提交 `921331dda9c0b49116ea7e7abd20fb578b39ed14` 的 Actions run [52827737478](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52827737478) 通过 288 tests；artifact `18271343651`，到期 `2027-01-06T19:53:23Z`。已提交 `dist/` 包仍是 `557bcff...` 构建物。
-- CKU 100 候选 commit `e8777bc0d42b47ef36e17c086f5a3607d4a86f66` 的 Actions run [52844573445](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52844573445) `completed/success`，295 tests；artifact ID `18279403609`，4,822,732 bytes，到期 `2027-01-06T21:34:37Z`。下载/本地 dist 检查包含 100 条候选与 CKU 公开数据。
+- 正式视觉资产交付 commit `eb86facbb9e41c81a01cdb51ff1baa361d8555af` 的 Actions run [52857930271](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52857930271) `completed/success`，307 tests；artifact ID `18283649138`，4,931,744 bytes，到期 `2027-01-06T23:00:36Z`。下载/本地 dist 检查包含 100 条正式视觉资产与人工 batch 决策。
 - 公开子集 7,232 条可独立重建/检索，私有 36,779 条仅留工作区；公开/私有分流、S01 排除和 12 条手工候选通过。
 - 当前新增 88 条自动候选（`cku_visual_factory.py`，全部 auto_candidate/pending_review），合计 100 条候选全部通过公开来源/36 维/公开 DB 关联校验；factory 输出确定性已本地验证。
 - 新增 `cku_visual_review.py`：预审 100 条候选，88 auto_pre_review、12 curated、0 needs_fix、0 promoted；human accept 才进入 promotable，ai_assisted 不可晋升。Actions run [52846592152](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52846592152) 通过 298 tests；artifact `18281025370` 有效至 `2027-01-06T21:47:16Z`。
-- 当前新增 `cku_visual_promote.py` 晋升事务和 `cku_visual_batch.py` 批量人工审核：human accept 可晋升、AI assisted 不晋升、batch 样本不足/manifest 篡改拒绝、dry-run 不写库。用户确认全部 100 条候选通过人工审核后，已以 human batch `BATCH-d451ef2162f7791a`（reviewer=user，full_review=true，sample_rate=1.0）晋升 100 条正式视觉资产；`quality_status=researched`、`review_status=human_accepted`，`promotion_log=100`。本地 307 tests，Actions 待验证。
+- 当前新增 `cku_visual_promote.py` 晋升事务和 `cku_visual_batch.py` 批量人工审核：human accept 可晋升、AI assisted 不晋升、batch 样本不足/manifest 篡改拒绝、dry-run 不写库。用户确认全部 100 条候选通过人工审核后，已以 human batch `BATCH-d451ef2162f7791a`（reviewer=user，full_review=true，sample_rate=1.0）晋升 100 条正式视觉资产；`quality_status=researched`、`review_status=human_accepted`，`promotion_log=100`。本地 307 tests；Actions run `52857930271` 通过。
 - 这些包不是最终 V1.0；完整 UI 浏览器交互、真实图像评估和 10,000 正式资产仍未验收。
 - Runner 输出 Node.js 20 deprecation annotation；checkout/setup-python/upload-artifact 步骤被 runner 强制切换到 Node.js 24，当前 run 成功，后续需跟踪依赖版本迁移。
 

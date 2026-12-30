@@ -19,10 +19,10 @@
 
 ### 预发布包
 
-- 源码 `Visual_Engine_Development_PARTIAL-src.zip`：SHA-256 `051801898ecf0bc09c2e2c5c6a0d386c2a0daf2a0cc033e3aaa20239535f866d`
-- 数据 `Visual_Asset_Data_PARTIAL.zip`：SHA-256 `40e26309344a40f0e79f9b71668f28467f5a6b7be7a206809250856ae4f358c3`
+- 源码 `Visual_Engine_Development_PARTIAL-src.zip`：SHA-256 `39db369cd36de7e40a5a3322aea1b6fe9d4dc9daa3c5f91d11006c71d3b18dcb`
+- 数据 `Visual_Asset_Data_PARTIAL.zip`：SHA-256 `d9dbb8e07252343cc21f13626a98e1ab4bc85a02313880900b07f06d223347a9`
 - SQLite `visual-v2.sqlite`：SHA-256 `4861c6aac18c8f5b883ef004afbc9b44d51459a396af48cd224ef25fb0715e92`
-- 包构建 commit `e8777bc0d42b47ef36e17c086f5a3607d4a86f66`；包内 `RELEASE_INFO.json` 和 `DATA_MANIFEST.json` 记录完整清单；CI run `52844573445` 通过 295 tests。GitHub Actions artifact `18279403609` 是限时副本（到期 `2027-01-06T21:34:37Z`）。
+- 包构建 commit `eb86facbb9e41c81a01cdb51ff1baa361d8555af`；包内 `RELEASE_INFO.json` 和 `DATA_MANIFEST.json` 记录完整清单；CI run `52857930271` 通过 307 tests。GitHub Actions artifact `18283649138` 是限时副本（到期 `2027-01-06T23:00:36Z`）。
 
 ### 明确不含
 
