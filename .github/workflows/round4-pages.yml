@@ -1,4 +1,4 @@
-name: Round 4 Pages deployment
+name: Round 4 build artifacts only
 on:
   push:
     paths:
@@ -7,11 +7,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,25 +15,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Build and test
+      - name: Build test and package
         run: |
           set -euo pipefail
+          mkdir -p dist
           python3 round3/build.py
-          python3 -m unittest discover -s round3 -v
-      - uses: actions/configure-pages@v5
+          python3 -m unittest discover -s round3 -v 2>&1 | tee dist/tests.txt
+          (cd round3/site && zip -r ../../dist/static-site.zip .)
+          (cd dist && sha256sum static-site.zip > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
         with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: round3/site
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
+          name: round4-build
+          path: dist/
+          retention-days: 7
+          if-no-files-found: error
