@@ -1,0 +1,35 @@
+name: Visual engine
+on:
+  push:
+    paths:
+      - 'visual-engine/**'
+      - '.github/workflows/visual-engine.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test and build
+        working-directory: visual-engine
+        run: |
+          mkdir -p build
+          python -m unittest discover -s tests -v > build/test-report.txt 2>&1 || { cat build/test-report.txt; exit 1; }
+          cat build/test-report.txt
+          python build.py
+          python -m compileall -q core.py build.py tests
+      - name: Package
+        run: |
+          mkdir -p dist
+          python -c "import shutil; shutil.make_archive('dist/visual-engine-round1', 'zip', '.', 'visual-engine')"
+          cp visual-engine/build/test-report.txt dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-engine-round1
+          path: dist/
+          retention-days: 7

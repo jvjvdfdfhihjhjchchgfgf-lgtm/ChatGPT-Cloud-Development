@@ -1,0 +1,47 @@
+[
+  {
+    "asset_id": "ASTRO_0001",
+    "name": "引力透镜",
+    "domain": "天体物理",
+    "category": "空间光学",
+    "visual_features": [
+      "弧形光带",
+      "背景星光扭曲"
+    ],
+    "source_type": "scientific_concept",
+    "creative_applications": [
+      "神性光环",
+      "宇宙入口"
+    ]
+  },
+  {
+    "asset_id": "TOPO_0001",
+    "name": "莫比乌斯带",
+    "domain": "数学拓扑",
+    "category": "曲面",
+    "visual_features": [
+      "单侧连续曲面",
+      "扭转闭环"
+    ],
+    "source_type": "mathematical_concept",
+    "creative_applications": [
+      "首饰",
+      "空间结构"
+    ]
+  },
+  {
+    "asset_id": "BIO_0001",
+    "name": "硅藻壳",
+    "domain": "微观生物",
+    "category": "生物结构",
+    "visual_features": [
+      "规则微孔",
+      "硅质几何纹理"
+    ],
+    "source_type": "biological_structure",
+    "creative_applications": [
+      "建筑表皮",
+      "材质设计"
+    ]
+  }
+]

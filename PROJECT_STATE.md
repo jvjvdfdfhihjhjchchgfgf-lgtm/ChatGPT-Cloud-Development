@@ -40,3 +40,8 @@ Test cross-conversation recovery by reading this file and repository history. Ve
 - Run 52775337795, artifact round4-build ID 18251526685, expires 2027-01-06 14:58:07 UTC.
 - Downloaded artifact; test passed, static-site.zip SHA256 5439722e27d4998611f3bc6a6d7aa5da427911e7147e5b85701b5f86a79b4c46 matches manifest. No deployment.
 - Future: deliver build ZIP and test report; no public deployment or secrets.
+
+## Visual engine V1.0 Round 1 (in progress)
+- Source in visual-engine/: JSON validation, SQLite build/search, 3 seed assets, unit tests, roadmap and AGENT_HANDOFF.md.
+- Workflow visual-engine.yml tests and packages artifact only; no deployment, secrets or paid APIs.
+- Next: inspect workflow result, fix failures, then build 20-domain taxonomy and first asset batch. 10,000 is a target, not completed.
