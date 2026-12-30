@@ -35,14 +35,15 @@ jobs:
           python master_template.py --subject R005 --profile poster --count 3 > build/master-demo.json
           python production.py --subject R005 --count 3 > build/production-demo.json
           python research_audit.py > build/research-audit.json
+          python intent_pipeline.py examples/intent-brief.json > build/intent-demo.json
           python brief_cli.py examples/brief-request.json --output build/creative-brief
       - name: Package
         run: |
           mkdir -p dist
-          python -c "import shutil; shutil.make_archive('dist/visual-engine-round29', 'zip', '.', 'visual-engine')"
+          python -c "import shutil; shutil.make_archive('dist/visual-engine-round34', 'zip', '.', 'visual-engine')"
           cp visual-engine/build/test-report.txt dist/
       - uses: actions/upload-artifact@v4
         with:
-          name: visual-engine-round29
+          name: visual-engine-round34
           path: dist/
           retention-days: 7

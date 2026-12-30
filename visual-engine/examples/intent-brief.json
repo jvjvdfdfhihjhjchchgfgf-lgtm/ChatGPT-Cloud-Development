@@ -1,0 +1,17 @@
+{
+  "subject": "R005",
+  "profile": "poster",
+  "keywords": [
+    "珐琅"
+  ],
+  "count": 3,
+  "must": [
+    "主体轮廓清晰",
+    "材质层次"
+  ],
+  "avoid": [
+    "水印",
+    "乱码"
+  ],
+  "require_accepted": false
+}
