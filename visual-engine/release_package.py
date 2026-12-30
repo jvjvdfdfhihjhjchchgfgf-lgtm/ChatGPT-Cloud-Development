@@ -122,8 +122,12 @@ def create_release(root=ROOT, out_dir=None, commit=None, ci_run=None, artifact_i
     out = Path(out_dir or root / "dist")
     out.mkdir(parents=True, exist_ok=True)
     generated_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
-    commit = commit or (subprocess.run(["git", "-C", str(repo_root), "rev-parse", "HEAD"],
-                                      check=True, capture_output=True, text=True).stdout.strip())
+    if not commit:
+        try:
+            commit = subprocess.run(["git", "-C", str(repo_root), "rev-parse", "HEAD"],
+                                    check=True, capture_output=True, text=True).stdout.strip()
+        except (OSError, subprocess.CalledProcessError):
+            commit = "UNVERSIONED-EXTRACTED"
     source_files = collect_files(repo_root, root.name, include_untracked)
     data_files = [
         (path, arcname) for path, arcname in source_files
