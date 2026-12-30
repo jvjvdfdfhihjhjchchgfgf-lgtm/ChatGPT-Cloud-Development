@@ -19,3 +19,10 @@ Test cross-conversation recovery by reading this file and repository history. Ve
 - Artifact round2-build ID 18249098349, expires 2027-01-06 14:39:38 UTC. Downloaded and inspected in ChatGPT environment.
 - dist/round2-source.zip SHA256 c325ceec135a4899499368d857f3d8f7014db15dbe0cf2b967e3cd80a328c4a6 verified against manifest.
 - Only this repository modified. No secrets or private data used. Next: test durable delivery and optional static preview in a subsequent round.
+
+## Round 3
+- Static site generator, synthetic data, HTML test and workflow added under round3/ and .github/workflows/round3.yml.
+- Run 52773763535, job 163344907859: success. One test passed.
+- Artifact round3-static ID 18249957451 expires 2027-01-06 14:49:07 UTC.
+- Downloaded artifact, inspected ZIP and test report; SHA256 of static-site.zip matches manifest: 698de185bd19662f33e1f83dbe821b6697586bdb1b5ea838b7c46e474216032d.
+- Static site is packaged, not publicly deployed. No other repositories modified; no secrets used.
