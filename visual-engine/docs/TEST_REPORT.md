@@ -20,7 +20,7 @@
 | unified CLI/UI/task commit / Actions run `52822572147` | SQLite checkpoint/resume + CLI + HTML UI | 278 | 278 | 0 | 0 |
 | SQLite v2/research queue commit / Actions run `52823875756` | 多表索引、中文短词 fallback、备份、空分类 queue | 286 | 286 | 0 | 0 |
 | release package / final CI run `52825959007` | 源码/数据 ZIP、SQLite、manifest、SHA-256、secret scan | 288 | 288 | 0 | 0 |
-| delivery evidence / run `52827508484` | 当前交付提交、dist 与文档证据 | 288 | 288 | 0 | 0 |
+| delivery evidence / final run `52827737478` | 当前交付提交、dist 与文档证据 | 288 | 288 | 0 | 0 |
 
 审计器批次测试覆盖记录/规范化名称重复和状态拆分、taxonomy/来源统计、损坏 JSON 明确失败、空目录拒绝。schema 批次新增 12 项测试，覆盖模型 round-trip、未知/缺失字段、schema version、时间/分数约束、nested JSON 和拒绝将旧 seed 静默迁移。migration preflight 再新增 5 项测试，覆盖只读不变、重复候选、formal record 检测、strict 退出码、输出不覆盖和坏输入；source registry + quality gate 新增 18 项测试，覆盖来源 schema/ID、悬空引用、证据状态和禁止 promotion。Actions run `52814114214` 的 source/evidence suite 250/250 通过；随后 research batch 001 的完整 suite 254/254 通过。Dimension batch 的 Actions run `52817604350` 通过 258/258。`compileall`、source/quality/audit JSON、dimension registry/brief demo 和 clean-extract tests 均成功。
 
@@ -49,7 +49,7 @@
   - 数据 ZIP `Visual_Asset_Data_PARTIAL.zip` SHA-256 `11b6af0c56b0c1503154f8945fcb8c0446a24c13656b9da07f56f0f3b0ba4f2f`
   - SQLite `visual-v2.sqlite` SHA-256 `29207ad9552f548b84cf2a7cb4184ab499635c8955cce9aa92ed9432b84fd358`
   - 这些 hash 与 `dist/SHA256SUMS.txt` 一致；包内 `RELEASE_INFO.json` 明确 `release_status: PARTIAL`。
-- 当前交付提交 `4ea99a79a5650c01da49cc96f7cedcf2cf5784ab` 的 Actions run [52827508484](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52827508484) 也通过 288 tests；artifact `18272491545`，到期 `2027-01-06T19:51:59Z`。该运行验证的是仓库交付证据提交，已提交 `dist/` 包仍是上一条 `557bcff...` 构建物。
+- 最终交付提交 `921331dda9c0b49116ea7e7abd20fb578b39ed14` 的 Actions run [52827737478](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52827737478) 通过 288 tests；artifact `18271343651`，到期 `2027-01-06T19:53:23Z`。已提交 `dist/` 包仍是 `557bcff...` 构建物。
 - 这些包不是最终 V1.0；完整 UI 浏览器交互、真实图像评估和 10,000 正式资产仍未验收。
 - Runner 输出 Node.js 20 deprecation annotation；checkout/setup-python/upload-artifact 步骤被 runner 强制切换到 Node.js 24，当前 run 成功，后续需跟踪依赖版本迁移。
 

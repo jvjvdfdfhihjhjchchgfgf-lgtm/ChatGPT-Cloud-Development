@@ -1,7 +1,7 @@
 # 资产覆盖与质量报告
 
 - 统计时间：2026-12-30（环境日期）
-- 统计基线：`7fb98e93f7715600f59330bd1ef2ba89a3cce1de` 加本地可复跑审计工具；当前交付提交 `4ea99a79a5650c01da49cc96f7cedcf2cf5784ab`，Actions run `52827508484` 通过 288 tests，artifact `18272491545`。
+- 统计基线：`7fb98e93f7715600f59330bd1ef2ba89a3cce1de` 加本地可复跑审计工具；最终交付提交 `921331dda9c0b49116ea7e7abd20fb578b39ed14`，Actions run `52827737478` 通过 288 tests，artifact `18271343651`。
 - 重算命令：`cd visual-engine && python3 research_audit.py`
 - 机器可读结果：命令输出 JSON；字段定义见 `research_audit.py`。
 
