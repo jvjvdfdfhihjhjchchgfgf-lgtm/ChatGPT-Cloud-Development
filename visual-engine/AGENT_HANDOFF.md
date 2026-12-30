@@ -124,3 +124,8 @@ Commit 317197b18ee014c8f3f41f4e76d606af4302bdd4 adds role_policy lexical require
 - Run: python creative_delivery.py examples/creative-delivery.json --output build/delivery
 - Initial CI 52804413401 failed due to literal newline escaping in JSON export; fixed in 5cbbacf247e65f4ea5cced134f8c7718f34af25e, CI 52804459776 pending at handoff. Verify latest run.
 - Remaining: research breadth and independent review, scalable asset acquisition, meaningful dimension-aware generation and evaluation, end-to-end release acceptance. Current catalog 63 assets, not 10,000; only three new enrichment cards. No paid APIs or deployment.
+
+## Continued development: dimension-guided delivery
+- Unified catalog, cross-domain search, research enrichment, brief export, and dimension matching/delivery implemented. See ASSET_ENGINE.md, CONCEPT_SEARCH.md, RESEARCH_ENRICHMENT.md, CREATIVE_DELIVERY.md, DIMENSION_ENGINE.md and DIMENSION_DELIVERY.md.
+- CI 52804127340, 52804212287, 52804310478, 52804459776, 52804556368, 52804654489 succeeded. CI 52804413401 failed export escaping; fixed. Latest dimension delivery commit 42225f77fee7400b62b529e07549f82eba1402e0; CI 52804725845 queued at last check.
+- V1.0 not complete: 63 assets, 3 new enrichment cards; source coverage, independent verification, scalable research ingestion, richer concept generation and evaluation, final release acceptance remain. Lexical dimension matching is not semantic or aesthetic validation. No paid APIs or public deployment.
