@@ -3,7 +3,8 @@ from atom_engine import cards,extract
 from atom_composer import compose,evaluate
 class AtomTests(unittest.TestCase):
     def test_catalog(self):
-        self.assertEqual(len(cards()),6)
+        self.assertGreaterEqual(len(cards()),9)
+        self.assertTrue({'R001','R002','R003','R004','R005','R006','R007','R008','R009'} <= {c['id'] for c in cards()})
     def test_provenance(self):
         a=extract(["R004"])[0]
         self.assertTrue(a["source"].startswith("https://"))
