@@ -28,3 +28,9 @@ Outputs JSON with prompt, sections, provenance and structural checks. Profiles a
 python role_composer.py --role subject=D01_1 --role material=D12_2
 ```
 Roles: subject, structure, material, space, lighting. Subject and at least one other role are required; use distinct assets spanning at least two domains. Output includes role provenance and structural checks. Missing source notes are reported, not silently treated as verified. No aesthetic score or image generation is performed.
+
+## Round 7: evidence review
+```bash
+python review.py --role subject=D01_1 --role material=D12_2
+```
+Reports per-role documentation coverage, not scientific verification or aesthetic quality. Missing notes are flagged. Manual review remains necessary for visual conflicts and originality.

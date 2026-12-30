@@ -82,3 +82,6 @@ Round 5 verification: CI 52783193694 completed successfully, 16 tests passed. Ar
 - Added role_composer.py: explicit subject, structure, material, space and lighting roles; distinct assets, cross-domain constraint, provenance and structural checks. Added seven tests and artifact-only workflow. No deployment or paid APIs. Source-backed research expansion remains pending; existing notes are not new verified research.
 
 Round 6 verification: CI 52784350705 succeeded; 23 tests passed. Artifact 18253929320 downloaded; outer and inner ZIP integrity passed. Outer SHA256 d2f332725eeab1e354b166804982744d730467874f83d84f389565b9758a0bde matches GitHub digest. Expires 2027-01-06 15:47:39 UTC. No deployment. Next: source-backed research and creative-quality evaluation; role composition is deterministic and not aesthetic validation.
+
+## Round 7 (implementation; CI pending)
+- Added review.py evidence coverage report and tests; documented notes are not verified facts. No deployment or paid APIs. New source research and aesthetic evaluation remain pending.
