@@ -7,6 +7,6 @@
 
 Run from visual-engine:
 ```sh
-python evidence_provenance.py --request examples/brief-request.json --provenance examples/provenance.json
+python evidence_provenance.py --request examples/delivery-request.json --provenance examples/provenance.json
 ```
 Review provenance is optional and separate from existing review status. This report does not change eligibility or authenticate reviewers, URLs or facts. Example is synthetic. No deployment or paid API.
