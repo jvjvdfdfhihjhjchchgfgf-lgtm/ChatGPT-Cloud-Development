@@ -14,3 +14,5 @@ Hierarchy added: research/taxonomy.json contains 60 category nodes. Next verify 
 Source notes added for D01_1 and D12_2, with source, fact, creative translation and limits. Next: expand source-backed records and map all seeds to categories; verify CI before scaling.
 
 Latest CI 52781221469 passed 6 tests; artifact 18252484330 inspected. Next: map 43 seeds to categories, expand sourced research; 2 source notes only. No 1,000-record milestone yet.
+
+Round 3: all 43 assets mapped to primary categories; source notes now cover 3 distinct concepts (4 asset references, including duplicate Möbius seed). CI 52781919337 passed 8 tests; artifact 18253717546 downloaded and inspected. Next: expand sourced concepts, integrate category/source lookup and cross-domain composition with provenance; test before scaling.

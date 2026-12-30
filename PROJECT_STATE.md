@@ -58,3 +58,9 @@ Test cross-conversation recovery by reading this file and repository history. Ve
 - Added source notes for two seeds (NASA gravitational lensing and Met cloisonné); remaining seeds unverified. Source notes are separate from assets. CI pending.
 
 - CI run 52781221469 success, 6 tests passed. Artifact 18252484330 downloaded and inspected; SHA256 a818b19efb4767540e06f0cb4aa8b814035c7ff6eff4192278520c6ebeffe7f1 matches. Contains database and source notes. Expires 2027-01-06 15:30:20 UTC.
+
+## Visual engine Round 3
+- Mapped all 43 assets to 60 taxonomy categories via research/asset-categories.json; mapping is primary classification, not evidence of verification.
+- Added mapping/reference tests and two Möbius-strip source notes (D03_1 and TOPO_0001 refer to the same concept). Four notes cover three distinct concepts, not four independent discoveries.
+- CI 52781919337 success: 8 tests passed. Artifact 18253717546 downloaded and inspected; expires 2027-01-06 15:34:02 UTC. Outer ZIP SHA256 9779aa7cb26f1164c17f4b682c3586b6a7c1e267e3bd8754cbd764c530776eea.
+- Next: source-backed research for additional distinct concepts; expose category and source notes in search; add cross-domain composition with explicit provenance and tests. No deployment or paid APIs.
