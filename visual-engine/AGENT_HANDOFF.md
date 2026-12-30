@@ -61,3 +61,5 @@ Rounds 25–29: diversity selection, duplicate suppression, review metadata and 
 Rounds 25–29 verification: CI 52790129253 test/build and artifact upload succeeded; 74 tests passed. Artifact 18257426505 downloaded; outer and inner ZIP integrity passed; SHA256 84312acba0dd057b801f5957227ccbacb24b2e683bdac51addeca7a8990384b2 matches GitHub digest. Follow-up rejects explicitly rejected subjects; CI pending for this fix. No deployment or paid API.
 
 Rounds 30–34: structured intent pipeline, constraints and end-to-end tests; see visual-engine/ROUND_30_34.md. CI pending. No deployment.
+
+Rounds 35–39: goal-role mapping, decision ordering, diversity, exact constraint collision check and regression tests. See visual-engine/ROUND_35_39.md. CI pending.
