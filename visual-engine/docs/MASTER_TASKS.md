@@ -60,11 +60,12 @@
 | TASK-001 | P2 | 可恢复批量任务 | persisted state、检查点、幂等、取消和进程重启恢复；并发冲突回归测试 | OPEN | 完整任务系统未验证 |
 | DOC-001 | P3 | 文档与示例 | 文档每条命令在干净环境运行；端到端示例由系统实际产出 | OPEN | 多份模块文档已有，完整手册/案例不足 |
 | CI-001 | P2 | CI/数据质量/构建工作流 | 测试、编译、数据门、安全静态检查、构建/校验和；只报真实结果 | OPEN | 现有单 workflow CI 基础有效 |
+| CI-002 | P2 | 清洁源代码包 | 下载 artifact 并检查 ZIP 不含 build/cache/venv/secret；解压干净目录做安装与 smoke test | IN PROGRESS | Run 52809096757 artifact ZIP 含 build 与 `__pycache__`; 本地 workflow 改为 git archive + assertion，下一次 CI 待验证 |
 | REL-001 | P3 | 可重建发行包 | 干净目录安装、初始化、导入、检索、概念、导出、UI、测试；SHA-256 真实记录 | OPEN | 当前只上传 7 天 Actions development artifact |
 | REL-002 | P3 | 最终独立审查包/验收 | AUDIT_PACKAGE、ACCEPTANCE、KNOWN_LIMITATIONS、状态交接与真实证据 | OPEN | 总体 V1.0 尚未验收 |
 
 ## 当前批次完成证据
 
 - 基线代码：`7fb98e93f7715600f59330bd1ef2ba89a3cce1de`。
-- 本批次审计器与回归测试在当前工作树运行：`python3 -m unittest discover -s tests -q`，215 tests passed。
-- 最新已知 Actions（基线提交）run 52804790999 success。本批次改动的 Actions 状态在 push 后补录；当前不可称为 CI 已通过。
+- 本批次审计器与回归测试：`python3 -m unittest discover -s tests -q`，215 tests passed。
+- 提交 `ca19d69979f28626a706a6aa4b2b33811794b66a`；Actions run [52809096757](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52809096757) success，full suite 215 tests；development artifact ID `18265675411`（到期时间见 TEST_REPORT）。

@@ -48,13 +48,13 @@ Test cross-conversation recovery by reading this file and repository history. Ve
 
 ## Visual Engine V1.0 — latest state (2026-12-30)
 - Repository confirmed: `jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development`, branch `main`; baseline SHA `7fb98e93f7715600f59330bd1ef2ba89a3cce1de`.
-- Latest baseline Actions run `52804790999` completed successfully. Baseline local suite: 211 tests passed. New audit tool/test added in current local worktree; post-change suite: 215 passed. Actions for these unpushed changes are not yet verified.
+- Baseline Actions run `52804790999` succeeded with baseline local suite 211. Commit `ca19d69979f28626a706a6aa4b2b33811794b66a`; Actions run `52809096757` completed successfully, full suite 215 tests and all workflow steps green. Artifact `visual-engine-development` ID `18265675411`, expires `2027-01-06T18:05:35Z`. Downloaded ZIP passed integrity but included build/cache directories; fixed packaging is being added in the next commit and needs a fresh Actions check.
 - `visual-engine/research_audit.py` now reports record counts, normalized-name collisions, status, field/source coverage, taxonomy mappings, research references and limitations. Backwards-compatible top-level counts retained.
 - Baseline facts: 63 rows, 63 unique IDs, 60 normalized names, 3 same-name concept groups, 20 taxonomy domains, 60 categories, 0 records explicitly approved/verified, 0 direct source refs in asset rows, 4 source-note rows / 3 enrichment cards / 3 deep-research cards / 5 URLs across research files. URLs and claims are not independently verified.
 - Added `visual-engine/docs/BASELINE_AUDIT.md`, `MASTER_TASKS.md`, `ASSET_COVERAGE_REPORT.md`, `TEST_REPORT.md`, `ACCEPTANCE_REPORT.md`, and in-progress `AUDIT_PACKAGE.md`.
 - Overall state remains **PARTIAL**. The project is not close to meeting the 10,000 qualified asset gate; all six engines and product support systems remain partially implemented. Details and specific gates are in `visual-engine/docs/MASTER_TASKS.md`.
 - Workflow-equivalent local checks now pass: full 215-test suite, compileall, every current workflow demo/smoke command, JSON parsing, and SQLite build (63 rows). Secret-pattern scan found no matches in changed files; `git diff --check` is clean. This is local evidence only.
-- Current working-tree changes have not yet been committed/pushed; next: fetch and check remote head for concurrency, stage/review, commit and push without force, then verify the exact Actions run and update handoff with its result.
+- Commit is pushed to origin/main. The audit batch Actions run passed; broader V1.0 work remains open per `MASTER_TASKS.md`. Next: implement the next P0/P1 data protocol and quality gate batch; keep evidence/provenance separate from verified facts.
 
 - Round 1 CI run 52780367266 completed successfully. Artifact visual-engine-round1 ID 18251693994, expires 2027-01-06 15:25:34 UTC. Artifact contents not yet independently inspected. Next: verify artifact and expand taxonomy.
 

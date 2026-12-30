@@ -3,7 +3,9 @@
 当前不是最终审计包；此文件先记录可复核入口，不能被理解为 V1.0 完成。
 
 - 仓库：`https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development`
-- 基线 SHA：`7fb98e93f7715600f59330bd1ef2ba89a3cce1de`
+- 审计基线 SHA：`7fb98e93f7715600f59330bd1ef2ba89a3cce1de`
+- 当前审计提交 SHA：`ca19d69979f28626a706a6aa4b2b33811794b66a`
+- Actions run：`52809096757` success（Python 3.12，215 tests；artifact ID `18265675411`，7 天到期）。下载后发现 ZIP 包含运行生成的 `build/` 和 `__pycache__/`；后续 workflow 清洁打包改动等待新的 Actions 验证。
 - 核心目录：`visual-engine/`
 - 资产加载/SQLite 基础：`core.py`、`build.py`
 - 资产目录和编译：`asset_engine.py`、`director.py`、`compiler.py`

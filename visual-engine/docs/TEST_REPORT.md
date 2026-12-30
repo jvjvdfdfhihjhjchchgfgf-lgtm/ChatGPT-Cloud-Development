@@ -16,8 +16,11 @@
 
 ## GitHub Actions
 
-- 最新已知基线：Visual engine run [52804790999](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52804790999)，状态 `completed/success`，head SHA `7fb98e93f7715600f59330bd1ef2ba89a3cce1de`。测试/构建、研究 demo、delivery smoke、batch smoke、creative delivery 和 package 步骤均成功。
-- 本批次审计器改动的 Actions：尚未触发/验证；不能计作通过。push 后应将真实 run ID 和结果补录。
+- 基线：Visual engine run [52804790999](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52804790999)，状态 `completed/success`，head SHA `7fb98e93f7715600f59330bd1ef2ba89a3cce1de`。
+- 本批次：Visual engine run [52809096757](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52809096757)，状态 `completed/success`，head SHA `ca19d69979f28626a706a6aa4b2b33811794b66a`。完整 suite 为 215 tests；构建/demo/smoke/package 全部步骤成功。
+- Actions artifact `visual-engine-development`，ID `18265675411`，357,142 bytes，当前未过期，显示到期 `2027-01-06T18:05:35Z`；这是 7 天临时开发构建物，不是最终 V1.0 发布包。
+- 下载检查：artifact 中 ZIP SHA-256 为 `781038882de8d13e8598959ab54cd379ac0d1cdce88722e14673b4734e57130d`，`unzip -t` 成功；但 ZIP **包含** workflow 运行生成的 `build/` 与 `__pycache__/`。已发现并在后续本地改动中修正 workflow 为 `git archive` + 内容断言，修正版本尚未推送/经 Actions 验证。
+- Runner 输出 Node.js 20 deprecation annotation；checkout/setup-python/upload-artifact 步骤被 runner 强制切换到 Node.js 24，当前 run 成功，后续需跟踪依赖版本迁移。
 
 ## 覆盖范围和限制
 

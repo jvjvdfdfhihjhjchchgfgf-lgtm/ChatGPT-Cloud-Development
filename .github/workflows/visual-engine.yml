@@ -65,7 +65,8 @@ jobs:
       - name: Package
         run: |
           mkdir -p dist
-          python -c "import shutil; shutil.make_archive('dist/visual-engine-development', 'zip', '.', 'visual-engine')"
+          git archive --format=zip --prefix=visual-engine/ HEAD visual-engine > dist/visual-engine-development.zip
+          python -c "import zipfile; z=zipfile.ZipFile('dist/visual-engine-development.zip'); names=z.namelist(); assert not any('/build/' in n or '/__pycache__/' in n for n in names), 'generated files leaked into source package'"
           cp visual-engine/build/test-report.txt dist/
       - uses: actions/upload-artifact@v4
         with:
