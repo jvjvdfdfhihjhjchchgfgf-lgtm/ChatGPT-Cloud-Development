@@ -1,0 +1,47 @@
+[
+  {
+    "id": "E001",
+    "asset": "CX001",
+    "name": "脉冲星旋转光束",
+    "domain": "天体物理",
+    "fact": "脉冲星是快速旋转且具有强磁场的中子星；辐射束扫过观测方向时可见周期信号。",
+    "mechanism": "旋转的辐射束周期性扫过视线。",
+    "atoms": [
+      "轴向旋转",
+      "周期扫掠光束"
+    ],
+    "translation": "以绕轴扫掠的光束构造天体灯塔。",
+    "limit": "光束为视觉示意，不代表可见光颜色或真实比例。",
+    "source": "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-pulsars/"
+  },
+  {
+    "id": "E002",
+    "asset": "CX003",
+    "name": "莫比乌斯带",
+    "domain": "数学拓扑",
+    "fact": "带状曲面半扭转后首尾连接，形成单侧不可定向曲面。",
+    "mechanism": "半扭转连接改变横向取向。",
+    "atoms": [
+      "连续带面",
+      "半扭转接合"
+    ],
+    "translation": "以连续扭转的带面组织回廊。",
+    "limit": "真实回廊需另行验证结构；透视可能遮挡扭转。",
+    "source": "https://mathworld.wolfram.com/MoebiusStrip.html"
+  },
+  {
+    "id": "E003",
+    "asset": "CX012",
+    "name": "掐丝珐琅",
+    "domain": "珠宝金工",
+    "fact": "金属丝分隔金属器表面的区域，填入彩色玻璃质珐琅并烧制、磨光。",
+    "mechanism": "金属边界限制色块，磨光后露出金属线。",
+    "atoms": [
+      "金属分格",
+      "玻璃质色面"
+    ],
+    "translation": "以金属线分隔彩色珐琅色面。",
+    "limit": "不将视觉转译视为历史复刻或工艺制造说明。",
+    "source": "https://www.metmuseum.org/essays/chinese-cloisonne"
+  }
+]
