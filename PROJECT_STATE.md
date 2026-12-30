@@ -75,3 +75,5 @@ Test cross-conversation recovery by reading this file and repository history. Ve
 - Commit 02a31f538c6ac2620d2da4fe5306020fd6935830 adds compiler.py, 3 profiles, provenance and structural checks, tests and artifact-only workflow.
 - CI run 52783193694 in progress at time of documentation; verify result and download artifact before declaring success.
 - No deployment or paid API. Next: richer composition rules and source-backed research.
+
+Round 5 verification: CI 52783193694 completed successfully, 16 tests passed. Artifact 18253488644 downloaded and both ZIP integrity checks passed; outer SHA256 d9bcf8a624532f8f49172f30c8ffcb18af158ecb6bc5dc114d85e79ac7680884. Expires 2027-01-06 15:41:12 UTC. Next: role-aware composition, source-backed research and deeper evaluation. No deployment.
