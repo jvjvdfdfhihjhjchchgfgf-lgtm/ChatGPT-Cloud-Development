@@ -19,6 +19,8 @@ python3 visual_cli.py knowledge stats
 python3 visual_cli.py knowledge search Bacteria --limit 5
 python3 cku_visual.py stats
 python3 cku_visual.py validate --db build/cku-public.sqlite
+python3 cku_visual_review.py audit --db build/cku-public.sqlite --output data/cku-public/visual_review_report.json
+python3 cku_visual_review.py promotable
 ```
 
 ## 数据与状态

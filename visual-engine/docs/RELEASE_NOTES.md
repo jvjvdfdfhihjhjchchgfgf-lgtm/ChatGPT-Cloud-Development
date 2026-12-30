@@ -14,7 +14,7 @@
 - 统一 CLI、本地 loopback 页面、SQLite 任务 checkpoint/resume。
 - SQLite v2 多表索引、FTS5/短中文 fallback、备份和 18 个空分类研究队列。
 - CKU 知识层公开子集 7,232 条/1,090 关系/12 领域，S01 全部排除；私有全量 36,779 条/32 视觉映射只在工作区。
-- 公开视觉候选 100 条（12 curated + 88 auto pending_review），全部 `not_formal_asset`、公开来源、36 维校验，未计正式视觉资产。
+- 公开视觉候选 100 条（12 curated + 88 auto pending_review），预审 88 auto_pre_review/12 curated/0 needs_fix/0 promoted；只有 human accept 可 promotable，未计正式视觉资产。
 - 清洁打包：release source ZIP 由 git tracked 文件生成，下载 artifact 已验证。
 
 ### 预发布包

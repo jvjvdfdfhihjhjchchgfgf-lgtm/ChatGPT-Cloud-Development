@@ -28,7 +28,8 @@
 | RES-003 | P1 | 资产质量门 | 必需字段、状态、来源证据与重复报告；正式库只收人工/规则门槛允许记录 | IN PROGRESS | `asset_quality.py` 只做 strict schema/Source refs/声明状态一致性，不自动 promotion；Actions run 52814114214 通过，当前 0 条 legacy Asset 可过 formal schema，0 promotion |
 | RES-004 | P2 | 真实来源研究批次 | 每条有可追溯来源和短证据说明；访问失败明确标记；独立去重；不将创意推演标成事实 | IN PROGRESS | `RESEARCH_BATCH_001.md`：5 accessible + 1 HTTP 429 failed，10 records/12 refs。另有 CKU 公开子集 7,232 条知识资产；尚未第二研究者审核 |
 | CKU-001 | P1 | 接入 CKU 知识层 | S01 不得进公开仓库；公开子集可独立重建；知识/视觉资产分账；来源与许可可追溯 | IN PROGRESS | 公开 7,232 条/1,090 关系/12 领域；私有 36,779 条/32 视觉映射留在工作区；cku_import tests 和 CLI 已通过本地验证，Actions 待本批次 |
-| CKU-002 | P1 | 公开视觉候选试点 | 只使用公开来源；视觉特征标记 design_derivation；全部 candidate；不进入正式资产计数 | IN PROGRESS | 100 条候选：12 curated + 88 auto pending_review；全部公开来源、36 维校验、公开 DB 关联；自动候选未人工审核 |
+| CKU-002 | P1 | 公开视觉候选试点 | 只使用公开来源；视觉特征标记 design_derivation；全部 candidate；不进入正式资产计数 | IN PROGRESS | 100 条候选：12 curated + 88 auto pending_review；预审 88 auto_pre_review/12 curated/0 needs_fix；只有 human accept 可 promotable；正式资产 0 |
+| CKU-003 | P1 | 视觉候选审核/晋升门 | 预审不等于批准；human accept 才 promotable；记录 reviewer/reason；不自动晋升 | IN PROGRESS | `cku_visual_review.py` 审计 100 条并生成报告；decision log 支持 human/ai_assisted 区分；正式晋升事务尚未实现 |
 | AST-001 | P1 | 重复候选与稳定引用 | 对三组历史同名概念输出可解释候选；定义人工合并/别名/redirect 迁移，不自动删除 | OPEN | baseline 三组同名，ID 不同 |
 | AST-002 | P2 | V1.0 资产规模建设 | 逐批有来源、字段完整、独立价值、去重与质量复核；达到 10,000 合格资产才可通过数据门 | BLOCKED（数据门未达标） | 当前 63 legacy 记录、0 正式合格资产；`research_queue` 仅列 18 个空分类研究目标，不计资产。缺口不能用排列组合补齐 |
 

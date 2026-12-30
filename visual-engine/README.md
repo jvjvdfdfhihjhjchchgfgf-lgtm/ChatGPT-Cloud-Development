@@ -122,7 +122,11 @@ The public subset is self-contained and can rebuild its SQLite without the 94 MB
 ```bash
 python cku_visual.py stats
 python cku_visual.py validate --db build/cku-public.sqlite
+python cku_visual_review.py audit --db build/cku-public.sqlite --output data/cku-public/visual_review_report.json
+python cku_visual_review.py promotable
 ```
+
+Auto candidates remain pending review; `promotable` only lists explicit human `accept` decisions. No candidate is auto-promoted to a formal asset.
 
 Actions run `52844573445` passed 295 tests/artifact `18279403609` for the 100-candidate queue. See `docs/CKU_INTEGRATION.md`.
 

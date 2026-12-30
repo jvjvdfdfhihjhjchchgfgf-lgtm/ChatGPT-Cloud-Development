@@ -38,6 +38,8 @@ python cku_import.py search --db build/cku-public.sqlite Bacteria --limit 5
 python cku_visual.py stats
 python cku_visual.py validate --db build/cku-public.sqlite
 python cku_visual_factory.py --db build/cku-public.sqlite --output data/cku-public/visual_candidates_auto.jsonl --limit 88
+python cku_visual_review.py audit --db build/cku-public.sqlite --output data/cku-public/visual_review_report.json
+python cku_visual_review.py promotable
 ```
 
 统一 CLI：
@@ -73,4 +75,4 @@ python cku_import.py build \
 - 本批次另做了 **100 条公开视觉候选**：12 条手工种子 `visual_candidates.jsonl` + 88 条自动候选 `visual_candidates_auto.jsonl`。自动候选由 `cku_visual_factory.py` 从公开定义/名称按规则生成，全部 `auto_candidate` / `pending_review` / `not_formal_asset`；12 条手工种子为 `creative_candidate`。两者都不是正式视觉资产。
 - CKU 的 50 领域 taxonomy 与当前 20 视觉领域不同，需要桥接；不要合并两套分类。
 - 公开库的关系是 S03 等公开来源关系；不是跨领域视觉语义关系。
-- 这批知识资产和 100 条视觉候选不会自动增加“正式视觉资产”数量，也不会改变 10,000 视觉资产的验收状态。自动候选 88 条仍需人工审核；任何候选必须经过独立审核和正式质量门后，才有资格进入视觉资产表。
+- 这批知识资产和 100 条视觉候选不会自动增加“正式视觉资产”数量，也不会改变 10,000 视觉资产的验收状态。88 条自动候选全部 `pending_review`；`cku_visual_review.py` 只做确定性预审，只有显式 `reviewer_kind=human` 的 `accept` 记录才可进入 promotable 列表。任何候选必须经过人工审核和正式质量门后，才有资格进入视觉资产表。
