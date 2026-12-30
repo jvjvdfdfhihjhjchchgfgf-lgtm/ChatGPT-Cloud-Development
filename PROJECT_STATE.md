@@ -90,3 +90,5 @@ Round 7 verification: CI 52785362283 succeeded; 27 tests passed. Artifact 182559
 
 ## Round 8
 Explicit-tag conflict checker: six advisory rules, seven tests, CLI demo. CI pending. No automatic semantic inference, deployment or paid APIs. Source research expansion remains pending.
+
+Round 8 verification: CI run 52785747849 build, tests, package and upload succeeded; 34 tests passed. Artifact 18255266670 downloaded; outer and inner ZIP integrity passed, outer SHA256 a3b719fbe754f2090c102ce659536b4e0c23e655723813310a43e6f8192a3d53 matches GitHub digest. Expires 2027-01-06 15:55:26 UTC. Next: integrate explicit conflict review into role composition and expand source-backed research; no deployment.
