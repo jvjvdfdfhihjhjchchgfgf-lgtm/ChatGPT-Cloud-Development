@@ -94,3 +94,5 @@ Explicit-tag conflict checker: six advisory rules, seven tests, CLI demo. CI pen
 Round 8 verification: CI run 52785747849 build, tests, package and upload succeeded; 34 tests passed. Artifact 18255266670 downloaded; outer and inner ZIP integrity passed, outer SHA256 a3b719fbe754f2090c102ce659536b4e0c23e655723813310a43e6f8192a3d53 matches GitHub digest. Expires 2027-01-06 15:55:26 UTC. Next: integrate explicit conflict review into role composition and expand source-backed research; no deployment.
 
 Round 9: constrained_composer.py integrates explicit role tags, conflict origins and non-destructive repair plans; five tests, CI pending. No automatic semantic inference or prompt rewriting. Next verify CI and artifact, expand sourced research.
+
+Round 9 verification: CI 52786866802 test/build and packaging succeeded; 39 tests passed. Artifact 18255839008 downloaded; outer and inner ZIP integrity passed, SHA256 c0e23cccbc4ffb624e4135454f662c761a7ceea3f104e6cdc7cddbcd8f5872fc matches GitHub digest. Expires 2027-01-06 16:01:41 UTC. Next: source-backed research and executable repair proposals with explicit approval; no deployment.
