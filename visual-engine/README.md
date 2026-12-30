@@ -60,7 +60,7 @@ The report identifies safe draft mappings, missing formal fields, duplicate-name
 
 `research/dimensions.json` defines 36 stable dimensions. `python dimension_registry.py` lists the registry; `python dimension_engine.py --brief "..."` reports literal cue matches and unknown dimensions without filling values; `--subject ... --dimension ...` compares asset feature strings. `python dimension_delivery.py --subject CX009 --dimension form --count 3` passes lexical candidates into existing role compilation. Its role map is heuristic. This is deterministic lexical matching, not semantic understanding. See [`docs/DIMENSION_ENGINE.md`](docs/DIMENSION_ENGINE.md).
 
-## Typed concept, director and evaluation adapter (local batch, Actions pending)
+## Typed concept, director and evaluation adapter
 
 `typed_delivery.py` converts the existing deterministic creative brief flow into strict `Concept`, `DirectorPlan` and `EvaluationResult` records:
 
@@ -70,7 +70,7 @@ python typed_delivery.py examples/creative-delivery.json --created-at 2026-12-30
 
 Concept IDs are derived from the canonical brief/role hash, selected asset IDs and research links remain in provenance, and all 36 dimensions preserve explicit unknowns. Evaluation is limited to five deterministic text/structure checks; it is not aesthetic or image-quality scoring. Actions run `52820836794` passed 264 tests; its artifact clean-extraction checks also passed. See [`docs/TYPED_DELIVERY.md`](docs/TYPED_DELIVERY.md), [`docs/CONCEPT_ENGINE.md`](docs/CONCEPT_ENGINE.md), [`docs/DIRECTOR_ENGINE.md`](docs/DIRECTOR_ENGINE.md), [`docs/EVALUATION_ENGINE.md`](docs/EVALUATION_ENGINE.md).
 
-## Unified CLI, local UI and resumable tasks (local batch, Actions pending)
+## Unified CLI, local UI and resumable tasks
 
 ```bash
 python visual_cli.py init
@@ -82,7 +82,9 @@ python visual_cli.py task list --db build/tasks.sqlite
 python studio.py --port 8765
 ```
 
-`task_store.py` persists tasks and per-item checkpoints in SQLite; `run`/`resume` continue from the last committed item after a process interruption. It does not start a daemon. The current CLI task handler is read-only asset auditing. The local UI is loopback-only and currently exposes status, search/detail, brief decomposition and deterministic composition, not a full editor or public deployment. See `docs/CLI_GUIDE.md`, `docs/BATCH_TASKS.md`, `docs/WEB_UI_GUIDE.md`.
+`task_store.py` persists tasks and per-item checkpoints in SQLite; `run`/`resume` continue from the last committed item after a process interruption. It does not start a daemon. The current CLI task handler is read-only asset auditing. The local UI is loopback-only and currently exposes status, search/detail, brief decomposition and deterministic composition, not a full editor or public deployment.
+
+Actions run `52822572147` passed 278 tests; its downloaded artifact clean-extraction/CLI/task/UI smokes also passed. See `docs/CLI_GUIDE.md`, `docs/BATCH_TASKS.md`, `docs/WEB_UI_GUIDE.md`.
 
 ## Source registry and asset evidence gate
 

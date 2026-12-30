@@ -66,6 +66,10 @@
 
 后续新增 `dimension_registry.py` 与 `research/dimensions.json`，登记 36 个稳定维度 ID、初始可选值和 lexical cues；`dimension_engine.py` 现在对 36 维返回匹配证据或 unknown，brief parser 不为未命中维度推断值。旧 6 维接口保留，`rhythm` 映射到 `motion`。权重统一 0.5 且未校准；兼容/冲突规则仍主要为说明性文本。Dimension commit `9ec75d65c1ef3af8286a8b70277c70cb2b92d10e` 的 Actions run `52817604350` 通过 258 tests；下载 artifact clean-extract 后 258 tests 与 36-dimension demo 通过。语义解析和可执行冲突规则仍未完成。
 
+typed delivery commit `8ba79440c29800786b431d618dc2685e70862df3` 的 Actions run `52820836794` 通过 264 tests；artifact clean-extract 后 typed/dimension checks 通过。评估仍仅为五项规则，未接入图像或语义模型。
+
+unified CLI/UI/task commit `2f614969a79e58c335347f90788d1e9818b5be9c` 的 Actions run `52822572147` 通过 278 tests；下载 artifact clean-extract 后 CLI status/task create/run/results、UI help 通过。当前只注册只读 audit task handler，未验证多进程并发或 OS kill 自动恢复。
+
 ## 剩余工作与验收差距
 
 完整分阶段任务和验收标准见 `MASTER_TASKS.md`。当前阶段为“基线审计与可复跑数据质量盘点”；V1.0 状态为 **PARTIAL**，不可标记 release complete。最优先工作是收敛统一数据协议和质量门、真正可追溯研究/审核流，再扩充有来源的资产；之后完善数据库、六引擎闭环、CLI/UI/任务恢复、测试和交付包。
