@@ -1,0 +1,17 @@
+import unittest
+from concept_search import generate
+
+class ConceptSearchTests(unittest.TestCase):
+    def test_variants(self):
+        out=generate("CX009",keywords=["珐琅"],count=3)
+        self.assertEqual(out["produced"],3)
+        self.assertEqual(out["variants"][0]["secondary_id"],"CX012")
+        self.assertEqual(out,generate("CX009",keywords=["珐琅"],count=3))
+    def test_invalid(self):
+        for args in [("missing",),("CX001","poster",[],0),("CX001","poster",[""])]:
+            with self.assertRaises(ValueError): generate(*args)
+    def test_domains(self):
+        out=generate("CX001",count=20)
+        for v in out["variants"]:
+            self.assertNotEqual(v["concept"]["provenance"][0]["domain"],
+                                v["concept"]["provenance"][1]["domain"])

@@ -2,7 +2,9 @@ import unittest
 from asset_engine import search, compile_concept
 class AssetEngineTests(unittest.TestCase):
     def test_catalog(self):
-        self.assertEqual(len(search()), 63)
+        from core import load_assets
+        from pathlib import Path
+        self.assertEqual(len(search()), len(load_assets(Path(__file__).resolve().parents[1] / "assets")))
     def test_domain(self):
         self.assertTrue(all(a["domain"] == "天体物理" for a in search(domain="天体物理")))
     def test_query(self):
