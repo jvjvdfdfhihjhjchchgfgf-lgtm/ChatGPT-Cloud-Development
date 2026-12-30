@@ -1,0 +1,382 @@
+[
+  {
+    "asset_id": "CX001",
+    "name": "脉冲星灯塔",
+    "domain": "天体物理",
+    "category": "恒星与星云",
+    "visual_features": [
+      "双锥光束绕轴扫掠",
+      "暗背景中周期性亮带",
+      "将旋转节律转译为环形光源"
+    ],
+    "source_type": "original_design_concept",
+    "research_status": "creative_seed_unverified",
+    "provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+    "roles": [
+      "subject",
+      "structure"
+    ],
+    "usage": "概念设计与视觉组合；需人工审查事实与审美"
+  },
+  {
+    "asset_id": "CX002",
+    "name": "干涉织幕",
+    "domain": "量子物理",
+    "category": "波动与干涉",
+    "visual_features": [
+      "明暗条纹随相位错移",
+      "两组波纹叠加形成节点",
+      "以薄纱承载条纹而非实体发光"
+    ],
+    "source_type": "original_design_concept",
+    "research_status": "creative_seed_unverified",
+    "provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+    "roles": [
+      "subject",
+      "structure"
+    ],
+    "usage": "概念设计与视觉组合；需人工审查事实与审美"
+  },
+  {
+    "asset_id": "CX003",
+    "name": "单面回廊",
+    "domain": "数学拓扑",
+    "category": "曲面与结",
+    "visual_features": [
+      "连续扭转的带状表面",
+      "路径绕行后回到起点",
+      "以扶栏和接缝强调拓扑连续"
+    ],
+    "source_type": "original_design_concept",
+    "research_status": "creative_seed_unverified",
+    "provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+    "roles": [
+      "subject",
+      "structure"
+    ],
+    "usage": "概念设计与视觉组合；需人工审查事实与审美"
+  },
+  {
+    "asset_id": "CX004",
+    "name": "细胞器星图",
+    "domain": "微观生物",
+    "category": "细胞结构",
+    "visual_features": [
+      "半透明膜包围层叠结构",
+      "微小颗粒形成尺度参照",
+      "以显微视角构建虚构空间"
+    ],
+    "source_type": "original_design_concept",
+    "research_status": "creative_seed_unverified",
+    "provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+    "roles": [
+      "subject",
+      "structure"
+    ],
+    "usage": "概念设计与视觉组合；需人工审查事实与审美"
+  },
+  {
+    "asset_id": "CX005",
+    "name": "翠羽微结构",
+    "domain": "仿生学",
+    "category": "轻质结构",
+    "visual_features": [
+      "层级分叉的细密羽枝",
+      "轻质网状支撑",
+      "以羽枝秩序构建透光外壳"
+    ],
+    "source_type": "original_design_concept",
+    "research_status": "creative_seed_unverified",
+    "provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+    "roles": [
+      "subject",
+      "structure"
+    ],
+    "usage": "概念设计与视觉组合；需人工审查事实与审美"
+  },
+  {
+    "asset_id": "CX006",
+    "name": "柱状玄武岩",
+    "domain": "地质矿物",
+    "category": "岩石构造",
+    "visual_features": [
+      "多边形柱体密集排列",
+      "断面高低错落",
+      "冷灰岩面保留风化纹理"
+    ],
+    "source_type": "original_design_concept",
+    "research_status": "creative_seed_unverified",
+    "provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+    "roles": [
+      "subject",
+      "structure"
+    ],
+    "usage": "概念设计与视觉组合；需人工审查事实与审美"
+  },
+  {
+    "asset_id": "CX007",
+    "name": "深海热泉城",
+    "domain": "海洋科学",
+    "category": "深海生态",
+    "visual_features": [
+      "烟囱状矿物塔群",
+      "浑浊水体中的局部光晕",
+      "以海底热泉轮廓组织空间"
+    ],
+    "source_type": "original_design_concept",
+    "research_status": "creative_seed_unverified",
+    "provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+    "roles": [
+      "subject",
+      "structure"
+    ],
+    "usage": "概念设计与视觉组合；需人工审查事实与审美"
+  },
+  {
+    "asset_id": "CX008",
+    "name": "螺旋叶序冠",
+    "domain": "植物形态",
+    "category": "叶序与排列",
+    "visual_features": [
+      "叶片沿轴错位展开",
+      "中心紧密外缘舒展",
+      "将生长序列转译为冠饰"
+    ],
+    "source_type": "original_design_concept",
+    "research_status": "creative_seed_unverified",
+    "provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+    "roles": [
+      "subject",
+      "structure"
+    ],
+    "usage": "概念设计与视觉组合；需人工审查事实与审美"
+  },
+  {
+    "asset_id": "CX009",
+    "name": "光井圣殿",
+    "domain": "建筑空间",
+    "category": "结构与支撑",
+    "visual_features": [
+      "高耸承重柱与中央天井",
+      "顶光沿墙面递减",
+      "以空间纵深塑造仪式感"
+    ],
+    "source_type": "original_design_concept",
+    "research_status": "creative_seed_unverified",
+    "provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+    "roles": [
+      "subject",
+      "structure"
+    ],
+    "usage": "概念设计与视觉组合；需人工审查事实与审美"
+  },
+  {
+    "asset_id": "CX010",
+    "name": "折叠仪器",
+    "domain": "工业设计",
+    "category": "机械连接",
+    "visual_features": [
+      "铰链连接多层壳体",
+      "展开与收拢形成形态对比",
+      "金属接缝与受力节点清晰"
+    ],
+    "source_type": "original_design_concept",
+    "research_status": "creative_seed_unverified",
+    "provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+    "roles": [
+      "subject",
+      "structure"
+    ],
+    "usage": "概念设计与视觉组合；需人工审查事实与审美"
+  },
+  {
+    "asset_id": "CX011",
+    "name": "雕塑褶衣",
+    "domain": "高级时装",
+    "category": "廓形与剪裁",
+    "visual_features": [
+      "连续折线塑造宽肩窄腰",
+      "褶裥随身体运动展开",
+      "织物厚度与重力方向一致"
+    ],
+    "source_type": "original_design_concept",
+    "research_status": "creative_seed_unverified",
+    "provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+    "roles": [
+      "subject",
+      "structure"
+    ],
+    "usage": "概念设计与视觉组合；需人工审查事实与审美"
+  },
+  {
+    "asset_id": "CX012",
+    "name": "掐丝珐琅星盘",
+    "domain": "珠宝金工",
+    "category": "镶嵌结构",
+    "visual_features": [
+      "金属细线分隔色块",
+      "凹格填釉形成光泽差",
+      "以金属边界组织星盘纹样"
+    ],
+    "source_type": "original_design_concept",
+    "research_status": "creative_seed_unverified",
+    "provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+    "roles": [
+      "subject",
+      "structure"
+    ],
+    "usage": "概念设计与视觉组合；需人工审查事实与审美"
+  },
+  {
+    "asset_id": "CX013",
+    "name": "世界树之门",
+    "domain": "世界神话",
+    "category": "神话生物",
+    "visual_features": [
+      "根系与枝冠构成门框",
+      "中央留出通行空隙",
+      "神话意象作为原创建筑隐喻"
+    ],
+    "source_type": "original_design_concept",
+    "research_status": "creative_seed_unverified",
+    "provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+    "roles": [
+      "subject",
+      "structure"
+    ],
+    "usage": "概念设计与视觉组合；需人工审查事实与审美"
+  },
+  {
+    "asset_id": "CX014",
+    "name": "忒修斯镜廊",
+    "domain": "哲学意识",
+    "category": "身份与变化",
+    "visual_features": [
+      "连续镜面反射同一轮廓",
+      "局部替换构件形成身份差异",
+      "用可见接缝表达变化"
+    ],
+    "source_type": "original_design_concept",
+    "research_status": "creative_seed_unverified",
+    "provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+    "roles": [
+      "subject",
+      "structure"
+    ],
+    "usage": "概念设计与视觉组合；需人工审查事实与审美"
+  },
+  {
+    "asset_id": "CX015",
+    "name": "云雷纹器",
+    "domain": "东方幻想",
+    "category": "传统纹样",
+    "visual_features": [
+      "方折回旋的连续纹带",
+      "纹样沿器物边缘展开",
+      "以留白控制密度"
+    ],
+    "source_type": "original_design_concept",
+    "research_status": "creative_seed_unverified",
+    "provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+    "roles": [
+      "subject",
+      "structure"
+    ],
+    "usage": "概念设计与视觉组合；需人工审查事实与审美"
+  },
+  {
+    "asset_id": "CX016",
+    "name": "逆光剪影",
+    "domain": "电影摄影",
+    "category": "镜头与视角",
+    "visual_features": [
+      "明亮轮廓包围暗部主体",
+      "前景遮挡制造层次",
+      "以单一主光建立叙事焦点"
+    ],
+    "source_type": "original_design_concept",
+    "research_status": "creative_seed_unverified",
+    "provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+    "roles": [
+      "subject",
+      "structure"
+    ],
+    "usage": "概念设计与视觉组合；需人工审查事实与审美"
+  },
+  {
+    "asset_id": "CX017",
+    "name": "铜版蚀刻",
+    "domain": "艺术史",
+    "category": "绘画形式",
+    "visual_features": [
+      "密集交叉线形成明暗",
+      "线条疏密控制体积",
+      "纸张纤维与墨色保留质感"
+    ],
+    "source_type": "original_design_concept",
+    "research_status": "creative_seed_unverified",
+    "provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+    "roles": [
+      "subject",
+      "structure"
+    ],
+    "usage": "概念设计与视觉组合；需人工审查事实与审美"
+  },
+  {
+    "asset_id": "CX018",
+    "name": "反应扩散纹",
+    "domain": "生成艺术",
+    "category": "程序图案",
+    "visual_features": [
+      "斑点与迷宫纹相互过渡",
+      "局部规则生成整体图案",
+      "将参数变化映射为纹理尺度"
+    ],
+    "source_type": "original_design_concept",
+    "research_status": "creative_seed_unverified",
+    "provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+    "roles": [
+      "subject",
+      "structure"
+    ],
+    "usage": "概念设计与视觉组合；需人工审查事实与审美"
+  },
+  {
+    "asset_id": "CX019",
+    "name": "二向色薄膜",
+    "domain": "材料科学",
+    "category": "光学材料",
+    "visual_features": [
+      "观察角度改变反射色",
+      "薄层叠置产生干涉色",
+      "区分透射与反射区域"
+    ],
+    "source_type": "original_design_concept",
+    "research_status": "creative_seed_unverified",
+    "provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+    "roles": [
+      "subject",
+      "structure"
+    ],
+    "usage": "概念设计与视觉组合；需人工审查事实与审美"
+  },
+  {
+    "asset_id": "CX020",
+    "name": "轨道栖居环",
+    "domain": "未来科幻",
+    "category": "未来交通",
+    "visual_features": [
+      "环形舱段围绕中轴排列",
+      "远处行星提供尺度参照",
+      "结构连接与舱段分区清晰"
+    ],
+    "source_type": "original_design_concept",
+    "research_status": "creative_seed_unverified",
+    "provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+    "roles": [
+      "subject",
+      "structure"
+    ],
+    "usage": "概念设计与视觉组合；需人工审查事实与审美"
+  }
+]
