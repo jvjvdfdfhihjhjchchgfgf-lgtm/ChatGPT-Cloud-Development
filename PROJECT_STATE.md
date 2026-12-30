@@ -55,7 +55,7 @@ Test cross-conversation recovery by reading this file and repository history. Ve
 - Added `visual-engine/docs/BASELINE_AUDIT.md`, `MASTER_TASKS.md`, `ASSET_COVERAGE_REPORT.md`, `TEST_REPORT.md`, `ACCEPTANCE_REPORT.md`, and in-progress `AUDIT_PACKAGE.md`.
 - Overall state remains **PARTIAL**. The project is not close to meeting the 10,000 qualified asset gate; all six engines and product support systems remain partially implemented. Details and specific gates are in `visual-engine/docs/MASTER_TASKS.md`.
 - The last committed clean-package artifact passed 215 tests and clean extraction checks (run/artifact details above).
-- Current uncommitted additive schema batch: `domain_schema.py` defines strict versioned Asset/Source/Dimension/Concept/DirectorPlan/Evaluation/Task models; `docs/DATA_MODEL.md` records compatibility boundaries. Added 12 tests; local full suite 227/227 and compileall pass. Current working tree is not yet committed or Actions-verified.
+- Schema commit `a095a536d7fe07b9c001f2989cf52e2da08dae4d` is pushed; Actions run `52810619371` passed all 227 tests. Artifact `18263554904`, expires `2027-01-06T18:14:01Z`, ZIP SHA-256 `49ae88963d0beebafffe14cdde0c96826d259f68e16263039c561439229125cf`; downloaded ZIP extraction smoke passed 227 tests and core demos. See `docs/DATA_MODEL.md`.
 - Repository remains PARTIAL. Next: finish reviewing schema diff, commit/push and check Actions, then integrate schemas/migration into SQLite and engines; keep evidence/provenance separate from verified facts.
 
 - Round 1 CI run 52780367266 completed successfully. Artifact visual-engine-round1 ID 18251693994, expires 2027-01-06 15:25:34 UTC. Artifact contents not yet independently inspected. Next: verify artifact and expand taxonomy.

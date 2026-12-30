@@ -60,7 +60,7 @@
 
 ## 后续增量（同日）
 
-追加建立 `domain_schema.py` 的 strict schema v1：Asset、Source、Dimension、Concept、DirectorPlan、EvaluationCriterion/EvaluationResult、Task；包含版本字段、JSON 兼容约束、字段路径错误、enum/分数/时间校验。当前本地总测试 227/227 通过；该增量尚未提交或经 Actions 验证。模型尚未全面接入旧 CLI/SQLite，旧数据迁移仍未实现，见 CORE-003。
+追加建立 `domain_schema.py` strict schema v1：Asset、Source、Dimension、Concept、DirectorPlan、EvaluationCriterion/EvaluationResult、Task；包含版本字段、JSON 兼容约束、字段路径错误、enum/分数/时间校验。提交 `a095a536d7fe07b9c001f2989cf52e2da08dae4d` 的 Actions run `52810619371` 通过 227 tests；artifact 已下载并完成干净提取 smoke。模型尚未全面接入旧 CLI/SQLite，旧数据迁移仍未实现，见 CORE-003。
 
 ## 剩余工作与验收差距
 

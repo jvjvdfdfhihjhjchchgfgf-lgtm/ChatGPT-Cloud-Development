@@ -4,7 +4,7 @@
 
 ## 已有证据
 
-- 新增严格版本化 schema v1 模型（Asset/Source/Dimension/Concept/DirectorPlan/Evaluation/Task）；本地新增 schema tests 后总 suite 227/227 通过。该批次尚未提交/通过 Actions，且模型仍待接入遗留模块。
+- 严格 schema v1 模型（Asset/Source/Dimension/Concept/DirectorPlan/Evaluation/Task）已提交；Actions run `52810619371` 通过 227/227。模型仍待接入遗留模块与 SQLite。
 
 - 仓库/分支/main SHA 和最近 Actions 已确认，基线 CI run `52804790999` 成功。
 - 当前本地 Python 测试 215/215 通过，审计 JSON 可生成和解析。

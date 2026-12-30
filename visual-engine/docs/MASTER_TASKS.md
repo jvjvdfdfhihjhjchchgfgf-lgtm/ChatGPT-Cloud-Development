@@ -14,7 +14,7 @@
 
 | ID | 优先级 | 目标 / 前置 | 验收标准与测试 | 状态 | 证据 |
 |---|---|---|---|---|---|
-| CORE-001 | P0 | 统一 Asset/Source/Dimension/Concept/DirectorPlan/Evaluation/Task schema | JSON Schema 或等价 Python 校验器；错误含字段路径；版本字段、兼容策略与迁移测试 | DONE | `domain_schema.py` 提供 strict schema v1 和七类模型；`test_domain_schema.py` 验证字段/类型/版本与旧 seed 不隐式升级。与旧模块全面接线及实际迁移由 CORE-003 跟踪 |
+| CORE-001 | P0 | 统一 Asset/Source/Dimension/Concept/DirectorPlan/Evaluation/Task schema | JSON Schema 或等价 Python 校验器；错误含字段路径；版本字段、兼容策略与迁移测试 | DONE | `domain_schema.py` 提供 strict schema v1 和 8 个模型类型（EvaluationCriterion/EvaluationResult 为评估子模型）；`test_domain_schema.py` 验证字段/类型/版本与旧 seed 不隐式升级。与旧模块全面接线及实际迁移由 CORE-003 跟踪 |
 | CORE-002 | P0 | 导入和数据库完整性 | 事务、外键、唯一 ID、非破坏更新、备份/恢复和失败回滚集成测试 | OPEN | SQLite 目前为简化单表实现 |
 | SEC-001 | P0 | 安全威胁与依赖审查 | 增加 SECURITY 文档；对路径穿越、过大输入、URL 请求边界、HTML/XSS、SQL/命令注入设置回归测试 | OPEN | 现有本地 handler/导出需要进一步审查 |
 | CORE-003 | P1 | 迁移与向后兼容 | 从现有 63 条旧数据加载和迁移，不丢 ID/来源声明，迁移可重跑 | OPEN | 不得先合并历史重复记录 |
@@ -69,4 +69,5 @@
 - 基线代码：`7fb98e93f7715600f59330bd1ef2ba89a3cce1de`。
 - 本批次审计器与回归测试：`python3 -m unittest discover -s tests -q`，215 tests passed。
 - 审计器提交 `ca19d69979f28626a706a6aa4b2b33811794b66a`；Actions run [52809096757](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52809096757) success，full suite 215 tests；artifact ID `18265675411`（到期时间见 TEST_REPORT）。
-- 清洁打包提交 `d405485ee85ddb66bef3a79e4cd36bb12d838663`；run `52809779043` success，下载 artifact 已 clean-extract smoke。当前未提交 schema 批次总测试 227 passed；还需 Actions 验证。
+- 清洁打包提交 `d405485ee85ddb66bef3a79e4cd36bb12d838663`；run `52809779043` success，下载 artifact clean-extract smoke 通过。
+- schema commit `a095a536d7fe07b9c001f2989cf52e2da08dae4d`；Actions run `52810619371` success，227 tests；artifact ID `18263554904`，ZIP SHA-256 见 TEST_REPORT，下载后 clean-extract 业务 smoke 通过。

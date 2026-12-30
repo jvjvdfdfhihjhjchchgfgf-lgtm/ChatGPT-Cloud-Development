@@ -11,9 +11,9 @@
 |---|---|---:|---:|---:|---:|
 | 基线审计 | 修改前现有测试套件 | 211 | 211 | 0 | 0 |
 | 本批次审计器 | 加入 `test_research_audit.py` 后 | 215 | 215 | 0 | 0 |
-| 当前本地 schema 批次 | 加入 `test_domain_schema.py` 后 | 227 | 227 | 0 | 0 |
+| schema commit / Actions run `52810619371` | `test_domain_schema.py` 纳入 CI | 227 | 227 | 0 | 0 |
 
-审计器批次测试覆盖记录/规范化名称重复和状态拆分、taxonomy/来源统计、损坏 JSON 明确失败、空目录拒绝。schema 批次新增 12 项测试，覆盖七种 schema object 的 round-trip、未知/缺失字段、schema version、时间/分数约束、nested JSON 和拒绝将旧 seed 静默迁移。最新本地 schema 工作树 `python3 -m unittest discover -s tests -q`：227/227 通过，`compileall` 通过；schema 变更尚未提交/经 Actions 验证。审计器批次之前按 workflow 执行所有测试/构建、编译、Research and brief demo、Delivery gate、Scoped batch、Creative delivery 等效命令；SQLite 生成 63 行，JSON 可解析。清洁包流程另见下文。
+审计器批次测试覆盖记录/规范化名称重复和状态拆分、taxonomy/来源统计、损坏 JSON 明确失败、空目录拒绝。schema 批次新增 12 项测试，覆盖七种 schema object 的 round-trip、未知/缺失字段、schema version、时间/分数约束、nested JSON 和拒绝将旧 seed 静默迁移。完整本地 suite 及 Actions run `52810619371` 均为 227/227 通过；`compileall` 通过。清洁包从下载 artifact 干净解压后再跑 227 tests、SQLite build、audit/search/concept/creative delivery 和 UI CLI help，均成功。审计器批次之前按 workflow 执行所有 demos/smokes 并成功。
 
 ## GitHub Actions
 
@@ -23,7 +23,8 @@
 - Run `52809096757` 下载检查：ZIP SHA-256 `781038882de8d13e8598959ab54cd379ac0d1cdce88722e14673b4734e57130d`，`unzip -t` 成功，但包含运行生成的 `build/` 与 `__pycache__/`；因此修正 workflow 打包。
 - 第一次打包修正版 commit `998281e91f5a37da1cd6dec3feeeb7370777aeee` 的 run [52809437474](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52809437474) `completed/success`，215 tests；artifact ID `18265506119`，125,294 bytes，到期 `2027-01-06T18:07:20Z`。下载 ZIP SHA-256 `9255d8b91325a850aa5a35b1f90470560f3eff0a24c67c44bfa525091a15f3fc`，147 entries，`unzip -t` 成功且无 `build/`、`__pycache__/`、`.venv/`、`.env`；但路径重复为 `visual-engine/visual-engine/`，干净提取测试因此失败（tests 目录不在预期层级）。
 - 最终修正版 commit `d405485ee85ddb66bef3a79e4cd36bb12d838663` 的 Actions run [52809779043](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52809779043) `completed/success`，215 tests；artifact ID `18264238859`，126,080 bytes，到期 `2027-01-06T18:09:20Z`。下载 ZIP SHA-256 `bd0bf9160fbd71127638e66ed1c64630b71d891bea4a56db975d8a6c6df375f5`，146 entries，`unzip -t` 通过，路径为单层 `visual-engine/`，无 build/cache/venv/.env。
-- 已从 GitHub 下载此 artifact 并解压至全新临时目录：215 tests 通过；SQLite build 63 行；research audit、搜索、角色概念、creative delivery、`studio.py --help` 均通过。尚未声称完整 UI 浏览器交互或最终 V1.0 端到端验收。
+- Schema commit `a095a536d7fe07b9c001f2989cf52e2da08dae4d` 的 run [52810619371](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52810619371) `completed/success`，日志确认 227 tests；artifact ID `18263554904`，136,472 bytes，到期 `2027-01-06T18:14:01Z`。ZIP SHA-256 `49ae88963d0beebafffe14cdde0c96826d259f68e16263039c561439229125cf`，149 entries，单层路径、无 build/cache/venv/.env。
+- 已下载最新 artifact 并解压至全新临时目录：227 tests 通过；SQLite build 63 行；research audit、搜索、角色概念、creative delivery、`studio.py --help` 均通过。尚未声称完整 UI 浏览器交互或最终 V1.0 端到端验收。
 - Runner 输出 Node.js 20 deprecation annotation；checkout/setup-python/upload-artifact 步骤被 runner 强制切换到 Node.js 24，当前 run 成功，后续需跟踪依赖版本迁移。
 
 ## 覆盖范围和限制

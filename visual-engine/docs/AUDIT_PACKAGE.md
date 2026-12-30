@@ -5,8 +5,8 @@
 - 仓库：`https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development`
 - 审计基线 SHA：`7fb98e93f7715600f59330bd1ef2ba89a3cce1de`
 - 基线审计提交 SHA：`ca19d69979f28626a706a6aa4b2b33811794b66a`
-- 当前打包修正提交 SHA：`998281e91f5a37da1cd6dec3feeeb7370777aeee`
-- Actions run：`52809779043` success（Python 3.12，215 tests；artifact ID `18264238859`，到期 `2027-01-06T18:09:20Z`）。ZIP SHA-256 `bd0bf9160fbd71127638e66ed1c64630b71d891bea4a56db975d8a6c6df375f5`，146 entries、单层 `visual-engine/`，无 build/cache/venv/.env；已对下载 ZIP 做干净解压，215 tests、SQLite build、audit/search/concept/creative delivery/UI CLI smoke 通过。早期打包缺陷修复迭代见 TEST_REPORT。
+- 最新 schema 提交 SHA：`a095a536d7fe07b9c001f2989cf52e2da08dae4d`
+- 最新 Actions run：`52810619371` success（Python 3.12，227 tests；artifact ID `18263554904`，到期 `2027-01-06T18:14:01Z`）。ZIP SHA-256 `49ae88963d0beebafffe14cdde0c96826d259f68e16263039c561439229125cf`，149 entries、单层 `visual-engine/`，无 build/cache/venv/.env；下载后干净解压通过 227 tests、SQLite build、audit/search/concept/creative delivery/UI CLI help。早期打包缺陷修复迭代见 TEST_REPORT。
 - 核心目录：`visual-engine/`
 - 统一严格 schema v1：`domain_schema.py`；模型字段/兼容策略：`docs/DATA_MODEL.md`。当前已定义但尚未全面接入遗留引擎/SQLite。
 - 资产加载/SQLite 基础：`core.py`、`build.py`

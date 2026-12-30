@@ -45,4 +45,4 @@ formal_asset = Asset.from_dict(asset_payload)
 json_object = formal_asset.to_dict()
 ```
 
-Validate with `python -m unittest discover -s tests -p 'test_domain_schema.py' -v`. The schemas are additive; existing engines and SQLite have not all migrated to them yet. Current local full-suite result after this additive schema batch: 227 tests passed; check `docs/TEST_REPORT.md` for the separately verified GitHub Actions SHA/run.
+Validate with `python -m unittest discover -s tests -p 'test_domain_schema.py' -v`. The schemas are additive; existing engines and SQLite have not all migrated to them yet. Current verified full-suite result after this additive schema batch: 227 tests passed in Actions run `52810619371`; details are in `docs/TEST_REPORT.md`.
