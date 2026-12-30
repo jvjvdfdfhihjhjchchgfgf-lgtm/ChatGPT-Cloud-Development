@@ -44,4 +44,4 @@
 
 ## 当前真实数字与未完成项
 
-查看 `docs/ASSET_COVERAGE_REPORT.md` 和 `docs/ACCEPTANCE_REPORT.md`。当前 63 条记录、60 个规范化名称、3 组重名、0 条合格正式资产；10,000 目标未达成。技术债务/下一步按 `docs/MASTER_TASKS.md` 跟踪。本文件待项目最终验收时补上最终 SHA、最终目录、动作编号、构建物位置与散列、完整端到端证据和剩余限制。
+查看 `docs/ASSET_COVERAGE_REPORT.md` 和 `docs/ACCEPTANCE_REPORT.md`。当前 63 条 legacy 记录、60 个规范化名称、3 组重名、100 条 CKU 正式视觉资产；10,000 视觉资产目标仍未达成。技术债务/下一步按 `docs/MASTER_TASKS.md` 跟踪。本文件待项目最终验收时补上最终 SHA、最终目录、动作编号、构建物位置与散列、完整端到端证据和剩余限制。

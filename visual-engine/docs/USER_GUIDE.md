@@ -6,7 +6,7 @@
 python3 visual_cli.py status
 ```
 
-当前应看到 63 条 legacy 记录、6 条 Source、36 维、0 条正式合格资产，且 `release_status` 为 `PARTIAL`。
+当前应看到 63 条 legacy 记录、6 条 Source、36 维、100 条 CKU 正式视觉资产，且 `release_status` 为 `PARTIAL`。
 
 ## 2. 搜索和查看资产
 

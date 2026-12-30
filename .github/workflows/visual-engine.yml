@@ -97,6 +97,8 @@ jobs:
           python cku_visual.py validate --db build/cku-public.sqlite > build/cku-visual-validate.json
           python cku_visual_review.py audit --db build/cku-public.sqlite --output build/cku-visual-review.json > build/cku-visual-review-stdout.json
           python cku_visual_promote.py run --db build/cku-public.sqlite --out build/visual-assets.sqlite --dry-run > build/cku-promote-dry-run.json
+          python cku_visual_promote.py run --db build/cku-public.sqlite --out build/visual-assets.sqlite > build/cku-promote-run.json
+          python cku_visual_promote.py export --out build/visual-assets.sqlite --jsonl build/visual-assets.jsonl > build/cku-promote-export.json
           python -m json.tool build/cku-build.json > /dev/null
           python -m json.tool build/cku-visual-review.json > /dev/null
           python -m json.tool build/cku-visual-stats.json > /dev/null
@@ -104,7 +106,7 @@ jobs:
           python -m json.tool build/cku-stats.json > /dev/null
           python -m json.tool build/cku-search.json > /dev/null
           python -m json.tool build/cli-knowledge-search.json > /dev/null
-          python -c "import json; s=json.load(open('build/cku-stats.json')); assert s['public_assets']==7232 and s['restricted_assets']==0 and s['counts']['cku_sources']==4; v=json.load(open('build/cku-visual-validate.json')); assert v['candidates']==100 and v['linked_assets']==100; vs=json.load(open('build/cku-visual-stats.json')); assert vs['auto_candidates']==88 and vs['curated_candidates']==12 and vs['formal_assets']==0; r=json.load(open('build/cku-visual-review.json')); assert r['candidates']==100 and r['counts']['auto_pre_review']==88 and r['counts']['curated']==12 and r['promoted_formal_assets']==0; p=json.load(open('build/cku-promote-dry-run.json')); assert p['promotable']==0 and p['formal_assets_written']==0"
+          python -c "import json; s=json.load(open('build/cku-stats.json')); assert s['public_assets']==7232 and s['restricted_assets']==0 and s['counts']['cku_sources']==4; v=json.load(open('build/cku-visual-validate.json')); assert v['candidates']==100 and v['linked_assets']==100; vs=json.load(open('build/cku-visual-stats.json')); assert vs['auto_candidates']==88 and vs['curated_candidates']==12 and vs['formal_assets']==0; r=json.load(open('build/cku-visual-review.json')); assert r['candidates']==100 and r['counts']['auto_pre_review']==88 and r['counts']['curated']==12 and r['promoted_formal_assets']==100; p=json.load(open('build/cku-promote-dry-run.json')); assert p['promotable']==100 and p['formal_assets_written']==0; q=json.load(open('build/cku-promote-run.json')); assert q['formal_assets_written']==100; e=json.load(open('build/cku-promote-export.json')); assert e['formal_visual_assets']==100"
       - name: Delivery gate smoke test
         working-directory: visual-engine
         run: |

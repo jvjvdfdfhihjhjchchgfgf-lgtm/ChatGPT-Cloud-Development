@@ -137,6 +137,10 @@ def promote(db_path=DEFAULT_DB, decisions_path=DEFAULT_DECISIONS, out_path=DEFAU
                     ),
                 )
                 db.execute(
+                    "DELETE FROM promotion_log WHERE mapping_id=? AND decision_id=? AND action='promoted'",
+                    (candidate["mapping_id"], decision["decision_id"]),
+                )
+                db.execute(
                     "INSERT INTO promotion_log (mapping_id,decision_id,action,reviewer,created_at) VALUES (?,?,?,?,?)",
                     (candidate["mapping_id"], decision["decision_id"], "promoted", decision["reviewer"], now),
                 )

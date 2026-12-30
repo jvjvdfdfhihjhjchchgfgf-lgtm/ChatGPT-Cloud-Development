@@ -13,7 +13,7 @@
 ```bash
 cd visual-engine
 
-# 当前没有人工决策时，dry-run 应输出 promotable=0
+# dry-run 只检查，不写正式资产表
 python cku_visual_promote.py run \
   --db build/cku-public.sqlite \
   --out build/visual-assets.sqlite \
