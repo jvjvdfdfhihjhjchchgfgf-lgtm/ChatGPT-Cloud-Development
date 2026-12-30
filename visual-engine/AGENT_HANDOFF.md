@@ -22,3 +22,5 @@ Round 4: director.py provides catalog lookup and deterministic cross-domain sket
 Round 5: compiler.py compiles two different-domain assets into a structured visual prompt, with poster/concept/product profiles and provenance. Structural checks are not aesthetic evaluation. CI run 52783193694 pending verification. Next: inspect CI and artifact, then add richer role-aware composition and source-backed research.
 
 Round 5 verification: CI 52783193694 completed successfully, 16 tests passed. Artifact 18253488644 downloaded and both ZIP integrity checks passed; outer SHA256 d9bcf8a624532f8f49172f30c8ffcb18af158ecb6bc5dc114d85e79ac7680884. Expires 2027-01-06 15:41:12 UTC. Next: role-aware composition, source-backed research and deeper evaluation. No deployment.
+
+Round 6: role_composer.py supports explicit role assignments and provenance checks; see README. Seven new tests; CI pending. Next verify CI and artifact, then expand source-backed research and evaluate creative quality separately from structural validity.

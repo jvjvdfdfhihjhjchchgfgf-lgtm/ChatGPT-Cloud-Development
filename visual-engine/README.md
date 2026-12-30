@@ -22,3 +22,9 @@ python compiler.py D01_1 D12_2 --profile concept
 python compiler.py D01_1 D12_2 --profile product
 ```
 Outputs JSON with prompt, sections, provenance and structural checks. Profiles are deterministic templates, not a model or aesthetic scoring system. Different domains are required. Source notes do not imply review.
+
+## Round 6: role-aware composition
+```bash
+python role_composer.py --role subject=D01_1 --role material=D12_2
+```
+Roles: subject, structure, material, space, lighting. Subject and at least one other role are required; use distinct assets spanning at least two domains. Output includes role provenance and structural checks. Missing source notes are reported, not silently treated as verified. No aesthetic score or image generation is performed.
