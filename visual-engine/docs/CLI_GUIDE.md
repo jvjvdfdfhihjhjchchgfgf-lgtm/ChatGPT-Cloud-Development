@@ -21,6 +21,7 @@ python3 cku_visual.py stats
 python3 cku_visual.py validate --db build/cku-public.sqlite
 python3 cku_visual_review.py audit --db build/cku-public.sqlite --output data/cku-public/visual_review_report.json
 python3 cku_visual_review.py promotable
+python3 cku_visual_batch.py list
 python3 cku_visual_promote.py run --db build/cku-public.sqlite --out build/visual-assets.sqlite --dry-run
 ```
 

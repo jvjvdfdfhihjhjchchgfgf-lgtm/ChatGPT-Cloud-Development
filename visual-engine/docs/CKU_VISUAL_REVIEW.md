@@ -49,7 +49,7 @@ python cku_visual_review.py decide CVA-001 \
 python cku_visual_review.py promotable
 ```
 
-只有 `reviewer_kind=human` 的 `accept` 记录才进入 `promotable`。`ai_assisted` 决定不会自动晋升。该命令只记录决定，不自动写正式资产表；正式晋升还需要下一步的资产表事务和发布审计。
+只有 `reviewer_kind=human` 的 `accept` 记录才进入 `promotable`。`ai_assisted` 决定不会自动晋升。批量人工审核可用 `cku_visual_batch.py`：记录 reviewer、reason、mapping_ids、sampled_ids、sample_rate 和 manifest_hash；默认至少抽样 10%，可用 `--full-review` 要求全部抽样。样本不足、AI 决定、manifest 篡改都不晋升。详见 `docs/CKU_BATCH_REVIEW.md`。
 
 ## 边界
 

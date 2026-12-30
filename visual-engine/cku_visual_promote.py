@@ -12,6 +12,7 @@ from pathlib import Path
 import sqlite3
 
 from cku_visual import load_all
+from cku_visual_batch import DEFAULT_BATCHES, promotable_batches
 from cku_visual_review import promotable
 
 ROOT = Path(__file__).resolve().parent
@@ -64,9 +65,20 @@ def _public_ids(db_path):
         con.close()
 
 
-def promote(db_path=DEFAULT_DB, decisions_path=DEFAULT_DECISIONS, out_path=DEFAULT_OUT, dry_run=False):
+def promote(db_path=DEFAULT_DB, decisions_path=DEFAULT_DECISIONS, out_path=DEFAULT_OUT,
+            dry_run=False, batch_path=DEFAULT_BATCHES):
     candidates = {item["mapping_id"]: item for item in load_all()}
-    accepted = promotable(decisions_path)
+    accepted_by_id = {item["mapping_id"]: item for item in promotable(decisions_path)}
+    for batch in promotable_batches(batch_path):
+        for mapping_id in batch["mapping_ids"]:
+            accepted_by_id.setdefault(mapping_id, {
+                "mapping_id": mapping_id,
+                "decision_id": batch["batch_id"],
+                "reviewer": batch["reviewer"],
+                "reason": batch["reason"],
+                "batch_id": batch["batch_id"],
+            })
+    accepted = list(accepted_by_id.values())
     public_ids = _public_ids(db_path)
     prepared = []
     rejected = []
@@ -153,6 +165,7 @@ def main(argv=None):
     promote_p.add_argument("--db", type=Path, default=DEFAULT_DB)
     promote_p.add_argument("--decisions", type=Path, default=DEFAULT_DECISIONS)
     promote_p.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    promote_p.add_argument("--batches", type=Path, default=DEFAULT_BATCHES)
     promote_p.add_argument("--dry-run", action="store_true")
     stats_p = sub.add_parser("stats")
     stats_p.add_argument("--out", type=Path, default=DEFAULT_OUT)
@@ -161,7 +174,7 @@ def main(argv=None):
         if args.command == "run":
             if not args.db.exists():
                 raise ValueError("public CKU DB missing; run cku_import.py build-public first")
-            result = promote(args.db, args.decisions, args.out, args.dry_run)
+            result = promote(args.db, args.decisions, args.out, args.dry_run, args.batches)
         else:
             result = stats(args.out)
     except (ValueError, OSError, sqlite3.Error) as exc:

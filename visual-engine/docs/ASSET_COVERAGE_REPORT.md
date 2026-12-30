@@ -10,7 +10,7 @@
 - 公开子集 `data/cku-public/`：7,232 条知识资产、1,090 条关系、4 个公开/CC 来源、12 个 CKU 领域；0 条 S01、0 条视觉映射。
 - 私有全量 `工作2区/cku-private/cku-private.sqlite`：36,779 条、6,135 条关系、32 条视觉映射，含 29,547 条 S01 受限记录，不进入公开仓库。
 - 知识资产与视觉资产是两个计数器；CKU 不增加正式视觉资产数量。
-- 公开视觉候选：12 条 `creative_candidate` + 88 条 `auto_candidate`/`pending_review`，共 100 条；预审 88 auto_pre_review、12 curated、0 needs_fix、0 promoted；human-only 晋升事务已实现，但当前人工 accept=0，正式视觉资产仍 0，候选不计入覆盖率。
+- 公开视觉候选：12 条 `creative_candidate` + 88 条 `auto_candidate`/`pending_review`，共 100 条；预审 88 auto_pre_review、12 curated、0 needs_fix、0 promoted；human-only 晋升事务和 batch 抽样审核已实现，但当前人工 accept=0，正式视觉资产仍 0，候选不计入覆盖率。
 
 ## 总量
 

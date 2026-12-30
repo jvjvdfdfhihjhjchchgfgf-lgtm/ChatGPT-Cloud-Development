@@ -15,7 +15,7 @@
 - SQLite v2 多表索引、FTS5/降级检索、备份和任务 checkpoint/resume；
 - 统一 CLI、本地 loopback 页面和 18 个空分类研究队列；
 - CKU 知识层：公开子集 7,232 条知识资产/1,090 关系/12 领域；私有全量 36,779 条/32 视觉映射仅在工作区，S01 未公开。
-- 公开视觉候选：100 条（12 curated + 88 auto pending_review）；预审 88 auto_pre_review、12 curated、0 needs_fix、0 promoted；human-only 晋升事务已实现，但当前人工决策 0，正式视觉资产 0。
+- 公开视觉候选：100 条（12 curated + 88 auto pending_review）；预审 88 auto_pre_review、12 curated、0 needs_fix、0 promoted；human-only 晋升事务和 batch 抽样审核已实现，但当前人工决策 0，正式视觉资产 0。
 
 尚未完成：
 
