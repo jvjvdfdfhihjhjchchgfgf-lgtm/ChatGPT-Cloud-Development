@@ -103,3 +103,5 @@ Round 9 verification: CI 52786866802 test/build and packaging succeeded; 39 test
 12: research references attached to roles with provenance.
 13: Markdown and JSON brief export and JSON request CLI.
 14: research coverage audit and end-to-end tests and artifact workflow. Verify CI and artifact before declaring success. No deployment or paid APIs.
+
+Rounds 10–14 verification: CI 52787999196 test/build, demo, packaging and upload succeeded; 49 tests passed. Artifact 18255444252 downloaded; outer and inner ZIP integrity passed, SHA256 8e93123eac054e0a6cbab10339be23947f5209ff0f9764aac43732ac5d3ec9af matches GitHub digest. Expires 2027-01-06 16:08:10 UTC. Research cards are source-documented, not independently reviewed; no deployment. Next batch: deepen research, role-aware generation and evaluation.
