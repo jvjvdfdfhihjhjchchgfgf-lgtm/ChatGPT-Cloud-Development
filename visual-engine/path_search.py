@@ -11,7 +11,7 @@ from decision_engine import infer_roles
 ROLES = ("material", "structure", "lighting", "space")
 
 def search(subject, profile="poster", goals=(), count=5, reviews=(), weights=None,
-           tags=None, require_accepted=False, pool_limit=100):
+           tags=None, require_accepted=False, pool_limit=100, candidate_order=None):
     if type(count) is not int or not 1 <= count <= 10:
         raise ValueError("count must be 1..10")
     if type(pool_limit) is not int or not 1 <= pool_limit <= 10000:
@@ -33,9 +33,14 @@ def search(subject, profile="poster", goals=(), count=5, reviews=(), weights=Non
         raise ValueError("tags must map known card IDs to dimension tags")
     for dimensions in tags.values():
         analyze({"card": dimensions})
+    if candidate_order is not None and (not isinstance(candidate_order, (list, tuple)) or
+            any(not isinstance(i, str) or i not in catalog for i in candidate_order) or
+            len(set(candidate_order)) != len(candidate_order)):
+        raise ValueError("candidate_order must contain unique known IDs")
+    order = {cid: n for n, cid in enumerate(candidate_order or ())}
     candidates = []
     eligible = 0
-    for cid, card in sorted(catalog.items()):
+    for cid, card in sorted(catalog.items(), key=lambda item: (order.get(item[0], len(order)), item[0])):
         if card["domain"] == catalog[subject]["domain"]:
             continue
         status = evidence[cid]["status"]
@@ -84,7 +89,7 @@ def search(subject, profile="poster", goals=(), count=5, reviews=(), weights=Non
     return {"subject": subject, "profile": profile, "requested": count, "produced": len(chosen),
             "eligible_cards": eligible, "searched_cards": min(eligible,pool_limit),
             "candidate_paths": len(candidates), "hard_excluded": sum(not c["evaluation"]["structural_pass"] or c["compatibility"]["has_errors"] for c in candidates),
-            "pool_truncated": eligible > pool_limit, "weights": w, "paths": chosen,
+            "pool_truncated": eligible > pool_limit, "weights": w, "candidate_order": candidate_order, "paths": chosen,
             "notice": "确定性启发式搜索；标签和证据由调用者提供，不代表语义理解或审美验证。"}
 def main():
     p=argparse.ArgumentParser()

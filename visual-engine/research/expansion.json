@@ -40,5 +40,47 @@
     "translation": "将分级网络转译为透明翼状装饰的结构线。",
     "limit": "视觉仿生不等于真实飞行性能。",
     "source": "https://www.nhm.ac.uk/discover/dragonflies-and-damselflies.html"
+  },
+  {
+    "id": "R007",
+    "name": "蓝闪蝶结构色",
+    "domain": "生物光学",
+    "fact": "蓝闪蝶翅鳞的微细层状结构可通过光的相互作用产生鲜明蓝色。",
+    "mechanism": "多层结构反射的光波相互增强。",
+    "atoms": [
+      "层叠鳞片",
+      "角度变化的蓝色闪光"
+    ],
+    "translation": "用细密层叠鳞片塑造随视角变化的蓝色表面。",
+    "limit": "不同种类与性别的翅色不同；不把结构色等同于蓝色颜料。",
+    "source": "https://www.nhm.ac.uk/discover/spotlight-blue-morpho.html"
+  },
+  {
+    "id": "R008",
+    "name": "蒔绘漆艺",
+    "domain": "传统工艺",
+    "fact": "日本蒔绘将金银粉撒于尚湿的漆面形成装饰。",
+    "mechanism": "金属粉末附着于漆面形成局部金属纹样。",
+    "atoms": [
+      "漆黑漆面",
+      "细密金粉纹样"
+    ],
+    "translation": "以漆黑底面和局部细密金粉构成克制的金属纹样。",
+    "limit": "视觉转译不等同于实际工艺流程或耐久性。",
+    "source": "https://www.metmuseum.org/zh/essays/lacquerware-of-east-asia"
+  },
+  {
+    "id": "R009",
+    "name": "衍射光栅",
+    "domain": "光学",
+    "fact": "等间距光栅可使光形成与波长相关的衍射方向。",
+    "mechanism": "多缝光波干涉产生主极大。",
+    "atoms": [
+      "等距微刻线",
+      "方向性色散"
+    ],
+    "translation": "以等距微刻线承载随照明方向变化的细窄色散。",
+    "limit": "颜色和方向取决于光栅间距、波长与入射角；非任意彩虹。",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/4-4-diffraction-gratings"
   }
 ]
