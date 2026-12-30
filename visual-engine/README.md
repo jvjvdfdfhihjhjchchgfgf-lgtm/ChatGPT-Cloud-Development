@@ -86,7 +86,15 @@ python studio.py --port 8765
 
 Actions run `52822572147` passed 278 tests; its downloaded artifact clean-extraction/CLI/task/UI smokes also passed. See `docs/CLI_GUIDE.md`, `docs/BATCH_TASKS.md`, `docs/WEB_UI_GUIDE.md`.
 
-## SQLite v2 index and research queue (local batch, Actions pending)
+## Pre-release packaging
+
+```bash
+python release_package.py --out dist
+```
+
+This produces source/data ZIPs, SQLite v2, `DATA_MANIFEST.json`, `RELEASE_INFO.json` and `SHA256SUMS.txt`. The package is explicitly `PARTIAL`; it excludes build/cache/venv and refuses secret-like content. See `docs/RELEASE_NOTES.md` and `docs/KNOWN_LIMITATIONS.md`.
+
+## SQLite v2 index and research queue
 
 ```bash
 python database_v2.py --build --output build/visual-v2.sqlite
@@ -95,7 +103,7 @@ python database_v2.py --output build/visual-v2.sqlite --stats
 python research_queue.py
 ```
 
-The v2 index stores 63 legacy assets as `is_formal=0`, 6 Sources, 36 dimensions and 20/60 taxonomy nodes. It uses FTS5 trigram when available and falls back to substring search for short Chinese queries; it is not semantic search. The research queue reports 18 uncovered taxonomy categories as queued targets, not assets. See `docs/DATABASE.md` and `docs/RESEARCH_QUEUE.md`.
+The v2 index stores 63 legacy assets as `is_formal=0`, 6 Sources, 36 dimensions and 20/60 taxonomy nodes. It uses FTS5 trigram when available and falls back to substring search for short Chinese queries; it is not semantic search. The research queue reports 18 uncovered taxonomy categories as queued targets, not assets. Actions run `52823875756` passed 286 tests and clean-artifact verification. See `docs/DATABASE.md` and `docs/RESEARCH_QUEUE.md`.
 
 ## Source registry and asset evidence gate
 

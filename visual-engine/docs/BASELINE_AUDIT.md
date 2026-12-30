@@ -70,6 +70,8 @@ typed delivery commit `8ba79440c29800786b431d618dc2685e70862df3` 的 Actions run
 
 unified CLI/UI/task commit `2f614969a79e58c335347f90788d1e9818b5be9c` 的 Actions run `52822572147` 通过 278 tests；下载 artifact clean-extract 后 CLI status/task create/run/results、UI help 通过。当前只注册只读 audit task handler，未验证多进程并发或 OS kill 自动恢复。
 
+SQLite v2/queue commit `00600f73811499dfc59b049de38982161ab2fb61` 的 Actions run `52823875756` 通过 286 tests；artifact clean-extract 后 v2 索引/研究队列检查通过。队列仅 18 个空分类目标，不增加正式资产。
+
 ## 剩余工作与验收差距
 
 完整分阶段任务和验收标准见 `MASTER_TASKS.md`。当前阶段为“基线审计与可复跑数据质量盘点”；V1.0 状态为 **PARTIAL**，不可标记 release complete。最优先工作是收敛统一数据协议和质量门、真正可追溯研究/审核流，再扩充有来源的资产；之后完善数据库、六引擎闭环、CLI/UI/任务恢复、测试和交付包。

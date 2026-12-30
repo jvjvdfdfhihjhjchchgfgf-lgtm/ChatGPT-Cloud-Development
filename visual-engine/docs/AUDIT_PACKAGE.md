@@ -10,8 +10,9 @@
 - 核心目录：`visual-engine/`
 - 统一严格 schema v1：`domain_schema.py`；模型字段/兼容策略：`docs/DATA_MODEL.md`。当前已定义但尚未全面接入遗留引擎/SQLite。
 - 资产加载/SQLite 基础：`core.py`、`build.py`
-- SQLite v2 多表索引/检索：`database_v2.py`；当前本地工作树 63 legacy 行 is_formal=0、6 Sources、36 dimensions、FTS/fallback；Actions 待验证。
+- SQLite v2 多表索引/检索：`database_v2.py`；63 legacy 行 is_formal=0、6 Sources、36 dimensions、FTS/fallback；Actions run `52823875756` 通过 286 tests，artifact clean-extract 通过。
 - 研究缺口队列：`research_queue.py`、`docs/RESEARCH_QUEUE.json`；18 个空分类是 queued target，不是资产。
+- 预发布打包：`release_package.py`；生成源码/数据 ZIP、SQLite、manifest、SHA-256，明确 PARTIAL。最终包路径/哈希在本轮构建后补录。
 - 资产目录和编译：`asset_engine.py`、`director.py`、`compiler.py`
 - 研究卡与来源关联：`deep_research.py`、`research_enrichment.py`、`research/`
 - 维度词汇匹配：`dimension_engine.py` + `dimension_registry.py` + `research/dimensions.json`；当前本地工作树登记 36 个 ID，依旧是确定性 substring cues，unknown 保持显式，权重未校准/冲突规则尚非全执行。dimension commit `9ec75d65c1ef3af8286a8b70277c70cb2b92d10e` 的 Actions run `52817604350` 通过 258 tests；artifact clean-extract/36-dimension brief smoke passed。

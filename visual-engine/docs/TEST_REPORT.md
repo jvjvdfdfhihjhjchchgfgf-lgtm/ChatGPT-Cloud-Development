@@ -18,7 +18,8 @@
 | 36-dimension commit / Actions run `52817604350` | typed registry + lexical decomposition 纳入 CI | 258 | 258 | 0 | 0 |
 | typed delivery commit / Actions run `52820836794` | 36 维角色映射 + typed Concept/DirectorPlan/Evaluation | 264 | 264 | 0 | 0 |
 | unified CLI/UI/task commit / Actions run `52822572147` | SQLite checkpoint/resume + CLI + HTML UI | 278 | 278 | 0 | 0 |
-| 当前 SQLite v2/research queue 本地工作树 | 多表索引、中文短词 fallback、备份、空分类 queue | 286 | 286 | 0 | 0 |
+| SQLite v2/research queue commit / Actions run `52823875756` | 多表索引、中文短词 fallback、备份、空分类 queue | 286 | 286 | 0 | 0 |
+| 当前 release package 本地工作树 | 源码/数据 ZIP、SQLite、manifest、SHA-256、secret scan | 288 | 288 | 0 | 0 |
 
 审计器批次测试覆盖记录/规范化名称重复和状态拆分、taxonomy/来源统计、损坏 JSON 明确失败、空目录拒绝。schema 批次新增 12 项测试，覆盖模型 round-trip、未知/缺失字段、schema version、时间/分数约束、nested JSON 和拒绝将旧 seed 静默迁移。migration preflight 再新增 5 项测试，覆盖只读不变、重复候选、formal record 检测、strict 退出码、输出不覆盖和坏输入；source registry + quality gate 新增 18 项测试，覆盖来源 schema/ID、悬空引用、证据状态和禁止 promotion。Actions run `52814114214` 的 source/evidence suite 250/250 通过；随后 research batch 001 的完整 suite 254/254 通过。Dimension batch 的 Actions run `52817604350` 通过 258/258。`compileall`、source/quality/audit JSON、dimension registry/brief demo 和 clean-extract tests 均成功。
 
@@ -39,7 +40,9 @@
 - Typed delivery commit `8ba79440c29800786b431d618dc2685e70862df3` 的 run `52820836794` 通过 264 tests，artifact 历史信息留档。
 - Unified CLI/UI/task commit `2f614969a79e58c335347f90788d1e9818b5be9c` 的 Actions run [52822572147](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52822572147) `completed/success`，278 tests；artifact ID `18271002157`，205,790 bytes，到期 `2027-01-06T19:22:44Z`。ZIP SHA-256 `828b5064162fa641c35fe05143bffc4b38b3c7d5eed81566624fc441d86d6bc7`，176 entries，clean single-root。
 - 下载 artifact 并 clean-extract 后 278 tests；CLI status/task create/run/results、task completed、promotion false、UI help 和 36 维/typed checks 通过。
-- 当前 SQLite v2/research queue 本地 suite 286 tests：63 legacy/source/dimension 索引、FTS trigram 与短中文 fallback、domain filter、backup counts、18 个空分类 queue 通过；尚未提交/Actions 验证。完整 UI 浏览器交互或最终 V1.0 E2E 仍未验收。
+- SQLite v2/research queue commit `00600f73811499dfc59b049de38982161ab2fb61` 的 Actions run [52823875756](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52823875756) `completed/success`，286 tests；artifact ID `18271865064`，216,575 bytes，到期 `2027-01-06T19:30:24Z`。ZIP SHA-256 `3236b3011824fdcbd197f959702291c6ccc9903717b5ae7d11b1517b771e8b1c`，183 entries，clean single-root。
+- 下载 artifact 并 clean-extract 后 286 tests；v2 索引 63 assets/6 sources/36 dimensions、formal_asset_count=0、queue 18 个空分类（counts_as_asset=false）通过。
+- 当前 release package 本地 suite 288 tests；ZIP 排除 build/cache、secret-pattern 拒绝、SQLite/manifest/SHA-256 生成与备份检查通过，预发布包尚未提交/Actions 验证。完整 UI 浏览器交互或最终 V1.0 E2E 仍未验收。
 - Runner 输出 Node.js 20 deprecation annotation；checkout/setup-python/upload-artifact 步骤被 runner 强制切换到 Node.js 24，当前 run 成功，后续需跟踪依赖版本迁移。
 
 ## 覆盖范围和限制

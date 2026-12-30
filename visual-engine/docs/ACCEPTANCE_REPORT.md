@@ -10,7 +10,8 @@
 - 36 维 registry 与词汇 brief decomposition 已提交；Actions run `52817604350` 通过 258/258，artifact clean-extract 通过。unknown 保持显式；不是语义解析，权重未校准，冲突规则未全部可执行。
 - typed Concept/DirectorPlan/Evaluation 适配器已提交；Actions run `52820836794` 通过 264/264，artifact clean-extract 通过。有严格 schema、稳定 concept ID 和五项确定性评估；不是原创性、美学或图像质量评估。
 - Unified CLI、本地 UI 和 SQLite 任务恢复已提交；Actions run `52822572147` 通过 278/278，artifact clean-extract 后 CLI/task/UI smoke 通过。仍无完整导入导出、浏览器 E2E 或并发进程验证。
-- 当前 SQLite v2 与 research queue 本地 suite 286 tests；63 legacy 行仍非正式资产，18 个空分类只是研究目标。数据 10,000 门禁仍为 BLOCKED。
+- SQLite v2 与 research queue 已提交；Actions run `52823875756` 通过 286/286，artifact clean-extract 通过。63 legacy 行仍非正式资产，18 个空分类只是研究目标。数据 10,000 门禁仍为 BLOCKED。
+- 当前 release package 本地 suite 288 tests；预发布源码/数据 ZIP、SQLite、manifest、SHA-256 和 clean-directory 构建验证进行中。由于数据门禁未达标，包必须标注 PARTIAL。
 
 - 仓库/分支/main SHA 和最近 Actions 已确认，基线 CI run `52804790999` 成功。
 - 当前本地 Python 测试 215/215 通过，审计 JSON 可生成和解析。

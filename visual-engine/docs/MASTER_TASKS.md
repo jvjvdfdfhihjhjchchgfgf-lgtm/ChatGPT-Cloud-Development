@@ -34,8 +34,8 @@
 
 | ID | 优先级 | 目标 / 前置 | 验收标准与测试 | 状态 | 证据 |
 |---|---|---|---|---|---|
-| DB-001 | P1 | SQLite 多表/索引/迁移 | 资产、来源、领域、维度、关系、概念、评估、任务和 schema version；外键和事务测试 | IN PROGRESS | `database_v2.py` 多表/索引/来源/维度/关系/内容空表已建，旧资产明确 is_formal=0；正式概念/评估写入与完整迁移未做，Actions 待验证 |
-| DB-002 | P2 | 可说明的中文检索 | 精确、别名、字段/标签/领域组合筛选；明确 lexical/FTS 算法，缺 FTS 能力时降级 | IN PROGRESS | SQLite v2 FTS5 trigram + 短查询 substring fallback，返回 matched_by；仍非语义检索，组合标签筛选未完整接入，Actions 待验证 |
+| DB-001 | P1 | SQLite 多表/索引/迁移 | 资产、来源、领域、维度、关系、概念、评估、任务和 schema version；外键和事务测试 | IN PROGRESS | `database_v2.py` 多表/索引/来源/维度/关系/内容空表已建，旧资产明确 is_formal=0；正式概念/评估写入与完整迁移未做；Actions run 52823875756 通过 |
+| DB-002 | P2 | 可说明的中文检索 | 精确、别名、字段/标签/领域组合筛选；明确 lexical/FTS 算法，缺 FTS 能力时降级 | IN PROGRESS | SQLite v2 FTS5 trigram + 短查询 substring fallback，返回 matched_by；仍非语义检索，组合标签筛选未完整接入；run 52823875756 通过 |
 | DB-003 | P2 | 规模基准 | 生成明确标注的合成 benchmark fixtures，不算研究资产；记录 10k/100k 查询和导入时延 | OPEN | 当前未记录 10k/100k benchmark，不能声称规模性能达标 |
 | DIM-001 | P1 | 维度对象和扩展/冲突规则 | schema 包含定义、值、权重、兼容/冲突；支持种子、确定性、冲突原因；物理例外需显式标注 | IN PROGRESS | 36 维 typed registry + cues 已由 Actions run 52817604350 验证；权重未校准，兼容/冲突字段是说明性文本，不是完整执行规则 |
 | DIM-002 | P2 | 用户 brief 结构化拆解 | 规则能力与未知/缺失项分开，未知不得臆造；同输入+种子可复现 | IN PROGRESS | `dimension_engine.decompose_brief()` 对 36 维输出 literal cue 与 unknown、无 inferred value；run 52817604350 通过，仍是词汇规则而非语义解析 |
@@ -58,10 +58,10 @@
 | CLI-001 | P2 | 统一 CLI | init/status/search/show/import/export/validate/report/doctor 等有真实功能、帮助、退出码、JSON 和中文测试 | IN PROGRESS | `visual_cli.py` 的 init/status/report/search/show/validate/doctor/dimensions/dimension-brief/concept/director/task 已由 run 52822572147 验证；import/export/批量导出未完成 |
 | UI-001 | P2 | 本地真实操作 UI | 搜索、详情、来源、维度、概念、导演、评估、任务、导入导出实际调用引擎；手机/桌面测试 | IN PROGRESS | `studio.py` 状态/全域搜索/详情/brief/组合已由 run 52822572147 验证；无导入导出、导演编辑或浏览器 E2E |
 | TASK-001 | P2 | 可恢复批量任务 | persisted state、检查点、幂等、取消和进程重启恢复；并发冲突回归测试 | IN PROGRESS | `task_store.py` SQLite checkpoint/results/cancel/idempotent 由 run 52822572147 验证；只注册只读 audit handler，多进程并发/OS kill 未测 |
-| DOC-001 | P3 | 文档与示例 | 文档每条命令在干净环境运行；端到端示例由系统实际产出 | OPEN | 多份模块文档已有，完整手册/案例不足 |
+| DOC-001 | P3 | 文档与示例 | 文档每条命令在干净环境运行；端到端示例由系统实际产出 | IN PROGRESS | 新增安装/用户/架构/开发者/限制/安全/发布说明，预发布命令已验证；30 个真实案例/完整手册未完成 |
 | CI-001 | P2 | CI/数据质量/构建工作流 | 测试、编译、数据门、安全静态检查、构建/校验和；只报真实结果 | OPEN | 现有单 workflow CI 基础有效 |
 | CI-002 | P2 | 清洁源代码包 | 下载 artifact 并检查 ZIP 不含 build/cache/venv/secret；解压干净目录做安装与 smoke test | DONE | Run 52809779043 artifact 18264238859；ZIP clean/single-root，下载后 clean extraction 通过 215 tests + SQLite build/audit/search/concept/creative delivery/UI CLI smoke。完整发行验收仍由 REL-001 跟踪 |
-| REL-001 | P3 | 可重建发行包 | 干净目录安装、初始化、导入、检索、概念、导出、UI、测试；SHA-256 真实记录 | OPEN | 当前只上传 7 天 Actions development artifact |
+| REL-001 | P3 | 可重建发行包 | 干净目录安装、初始化、导入、检索、概念、导出、UI、测试；SHA-256 真实记录 | IN PROGRESS | `release_package.py` 生成预发布源码/数据 ZIP、SQLite、manifest、SHA-256；明确 PARTIAL，干净目录验收待最终构建 |
 | REL-002 | P3 | 最终独立审查包/验收 | AUDIT_PACKAGE、ACCEPTANCE、KNOWN_LIMITATIONS、状态交接与真实证据 | OPEN | 总体 V1.0 尚未验收 |
 
 ## 当前批次完成证据
@@ -77,4 +77,5 @@
 - Dimension commit `9ec75d65c1ef3af8286a8b70277c70cb2b92d10e`；Actions run `52817604350` 通过 258 tests；artifact `18267499288` clean-extract，36-dimension registry/brief demo pass。
 - Typed delivery/36-ID role mapping commit `8ba79440c29800786b431d618dc2685e70862df3`；Actions run `52820836794` 通过 264 tests；artifact `18270950064` clean-extract，3 distinct concept/36 dimensions/unknown preserved。
 - Unified CLI/local UI/task commit `2f614969a79e58c335347f90788d1e9818b5be9c`；Actions run `52822572147` 通过 278 tests；artifact `18271002157` clean-extract，CLI/task/UI smoke 通过。
-- 当前 SQLite v2/research queue 工作树本地 suite 286 tests；多表、短中文 fallback、备份恢复和 18 个空分类 queue 测试通过，尚未提交/Actions 验证。
+- SQLite v2/research queue commit `00600f73811499dfc59b049de38982161ab2fb61`；Actions run `52823875756` 通过 286 tests；artifact `18271865064` clean-extract，多表/短中文 fallback/backup/18 个空分类 queue 验证通过。
+- 当前 release package 工作树本地 suite 288 tests；源码/数据包/SQLite/manifest/SHA-256/secret scan 测试通过，预发布包 Actions 验证待做。
