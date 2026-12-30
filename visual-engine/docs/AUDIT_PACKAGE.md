@@ -6,8 +6,9 @@
 - 审计基线 SHA：`7fb98e93f7715600f59330bd1ef2ba89a3cce1de`
 - 基线审计提交 SHA：`ca19d69979f28626a706a6aa4b2b33811794b66a`
 - 当前打包修正提交 SHA：`998281e91f5a37da1cd6dec3feeeb7370777aeee`
-- Actions run：`52809437474` success（Python 3.12，215 tests；artifact ID `18265506119`，7 天到期）。ZIP SHA-256 `9255d8b91325a850aa5a35b1f90470560f3eff0a24c67c44bfa525091a15f3fc`，147 entries，无 build/cache/venv/.env，但路径多嵌套一层；新的 archive root 修正已在本地 clean extraction 测试通过、待 Actions 验证。此前 run `52809096757` 的 ZIP 曾包含临时目录，完整迭代证据见 TEST_REPORT。
+- Actions run：`52809779043` success（Python 3.12，215 tests；artifact ID `18264238859`，到期 `2027-01-06T18:09:20Z`）。ZIP SHA-256 `bd0bf9160fbd71127638e66ed1c64630b71d891bea4a56db975d8a6c6df375f5`，146 entries、单层 `visual-engine/`，无 build/cache/venv/.env；已对下载 ZIP 做干净解压，215 tests、SQLite build、audit/search/concept/creative delivery/UI CLI smoke 通过。早期打包缺陷修复迭代见 TEST_REPORT。
 - 核心目录：`visual-engine/`
+- 统一严格 schema v1：`domain_schema.py`；模型字段/兼容策略：`docs/DATA_MODEL.md`。当前已定义但尚未全面接入遗留引擎/SQLite。
 - 资产加载/SQLite 基础：`core.py`、`build.py`
 - 资产目录和编译：`asset_engine.py`、`director.py`、`compiler.py`
 - 研究卡与来源关联：`deep_research.py`、`research_enrichment.py`、`research/`

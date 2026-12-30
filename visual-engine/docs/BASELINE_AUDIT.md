@@ -56,7 +56,11 @@
 
 ## 本批次实现与验证
 
-新增 `research_audit.py` 结构化审计输出、旧顶层字段兼容、损坏输入报错；新增 4 个独立测试，覆盖计数、重复、分类/来源范围和坏数据。基线 211 项测试通过；变更后 215 项测试通过。提交 `ca19d69979f28626a706a6aa4b2b33811794b66a` 的 GitHub Actions run [52809096757](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52809096757) 已成功，完整 suite 215 项；7 天 development artifact ID `18265675411`。下载后发现 ZIP 含运行期 `build/` 与 `__pycache__/`；修正 commit `998281e91f5a37da1cd6dec3feeeb7370777aeee` 的 Actions run [52809437474](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52809437474) 已成功，下载 artifact ID `18265506119` 后核实 ZIP 147 entries、SHA-256 `9255d8b91325a850aa5a35b1f90470560f3eff0a24c67c44bfa525091a15f3fc`，无 build/cache/venv/.env，但路径重复嵌套一层。当前再修正 archive root，已在本地干净提取目录运行 215 tests、构建/检索/概念交付/UI CLI checks 成功；最终 Actions 证据待补。Actions 报 Node.js 20 deprecation annotation，但本次 job 成功；这不代表更宽的数据/发行验收通过。
+新增 `research_audit.py` 结构化审计输出、旧顶层字段兼容、损坏输入报错；新增 4 个独立测试，覆盖计数、重复、分类/来源范围和坏数据。基线 211 项测试通过；变更后 215 项测试通过。提交 `ca19d69979f28626a706a6aa4b2b33811794b66a` 的 GitHub Actions run [52809096757](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52809096757) 已成功，完整 suite 215 项；7 天 development artifact ID `18265675411`。下载后发现 ZIP 含运行期 `build/` 与 `__pycache__/`；修正 commit `998281e91f5a37da1cd6dec3feeeb7370777aeee` 的 Actions run [52809437474](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52809437474) 已成功，下载 artifact ID `18265506119` 后核实 ZIP 147 entries、SHA-256 `9255d8b91325a850aa5a35b1f90470560f3eff0a24c67c44bfa525091a15f3fc`，无 build/cache/venv/.env，但路径重复嵌套一层。archive root 修正 commit `d405485ee85ddb66bef3a79e4cd36bb12d838663` 的 Actions run [52809779043](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52809779043) 成功。artifact ID `18264238859` 下载后 ZIP SHA-256 `bd0bf9160fbd71127638e66ed1c64630b71d891bea4a56db975d8a6c6df375f5`，146 entries，单层路径且无 build/cache/venv/.env；从下载 artifact 干净解压并运行 215 tests、DB build、audit、search、concept delivery 和 UI CLI help 均成功。Actions 报 Node.js 20 deprecation annotation，但本次 job 成功；这不代表更宽的数据/发行验收通过。
+
+## 后续增量（同日）
+
+追加建立 `domain_schema.py` 的 strict schema v1：Asset、Source、Dimension、Concept、DirectorPlan、EvaluationCriterion/EvaluationResult、Task；包含版本字段、JSON 兼容约束、字段路径错误、enum/分数/时间校验。当前本地总测试 227/227 通过；该增量尚未提交或经 Actions 验证。模型尚未全面接入旧 CLI/SQLite，旧数据迁移仍未实现，见 CORE-003。
 
 ## 剩余工作与验收差距
 

@@ -14,7 +14,7 @@
 
 | ID | 优先级 | 目标 / 前置 | 验收标准与测试 | 状态 | 证据 |
 |---|---|---|---|---|---|
-| CORE-001 | P0 | 统一 Asset/Source/Dimension/Concept/DirectorPlan/Evaluation/Task schema | JSON Schema 或等价 Python 校验器；错误含字段路径；版本字段、兼容策略与迁移测试 | OPEN | 现有 schema 分散在 `core.py` 与各模块 |
+| CORE-001 | P0 | 统一 Asset/Source/Dimension/Concept/DirectorPlan/Evaluation/Task schema | JSON Schema 或等价 Python 校验器；错误含字段路径；版本字段、兼容策略与迁移测试 | DONE | `domain_schema.py` 提供 strict schema v1 和七类模型；`test_domain_schema.py` 验证字段/类型/版本与旧 seed 不隐式升级。与旧模块全面接线及实际迁移由 CORE-003 跟踪 |
 | CORE-002 | P0 | 导入和数据库完整性 | 事务、外键、唯一 ID、非破坏更新、备份/恢复和失败回滚集成测试 | OPEN | SQLite 目前为简化单表实现 |
 | SEC-001 | P0 | 安全威胁与依赖审查 | 增加 SECURITY 文档；对路径穿越、过大输入、URL 请求边界、HTML/XSS、SQL/命令注入设置回归测试 | OPEN | 现有本地 handler/导出需要进一步审查 |
 | CORE-003 | P1 | 迁移与向后兼容 | 从现有 63 条旧数据加载和迁移，不丢 ID/来源声明，迁移可重跑 | OPEN | 不得先合并历史重复记录 |
@@ -60,7 +60,7 @@
 | TASK-001 | P2 | 可恢复批量任务 | persisted state、检查点、幂等、取消和进程重启恢复；并发冲突回归测试 | OPEN | 完整任务系统未验证 |
 | DOC-001 | P3 | 文档与示例 | 文档每条命令在干净环境运行；端到端示例由系统实际产出 | OPEN | 多份模块文档已有，完整手册/案例不足 |
 | CI-001 | P2 | CI/数据质量/构建工作流 | 测试、编译、数据门、安全静态检查、构建/校验和；只报真实结果 | OPEN | 现有单 workflow CI 基础有效 |
-| CI-002 | P2 | 清洁源代码包 | 下载 artifact 并检查 ZIP 不含 build/cache/venv/secret；解压干净目录做安装与 smoke test | IN PROGRESS | Run 52809437474 无生成文件但目录重复嵌套；最新 root 修正在本地 clean extraction 通过 215 tests + build/search/concept/UI smoke，下一次 CI/artifact 验证待做 |
+| CI-002 | P2 | 清洁源代码包 | 下载 artifact 并检查 ZIP 不含 build/cache/venv/secret；解压干净目录做安装与 smoke test | DONE | Run 52809779043 artifact 18264238859；ZIP clean/single-root，下载后 clean extraction 通过 215 tests + SQLite build/audit/search/concept/creative delivery/UI CLI smoke。完整发行验收仍由 REL-001 跟踪 |
 | REL-001 | P3 | 可重建发行包 | 干净目录安装、初始化、导入、检索、概念、导出、UI、测试；SHA-256 真实记录 | OPEN | 当前只上传 7 天 Actions development artifact |
 | REL-002 | P3 | 最终独立审查包/验收 | AUDIT_PACKAGE、ACCEPTANCE、KNOWN_LIMITATIONS、状态交接与真实证据 | OPEN | 总体 V1.0 尚未验收 |
 
@@ -68,4 +68,5 @@
 
 - 基线代码：`7fb98e93f7715600f59330bd1ef2ba89a3cce1de`。
 - 本批次审计器与回归测试：`python3 -m unittest discover -s tests -q`，215 tests passed。
-- 提交 `ca19d69979f28626a706a6aa4b2b33811794b66a`；Actions run [52809096757](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52809096757) success，full suite 215 tests；development artifact ID `18265675411`（到期时间见 TEST_REPORT）。
+- 审计器提交 `ca19d69979f28626a706a6aa4b2b33811794b66a`；Actions run [52809096757](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52809096757) success，full suite 215 tests；artifact ID `18265675411`（到期时间见 TEST_REPORT）。
+- 清洁打包提交 `d405485ee85ddb66bef3a79e4cd36bb12d838663`；run `52809779043` success，下载 artifact 已 clean-extract smoke。当前未提交 schema 批次总测试 227 passed；还需 Actions 验证。

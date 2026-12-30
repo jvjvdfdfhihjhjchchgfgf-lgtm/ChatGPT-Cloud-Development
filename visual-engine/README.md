@@ -34,3 +34,15 @@ Roles: subject, structure, material, space, lighting. Subject and at least one o
 python review.py --role subject=D01_1 --role material=D12_2
 ```
 Reports per-role documentation coverage, not scientific verification or aesthetic quality. Missing notes are flagged. Manual review remains necessary for visual conflicts and originality.
+
+## Schema v1 models (new, additive)
+
+Strict formal models for assets, sources, dimensions, concepts, director plans, evaluation results and tasks are defined in `domain_schema.py`; field definitions and compatibility limits are in [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md). These models do not silently promote legacy seed JSON: incomplete legacy records remain in their current format until an explicit reviewed migration is built.
+
+```python
+from domain_schema import Asset
+formal_asset = Asset.from_dict(asset_payload)
+json_object = formal_asset.to_dict()
+```
+
+Validate with `python -m unittest discover -s tests -p 'test_domain_schema.py' -v`. The schemas are additive; existing engines and SQLite have not all migrated to them yet. Current local full-suite result after this additive schema batch: 227 tests passed; check `docs/TEST_REPORT.md` for the separately verified GitHub Actions SHA/run.
