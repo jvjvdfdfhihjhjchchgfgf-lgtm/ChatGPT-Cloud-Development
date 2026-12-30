@@ -6,3 +6,5 @@ Round 1：Python 标准库、JSON 资产规范、SQLite 构建与检索、单元
 下一步：确认 Visual engine 工作流成功；若失败先修复。然后 Round 2 建立 20 领域分类树与首批经验证资产。不得把机械排列冒充研究资产。
 后续：扩充资产、跨域组合、概念生成、导演编译、质量评估、本地界面、集成测试。
 构建产物为限时 Actions Artifact；源码和原始数据以 Git 提交为准。每轮更新本文件和根目录状态。
+
+Round 2 initial batch: 20 domain registry, 40 unverified research seeds, research standard and taxonomy tests. This is a flat registry, not yet a full taxonomy tree or verified research. Next: verify CI, add hierarchical categories and sourced records before scaling.
