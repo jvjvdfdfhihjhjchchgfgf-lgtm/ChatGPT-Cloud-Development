@@ -30,15 +30,16 @@ jobs:
       - name: Research and brief demo
         working-directory: visual-engine
         run: |
+          python atom_composer.py --role subject=R005 --role material=R004 --profile poster > build/atom-demo.json
           python research_audit.py > build/research-audit.json
           python brief_cli.py examples/brief-request.json --output build/creative-brief
       - name: Package
         run: |
           mkdir -p dist
-          python -c "import shutil; shutil.make_archive('dist/visual-engine-round14', 'zip', '.', 'visual-engine')"
+          python -c "import shutil; shutil.make_archive('dist/visual-engine-round19', 'zip', '.', 'visual-engine')"
           cp visual-engine/build/test-report.txt dist/
       - uses: actions/upload-artifact@v4
         with:
-          name: visual-engine-round14
+          name: visual-engine-round19
           path: dist/
           retention-days: 7
