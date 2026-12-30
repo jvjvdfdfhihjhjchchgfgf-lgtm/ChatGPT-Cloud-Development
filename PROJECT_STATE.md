@@ -68,6 +68,7 @@ Test cross-conversation recovery by reading this file and repository history. Ve
 - SQLite v2/research queue commit `00600f73811499dfc59b049de38982161ab2fb61` is pushed; Actions run `52823875756` passed 286 tests. Artifact `18271865064`, ZIP SHA-256 `3236b3011824fdcbd197f959702291c6ccc9903717b5ae7d11b1517b771e8b1c`; clean extraction and v2/queue checks passed.
 - `is_formal=0` for 63 legacy rows; 18 queue items are research targets, not assets. The 10,000 formal-asset gate remains BLOCKED/unmet.
 - Delivery commit `557bcfff2feb5fc87533d7104f547ebfe2fb28b6`; Actions run `52825959007` passed 288 tests/artifact `18271384993`. All three ZIPs were downloaded and checked free of `/dist/`, `/build/`, `__pycache__`; data ZIP has 49 entries. Committed `dist/` packages (`PARTIAL`) match `SHA256SUMS.txt`: source `aba0b48b...`, data `11b6af0c...`, DB `29207ad9...`.
+- Current delivery commit `4ea99a79a5650c01da49cc96f7cedcf2cf5784ab`; Actions run `52827508484` passed 288 tests, artifact `18272491545` expires `2027-01-06T19:51:59Z`. Package build remains at `557bcff...`; its local/CI clean-extraction evidence stands.
 - Still not final V1.0: 0 formal assets vs 10k, partial engines, no image evaluation/complete import-export/browser E2E. Data gate BLOCKED; repository status remains PARTIAL.
 
 - Round 1 CI run 52780367266 completed successfully. Artifact visual-engine-round1 ID 18251693994, expires 2027-01-06 15:25:34 UTC. Artifact contents not yet independently inspected. Next: verify artifact and expand taxonomy.
