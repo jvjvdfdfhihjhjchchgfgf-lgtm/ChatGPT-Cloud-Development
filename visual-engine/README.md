@@ -128,7 +128,7 @@ python cku_visual_review.py promotable
 
 Auto candidates remain pending review; `promotable` only lists explicit human `accept` decisions. No candidate is auto-promoted to a formal asset.
 
-Actions run `52844573445` passed 295 tests/artifact `18279403609` for the 100-candidate queue. See `docs/CKU_INTEGRATION.md`.
+Actions run `52846592152` passed 298 tests/artifact `18281025370` for the 100-candidate review queue. See `docs/CKU_INTEGRATION.md` and `docs/CKU_VISUAL_REVIEW.md`.
 
 ## Source registry and asset evidence gate
 

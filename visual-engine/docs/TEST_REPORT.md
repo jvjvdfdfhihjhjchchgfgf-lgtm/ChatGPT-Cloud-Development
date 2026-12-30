@@ -22,7 +22,7 @@
 | release package / final CI run `52825959007` | 源码/数据 ZIP、SQLite、manifest、SHA-256、secret scan | 288 | 288 | 0 | 0 |
 | delivery evidence / final run `52827737478` | 当前交付提交、dist 与文档证据 | 288 | 288 | 0 | 0 |
 | CKU 知识层+视觉候选 / Actions run `52838086999` | 公开/私有分流、自包含重建、12 条手工候选 | 294 | 294 | 0 | 0 |
-| 当前自动视觉候选 factory + review 本地工作树 | 12 curated + 88 auto、100 条候选预审与 human 决定门 | 298 | 298 | 0 | 0 |
+| 自动视觉候选 factory + review / Actions run `52846592152` | 12 curated + 88 auto、100 条候选预审与 human 决定门 | 298 | 298 | 0 | 0 |
 
 审计器批次测试覆盖记录/规范化名称重复和状态拆分、taxonomy/来源统计、损坏 JSON 明确失败、空目录拒绝。schema 批次新增 12 项测试，覆盖模型 round-trip、未知/缺失字段、schema version、时间/分数约束、nested JSON 和拒绝将旧 seed 静默迁移。migration preflight 再新增 5 项测试，覆盖只读不变、重复候选、formal record 检测、strict 退出码、输出不覆盖和坏输入；source registry + quality gate 新增 18 项测试，覆盖来源 schema/ID、悬空引用、证据状态和禁止 promotion。Actions run `52814114214` 的 source/evidence suite 250/250 通过；随后 research batch 001 的完整 suite 254/254 通过。Dimension batch 的 Actions run `52817604350` 通过 258/258。`compileall`、source/quality/audit JSON、dimension registry/brief demo 和 clean-extract tests 均成功。
 
@@ -55,7 +55,7 @@
 - CKU 100 候选 commit `e8777bc0d42b47ef36e17c086f5a3607d4a86f66` 的 Actions run [52844573445](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52844573445) `completed/success`，295 tests；artifact ID `18279403609`，4,822,732 bytes，到期 `2027-01-06T21:34:37Z`。下载/本地 dist 检查包含 100 条候选与 CKU 公开数据。
 - 公开子集 7,232 条可独立重建/检索，私有 36,779 条仅留工作区；公开/私有分流、S01 排除和 12 条手工候选通过。
 - 当前新增 88 条自动候选（`cku_visual_factory.py`，全部 auto_candidate/pending_review），合计 100 条候选全部通过公开来源/36 维/公开 DB 关联校验；factory 输出确定性已本地验证。
-- 新增 `cku_visual_review.py`：预审 100 条候选，88 auto_pre_review、12 curated、0 needs_fix、0 promoted；human accept 才进入 promotable，ai_assisted 不可晋升。当前本地 298 tests；该增量 Actions 待验证。
+- 新增 `cku_visual_review.py`：预审 100 条候选，88 auto_pre_review、12 curated、0 needs_fix、0 promoted；human accept 才进入 promotable，ai_assisted 不可晋升。Actions run [52846592152](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52846592152) 通过 298 tests；artifact `18281025370` 有效至 `2027-01-06T21:47:16Z`。
 - 这些包不是最终 V1.0；完整 UI 浏览器交互、真实图像评估和 10,000 正式资产仍未验收。
 - Runner 输出 Node.js 20 deprecation annotation；checkout/setup-python/upload-artifact 步骤被 runner 强制切换到 Node.js 24，当前 run 成功，后续需跟踪依赖版本迁移。
 
