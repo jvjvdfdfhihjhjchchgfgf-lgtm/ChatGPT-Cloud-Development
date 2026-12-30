@@ -17,10 +17,10 @@
 
 ### 预发布包
 
-- 源码 `Visual_Engine_Development_PARTIAL-src.zip`：SHA-256 `e1485b001f52df02f6d2e9ba293a3ce3000d1ec00dcd69c50158fff7978c7b4c`
-- 数据 `Visual_Asset_Data_PARTIAL.zip`：SHA-256 `def141a5215ec376a718e1311d60fd3eac2223b8cad43f06ce5937ebae07d1f7`
-- SQLite `visual-v2.sqlite`：SHA-256 `4861c6aac18c8f5b883ef004afbc9b44d51459a396af48cd224ef25fb0715e92`
-- 构建 commit `32f1530b066026f34420908d6c5379498c18c2ee`；包内 `RELEASE_INFO.json` 和 `DATA_MANIFEST.json` 记录完整清单；本地解包验证 288 tests。GitHub Actions artifact `18269869437` 是限时副本。
+- 源码 `Visual_Engine_Development_PARTIAL-src.zip`：SHA-256 `aba0b48b8d9582dad3defd5bcd6794ed2e2fae3f55d34be7747befda9d161ebc`
+- 数据 `Visual_Asset_Data_PARTIAL.zip`：SHA-256 `11b6af0c56b0c1503154f8945fcb8c0446a24c13656b9da07f56f0f3b0ba4f2f`
+- SQLite `visual-v2.sqlite`：SHA-256 `29207ad9552f548b84cf2a7cb4184ab499635c8955cce9aa92ed9432b84fd358`
+- 构建 commit `557bcfff2feb5fc87533d7104f547ebfe2fb28b6`；包内 `RELEASE_INFO.json` 和 `DATA_MANIFEST.json` 记录完整清单；本地/CI 解包验证 288 tests。GitHub Actions artifact `18271384993` 是限时副本（到期 `2027-01-06T19:42:36Z`）。
 
 ### 明确不含
 

@@ -78,4 +78,4 @@
 - Typed delivery/36-ID role mapping commit `8ba79440c29800786b431d618dc2685e70862df3`；Actions run `52820836794` 通过 264 tests；artifact `18270950064` clean-extract，3 distinct concept/36 dimensions/unknown preserved。
 - Unified CLI/local UI/task commit `2f614969a79e58c335347f90788d1e9818b5be9c`；Actions run `52822572147` 通过 278 tests；artifact `18271002157` clean-extract，CLI/task/UI smoke 通过。
 - SQLite v2/research queue commit `00600f73811499dfc59b049de38982161ab2fb61`；Actions run `52823875756` 通过 286 tests；artifact `18271865064` clean-extract，多表/短中文 fallback/backup/18 个空分类 queue 验证通过。
-- Release package 本地/CI 验证：288 tests；源码/数据包/SQLite/manifest/SHA-256/secret scan 通过。发布包提交 `17e99306cccbf15a55a1cc950185c948ce8ee380` 的 run `52825613816` 通过 288 tests；最终 workflow 布局修正后的 artifact 待再验证。
+- Release package 最终验证：commit `557bcfff2feb5fc87533d7104f547ebfe2fb28b6` 的 run `52825959007` 通过 288 tests/artifact `18271384993`；三个 ZIP 均不含 dist/build/cache，数据包 49 个文件；本地 dist 与 SHA256SUMS 一致。

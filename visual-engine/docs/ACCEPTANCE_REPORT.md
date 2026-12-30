@@ -11,7 +11,7 @@
 - typed Concept/DirectorPlan/Evaluation 适配器已提交；Actions run `52820836794` 通过 264/264，artifact clean-extract 通过。有严格 schema、稳定 concept ID 和五项确定性评估；不是原创性、美学或图像质量评估。
 - Unified CLI、本地 UI 和 SQLite 任务恢复已提交；Actions run `52822572147` 通过 278/278，artifact clean-extract 后 CLI/task/UI smoke 通过。仍无完整导入导出、浏览器 E2E 或并发进程验证。
 - SQLite v2 与 research queue 已提交；Actions run `52823875756` 通过 286/286，artifact clean-extract 通过。63 legacy 行仍非正式资产，18 个空分类只是研究目标。数据 10,000 门禁仍为 BLOCKED。
-- 预发布包已从 commit `32f1530b066026f34420908d6c5379498c18c2ee` 生成：源码 ZIP、数据 ZIP、SQLite、manifest、SHA-256；本地干净解包 288 tests 和 SQLite/queue checks 通过。数据门禁未达标，包明确标注 PARTIAL，不得称 V1.0 RELEASE COMPLETE。
+- 预发布包已从 commit `557bcfff2feb5fc87533d7104f547ebfe2fb28b6` 生成：源码 ZIP、数据 ZIP、SQLite、manifest、SHA-256；Actions run `52825959007` 通过 288 tests/artifact `18271384993`，本地干净解包 288 tests 和 SQLite/queue checks 通过。数据门禁未达标，包明确标注 PARTIAL，不得称 V1.0 RELEASE COMPLETE。
 
 - 仓库/分支/main SHA 和最近 Actions 已确认，基线 CI run `52804790999` 成功。
 - 当前本地 Python 测试 215/215 通过，审计 JSON 可生成和解析。

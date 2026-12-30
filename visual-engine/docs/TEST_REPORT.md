@@ -19,7 +19,7 @@
 | typed delivery commit / Actions run `52820836794` | 36 维角色映射 + typed Concept/DirectorPlan/Evaluation | 264 | 264 | 0 | 0 |
 | unified CLI/UI/task commit / Actions run `52822572147` | SQLite checkpoint/resume + CLI + HTML UI | 278 | 278 | 0 | 0 |
 | SQLite v2/research queue commit / Actions run `52823875756` | 多表索引、中文短词 fallback、备份、空分类 queue | 286 | 286 | 0 | 0 |
-| release package 本地/CI run `52825166346` | 源码/数据 ZIP、SQLite、manifest、SHA-256、secret scan | 288 | 288 | 0 | 0 |
+| release package / final CI run `52825959007` | 源码/数据 ZIP、SQLite、manifest、SHA-256、secret scan | 288 | 288 | 0 | 0 |
 
 审计器批次测试覆盖记录/规范化名称重复和状态拆分、taxonomy/来源统计、损坏 JSON 明确失败、空目录拒绝。schema 批次新增 12 项测试，覆盖模型 round-trip、未知/缺失字段、schema version、时间/分数约束、nested JSON 和拒绝将旧 seed 静默迁移。migration preflight 再新增 5 项测试，覆盖只读不变、重复候选、formal record 检测、strict 退出码、输出不覆盖和坏输入；source registry + quality gate 新增 18 项测试，覆盖来源 schema/ID、悬空引用、证据状态和禁止 promotion。Actions run `52814114214` 的 source/evidence suite 250/250 通过；随后 research batch 001 的完整 suite 254/254 通过。Dimension batch 的 Actions run `52817604350` 通过 258/258。`compileall`、source/quality/audit JSON、dimension registry/brief demo 和 clean-extract tests 均成功。
 
@@ -42,12 +42,13 @@
 - 下载 artifact 并 clean-extract 后 278 tests；CLI status/task create/run/results、task completed、promotion false、UI help 和 36 维/typed checks 通过。
 - SQLite v2/research queue commit `00600f73811499dfc59b049de38982161ab2fb61` 的 Actions run [52823875756](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52823875756) `completed/success`，286 tests；artifact ID `18271865064`，216,575 bytes，到期 `2027-01-06T19:30:24Z`。ZIP SHA-256 `3236b3011824fdcbd197f959702291c6ccc9903717b5ae7d11b1517b771e8b1c`，183 entries，clean single-root。
 - 下载 artifact 并 clean-extract 后 286 tests；v2 索引 63 assets/6 sources/36 dimensions、formal_asset_count=0、queue 18 个空分类（counts_as_asset=false）通过。
-- Release package 已从 `32f1530b066026f34420908d6c5379498c18c2ee` 构建并解压验证：288 tests、SQLite/CLI/queue 检查、数据包 manifest 与 SHA-256 均通过；GitHub Actions run `52825166346` 通过 288 tests/artifact `18269869437`。后续发布包提交 `17e99306cccbf15a55a1cc950185c948ce8ee380` 的 run `52825613816` 也通过 288 tests/artifact `18271846503`；该历史 artifact 的 development ZIP 包含已提交 dist 目录，后续 workflow 已改为从 release source ZIP 复制并显式禁止 `/dist/`。
-- 本地预发布包（PARTIAL）：
-  - 源码 ZIP `Visual_Engine_Development_PARTIAL-src.zip` SHA-256 `e1485b001f52df02f6d2e9ba293a3ce3000d1ec00dcd69c50158fff7978c7b4c`
-  - 数据 ZIP `Visual_Asset_Data_PARTIAL.zip` SHA-256 `def141a5215ec376a718e1311d60fd3eac2223b8cad43f06ce5937ebae07d1f7`
-  - SQLite `visual-v2.sqlite` SHA-256 `4861c6aac18c8f5b883ef004afbc9b44d51459a396af48cd224ef25fb0715e92`
-- 这些包明确标注 `PARTIAL`，不是最终 V1.0；完整 UI 浏览器交互、真实图像评估和 10,000 正式资产仍未验收。
+- 最新发布包提交 `557bcfff2feb5fc87533d7104f547ebfe2fb28b6` 的 Actions run [52825959007](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52825959007) `completed/success`，288 tests；artifact ID `18271384993`，642,987 bytes，到期 `2027-01-06T19:42:36Z`。下载后确认 development/source/data ZIP 均不含 `/dist/`、`/build/`、`__pycache__`，数据包含 49 个文件。
+- 提交到 `dist/` 的预发布包（PARTIAL）：
+  - 源码 ZIP `Visual_Engine_Development_PARTIAL-src.zip` SHA-256 `aba0b48b8d9582dad3defd5bcd6794ed2e2fae3f55d34be7747befda9d161ebc`
+  - 数据 ZIP `Visual_Asset_Data_PARTIAL.zip` SHA-256 `11b6af0c56b0c1503154f8945fcb8c0446a24c13656b9da07f56f0f3b0ba4f2f`
+  - SQLite `visual-v2.sqlite` SHA-256 `29207ad9552f548b84cf2a7cb4184ab499635c8955cce9aa92ed9432b84fd358`
+  - 这些 hash 与 `dist/SHA256SUMS.txt` 一致；包内 `RELEASE_INFO.json` 明确 `release_status: PARTIAL`。
+- 这些包不是最终 V1.0；完整 UI 浏览器交互、真实图像评估和 10,000 正式资产仍未验收。
 - Runner 输出 Node.js 20 deprecation annotation；checkout/setup-python/upload-artifact 步骤被 runner 强制切换到 Node.js 24，当前 run 成功，后续需跟踪依赖版本迁移。
 
 ## 覆盖范围和限制

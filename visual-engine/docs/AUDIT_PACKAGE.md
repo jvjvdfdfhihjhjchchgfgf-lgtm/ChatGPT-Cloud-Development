@@ -5,7 +5,7 @@
 - 仓库：`https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development`
 - 审计基线 SHA：`7fb98e93f7715600f59330bd1ef2ba89a3cce1de`
 - 基线审计提交 SHA：`ca19d69979f28626a706a6aa4b2b33811794b66a`
-- 最新预发布提交 SHA：`32f1530b066026f34420908d6c5379498c18c2ee`
+- 最新预发布/交付提交 SHA：`557bcfff2feb5fc87533d7104f547ebfe2fb28b6`
 - 最新 schema 提交 SHA：`a095a536d7fe07b9c001f2989cf52e2da08dae4d`
 - 最新 Actions run：`52810619371` success（Python 3.12，227 tests；artifact ID `18263554904`，到期 `2027-01-06T18:14:01Z`）。ZIP SHA-256 `49ae88963d0beebafffe14cdde0c96826d259f68e16263039c561439229125cf`，149 entries、单层 `visual-engine/`，无 build/cache/venv/.env；下载后干净解压通过 227 tests、SQLite build、audit/search/concept/creative delivery/UI CLI help。早期打包缺陷修复迭代见 TEST_REPORT。
 - 核心目录：`visual-engine/`
@@ -14,10 +14,10 @@
 - SQLite v2 多表索引/检索：`database_v2.py`；63 legacy 行 is_formal=0、6 Sources、36 dimensions、FTS/fallback；Actions run `52823875756` 通过 286 tests，artifact clean-extract 通过。
 - 研究缺口队列：`research_queue.py`、`docs/RESEARCH_QUEUE.json`；18 个空分类是 queued target，不是资产。
 - 预发布打包：`release_package.py`；本地 `dist/` 已生成源码/数据 ZIP、SQLite、manifest、SHA-256，明确 PARTIAL；本源码/数据包均从该 commit 构建。
-  - `Visual_Engine_Development_PARTIAL-src.zip` `e1485b001f52df02f6d2e9ba293a3ce3000d1ec00dcd69c50158fff7978c7b4c`
-  - `Visual_Asset_Data_PARTIAL.zip` `def141a5215ec376a718e1311d60fd3eac2223b8cad43f06ce5937ebae07d1f7`
-  - `visual-v2.sqlite` `4861c6aac18c8f5b883ef004afbc9b44d51459a396af48cd224ef25fb0715e92`
-  - GitHub Actions run `52825166346` 通过 288 tests，artifact `18269869437` 有效至 `2027-01-06T19:37:47Z`；发布包提交 run `52825613816` 通过 288 tests，artifact `18271846503` 有效至 `2027-01-06T19:40:48Z`。后者 development ZIP 曾包含已提交 dist，workflow 已改为复制 release source ZIP 并断言不含 `/dist/`，最终布局由后续 run 验证。
+  - `Visual_Engine_Development_PARTIAL-src.zip` `aba0b48b8d9582dad3defd5bcd6794ed2e2fae3f55d34be7747befda9d161ebc`
+  - `Visual_Asset_Data_PARTIAL.zip` `11b6af0c56b0c1503154f8945fcb8c0446a24c13656b9da07f56f0f3b0ba4f2f`
+  - `visual-v2.sqlite` `29207ad9552f548b84cf2a7cb4184ab499635c8955cce9aa92ed9432b84fd358`
+  - GitHub Actions run `52825959007` 通过 288 tests，artifact `18271384993` 有效至 `2027-01-06T19:42:36Z`；下载后三个 ZIP 均不含 `/dist/`、`/build/`、`__pycache__`。更早的 run `52825166346`/`52825613816` 是打包迭代记录，以最新 run 为准。
 - 资产目录和编译：`asset_engine.py`、`director.py`、`compiler.py`
 - 研究卡与来源关联：`deep_research.py`、`research_enrichment.py`、`research/`
 - 维度词汇匹配：`dimension_engine.py` + `dimension_registry.py` + `research/dimensions.json`；当前本地工作树登记 36 个 ID，依旧是确定性 substring cues，unknown 保持显式，权重未校准/冲突规则尚非全执行。dimension commit `9ec75d65c1ef3af8286a8b70277c70cb2b92d10e` 的 Actions run `52817604350` 通过 258 tests；artifact clean-extract/36-dimension brief smoke passed。
