@@ -33,9 +33,15 @@ def _git_files(repo_root, include_untracked=False):
         cmd += ["--cached", "--others", "--exclude-standard"]
     try:
         output = subprocess.run(cmd, check=True, capture_output=True, text=True).stdout
-    except (OSError, subprocess.CalledProcessError) as exc:
-        raise ValueError("git file list unavailable; run from the repository") from exc
-    return [line for line in output.splitlines() if line]
+        return [line for line in output.splitlines() if line]
+    except (OSError, subprocess.CalledProcessError):
+        # Extracted packages have no .git; walk the local tree instead. The
+        # collector still excludes generated/cache directories below.
+        files = []
+        for path in Path(repo_root).rglob("*"):
+            if path.is_file() and ".git" not in path.parts:
+                files.append(str(path.relative_to(repo_root)))
+        return files
 
 
 def collect_files(repo_root, relative_root="visual-engine", include_untracked=False):
