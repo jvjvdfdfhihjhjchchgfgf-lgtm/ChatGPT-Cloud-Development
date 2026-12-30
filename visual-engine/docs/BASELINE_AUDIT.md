@@ -62,7 +62,7 @@
 
 追加建立 `domain_schema.py` strict schema v1：Asset、Source、Dimension、Concept、DirectorPlan、EvaluationCriterion/EvaluationResult、Task；包含版本字段、JSON 兼容约束、字段路径错误、enum/分数/时间校验。schema commit `a095a536d7fe07b9c001f2989cf52e2da08dae4d` 的 Actions run `52810619371` 通过 227 tests；后续只读迁移预检 commit `f2205a314eeac20106ccba7aa6b1756aea682fa8` 的 run `52812959922` 通过 232 tests。最新 artifact 下载后 clean-extract，预检/SQLite 对账通过。schema 尚未全面接入旧 CLI/SQLite；没有实际迁移，见 CORE-003。
 
-后续新增 `source_registry.py`、`asset_quality.py` 和正式 `research/sources.json`：只校验 Source IDs、Asset source_refs、声明状态与 evidence level；审核状态只视为 caller-declared，永不自动 promotion。后续研究 batch 录入 6 条来源（5 页面 HTTP 200、Met 1 页面 HTTP 429 failed），10 条研究记录含 12 个可解析 refs；直接 Asset refs 仍 0，正式资产通过数/curator-review-ready/promotion 仍 0。source gate 基线 commit `b6328640c3b9547f0249507b40ea8b5f1b122334` 的 Actions run `52814114214` 通过 250 tests；本地研究 batch 当前 254 tests 通过、Actions 待验证。
+后续新增 `source_registry.py`、`asset_quality.py` 和正式 `research/sources.json`：只校验 Source IDs、Asset source_refs、声明状态与 evidence level；审核状态只视为 caller-declared，永不自动 promotion。后续研究 batch 录入 6 条来源（5 页面 HTTP 200、Met 1 页面 HTTP 429 failed），10 条研究记录含 12 个可解析 refs；直接 Asset refs 仍 0，正式资产通过数/curator-review-ready/promotion 仍 0。source gate commit `b6328640c3b9547f0249507b40ea8b5f1b122334` 的 Actions run `52814114214` 通过 250 tests；真实研究 batch commit `982b475e6ef0477272a54e5b1c50761827fc053f` 的 Actions run `52815971646` 通过 254 tests，artifact clean-extract/source-reference checks 通过。
 
 ## 剩余工作与验收差距
 

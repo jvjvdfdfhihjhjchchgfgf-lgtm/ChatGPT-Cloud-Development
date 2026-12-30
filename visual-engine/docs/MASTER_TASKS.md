@@ -26,7 +26,7 @@
 | RES-001 | P1 | 来源/证据对象和审核状态 | 声明来源、访问状态、引用片段位置、审核者声明与独立核验状态分离；禁止无证据晋升 | IN PROGRESS | `source_registry.py` + `research/sources.json` 建立 formal Source registry；CI run 52814114214 passed。当前 6 条记录（5 accessible、1 HTTP 429 failed），研究 refs 12/12 可解析；claim-level locators、独立研究者复核和 authenticated review 仍缺 |
 | RES-002 | P1 | 离线可用的研究队列与增量导入 | 任务 ID、幂等、失败重试/隔离、检查点与 resume；模拟进程中断测试 | OPEN | 现有 batch delivery 不等于研究断点恢复 |
 | RES-003 | P1 | 资产质量门 | 必需字段、状态、来源证据与重复报告；正式库只收人工/规则门槛允许记录 | IN PROGRESS | `asset_quality.py` 只做 strict schema/Source refs/声明状态一致性，不自动 promotion；Actions run 52814114214 通过，当前 0 条 legacy Asset 可过 formal schema，0 promotion |
-| RES-004 | P2 | 真实来源研究批次 | 每条有可追溯来源和短证据说明；访问失败明确标记；独立去重；不将创意推演标成事实 | OPEN | 研究数据现为少量卡片，未独立核验 |
+| RES-004 | P2 | 真实来源研究批次 | 每条有可追溯来源和短证据说明；访问失败明确标记；独立去重；不将创意推演标成事实 | IN PROGRESS | `RESEARCH_BATCH_001.md`：5 accessible + 1 HTTP 429 failed，10 records/12 refs。只做小样本来源转述，尚未第二研究者审核，且没有新增 formal Asset |
 | AST-001 | P1 | 重复候选与稳定引用 | 对三组历史同名概念输出可解释候选；定义人工合并/别名/redirect 迁移，不自动删除 | OPEN | baseline 三组同名，ID 不同 |
 | AST-002 | P2 | V1.0 资产规模建设 | 逐批有来源、字段完整、独立价值、去重与质量复核；达到 10,000 合格资产才可通过数据门 | OPEN | 目前 63 记录、0 合格正式资产；不可合成填数 |
 
@@ -72,4 +72,5 @@
 - 清洁打包提交 `d405485ee85ddb66bef3a79e4cd36bb12d838663`；run `52809779043` success，下载 artifact clean-extract smoke 通过。
 - schema commit `a095a536d7fe07b9c001f2989cf52e2da08dae4d`；Actions run `52810619371` success，227 tests；artifact ID `18263554904`，ZIP SHA-256 见 TEST_REPORT，下载后 clean-extract 业务 smoke 通过。
 - migration-preflight commit `f2205a314eeac20106ccba7aa6b1756aea682fa8`；Actions run `52812959922` success，232 tests；artifact `18265598159` 下载后 clean-extract，预检 JSON 和 SQLite 63 行对账通过；无数据迁移。
-- Source registry/质量门 commit `b6328640c3b9547f0249507b40ea8b5f1b122334`；Actions run `52814114214` 通过 250 tests。其后真实研究小批次在本地增加 6 条 Source records、12 条研究引用关联；254 tests pass，待 Actions。正式 Asset 仍 0 valid / 0 promotion。
+- Source registry/质量门 commit `b6328640c3b9547f0249507b40ea8b5f1b122334`；Actions run `52814114214` 通过 250 tests。
+- 真实研究 batch 001 commit `982b475e6ef0477272a54e5b1c50761827fc053f`；Actions run `52815971646` 通过 254 tests；artifact `18266913854` clean-extract，6 Source records/12 research refs/0 dangling IDs checked。正式 Asset 仍 0 valid / 0 promotion。
