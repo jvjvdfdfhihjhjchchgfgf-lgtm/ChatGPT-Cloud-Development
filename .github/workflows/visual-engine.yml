@@ -37,14 +37,16 @@ jobs:
           python research_audit.py > build/research-audit.json
           python intent_pipeline.py examples/intent-brief.json > build/intent-demo.json
           python decision_engine.py examples/decision-brief.json > build/decision-demo.json
+          python weighted_decision.py examples/decision-brief.json > build/weighted-demo.json
+          python path_diagnostics.py examples/decision-brief.json > build/diagnostic-demo.json
           python brief_cli.py examples/brief-request.json --output build/creative-brief
       - name: Package
         run: |
           mkdir -p dist
-          python -c "import shutil; shutil.make_archive('dist/visual-engine-round39', 'zip', '.', 'visual-engine')"
+          python -c "import shutil; shutil.make_archive('dist/visual-engine-round44', 'zip', '.', 'visual-engine')"
           cp visual-engine/build/test-report.txt dist/
       - uses: actions/upload-artifact@v4
         with:
-          name: visual-engine-round39
+          name: visual-engine-round44
           path: dist/
           retention-days: 7
