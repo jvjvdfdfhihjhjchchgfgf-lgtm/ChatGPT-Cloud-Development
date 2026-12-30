@@ -26,3 +26,10 @@ Test cross-conversation recovery by reading this file and repository history. Ve
 - Artifact round3-static ID 18249957451 expires 2027-01-06 14:49:07 UTC.
 - Downloaded artifact, inspected ZIP and test report; SHA256 of static-site.zip matches manifest: 698de185bd19662f33e1f83dbe821b6697586bdb1b5ea838b7c46e474216032d.
 - Static site is packaged, not publicly deployed. No other repositories modified; no secrets used.
+
+## Round 4
+- Cross-conversation recovery: read this state from GitHub successfully.
+- Added .github/workflows/round4-pages.yml at commit 4b437cb4de11119740640c74611abbd7910d82e0.
+- Run 52774731566: build and test passed; configure-pages failed creating Pages site with Resource not accessible by integration. Deployment not completed.
+- Next: repository owner enables Settings > Pages > Build and deployment > Source: GitHub Actions, then rerun failed workflow. Verify actual URL and deployment before declaring success.
+- No secrets or private data committed.
