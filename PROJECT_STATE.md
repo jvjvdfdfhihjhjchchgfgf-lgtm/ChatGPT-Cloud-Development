@@ -33,3 +33,10 @@ Test cross-conversation recovery by reading this file and repository history. Ve
 - Run 52774731566: build and test passed; configure-pages failed creating Pages site with Resource not accessible by integration. Deployment not completed.
 - Next: repository owner enables Settings > Pages > Build and deployment > Source: GitHub Actions, then rerun failed workflow. Verify actual URL and deployment before declaring success.
 - No secrets or private data committed.
+
+## Round 4 artifact-only (current direction)
+- User explicitly requested no deployment; deliver build artifacts only.
+- Updated workflow .github/workflows/round4-pages.yml to artifact-only (contents: read), commit 18c5b7ec17c76df48ac1a33e7926a3072a8c0601.
+- Run 52775337795, artifact round4-build ID 18251526685, expires 2027-01-06 14:58:07 UTC.
+- Downloaded artifact; test passed, static-site.zip SHA256 5439722e27d4998611f3bc6a6d7aa5da427911e7147e5b85701b5f86a79b4c46 matches manifest. No deployment.
+- Future: deliver build ZIP and test report; no public deployment or secrets.
