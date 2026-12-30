@@ -63,3 +63,9 @@ Rounds 25–29 verification: CI 52790129253 test/build and artifact upload succe
 Rounds 30–34: structured intent pipeline, constraints and end-to-end tests; see visual-engine/ROUND_30_34.md. CI pending. No deployment.
 
 Rounds 35–39: goal-role mapping, decision ordering, diversity, exact constraint collision check and regression tests. See visual-engine/ROUND_35_39.md. CI pending.
+
+## Rounds 40–44 verification
+- Implementation commit 6d04b14f948dbe1503731d2fb86ded74e6324b35; CI 52792473797 success, 99 tests passed.
+- Artifact 18256204934 downloaded; outer and inner ZIP integrity passed. SHA256 9f56555d54de114542a15017146509ebe09effb143f6c5753ae1b6786b226102 matches GitHub digest. Expires 2027-01-06 16:32:16 UTC.
+- Weighted ranking, explicit-tag compatibility and path diagnostics are heuristic; no semantic or aesthetic validation. Ranking only reorders already selected candidates. No deployment or paid API.
+- Next batch 45–49: broaden candidate pool, improve path diversity, compatibility-aware selection, quality diagnostics and regression tests.
