@@ -22,7 +22,7 @@ jobs:
           python -m unittest discover -s tests -v > build/test-report.txt 2>&1 || { cat build/test-report.txt; exit 1; }
           cat build/test-report.txt
           python build.py
-          python -m compileall -q core.py build.py director.py compiler.py role_composer.py review.py conflicts.py constrained_composer.py deep_research.py repair.py research_bridge.py export_bundle.py brief_cli.py research_audit.py domain_schema.py migration_preflight.py source_registry.py asset_quality.py dimension_registry.py dimension_engine.py typed_delivery.py task_store.py visual_cli.py studio.py database_v2.py research_queue.py cku_import.py cku_visual.py cku_visual_factory.py cku_visual_review.py tests
+          python -m compileall -q core.py build.py director.py compiler.py role_composer.py review.py conflicts.py constrained_composer.py deep_research.py repair.py research_bridge.py export_bundle.py brief_cli.py research_audit.py domain_schema.py migration_preflight.py source_registry.py asset_quality.py dimension_registry.py dimension_engine.py typed_delivery.py task_store.py visual_cli.py studio.py database_v2.py research_queue.py cku_import.py cku_visual.py cku_visual_factory.py cku_visual_review.py cku_visual_promote.py tests
           python role_composer.py --role subject=D01_1 --role material=D12_2 > build/role-demo.json
           python conflicts.py --tags '{"lighting":["hard_shadow","shadowless"]}' > build/conflict-demo.json
           python constrained_composer.py --role subject=D01_1 --role material=D12_2 --tags '{"subject":{"lighting":["hard_shadow"]},"material":{"lighting":["shadowless"]}}' > build/constraint-demo.json
@@ -96,6 +96,7 @@ jobs:
           python cku_visual.py stats > build/cku-visual-stats.json
           python cku_visual.py validate --db build/cku-public.sqlite > build/cku-visual-validate.json
           python cku_visual_review.py audit --db build/cku-public.sqlite --output build/cku-visual-review.json > build/cku-visual-review-stdout.json
+          python cku_visual_promote.py run --db build/cku-public.sqlite --out build/visual-assets.sqlite --dry-run > build/cku-promote-dry-run.json
           python -m json.tool build/cku-build.json > /dev/null
           python -m json.tool build/cku-visual-review.json > /dev/null
           python -m json.tool build/cku-visual-stats.json > /dev/null
@@ -103,7 +104,7 @@ jobs:
           python -m json.tool build/cku-stats.json > /dev/null
           python -m json.tool build/cku-search.json > /dev/null
           python -m json.tool build/cli-knowledge-search.json > /dev/null
-          python -c "import json; s=json.load(open('build/cku-stats.json')); assert s['public_assets']==7232 and s['restricted_assets']==0 and s['counts']['cku_sources']==4; v=json.load(open('build/cku-visual-validate.json')); assert v['candidates']==100 and v['linked_assets']==100; vs=json.load(open('build/cku-visual-stats.json')); assert vs['auto_candidates']==88 and vs['curated_candidates']==12 and vs['formal_assets']==0; r=json.load(open('build/cku-visual-review.json')); assert r['candidates']==100 and r['counts']['auto_pre_review']==88 and r['counts']['curated']==12 and r['promoted_formal_assets']==0"
+          python -c "import json; s=json.load(open('build/cku-stats.json')); assert s['public_assets']==7232 and s['restricted_assets']==0 and s['counts']['cku_sources']==4; v=json.load(open('build/cku-visual-validate.json')); assert v['candidates']==100 and v['linked_assets']==100; vs=json.load(open('build/cku-visual-stats.json')); assert vs['auto_candidates']==88 and vs['curated_candidates']==12 and vs['formal_assets']==0; r=json.load(open('build/cku-visual-review.json')); assert r['candidates']==100 and r['counts']['auto_pre_review']==88 and r['counts']['curated']==12 and r['promoted_formal_assets']==0; p=json.load(open('build/cku-promote-dry-run.json')); assert p['promotable']==0 and p['formal_assets_written']==0"
       - name: Delivery gate smoke test
         working-directory: visual-engine
         run: |

@@ -12,7 +12,7 @@
 - Unified CLI、本地 UI 和 SQLite 任务恢复已提交；Actions run `52822572147` 通过 278/278，artifact clean-extract 后 CLI/task/UI smoke 通过。仍无完整导入导出、浏览器 E2E 或并发进程验证。
 - SQLite v2 与 research queue 已提交；Actions run `52823875756` 通过 286/286，artifact clean-extract 通过。63 legacy 行仍非正式资产，18 个空分类只是研究目标。数据 10,000 门禁仍为 BLOCKED。
 - 预发布包已从 commit `557bcfff2feb5fc87533d7104f547ebfe2fb28b6` 生成：源码 ZIP、数据 ZIP、SQLite、manifest、SHA-256；Actions run `52825959007` 通过 288 tests/artifact `18271384993`，本地干净解包 288 tests 和 SQLite/queue checks 通过。
-- CKU 知识层已接入本地工作树：公开子集 7,232 条/1,090 关系/12 领域可独立重建；私有 36,779 条/32 视觉映射仅留工作区，S01 未进公开库。另新增 100 条公开视觉候选：12 条 `creative_candidate` + 88 条 `auto_candidate`/`pending_review`，全部 `not_formal_asset`，未计入正式资产。当前 298 tests；Actions run `52846592152` 通过，artifact `18281025370`。预审 88 auto_pre_review/12 curated/0 needs_fix，human accept 才 promotable；正式视觉资产仍 0，88 条仍需人工审核。知识/候选资产不改变 10,000 视觉资产门禁。包必须标注 PARTIAL，不得称 V1.0 RELEASE COMPLETE。
+- CKU 知识层已接入本地工作树：公开子集 7,232 条/1,090 关系/12 领域可独立重建；私有 36,779 条/32 视觉映射仅留工作区，S01 未进公开库。另新增 100 条公开视觉候选：12 条 `creative_candidate` + 88 条 `auto_candidate`/`pending_review`，全部 `not_formal_asset`，未计入正式资产。当前 302 tests；晋升事务已实现并测试 human/AI/dry-run；当前无人工 accept 决策，dry-run promotable=0，正式视觉资产仍 0。88 条自动候选仍待人工审核，Actions 待本批次。知识/候选资产不改变 10,000 视觉资产门禁。包必须标注 PARTIAL，不得称 V1.0 RELEASE COMPLETE。
 
 - 仓库/分支/main SHA 和最近 Actions 已确认，基线 CI run `52804790999` 成功。
 - 当前本地 Python 测试 215/215 通过，审计 JSON 可生成和解析。

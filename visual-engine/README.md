@@ -124,6 +124,7 @@ python cku_visual.py stats
 python cku_visual.py validate --db build/cku-public.sqlite
 python cku_visual_review.py audit --db build/cku-public.sqlite --output data/cku-public/visual_review_report.json
 python cku_visual_review.py promotable
+python cku_visual_promote.py run --db build/cku-public.sqlite --out build/visual-assets.sqlite --dry-run
 ```
 
 Auto candidates remain pending review; `promotable` only lists explicit human `accept` decisions. No candidate is auto-promoted to a formal asset.
