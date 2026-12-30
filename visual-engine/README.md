@@ -14,3 +14,11 @@ python director.py --domain 珠宝金工 --sourced
 python director.py --compose D01_1 D12_2
 ```
 Lookup is case-insensitive substring matching, not an embedding model. The sourced filter means a note exists, not that an asset has passed review. Composition requires two different domains and returns a deterministic sketch with input provenance, not a finished prompt or verified scientific result. Review the source notes and boundaries before use.
+
+## Round 5: prompt compiler
+```bash
+python compiler.py D01_1 D12_2 --profile poster
+python compiler.py D01_1 D12_2 --profile concept
+python compiler.py D01_1 D12_2 --profile product
+```
+Outputs JSON with prompt, sections, provenance and structural checks. Profiles are deterministic templates, not a model or aesthetic scoring system. Different domains are required. Source notes do not imply review.

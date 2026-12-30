@@ -70,3 +70,8 @@ Test cross-conversation recovery by reading this file and repository history. Ve
 - Commit a253464e1c8e137e22749bbfc336a38ec6086792: CI 52782652715 success, 12 tests passed. Artifact 18253543518 downloaded, outer SHA256 d0d7fb164d1b4715efef7ae25a35c1b9063b8109b4c786b6f42933e19ce5a856; report and inner ZIP integrity inspected. Expires 2027-01-06 15:38:09 UTC.
 - README documentation commit 3c82a2ba628af0641c7bbf14865138abbe6b441c CI 52782729376 success.
 - Next: richer composition rules, visual language compiler and quality evaluation; expand source-backed research. No deployment or paid APIs.
+
+## Visual engine Round 5
+- Commit 02a31f538c6ac2620d2da4fe5306020fd6935830 adds compiler.py, 3 profiles, provenance and structural checks, tests and artifact-only workflow.
+- CI run 52783193694 in progress at time of documentation; verify result and download artifact before declaring success.
+- No deployment or paid API. Next: richer composition rules and source-backed research.
