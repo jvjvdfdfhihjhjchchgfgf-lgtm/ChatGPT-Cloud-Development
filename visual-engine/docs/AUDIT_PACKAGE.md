@@ -17,11 +17,11 @@
 - CKU 知识层：`cku_import.py`、`data/cku-public/`、`docs/CKU_INTEGRATION.md`。公开子集 7,232 条/1,090 关系/12 领域，排除全部 S01；私有全量 36,779 条/32 视觉映射只留工作区。知识资产不计视觉资产。
 - CKU 视觉候选：`cku_visual.py`、`data/cku-public/visual_candidates.jsonl`。12 条，全部为 S02 来源、`creative_candidate`、`not_formal_asset`，36 维标签校验通过；不是正式视觉资产。
 - 预发布打包：`release_package.py`；本地 `dist/` 已生成源码/数据 ZIP、SQLite、manifest、SHA-256，明确 PARTIAL；本源码/数据包均从该 commit 构建。
-  - `Visual_Engine_Development_PARTIAL-src.zip` `aba0b48b8d9582dad3defd5bcd6794ed2e2fae3f55d34be7747befda9d161ebc`
-  - `Visual_Asset_Data_PARTIAL.zip` `11b6af0c56b0c1503154f8945fcb8c0446a24c13656b9da07f56f0f3b0ba4f2f`
-  - `visual-v2.sqlite` `29207ad9552f548b84cf2a7cb4184ab499635c8955cce9aa92ed9432b84fd358`
-  - 包构建 run `52825959007` 通过 288 tests，artifact `18271384993` 有效至 `2027-01-06T19:42:36Z`；下载后三个 ZIP 均不含 `/dist/`、`/build/`、`__pycache__`。
-  - 最终交付提交 run `52827737478` 通过 288 tests，artifact `18271343651` 有效至 `2027-01-06T19:53:23Z`；已提交 `dist/` 仍是 `557bcff...` 包。更早的 run `52825166346`/`52825613816`/`52827508484` 是迭代记录。
+  - `Visual_Engine_Development_PARTIAL-src.zip` `959553dec50157d6bd26790cd225355facf697dbde610bef413eefe6167e9a45`
+  - `Visual_Asset_Data_PARTIAL.zip` `80b9f55bfa047aeec10864e5eb573d7b468bd830a6c3f0155dcf3cff8650b3fa`
+  - `visual-v2.sqlite` `4861c6aac18c8f5b883ef004afbc9b44d51459a396af48cd224ef25fb0715e92`
+  - 包构建 commit `78230984414ad71d022c6d631e48b5fb11102030`；run `52838086999` 通过 294 tests，artifact `18276253256` 有效至 `2027-01-06T20:55:06Z`。下载后 source/data ZIP 均不含 `/dist/`、`/build/`、`__pycache__`，并包含 CKU 公开子集与视觉候选。
+  - 更早的 run 是交付迭代记录；当前包是包含 CKU 公开数据和视觉候选的最新预发布构建。
 - 资产目录和编译：`asset_engine.py`、`director.py`、`compiler.py`
 - 研究卡与来源关联：`deep_research.py`、`research_enrichment.py`、`research/`
 - 维度词汇匹配：`dimension_engine.py` + `dimension_registry.py` + `research/dimensions.json`；当前本地工作树登记 36 个 ID，依旧是确定性 substring cues，unknown 保持显式，权重未校准/冲突规则尚非全执行。dimension commit `9ec75d65c1ef3af8286a8b70277c70cb2b92d10e` 的 Actions run `52817604350` 通过 258 tests；artifact clean-extract/36-dimension brief smoke passed。

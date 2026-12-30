@@ -124,7 +124,7 @@ python cku_visual.py stats
 python cku_visual.py validate --db build/cku-public.sqlite
 ```
 
-Current local suite: 294 tests; Actions validation is pending. See `docs/CKU_INTEGRATION.md`.
+Actions run `52838086999` passed 294 tests/artifact `18276253256`. See `docs/CKU_INTEGRATION.md`.
 
 ## Source registry and asset evidence gate
 

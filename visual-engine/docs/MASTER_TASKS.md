@@ -81,4 +81,4 @@
 - Unified CLI/local UI/task commit `2f614969a79e58c335347f90788d1e9818b5be9c`；Actions run `52822572147` 通过 278 tests；artifact `18271002157` clean-extract，CLI/task/UI smoke 通过。
 - SQLite v2/research queue commit `00600f73811499dfc59b049de38982161ab2fb61`；Actions run `52823875756` 通过 286 tests；artifact `18271865064` clean-extract，多表/短中文 fallback/backup/18 个空分类 queue 验证通过。
 - Release package 最终验证：build commit `557bcfff2feb5fc87533d7104f547ebfe2fb28b6`/run `52825959007` 通过 288 tests/artifact `18271384993`；三个 ZIP 均不含 dist/build/cache，数据包 49 个文件；本地 dist 与 SHA256SUMS 一致。最终交付提交 `921331dda9c0b49116ea7e7abd20fb578b39ed14`/run `52827737478` 也通过 288 tests（artifact `18271343651`）。
-- 当前 CKU 接入本地 suite 294 tests；公开子集 7,232 条/1,090 关系/12 领域，私有 36,779 条/32 视觉映射，公开检索和私有检索均通过；12 条公开视觉候选全部 creative_candidate，未计正式资产；Actions 待本批次。
+- CKU 接入 commit `78230984414ad71d022c6d631e48b5fb11102030`；Actions run `52838086999` 通过 294 tests/artifact `18276253256`。公开 7,232 条/1,090 关系/12 领域，私有 36,779 条/32 视觉映射；12 条视觉候选全部 creative_candidate，未计正式资产。
