@@ -16,6 +16,8 @@ python3 database_v2.py --build --output build/visual-v2.sqlite
 python3 cku_import.py build-public --dataset data/cku-public --out-sqlite build/cku-public.sqlite
 python3 visual_cli.py status
 python3 visual_cli.py knowledge stats
+python3 cku_visual.py stats
+python3 cku_visual.py validate --db build/cku-public.sqlite
 ```
 
 ## 启动本地页面

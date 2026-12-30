@@ -21,7 +21,7 @@
 | SQLite v2/research queue commit / Actions run `52823875756` | 多表索引、中文短词 fallback、备份、空分类 queue | 286 | 286 | 0 | 0 |
 | release package / final CI run `52825959007` | 源码/数据 ZIP、SQLite、manifest、SHA-256、secret scan | 288 | 288 | 0 | 0 |
 | delivery evidence / final run `52827737478` | 当前交付提交、dist 与文档证据 | 288 | 288 | 0 | 0 |
-| 当前 CKU 知识层本地工作树 | 公开/私有分流、自包含重建、CLI 检索 | 291 | 291 | 0 | 0 |
+| 当前 CKU 知识层+视觉候选本地工作树 | 公开/私有分流、自包含重建、12 条候选 | 294 | 294 | 0 | 0 |
 
 审计器批次测试覆盖记录/规范化名称重复和状态拆分、taxonomy/来源统计、损坏 JSON 明确失败、空目录拒绝。schema 批次新增 12 项测试，覆盖模型 round-trip、未知/缺失字段、schema version、时间/分数约束、nested JSON 和拒绝将旧 seed 静默迁移。migration preflight 再新增 5 项测试，覆盖只读不变、重复候选、formal record 检测、strict 退出码、输出不覆盖和坏输入；source registry + quality gate 新增 18 项测试，覆盖来源 schema/ID、悬空引用、证据状态和禁止 promotion。Actions run `52814114214` 的 source/evidence suite 250/250 通过；随后 research batch 001 的完整 suite 254/254 通过。Dimension batch 的 Actions run `52817604350` 通过 258/258。`compileall`、source/quality/audit JSON、dimension registry/brief demo 和 clean-extract tests 均成功。
 
@@ -51,7 +51,7 @@
   - SQLite `visual-v2.sqlite` SHA-256 `29207ad9552f548b84cf2a7cb4184ab499635c8955cce9aa92ed9432b84fd358`
   - 这些 hash 与 `dist/SHA256SUMS.txt` 一致；包内 `RELEASE_INFO.json` 明确 `release_status: PARTIAL`。
 - 最终交付提交 `921331dda9c0b49116ea7e7abd20fb578b39ed14` 的 Actions run [52827737478](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52827737478) 通过 288 tests；artifact `18271343651`，到期 `2027-01-06T19:53:23Z`。已提交 `dist/` 包仍是 `557bcff...` 构建物。
-- 当前 CKU 知识层本地 suite 291 tests；公开子集 7,232 条可独立重建/检索，私有 36,779 条仅留工作区；公开/私有分流和 S01 排除测试通过。该增量尚未提交/Actions 验证。
+- 当前 CKU 知识层+视觉候选本地 suite 294 tests；公开子集 7,232 条可独立重建/检索，私有 36,779 条仅留工作区；公开/私有分流、S01 排除和 12 条视觉候选（全部 creative_candidate、36 维校验、公开 DB 关联）通过。该增量尚未提交/Actions 验证。
 - 这些包不是最终 V1.0；完整 UI 浏览器交互、真实图像评估和 10,000 正式资产仍未验收。
 - Runner 输出 Node.js 20 deprecation annotation；checkout/setup-python/upload-artifact 步骤被 runner 强制切换到 Node.js 24，当前 run 成功，后续需跟踪依赖版本迁移。
 

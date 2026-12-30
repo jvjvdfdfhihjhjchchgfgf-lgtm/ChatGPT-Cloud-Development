@@ -28,6 +28,7 @@
 | RES-003 | P1 | 资产质量门 | 必需字段、状态、来源证据与重复报告；正式库只收人工/规则门槛允许记录 | IN PROGRESS | `asset_quality.py` 只做 strict schema/Source refs/声明状态一致性，不自动 promotion；Actions run 52814114214 通过，当前 0 条 legacy Asset 可过 formal schema，0 promotion |
 | RES-004 | P2 | 真实来源研究批次 | 每条有可追溯来源和短证据说明；访问失败明确标记；独立去重；不将创意推演标成事实 | IN PROGRESS | `RESEARCH_BATCH_001.md`：5 accessible + 1 HTTP 429 failed，10 records/12 refs。另有 CKU 公开子集 7,232 条知识资产；尚未第二研究者审核 |
 | CKU-001 | P1 | 接入 CKU 知识层 | S01 不得进公开仓库；公开子集可独立重建；知识/视觉资产分账；来源与许可可追溯 | IN PROGRESS | 公开 7,232 条/1,090 关系/12 领域；私有 36,779 条/32 视觉映射留在工作区；cku_import tests 和 CLI 已通过本地验证，Actions 待本批次 |
+| CKU-002 | P1 | 公开视觉候选试点 | 只使用公开来源；视觉特征标记 design_derivation；全部 creative_candidate；不进入正式资产计数 | IN PROGRESS | `data/cku-public/visual_candidates.jsonl` 12 条，来源 S02，`cku_visual.py validate` 和 36 维校验通过；尚未人工审核/五变体/正式质量门 |
 | AST-001 | P1 | 重复候选与稳定引用 | 对三组历史同名概念输出可解释候选；定义人工合并/别名/redirect 迁移，不自动删除 | OPEN | baseline 三组同名，ID 不同 |
 | AST-002 | P2 | V1.0 资产规模建设 | 逐批有来源、字段完整、独立价值、去重与质量复核；达到 10,000 合格资产才可通过数据门 | BLOCKED（数据门未达标） | 当前 63 legacy 记录、0 正式合格资产；`research_queue` 仅列 18 个空分类研究目标，不计资产。缺口不能用排列组合补齐 |
 
@@ -80,4 +81,4 @@
 - Unified CLI/local UI/task commit `2f614969a79e58c335347f90788d1e9818b5be9c`；Actions run `52822572147` 通过 278 tests；artifact `18271002157` clean-extract，CLI/task/UI smoke 通过。
 - SQLite v2/research queue commit `00600f73811499dfc59b049de38982161ab2fb61`；Actions run `52823875756` 通过 286 tests；artifact `18271865064` clean-extract，多表/短中文 fallback/backup/18 个空分类 queue 验证通过。
 - Release package 最终验证：build commit `557bcfff2feb5fc87533d7104f547ebfe2fb28b6`/run `52825959007` 通过 288 tests/artifact `18271384993`；三个 ZIP 均不含 dist/build/cache，数据包 49 个文件；本地 dist 与 SHA256SUMS 一致。最终交付提交 `921331dda9c0b49116ea7e7abd20fb578b39ed14`/run `52827737478` 也通过 288 tests（artifact `18271343651`）。
-- 当前 CKU 接入本地 suite 291 tests；公开子集 7,232 条/1,090 关系/12 领域，私有 36,779 条/32 视觉映射，公开检索和私有检索均通过；Actions 待本批次。
+- 当前 CKU 接入本地 suite 294 tests；公开子集 7,232 条/1,090 关系/12 领域，私有 36,779 条/32 视觉映射，公开检索和私有检索均通过；12 条公开视觉候选全部 creative_candidate，未计正式资产；Actions 待本批次。

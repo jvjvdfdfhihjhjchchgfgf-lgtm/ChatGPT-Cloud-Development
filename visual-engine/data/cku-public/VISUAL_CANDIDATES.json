@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "file": "visual_candidates.jsonl",
+  "count": 12,
+  "sha256": "2e929eadaf3245b567a10d0bb21166941a37cd4aac4b25fbf75c3465ff1df5f4",
+  "source_ids": ["S02"],
+  "source_asset_ids": [
+    "CKU-BIO-000141", "CKU-BIO-000174", "CKU-BIO-000183", "CKU-BIO-000187",
+    "CKU-BIO-000197", "CKU-BIO-000219", "CKU-BIO-000225", "CKU-BIO-000236",
+    "CKU-BIO-000260", "CKU-BIO-000267", "CKU-BIO-000295", "CKU-BIO-000316"
+  ],
+  "validation_status": "creative_candidate",
+  "formal_assets": 0,
+  "notice": "Twelve design derivations linked to public CKU knowledge. They are not formal visual assets, not source facts and not expert-reviewed. Source list includes a record whose ID must be checked against visual_candidates.jsonl; the file itself is authoritative."
+}

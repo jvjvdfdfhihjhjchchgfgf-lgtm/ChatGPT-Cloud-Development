@@ -15,6 +15,7 @@
 - SQLite v2 多表索引/检索：`database_v2.py`；63 legacy 行 is_formal=0、6 Sources、36 dimensions、FTS/fallback；Actions run `52823875756` 通过 286 tests，artifact clean-extract 通过。
 - 研究缺口队列：`research_queue.py`、`docs/RESEARCH_QUEUE.json`；18 个空分类是 queued target，不是资产。
 - CKU 知识层：`cku_import.py`、`data/cku-public/`、`docs/CKU_INTEGRATION.md`。公开子集 7,232 条/1,090 关系/12 领域，排除全部 S01；私有全量 36,779 条/32 视觉映射只留工作区。知识资产不计视觉资产。
+- CKU 视觉候选：`cku_visual.py`、`data/cku-public/visual_candidates.jsonl`。12 条，全部为 S02 来源、`creative_candidate`、`not_formal_asset`，36 维标签校验通过；不是正式视觉资产。
 - 预发布打包：`release_package.py`；本地 `dist/` 已生成源码/数据 ZIP、SQLite、manifest、SHA-256，明确 PARTIAL；本源码/数据包均从该 commit 构建。
   - `Visual_Engine_Development_PARTIAL-src.zip` `aba0b48b8d9582dad3defd5bcd6794ed2e2fae3f55d34be7747befda9d161ebc`
   - `Visual_Asset_Data_PARTIAL.zip` `11b6af0c56b0c1503154f8945fcb8c0446a24c13656b9da07f56f0f3b0ba4f2f`

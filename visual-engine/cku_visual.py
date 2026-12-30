@@ -1,0 +1,106 @@
+"""Validate and summarize public CKU visual-mapping candidates.
+
+These are design derivations, not source facts and not formal visual assets.
+"""
+import argparse
+from contextlib import closing
+import json
+from pathlib import Path
+import sqlite3
+
+from dimension_registry import load_dimensions
+
+ROOT = Path(__file__).resolve().parent
+CANDIDATES = ROOT / "data" / "cku-public" / "visual_candidates.jsonl"
+REQUIRED = (
+    "mapping_id", "source_asset_id", "source_name_en", "source_ids", "source_license",
+    "source_fact", "visual_feature_origin", "visual_features", "dimension_tags",
+    "structural_rule", "visual_language", "color_palette", "lighting", "composition",
+    "prompt", "negative_prompt", "visual_use_domains", "validation_status",
+    "not_formal_asset", "limitations", "created_at",
+)
+
+
+def load(path=CANDIDATES):
+    path = Path(path)
+    candidates = []
+    seen = set()
+    dimension_ids = {item.dimension_id for item in load_dimensions()}
+    with path.open(encoding="utf-8") as stream:
+        for number, line in enumerate(stream, 1):
+            if not line.strip():
+                continue
+            try:
+                item = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"invalid visual candidate line {number}: {exc}") from exc
+            missing = [key for key in REQUIRED if key not in item]
+            if missing:
+                raise ValueError(f"visual candidate {number} missing: {', '.join(missing)}")
+            if item["mapping_id"] in seen:
+                raise ValueError(f"duplicate visual mapping: {item['mapping_id']}")
+            seen.add(item["mapping_id"])
+            if item["validation_status"] != "creative_candidate" or item["not_formal_asset"] is not True:
+                raise ValueError(f"visual candidate {item['mapping_id']} must remain a candidate")
+            if item["visual_feature_origin"] != "design_derivation":
+                raise ValueError(f"visual candidate {item['mapping_id']} must declare design derivation")
+            if not item["source_ids"] or any(source not in {"S02", "S03", "S04", "S05"} for source in item["source_ids"]):
+                raise ValueError(f"visual candidate {item['mapping_id']} has non-public source")
+            if not item["visual_features"] or not item["prompt"]:
+                raise ValueError(f"visual candidate {item['mapping_id']} lacks visual content")
+            unknown_dimensions = sorted(set(item["dimension_tags"]) - dimension_ids)
+            if unknown_dimensions:
+                raise ValueError(f"visual candidate {item['mapping_id']} has unknown dimensions: {', '.join(unknown_dimensions)}")
+            candidates.append(item)
+    if not candidates:
+        raise ValueError("no visual candidates")
+    return candidates
+
+
+def stats(path=CANDIDATES):
+    items = load(path)
+    return {
+        "candidates": len(items),
+        "formal_assets": 0,
+        "source_asset_ids": sorted({item["source_asset_id"] for item in items}),
+        "source_ids": sorted({source for item in items for source in item["source_ids"]}),
+        "dimension_coverage": sorted({tag for item in items for tag in item["dimension_tags"]}),
+        "notice": "All entries are creative_candidate design derivations; none count as formal visual assets.",
+    }
+
+
+def validate_db(path, db_path):
+    items = load(path)
+    with closing(sqlite3.connect(db_path)) as db:
+        existing = {row[0] for row in db.execute("SELECT asset_id FROM cku_assets WHERE public_safe=1")}
+    missing = sorted({item["source_asset_id"] for item in items} - existing)
+    if missing:
+        raise ValueError("visual candidate source assets missing from public DB: " + ", ".join(missing))
+    return {"valid": True, "candidates": len(items), "linked_assets": len({item["source_asset_id"] for item in items}),
+            "notice": "Links checked against the public CKU subset; content is still a creative candidate."}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    stats_p = sub.add_parser("stats")
+    stats_p.add_argument("--file", type=Path, default=CANDIDATES)
+    check_p = sub.add_parser("validate")
+    check_p.add_argument("--file", type=Path, default=CANDIDATES)
+    check_p.add_argument("--db", type=Path, default=ROOT / "build" / "cku-public.sqlite")
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "stats":
+            result = stats(args.file)
+        else:
+            if not args.db.exists():
+                raise ValueError("public CKU DB missing; run cku_import.py build-public first")
+            result = validate_db(args.file, args.db)
+    except (ValueError, OSError, sqlite3.Error) as exc:
+        parser.error(str(exc))
+    print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -17,6 +17,8 @@ python3 visual_cli.py concept --subject CX009 --keyword 珐琅 --count 3
 python3 visual_cli.py director examples/creative-delivery.json --created-at 2026-12-30T19:00:00Z
 python3 visual_cli.py knowledge stats
 python3 visual_cli.py knowledge search Bacteria --limit 5
+python3 cku_visual.py stats
+python3 cku_visual.py validate --db build/cku-public.sqlite
 ```
 
 ## 数据与状态
@@ -27,6 +29,7 @@ python3 visual_cli.py knowledge search Bacteria --limit 5
 - `doctor` 只检查本地文件、build 写权限和 36 维 registry；不检查网络、凭据或发布状态。
 - `concept`、`dimension-brief` 和 `director` 是确定性候选/文本结构工具。`director` 只输出 generic 适配标记，没有厂商专属参数。
 - `knowledge` 查询 `data/cku-public/` 构建的公开知识层；默认 `build/cku-public.sqlite`。公开子集 7,232 条、1,090 关系、12 领域、0 条 S01；知识资产不计视觉资产。
+- `cku_visual.py` 校验 12 条公开视觉候选：它们全部是 `creative_candidate`、来源为 S02、不是正式资产。
 
 ## 任务命令
 
