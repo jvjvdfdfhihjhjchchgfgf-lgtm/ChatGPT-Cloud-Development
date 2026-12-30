@@ -1,0 +1,32 @@
+name: Round 3 static build
+on:
+  push:
+    paths:
+      - 'round3/**'
+      - '.github/workflows/round3.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build test and package
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          python3 round3/build.py
+          python3 -m unittest discover -s round3 -v 2>&1 | tee dist/tests.txt
+          zip -r dist/static-site.zip round3/site
+          sha256sum dist/static-site.zip > dist/SHA256SUMS
+          sha256sum -c dist/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: round3-static
+          path: dist/
+          retention-days: 7
+          if-no-files-found: error
