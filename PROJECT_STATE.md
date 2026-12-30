@@ -11,3 +11,11 @@ Never commit secrets, passwords, tokens, private data, or credentials. Use synth
 - Artifact cloud-smoke-test, ID 18249022733, expires 2027-01-06 14:34:09 UTC. Contains smoke-test.zip and reports/test.txt. Download and inspection of artifact contents not yet verified.
 ## Next
 Test cross-conversation recovery by reading this file and repository history. Verify artifact download and establish durable delivery if needed.
+
+## Round 2 (2026-12-30)
+- Added round2/calculator.py and test_calculator.py; workflow .github/workflows/round2.yml.
+- Workflow commit 042e1cd781f3bb43643cc1fec6662c4254b48c91; run 52772082695; job 163339164152 completed successfully.
+- Three unittest cases passed; Python compile and packaging succeeded.
+- Artifact round2-build ID 18249098349, expires 2027-01-06 14:39:38 UTC. Downloaded and inspected in ChatGPT environment.
+- dist/round2-source.zip SHA256 c325ceec135a4899499368d857f3d8f7014db15dbe0cf2b967e3cd80a328c4a6 verified against manifest.
+- Only this repository modified. No secrets or private data used. Next: test durable delivery and optional static preview in a subsequent round.
