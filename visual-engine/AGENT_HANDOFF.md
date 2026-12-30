@@ -12,3 +12,5 @@ Round 2 initial batch: 20 domain registry, 40 unverified research seeds, researc
 Hierarchy added: research/taxonomy.json contains 60 category nodes. Next verify CI, assign seeds to categories and add source-backed research. Round 2 is incomplete until reviewed assets are available.
 
 Source notes added for D01_1 and D12_2, with source, fact, creative translation and limits. Next: expand source-backed records and map all seeds to categories; verify CI before scaling.
+
+Latest CI 52781221469 passed 6 tests; artifact 18252484330 inspected. Next: map 43 seeds to categories, expand sourced research; 2 source notes only. No 1,000-record milestone yet.

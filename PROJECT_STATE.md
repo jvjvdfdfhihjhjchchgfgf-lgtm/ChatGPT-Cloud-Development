@@ -56,3 +56,5 @@ Test cross-conversation recovery by reading this file and repository history. Ve
 - Round 2 hierarchy: 20 domains, 60 category nodes, hierarchy tests. 43 total seed records, 40 new unverified. No claim of 1,000 assets. Next: check CI and source verification.
 
 - Added source notes for two seeds (NASA gravitational lensing and Met cloisonné); remaining seeds unverified. Source notes are separate from assets. CI pending.
+
+- CI run 52781221469 success, 6 tests passed. Artifact 18252484330 downloaded and inspected; SHA256 a818b19efb4767540e06f0cb4aa8b814035c7ff6eff4192278520c6ebeffe7f1 matches. Contains database and source notes. Expires 2027-01-06 15:30:20 UTC.
