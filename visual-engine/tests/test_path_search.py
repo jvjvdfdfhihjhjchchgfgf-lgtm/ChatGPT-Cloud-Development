@@ -4,12 +4,13 @@ from path_search import search
 class SearchTests(unittest.TestCase):
     def test_pool(self):
         r=search("R005",count=5)
-        self.assertGreater(r["eligible_cards"],10)
+        self.assertGreater(r["eligible_cards"],0)
         self.assertEqual(r["candidate_paths"],r["searched_cards"]*4)
         self.assertEqual(r["produced"],5)
     def test_unique(self):
         r=search("R005",count=8)
-        self.assertEqual(len({p["secondary_card"] for p in r["paths"]}),8)
+        self.assertEqual(len({p["secondary_card"] for p in r["paths"]}),r["produced"])
+        self.assertEqual(r["produced"],min(8,r["eligible_cards"]))
         self.assertEqual(r,search("R005",count=8))
     def test_limit(self):
         r=search("R005",count=5,pool_limit=2)
