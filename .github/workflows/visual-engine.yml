@@ -112,7 +112,7 @@ jobs:
           git archive --format=zip HEAD visual-engine > dist/visual-engine-development.zip
           python -c "import zipfile; z=zipfile.ZipFile('dist/visual-engine-development.zip'); names=z.namelist(); assert 'visual-engine/README.md' in names and 'visual-engine/visual-engine/README.md' not in names, 'unexpected source package layout'; assert not any('/build/' in n or '/__pycache__/' in n for n in names), 'generated files leaked into source package'"
           cp visual-engine/build/test-report.txt dist/
-          python release_package.py --out dist --ci-run "$GITHUB_RUN_ID"
+          python visual-engine/release_package.py --out dist --ci-run "$GITHUB_RUN_ID"
           python -c "import json; i=json.load(open('dist/RELEASE_INFO.json')); assert i['release_status']=='PARTIAL' and i['counts']['legacy_asset_records']==63 and i['counts']['formal_schema_valid_records']==0"
           python -m json.tool dist/DATA_MANIFEST.json > /dev/null
       - uses: actions/upload-artifact@v4
