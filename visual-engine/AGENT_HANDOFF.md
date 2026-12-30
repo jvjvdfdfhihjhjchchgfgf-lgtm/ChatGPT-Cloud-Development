@@ -53,3 +53,5 @@ Rounds 15–19: see ROUND_15_19.md. Three additional research cards, atomic extr
 Rounds 15–19 verification: run 52788517765; 57 tests passed; artifact 18254799268 downloaded, outer and inner ZIP integrity passed; SHA256 a4f1881685c45cddbdfbf836cfd924bcc6a37ed7e72f24a0c12b74bde526ba49 matches GitHub digest. Expires 2027-01-06 16:10:41 UTC. No deployment. Research links are not independently verified.
 
 Rounds 20–24: see ROUND_20_24.md. Candidate selection is keyword-based, role rotation deterministic, template output retains provenance. CI pending. Next verify CI and artifact; then improve diversity and source review. No deployment or paid API.
+
+Rounds 20–24 verification: CI 52789564199; 65 tests passed. Artifact 18257011263 downloaded; outer and inner ZIP integrity passed; SHA256 fd9b3b0d7e3e2d13d8352ef42bcced4130ba37769f2706e44c208b6d1c686166 matches GitHub digest. No deployment or paid API. Next: diversity-aware selection and research review.
