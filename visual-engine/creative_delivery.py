@@ -42,8 +42,8 @@ def export(brief, directory):
     md_path=root/"concepts.md"
     if json_path.exists() or md_path.exists():
         raise ValueError("output files already exist; choose a new directory")
-    json_path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
-    md_path.write_text("\\n\\n".join(t["prompt"] for t in result["templates"])+"\\n",encoding="utf-8")
+    json_path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    md_path.write_text("\n\n".join(t["prompt"] for t in result["templates"])+"\n",encoding="utf-8")
     return result
 
 if __name__=="__main__":
