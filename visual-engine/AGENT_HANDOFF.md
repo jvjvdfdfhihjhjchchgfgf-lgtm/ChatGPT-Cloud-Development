@@ -49,3 +49,5 @@ Round 9 verification: CI 52786866802 test/build and packaging succeeded; 39 test
 Rounds 10–14 verification: CI 52787999196 test/build, demo, packaging and upload succeeded; 49 tests passed. Artifact 18255444252 downloaded; outer and inner ZIP integrity passed, SHA256 8e93123eac054e0a6cbab10339be23947f5209ff0f9764aac43732ac5d3ec9af matches GitHub digest. Expires 2027-01-06 16:08:10 UTC. Research cards are source-documented, not independently reviewed; no deployment. Next batch: deepen research, role-aware generation and evaluation.
 
 Rounds 15–19: see ROUND_15_19.md. Three additional research cards, atomic extraction, role composition, profiles and structural evaluation. CI pending; no independent source verification or aesthetic scoring.
+
+Rounds 15–19 verification: run 52788517765; 57 tests passed; artifact 18254799268 downloaded, outer and inner ZIP integrity passed; SHA256 a4f1881685c45cddbdfbf836cfd924bcc6a37ed7e72f24a0c12b74bde526ba49 matches GitHub digest. Expires 2027-01-06 16:10:41 UTC. No deployment. Research links are not independently verified.
