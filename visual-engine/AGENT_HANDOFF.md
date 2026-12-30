@@ -112,3 +112,9 @@ Commit 317197b18ee014c8f3f41f4e76d606af4302bdd4 adds role_policy lexical require
 - Artifact 18260273655 downloaded; outer and inner ZIP integrity passed; SHA256 73166118ab4c83bd6d4f395ad6ced30791e7d1950a289da31e71c533b4f7966d matches GitHub.
 - Scope matching is exact and caller-declared, not authentication or factual verification. Batch ZIPs use fixed metadata; empty example provenance intentionally fails. No deployment or paid APIs.
 - Next batch 115–134: improve batch validation, failure reporting and reproducible delivery verification. Continue 20 rounds per user request.
+
+## Core asset expansion and local studio
+- Added 20 original design seeds CX001–CX020 across 20 domains, taxonomy mapping and seed_studio.py three-domain composition; studio.py local browser interface. These are creative seeds, not independently verified research.
+- Initial CI failed due to missing taxonomy mappings; corrected in 74d63b475db329f30dd9764116cb71b1924c8cc7. Next CI 52802662587 failed one stale count assertion (43 vs 63); corrected in ccba9f5f485d9c07eb79c61512586ed8adf549ff; CI 52802766876 succeeded.
+- Studio commit 14f251ea92c19f7bbad139fc9d2cba21e130f08e; CI 52802857039 queued at last check. Verify before release.
+- V1.0 is NOT complete: 63 catalog assets, not 10,000 researched assets. Source verification, richer creative generation and evaluation, and full acceptance remain pending. No deployment or paid API. Do not label seed assets verified.
