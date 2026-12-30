@@ -1,0 +1,362 @@
+[
+  {
+    "domain_id": "D01",
+    "domain": "天体物理",
+    "categories": [
+      {
+        "category_id": "D01.C1",
+        "name": "恒星与星云"
+      },
+      {
+        "category_id": "D01.C2",
+        "name": "引力与时空"
+      },
+      {
+        "category_id": "D01.C3",
+        "name": "光谱与辐射"
+      }
+    ]
+  },
+  {
+    "domain_id": "D02",
+    "domain": "量子物理",
+    "categories": [
+      {
+        "category_id": "D02.C1",
+        "name": "波动与干涉"
+      },
+      {
+        "category_id": "D02.C2",
+        "name": "量子态"
+      },
+      {
+        "category_id": "D02.C3",
+        "name": "势垒与隧穿"
+      }
+    ]
+  },
+  {
+    "domain_id": "D03",
+    "domain": "数学拓扑",
+    "categories": [
+      {
+        "category_id": "D03.C1",
+        "name": "曲面与结"
+      },
+      {
+        "category_id": "D03.C2",
+        "name": "平面镶嵌"
+      },
+      {
+        "category_id": "D03.C3",
+        "name": "递归几何"
+      }
+    ]
+  },
+  {
+    "domain_id": "D04",
+    "domain": "微观生物",
+    "categories": [
+      {
+        "category_id": "D04.C1",
+        "name": "细胞结构"
+      },
+      {
+        "category_id": "D04.C2",
+        "name": "微生物骨架"
+      },
+      {
+        "category_id": "D04.C3",
+        "name": "组织纹理"
+      }
+    ]
+  },
+  {
+    "domain_id": "D05",
+    "domain": "仿生学",
+    "categories": [
+      {
+        "category_id": "D05.C1",
+        "name": "轻质结构"
+      },
+      {
+        "category_id": "D05.C2",
+        "name": "流体适应"
+      },
+      {
+        "category_id": "D05.C3",
+        "name": "生物感知"
+      }
+    ]
+  },
+  {
+    "domain_id": "D06",
+    "domain": "地质矿物",
+    "categories": [
+      {
+        "category_id": "D06.C1",
+        "name": "岩石构造"
+      },
+      {
+        "category_id": "D06.C2",
+        "name": "晶体形态"
+      },
+      {
+        "category_id": "D06.C3",
+        "name": "矿物纹理"
+      }
+    ]
+  },
+  {
+    "domain_id": "D07",
+    "domain": "海洋科学",
+    "categories": [
+      {
+        "category_id": "D07.C1",
+        "name": "深海生态"
+      },
+      {
+        "category_id": "D07.C2",
+        "name": "海底地貌"
+      },
+      {
+        "category_id": "D07.C3",
+        "name": "海洋光学"
+      }
+    ]
+  },
+  {
+    "domain_id": "D08",
+    "domain": "植物形态",
+    "categories": [
+      {
+        "category_id": "D08.C1",
+        "name": "叶序与排列"
+      },
+      {
+        "category_id": "D08.C2",
+        "name": "生长与分枝"
+      },
+      {
+        "category_id": "D08.C3",
+        "name": "花果形态"
+      }
+    ]
+  },
+  {
+    "domain_id": "D09",
+    "domain": "建筑空间",
+    "categories": [
+      {
+        "category_id": "D09.C1",
+        "name": "结构与支撑"
+      },
+      {
+        "category_id": "D09.C2",
+        "name": "空间组织"
+      },
+      {
+        "category_id": "D09.C3",
+        "name": "采光与表皮"
+      }
+    ]
+  },
+  {
+    "domain_id": "D10",
+    "domain": "工业设计",
+    "categories": [
+      {
+        "category_id": "D10.C1",
+        "name": "机械连接"
+      },
+      {
+        "category_id": "D10.C2",
+        "name": "运动机构"
+      },
+      {
+        "category_id": "D10.C3",
+        "name": "产品形态"
+      }
+    ]
+  },
+  {
+    "domain_id": "D11",
+    "domain": "高级时装",
+    "categories": [
+      {
+        "category_id": "D11.C1",
+        "name": "廓形与剪裁"
+      },
+      {
+        "category_id": "D11.C2",
+        "name": "织物与褶饰"
+      },
+      {
+        "category_id": "D11.C3",
+        "name": "装饰工艺"
+      }
+    ]
+  },
+  {
+    "domain_id": "D12",
+    "domain": "珠宝金工",
+    "categories": [
+      {
+        "category_id": "D12.C1",
+        "name": "镶嵌结构"
+      },
+      {
+        "category_id": "D12.C2",
+        "name": "金属工艺"
+      },
+      {
+        "category_id": "D12.C3",
+        "name": "表面装饰"
+      }
+    ]
+  },
+  {
+    "domain_id": "D13",
+    "domain": "世界神话",
+    "categories": [
+      {
+        "category_id": "D13.C1",
+        "name": "神话生物"
+      },
+      {
+        "category_id": "D13.C2",
+        "name": "宇宙秩序"
+      },
+      {
+        "category_id": "D13.C3",
+        "name": "象征器物"
+      }
+    ]
+  },
+  {
+    "domain_id": "D14",
+    "domain": "哲学意识",
+    "categories": [
+      {
+        "category_id": "D14.C1",
+        "name": "身份与变化"
+      },
+      {
+        "category_id": "D14.C2",
+        "name": "感知与表象"
+      },
+      {
+        "category_id": "D14.C3",
+        "name": "时间与因果"
+      }
+    ]
+  },
+  {
+    "domain_id": "D15",
+    "domain": "东方幻想",
+    "categories": [
+      {
+        "category_id": "D15.C1",
+        "name": "传统纹样"
+      },
+      {
+        "category_id": "D15.C2",
+        "name": "宇宙观念"
+      },
+      {
+        "category_id": "D15.C3",
+        "name": "幻想器物"
+      }
+    ]
+  },
+  {
+    "domain_id": "D16",
+    "domain": "电影摄影",
+    "categories": [
+      {
+        "category_id": "D16.C1",
+        "name": "镜头与视角"
+      },
+      {
+        "category_id": "D16.C2",
+        "name": "光影设计"
+      },
+      {
+        "category_id": "D16.C3",
+        "name": "构图与叙事"
+      }
+    ]
+  },
+  {
+    "domain_id": "D17",
+    "domain": "艺术史",
+    "categories": [
+      {
+        "category_id": "D17.C1",
+        "name": "绘画形式"
+      },
+      {
+        "category_id": "D17.C2",
+        "name": "版画与印刷"
+      },
+      {
+        "category_id": "D17.C3",
+        "name": "雕塑与装置"
+      }
+    ]
+  },
+  {
+    "domain_id": "D18",
+    "domain": "生成艺术",
+    "categories": [
+      {
+        "category_id": "D18.C1",
+        "name": "程序图案"
+      },
+      {
+        "category_id": "D18.C2",
+        "name": "涌现系统"
+      },
+      {
+        "category_id": "D18.C3",
+        "name": "参数形态"
+      }
+    ]
+  },
+  {
+    "domain_id": "D19",
+    "domain": "材料科学",
+    "categories": [
+      {
+        "category_id": "D19.C1",
+        "name": "光学材料"
+      },
+      {
+        "category_id": "D19.C2",
+        "name": "功能材料"
+      },
+      {
+        "category_id": "D19.C3",
+        "name": "表面与复合"
+      }
+    ]
+  },
+  {
+    "domain_id": "D20",
+    "domain": "未来科幻",
+    "categories": [
+      {
+        "category_id": "D20.C1",
+        "name": "未来交通"
+      },
+      {
+        "category_id": "D20.C2",
+        "name": "文明建筑"
+      },
+      {
+        "category_id": "D20.C3",
+        "name": "虚构技术"
+      }
+    ]
+  }
+]

@@ -52,3 +52,5 @@ Test cross-conversation recovery by reading this file and repository history. Ve
 - Added 20-domain registry, 40 unverified research seeds, research standard and taxonomy tests under visual-engine/.
 - Seed records are not source-verified; total 43 records including Round 1. Full hierarchical taxonomy and 1,000 validated assets remain pending.
 - Next: inspect CI; expand classification hierarchy and source-backed research. See visual-engine/AGENT_HANDOFF.md.
+
+- Round 2 hierarchy: 20 domains, 60 category nodes, hierarchy tests. 43 total seed records, 40 new unverified. No claim of 1,000 assets. Next: check CI and source verification.

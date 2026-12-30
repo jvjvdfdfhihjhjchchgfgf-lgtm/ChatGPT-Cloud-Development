@@ -8,3 +8,5 @@ Round 1：Python 标准库、JSON 资产规范、SQLite 构建与检索、单元
 构建产物为限时 Actions Artifact；源码和原始数据以 Git 提交为准。每轮更新本文件和根目录状态。
 
 Round 2 initial batch: 20 domain registry, 40 unverified research seeds, research standard and taxonomy tests. This is a flat registry, not yet a full taxonomy tree or verified research. Next: verify CI, add hierarchical categories and sourced records before scaling.
+
+Hierarchy added: research/taxonomy.json contains 60 category nodes. Next verify CI, assign seeds to categories and add source-backed research. Round 2 is incomplete until reviewed assets are available.
