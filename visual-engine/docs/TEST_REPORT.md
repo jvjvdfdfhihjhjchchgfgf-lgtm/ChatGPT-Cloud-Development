@@ -15,9 +15,9 @@
 | migration-preflight commit / Actions run `52812959922` | 只读预检纳入 CI | 232 | 232 | 0 | 0 |
 | source/evidence gate commit / Actions run `52814114214` | Source registry + asset quality gate 纳入 CI | 250 | 250 | 0 | 0 |
 | 真实研究 batch 001 commit / Actions run `52815971646` | 5 条可访问来源 + 1 条访问失败 + research refs | 254 | 254 | 0 | 0 |
-| 当前 36-dimension 本地工作树 | typed registry + lexical decomposition | 258 | 258 | 0 | 0 |
+| 36-dimension commit / Actions run `52817604350` | typed registry + lexical decomposition 纳入 CI | 258 | 258 | 0 | 0 |
 
-审计器批次测试覆盖记录/规范化名称重复和状态拆分、taxonomy/来源统计、损坏 JSON 明确失败、空目录拒绝。schema 批次新增 12 项测试，覆盖模型 round-trip、未知/缺失字段、schema version、时间/分数约束、nested JSON 和拒绝将旧 seed 静默迁移。migration preflight 再新增 5 项测试，覆盖只读不变、重复候选、formal record 检测、strict 退出码、输出不覆盖和坏输入；source registry + quality gate 新增 18 项测试，覆盖来源 schema/ID、悬空引用、证据状态和禁止 promotion。Actions run `52814114214` 的 source/evidence suite 250/250 通过；随后 research batch 001 的完整 suite 254/254 通过。`compileall`、source/quality/audit JSON 和 CI demos 成功；最新 artifact clean-extract 后 254 tests 与 source-reference checks 通过。
+审计器批次测试覆盖记录/规范化名称重复和状态拆分、taxonomy/来源统计、损坏 JSON 明确失败、空目录拒绝。schema 批次新增 12 项测试，覆盖模型 round-trip、未知/缺失字段、schema version、时间/分数约束、nested JSON 和拒绝将旧 seed 静默迁移。migration preflight 再新增 5 项测试，覆盖只读不变、重复候选、formal record 检测、strict 退出码、输出不覆盖和坏输入；source registry + quality gate 新增 18 项测试，覆盖来源 schema/ID、悬空引用、证据状态和禁止 promotion。Actions run `52814114214` 的 source/evidence suite 250/250 通过；随后 research batch 001 的完整 suite 254/254 通过。Dimension batch 的 Actions run `52817604350` 通过 258/258。`compileall`、source/quality/audit JSON、dimension registry/brief demo 和 clean-extract tests 均成功。
 
 ## GitHub Actions
 
@@ -28,11 +28,13 @@
 - 第一次打包修正版 commit `998281e91f5a37da1cd6dec3feeeb7370777aeee` 的 run [52809437474](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52809437474) `completed/success`，215 tests；artifact ID `18265506119`，125,294 bytes，到期 `2027-01-06T18:07:20Z`。下载 ZIP SHA-256 `9255d8b91325a850aa5a35b1f90470560f3eff0a24c67c44bfa525091a15f3fc`，147 entries，`unzip -t` 成功且无 `build/`、`__pycache__/`、`.venv/`、`.env`；但路径重复为 `visual-engine/visual-engine/`，干净提取测试因此失败（tests 目录不在预期层级）。
 - 最终修正版 commit `d405485ee85ddb66bef3a79e4cd36bb12d838663` 的 Actions run [52809779043](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52809779043) `completed/success`，215 tests；artifact ID `18264238859`，126,080 bytes，到期 `2027-01-06T18:09:20Z`。下载 ZIP SHA-256 `bd0bf9160fbd71127638e66ed1c64630b71d891bea4a56db975d8a6c6df375f5`，146 entries，`unzip -t` 通过，路径为单层 `visual-engine/`，无 build/cache/venv/.env。
 - Schema commit `a095a536d7fe07b9c001f2989cf52e2da08dae4d` 的 run `52810619371` 通过 227 tests；artifact 历史详情留档。
-- 当前 dimension batch 本地 `python3 -m unittest discover -s tests -q` 通过 258 tests；registry CLI 显示 36 维，brief decomposition 显示 matched/unknown 且不推断 value。dimension batch 尚未提交/经 Actions 验证。
+- Dimension commit `9ec75d65c1ef3af8286a8b70277c70cb2b92d10e` 的 Actions run [52817604350](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52817604350) `completed/success`，258 tests；artifact ID `18267499288`，180,596 bytes，到期 `2027-01-06T18:53:59Z`。ZIP SHA-256 `952e01632006c57b45b9a33107515a7c70a7e1f577f3b2d2f986f86c9fa937f9`，163 entries，clean single-root。
+- 最新 artifact clean-extract 后 258 tests 通过；registry 36 维，brief matched 6/unknown 30，unknown dimension 没有 inferred value。完整语义解析/冲突规则执行尚未实现。
 - Migration-preflight commit `f2205a314eeac20106ccba7aa6b1756aea682fa8` 的 run [52812959922](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52812959922) `completed/success`，日志确认 232 tests；artifact ID `18265598159`，151,336 bytes，到期 `2027-01-06T18:27:24Z`。ZIP SHA-256 `6fb44368eaf0fe787e4854afe69f559db0018e0cc426f874c7976ffa2b6fb089`，153 entries，正确单层且无 build/cache/venv/.env。
 - Source/evidence gate commit `b6328640c3b9547f0249507b40ea8b5f1b122334` 的 run [52814114214](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52814114214) `completed/success`，250 tests；artifact ID `18268125152`，161,605 bytes，到期 `2027-01-06T18:33:55Z`。ZIP SHA-256 `0f133fb1d51d733e5b258821835a88486b75200bd15ab40a8395b26906787d4e`，159 entries，正确单层、无 build/cache/venv/.env。
 - Research batch 001 commit `982b475e6ef0477272a54e5b1c50761827fc053f` 的 run [52815971646](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52815971646) `completed/success`，254 tests；artifact ID `18266913854`，167,952 bytes，到期 `2027-01-06T18:44:26Z`。ZIP SHA-256 `67b0d1f9d97c86630a910db1c4f490a437477e06f0a88999691008203692588e`，160 entries，正确单层、无 build/cache/venv/.env。
-- 最新 artifact 已 clean-extract 并重跑 254 tests；SQLite build 63 行；registry 6 sources、12 research refs、0 dangling IDs；formal quality promotion 0。完整 UI 浏览器交互或最终 V1.0 E2E 仍未验收。
+- Dimension commit `9ec75d65c1ef3af8286a8b70277c70cb2b92d10e` 的 run [52817604350](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52817604350) `completed/success`，258 tests；artifact ID `18267499288`，180,596 bytes，到期 `2027-01-06T18:53:59Z`。ZIP SHA-256 `952e01632006c57b45b9a33107515a7c70a7e1f577f3b2d2f986f86c9fa937f9`，163 entries，clean single-root。
+- 最新 artifact clean-extract 并重跑 258 tests；dimension registry 36 IDs，brief sample 6 matched / 30 unknown 且 unknown 没有 inferred value。完整 UI 浏览器交互或最终 V1.0 E2E 仍未验收。
 - Runner 输出 Node.js 20 deprecation annotation；checkout/setup-python/upload-artifact 步骤被 runner 强制切换到 Node.js 24，当前 run 成功，后续需跟踪依赖版本迁移。
 
 ## 覆盖范围和限制

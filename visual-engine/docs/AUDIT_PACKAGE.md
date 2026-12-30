@@ -12,7 +12,7 @@
 - 资产加载/SQLite 基础：`core.py`、`build.py`
 - 资产目录和编译：`asset_engine.py`、`director.py`、`compiler.py`
 - 研究卡与来源关联：`deep_research.py`、`research_enrichment.py`、`research/`
-- 维度词汇匹配：`dimension_engine.py` + `dimension_registry.py` + `research/dimensions.json`；当前本地工作树登记 36 个 ID，依旧是确定性 substring cues，unknown 保持显式，权重未校准/冲突规则尚非全执行。该增量 Actions 待验证。
+- 维度词汇匹配：`dimension_engine.py` + `dimension_registry.py` + `research/dimensions.json`；当前本地工作树登记 36 个 ID，依旧是确定性 substring cues，unknown 保持显式，权重未校准/冲突规则尚非全执行。dimension commit `9ec75d65c1ef3af8286a8b70277c70cb2b92d10e` 的 Actions run `52817604350` 通过 258 tests；artifact clean-extract/36-dimension brief smoke passed。
 - 概念/交付：`concept_search.py`、`creative_delivery.py`、`master_template.py`
 - 规则评估/冲突：`conflicts.py`、`quality_gate.py`、`delivery_eval.py`；不是图像美学模型。
 - 本地 UI：`studio.py`；默认只监听 loopback。

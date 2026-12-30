@@ -7,7 +7,7 @@
 - 严格 schema v1 模型（Asset/Source/Dimension/Concept/DirectorPlan/Evaluation/Task）已提交；Actions run `52810619371` 通过 227/227。模型仍待接入遗留模块与 SQLite。
 - 只读迁移预检工具和逐条 JSON/Markdown 报告已提交；63 条均需人工补充，0 条自动迁移。Actions run `52812959922` 通过 232/232；下载 artifact clean-extract smoke 通过。数据库迁移仍未做。
 - Source registry / asset quality gate 已提交；Actions run `52814114214` 通过 250/250。真实研究 batch 001 已提交，Actions run `52815971646` 通过 254/254，6 条 Source records（5 accessible、1 429 failed），12 条 research refs 可解析；formal legacy Asset schema-valid 仍为 0、promotion 0。
-- 当前维度批次本地 258 tests 通过；36 个稳定维度的注册与词汇 brief decomposition 已实现，unknown 保持显式。尚未提交/Actions 验证；不是语义解析，权重未校准，冲突规则未全部可执行。
+- 36 维 registry 与词汇 brief decomposition 已提交；Actions run `52817604350` 通过 258/258，artifact clean-extract 通过。unknown 保持显式；不是语义解析，权重未校准，冲突规则未全部可执行。
 
 - 仓库/分支/main SHA 和最近 Actions 已确认，基线 CI run `52804790999` 成功。
 - 当前本地 Python 测试 215/215 通过，审计 JSON 可生成和解析。

@@ -37,8 +37,8 @@
 | DB-001 | P1 | SQLite 多表/索引/迁移 | 资产、来源、领域、维度、关系、概念、评估、任务和 schema version；外键和事务测试 | OPEN | 目前基础单表 |
 | DB-002 | P2 | 可说明的中文检索 | 精确、别名、字段/标签/领域组合筛选；明确 lexical/FTS 算法，缺 FTS 能力时降级 | OPEN | 当前部分查询为 substring/`instr` |
 | DB-003 | P2 | 规模基准 | 生成明确标注的合成 benchmark fixtures，不算研究资产；记录 10k/100k 查询和导入时延 | OPEN | 目前未记录性能 |
-| DIM-001 | P1 | 维度对象和扩展/冲突规则 | schema 包含定义、值、权重、兼容/冲突；支持种子、确定性、冲突原因；物理例外需显式标注 | IN PROGRESS | `research/dimensions.json` 定义 36 个稳定 ID；词汇匹配 36 维，但权重未校准且兼容/冲突字段还是说明性文本，非完整执行规则 |
-| DIM-002 | P2 | 用户 brief 结构化拆解 | 规则能力与未知/缺失项分开，未知不得臆造；同输入+种子可复现 | IN PROGRESS | `dimension_engine.decompose_brief()` 对 36 维输出 literal cue 与 unknown、无 inferred value；确定性词汇规则，非完整语义解析 |
+| DIM-001 | P1 | 维度对象和扩展/冲突规则 | schema 包含定义、值、权重、兼容/冲突；支持种子、确定性、冲突原因；物理例外需显式标注 | IN PROGRESS | 36 维 typed registry + cues 已由 Actions run 52817604350 验证；权重未校准，兼容/冲突字段是说明性文本，不是完整执行规则 |
+| DIM-002 | P2 | 用户 brief 结构化拆解 | 规则能力与未知/缺失项分开，未知不得臆造；同输入+种子可复现 | IN PROGRESS | `dimension_engine.decompose_brief()` 对 36 维输出 literal cue 与 unknown、无 inferred value；run 52817604350 通过，仍是词汇规则而非语义解析 |
 
 ## 阶段 4 — 概念、导演、评估闭环
 
@@ -74,3 +74,4 @@
 - migration-preflight commit `f2205a314eeac20106ccba7aa6b1756aea682fa8`；Actions run `52812959922` success，232 tests；artifact `18265598159` 下载后 clean-extract，预检 JSON 和 SQLite 63 行对账通过；无数据迁移。
 - Source registry/质量门 commit `b6328640c3b9547f0249507b40ea8b5f1b122334`；Actions run `52814114214` 通过 250 tests。
 - 真实研究 batch 001 commit `982b475e6ef0477272a54e5b1c50761827fc053f`；Actions run `52815971646` 通过 254 tests；artifact `18266913854` clean-extract，6 Source records/12 research refs/0 dangling IDs checked。正式 Asset 仍 0 valid / 0 promotion。
+- Dimension commit `9ec75d65c1ef3af8286a8b70277c70cb2b92d10e`；Actions run `52817604350` 通过 258 tests；artifact `18267499288` clean-extract，36-dimension registry/brief demo pass。

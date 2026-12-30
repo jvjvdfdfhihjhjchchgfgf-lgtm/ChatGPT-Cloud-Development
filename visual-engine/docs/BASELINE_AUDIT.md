@@ -64,7 +64,7 @@
 
 后续新增 `source_registry.py`、`asset_quality.py` 和正式 `research/sources.json`：只校验 Source IDs、Asset source_refs、声明状态与 evidence level；审核状态只视为 caller-declared，永不自动 promotion。后续研究 batch 录入 6 条来源（5 页面 HTTP 200、Met 1 页面 HTTP 429 failed），10 条研究记录含 12 个可解析 refs；直接 Asset refs 仍 0，正式资产通过数/curator-review-ready/promotion 仍 0。source gate commit `b6328640c3b9547f0249507b40ea8b5f1b122334` 的 Actions run `52814114214` 通过 250 tests；真实研究 batch commit `982b475e6ef0477272a54e5b1c50761827fc053f` 的 Actions run `52815971646` 通过 254 tests，artifact clean-extract/source-reference checks 通过。
 
-后续新增 `dimension_registry.py` 与 `research/dimensions.json`，登记 36 个稳定维度 ID、初始可选值和 lexical cues；`dimension_engine.py` 现在对 36 维返回匹配证据或 unknown，brief parser 不为未命中维度推断值。旧 6 维接口保留，`rhythm` 映射到 `motion`。权重统一 0.5 且未校准；兼容/冲突规则仍主要为说明性文本。当前本地 suite 258 tests pass；该增量未提交/Actions 未验证。
+后续新增 `dimension_registry.py` 与 `research/dimensions.json`，登记 36 个稳定维度 ID、初始可选值和 lexical cues；`dimension_engine.py` 现在对 36 维返回匹配证据或 unknown，brief parser 不为未命中维度推断值。旧 6 维接口保留，`rhythm` 映射到 `motion`。权重统一 0.5 且未校准；兼容/冲突规则仍主要为说明性文本。Dimension commit `9ec75d65c1ef3af8286a8b70277c70cb2b92d10e` 的 Actions run `52817604350` 通过 258 tests；下载 artifact clean-extract 后 258 tests 与 36-dimension demo 通过。语义解析和可执行冲突规则仍未完成。
 
 ## 剩余工作与验收差距
 
