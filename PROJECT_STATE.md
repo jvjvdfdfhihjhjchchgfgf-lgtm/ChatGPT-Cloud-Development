@@ -65,6 +65,7 @@ Test cross-conversation recovery by reading this file and repository history. Ve
 - Adapter emits strict Concept/DirectorPlan/Evaluation, 36-ID heuristic role map and five deterministic text/structure criteria. No image, semantic, originality or aesthetic validation is claimed.
 - CLI/UI/task commit `2f614969a79e58c335347f90788d1e9818b5be9c` is pushed; Actions run `52822572147` passed 278 tests. Artifact `18271002157`, ZIP SHA-256 `828b5064162fa641c35fe05143bffc4b38b3c7d5eed81566624fc441d86d6bc7`; downloaded clean extraction and CLI/task/UI smokes passed.
 - Task store persists per-item results/checkpoints and resumes after failure; CLI currently registers only read-only asset auditing. Multi-process concurrency, real OS-kill recovery and import/export remain open.
+- Current uncommitted SQLite v2/research queue batch adds multi-table local index, FTS trigram + short-query fallback, source/dimension tables, backup and an 18-category research queue. Local suite 286 tests. `is_formal=0` for 63 legacy rows; queue entries are not assets. Actions pending.
 
 - Round 1 CI run 52780367266 completed successfully. Artifact visual-engine-round1 ID 18251693994, expires 2027-01-06 15:25:34 UTC. Artifact contents not yet independently inspected. Next: verify artifact and expand taxonomy.
 

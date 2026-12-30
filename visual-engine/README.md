@@ -86,6 +86,17 @@ python studio.py --port 8765
 
 Actions run `52822572147` passed 278 tests; its downloaded artifact clean-extraction/CLI/task/UI smokes also passed. See `docs/CLI_GUIDE.md`, `docs/BATCH_TASKS.md`, `docs/WEB_UI_GUIDE.md`.
 
+## SQLite v2 index and research queue (local batch, Actions pending)
+
+```bash
+python database_v2.py --build --output build/visual-v2.sqlite
+python database_v2.py --output build/visual-v2.sqlite --search 引力透镜 --limit 5
+python database_v2.py --output build/visual-v2.sqlite --stats
+python research_queue.py
+```
+
+The v2 index stores 63 legacy assets as `is_formal=0`, 6 Sources, 36 dimensions and 20/60 taxonomy nodes. It uses FTS5 trigram when available and falls back to substring search for short Chinese queries; it is not semantic search. The research queue reports 18 uncovered taxonomy categories as queued targets, not assets. See `docs/DATABASE.md` and `docs/RESEARCH_QUEUE.md`.
+
 ## Source registry and asset evidence gate
 
 `research/sources.json` is the formal Source registry; it contains five directly accessed sources and one access-failed record. The current research batch links 12 references across research cards/notes; this does not add formal Asset `source_refs`. `source_registry.py` checks schema/IDs/reference integrity and `asset_quality.py` checks evidence/status consistency. They do not authenticate reviewers or independently verify facts. Details: [`docs/RESEARCH_WORKFLOW.md`](docs/RESEARCH_WORKFLOW.md). The gate passed 250 tests in Actions run `52814114214`; research batch 001 passed 254 tests in Actions run `52815971646`, and its artifact passed clean extraction/source-link checks.

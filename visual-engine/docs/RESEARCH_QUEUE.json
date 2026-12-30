@@ -1,0 +1,337 @@
+{
+  "queue_schema_version": 1,
+  "generated_from": [
+    "research/taxonomy.json",
+    "research/asset-categories.json"
+  ],
+  "total_categories": 60,
+  "covered_categories": 42,
+  "empty_category_count": 18,
+  "queue": [
+    {
+      "domain_id": "D02",
+      "domain": "量子物理",
+      "category_id": "D02.C2",
+      "category": "量子态",
+      "current_asset_count": 0,
+      "priority": "P2",
+      "research_axes": [
+        "definition",
+        "visual_features",
+        "source_evidence",
+        "dimensions",
+        "applications"
+      ],
+      "required_evidence": "A verified source row and explicit visual features before any Asset can leave candidate status.",
+      "status": "queued",
+      "counts_as_asset": false
+    },
+    {
+      "domain_id": "D03",
+      "domain": "数学拓扑",
+      "category_id": "D03.C3",
+      "category": "递归几何",
+      "current_asset_count": 0,
+      "priority": "P2",
+      "research_axes": [
+        "definition",
+        "visual_features",
+        "source_evidence",
+        "dimensions",
+        "applications"
+      ],
+      "required_evidence": "A verified source row and explicit visual features before any Asset can leave candidate status.",
+      "status": "queued",
+      "counts_as_asset": false
+    },
+    {
+      "domain_id": "D04",
+      "domain": "微观生物",
+      "category_id": "D04.C3",
+      "category": "组织纹理",
+      "current_asset_count": 0,
+      "priority": "P2",
+      "research_axes": [
+        "definition",
+        "visual_features",
+        "source_evidence",
+        "dimensions",
+        "applications"
+      ],
+      "required_evidence": "A verified source row and explicit visual features before any Asset can leave candidate status.",
+      "status": "queued",
+      "counts_as_asset": false
+    },
+    {
+      "domain_id": "D05",
+      "domain": "仿生学",
+      "category_id": "D05.C3",
+      "category": "生物感知",
+      "current_asset_count": 0,
+      "priority": "P2",
+      "research_axes": [
+        "definition",
+        "visual_features",
+        "source_evidence",
+        "dimensions",
+        "applications"
+      ],
+      "required_evidence": "A verified source row and explicit visual features before any Asset can leave candidate status.",
+      "status": "queued",
+      "counts_as_asset": false
+    },
+    {
+      "domain_id": "D06",
+      "domain": "地质矿物",
+      "category_id": "D06.C2",
+      "category": "晶体形态",
+      "current_asset_count": 0,
+      "priority": "P2",
+      "research_axes": [
+        "definition",
+        "visual_features",
+        "source_evidence",
+        "dimensions",
+        "applications"
+      ],
+      "required_evidence": "A verified source row and explicit visual features before any Asset can leave candidate status.",
+      "status": "queued",
+      "counts_as_asset": false
+    },
+    {
+      "domain_id": "D07",
+      "domain": "海洋科学",
+      "category_id": "D07.C3",
+      "category": "海洋光学",
+      "current_asset_count": 0,
+      "priority": "P2",
+      "research_axes": [
+        "definition",
+        "visual_features",
+        "source_evidence",
+        "dimensions",
+        "applications"
+      ],
+      "required_evidence": "A verified source row and explicit visual features before any Asset can leave candidate status.",
+      "status": "queued",
+      "counts_as_asset": false
+    },
+    {
+      "domain_id": "D08",
+      "domain": "植物形态",
+      "category_id": "D08.C3",
+      "category": "花果形态",
+      "current_asset_count": 0,
+      "priority": "P2",
+      "research_axes": [
+        "definition",
+        "visual_features",
+        "source_evidence",
+        "dimensions",
+        "applications"
+      ],
+      "required_evidence": "A verified source row and explicit visual features before any Asset can leave candidate status.",
+      "status": "queued",
+      "counts_as_asset": false
+    },
+    {
+      "domain_id": "D09",
+      "domain": "建筑空间",
+      "category_id": "D09.C2",
+      "category": "空间组织",
+      "current_asset_count": 0,
+      "priority": "P2",
+      "research_axes": [
+        "definition",
+        "visual_features",
+        "source_evidence",
+        "dimensions",
+        "applications"
+      ],
+      "required_evidence": "A verified source row and explicit visual features before any Asset can leave candidate status.",
+      "status": "queued",
+      "counts_as_asset": false
+    },
+    {
+      "domain_id": "D10",
+      "domain": "工业设计",
+      "category_id": "D10.C2",
+      "category": "运动机构",
+      "current_asset_count": 0,
+      "priority": "P2",
+      "research_axes": [
+        "definition",
+        "visual_features",
+        "source_evidence",
+        "dimensions",
+        "applications"
+      ],
+      "required_evidence": "A verified source row and explicit visual features before any Asset can leave candidate status.",
+      "status": "queued",
+      "counts_as_asset": false
+    },
+    {
+      "domain_id": "D11",
+      "domain": "高级时装",
+      "category_id": "D11.C3",
+      "category": "装饰工艺",
+      "current_asset_count": 0,
+      "priority": "P2",
+      "research_axes": [
+        "definition",
+        "visual_features",
+        "source_evidence",
+        "dimensions",
+        "applications"
+      ],
+      "required_evidence": "A verified source row and explicit visual features before any Asset can leave candidate status.",
+      "status": "queued",
+      "counts_as_asset": false
+    },
+    {
+      "domain_id": "D12",
+      "domain": "珠宝金工",
+      "category_id": "D12.C2",
+      "category": "金属工艺",
+      "current_asset_count": 0,
+      "priority": "P2",
+      "research_axes": [
+        "definition",
+        "visual_features",
+        "source_evidence",
+        "dimensions",
+        "applications"
+      ],
+      "required_evidence": "A verified source row and explicit visual features before any Asset can leave candidate status.",
+      "status": "queued",
+      "counts_as_asset": false
+    },
+    {
+      "domain_id": "D13",
+      "domain": "世界神话",
+      "category_id": "D13.C3",
+      "category": "象征器物",
+      "current_asset_count": 0,
+      "priority": "P2",
+      "research_axes": [
+        "definition",
+        "visual_features",
+        "source_evidence",
+        "dimensions",
+        "applications"
+      ],
+      "required_evidence": "A verified source row and explicit visual features before any Asset can leave candidate status.",
+      "status": "queued",
+      "counts_as_asset": false
+    },
+    {
+      "domain_id": "D14",
+      "domain": "哲学意识",
+      "category_id": "D14.C3",
+      "category": "时间与因果",
+      "current_asset_count": 0,
+      "priority": "P2",
+      "research_axes": [
+        "definition",
+        "visual_features",
+        "source_evidence",
+        "dimensions",
+        "applications"
+      ],
+      "required_evidence": "A verified source row and explicit visual features before any Asset can leave candidate status.",
+      "status": "queued",
+      "counts_as_asset": false
+    },
+    {
+      "domain_id": "D15",
+      "domain": "东方幻想",
+      "category_id": "D15.C2",
+      "category": "宇宙观念",
+      "current_asset_count": 0,
+      "priority": "P2",
+      "research_axes": [
+        "definition",
+        "visual_features",
+        "source_evidence",
+        "dimensions",
+        "applications"
+      ],
+      "required_evidence": "A verified source row and explicit visual features before any Asset can leave candidate status.",
+      "status": "queued",
+      "counts_as_asset": false
+    },
+    {
+      "domain_id": "D17",
+      "domain": "艺术史",
+      "category_id": "D17.C3",
+      "category": "雕塑与装置",
+      "current_asset_count": 0,
+      "priority": "P2",
+      "research_axes": [
+        "definition",
+        "visual_features",
+        "source_evidence",
+        "dimensions",
+        "applications"
+      ],
+      "required_evidence": "A verified source row and explicit visual features before any Asset can leave candidate status.",
+      "status": "queued",
+      "counts_as_asset": false
+    },
+    {
+      "domain_id": "D18",
+      "domain": "生成艺术",
+      "category_id": "D18.C3",
+      "category": "参数形态",
+      "current_asset_count": 0,
+      "priority": "P2",
+      "research_axes": [
+        "definition",
+        "visual_features",
+        "source_evidence",
+        "dimensions",
+        "applications"
+      ],
+      "required_evidence": "A verified source row and explicit visual features before any Asset can leave candidate status.",
+      "status": "queued",
+      "counts_as_asset": false
+    },
+    {
+      "domain_id": "D19",
+      "domain": "材料科学",
+      "category_id": "D19.C3",
+      "category": "表面与复合",
+      "current_asset_count": 0,
+      "priority": "P2",
+      "research_axes": [
+        "definition",
+        "visual_features",
+        "source_evidence",
+        "dimensions",
+        "applications"
+      ],
+      "required_evidence": "A verified source row and explicit visual features before any Asset can leave candidate status.",
+      "status": "queued",
+      "counts_as_asset": false
+    },
+    {
+      "domain_id": "D20",
+      "domain": "未来科幻",
+      "category_id": "D20.C2",
+      "category": "文明建筑",
+      "current_asset_count": 0,
+      "priority": "P2",
+      "research_axes": [
+        "definition",
+        "visual_features",
+        "source_evidence",
+        "dimensions",
+        "applications"
+      ],
+      "required_evidence": "A verified source row and explicit visual features before any Asset can leave candidate status.",
+      "status": "queued",
+      "counts_as_asset": false
+    }
+  ],
+  "notice": "A queue item is not a visual asset. Do not count these entries toward the formal asset total."
+}

@@ -28,15 +28,15 @@
 | RES-003 | P1 | 资产质量门 | 必需字段、状态、来源证据与重复报告；正式库只收人工/规则门槛允许记录 | IN PROGRESS | `asset_quality.py` 只做 strict schema/Source refs/声明状态一致性，不自动 promotion；Actions run 52814114214 通过，当前 0 条 legacy Asset 可过 formal schema，0 promotion |
 | RES-004 | P2 | 真实来源研究批次 | 每条有可追溯来源和短证据说明；访问失败明确标记；独立去重；不将创意推演标成事实 | IN PROGRESS | `RESEARCH_BATCH_001.md`：5 accessible + 1 HTTP 429 failed，10 records/12 refs。只做小样本来源转述，尚未第二研究者审核，且没有新增 formal Asset |
 | AST-001 | P1 | 重复候选与稳定引用 | 对三组历史同名概念输出可解释候选；定义人工合并/别名/redirect 迁移，不自动删除 | OPEN | baseline 三组同名，ID 不同 |
-| AST-002 | P2 | V1.0 资产规模建设 | 逐批有来源、字段完整、独立价值、去重与质量复核；达到 10,000 合格资产才可通过数据门 | OPEN | 目前 63 记录、0 合格正式资产；不可合成填数 |
+| AST-002 | P2 | V1.0 资产规模建设 | 逐批有来源、字段完整、独立价值、去重与质量复核；达到 10,000 合格资产才可通过数据门 | BLOCKED（数据门未达标） | 当前 63 legacy 记录、0 正式合格资产；`research_queue` 仅列 18 个空分类研究目标，不计资产。缺口不能用排列组合补齐 |
 
 ## 阶段 3 — 数据库、检索与维度
 
 | ID | 优先级 | 目标 / 前置 | 验收标准与测试 | 状态 | 证据 |
 |---|---|---|---|---|---|
-| DB-001 | P1 | SQLite 多表/索引/迁移 | 资产、来源、领域、维度、关系、概念、评估、任务和 schema version；外键和事务测试 | OPEN | 目前基础单表 |
-| DB-002 | P2 | 可说明的中文检索 | 精确、别名、字段/标签/领域组合筛选；明确 lexical/FTS 算法，缺 FTS 能力时降级 | OPEN | 当前部分查询为 substring/`instr` |
-| DB-003 | P2 | 规模基准 | 生成明确标注的合成 benchmark fixtures，不算研究资产；记录 10k/100k 查询和导入时延 | OPEN | 目前未记录性能 |
+| DB-001 | P1 | SQLite 多表/索引/迁移 | 资产、来源、领域、维度、关系、概念、评估、任务和 schema version；外键和事务测试 | IN PROGRESS | `database_v2.py` 多表/索引/来源/维度/关系/内容空表已建，旧资产明确 is_formal=0；正式概念/评估写入与完整迁移未做，Actions 待验证 |
+| DB-002 | P2 | 可说明的中文检索 | 精确、别名、字段/标签/领域组合筛选；明确 lexical/FTS 算法，缺 FTS 能力时降级 | IN PROGRESS | SQLite v2 FTS5 trigram + 短查询 substring fallback，返回 matched_by；仍非语义检索，组合标签筛选未完整接入，Actions 待验证 |
+| DB-003 | P2 | 规模基准 | 生成明确标注的合成 benchmark fixtures，不算研究资产；记录 10k/100k 查询和导入时延 | OPEN | 当前未记录 10k/100k benchmark，不能声称规模性能达标 |
 | DIM-001 | P1 | 维度对象和扩展/冲突规则 | schema 包含定义、值、权重、兼容/冲突；支持种子、确定性、冲突原因；物理例外需显式标注 | IN PROGRESS | 36 维 typed registry + cues 已由 Actions run 52817604350 验证；权重未校准，兼容/冲突字段是说明性文本，不是完整执行规则 |
 | DIM-002 | P2 | 用户 brief 结构化拆解 | 规则能力与未知/缺失项分开，未知不得臆造；同输入+种子可复现 | IN PROGRESS | `dimension_engine.decompose_brief()` 对 36 维输出 literal cue 与 unknown、无 inferred value；run 52817604350 通过，仍是词汇规则而非语义解析 |
 
@@ -77,3 +77,4 @@
 - Dimension commit `9ec75d65c1ef3af8286a8b70277c70cb2b92d10e`；Actions run `52817604350` 通过 258 tests；artifact `18267499288` clean-extract，36-dimension registry/brief demo pass。
 - Typed delivery/36-ID role mapping commit `8ba79440c29800786b431d618dc2685e70862df3`；Actions run `52820836794` 通过 264 tests；artifact `18270950064` clean-extract，3 distinct concept/36 dimensions/unknown preserved。
 - Unified CLI/local UI/task commit `2f614969a79e58c335347f90788d1e9818b5be9c`；Actions run `52822572147` 通过 278 tests；artifact `18271002157` clean-extract，CLI/task/UI smoke 通过。
+- 当前 SQLite v2/research queue 工作树本地 suite 286 tests；多表、短中文 fallback、备份恢复和 18 个空分类 queue 测试通过，尚未提交/Actions 验证。

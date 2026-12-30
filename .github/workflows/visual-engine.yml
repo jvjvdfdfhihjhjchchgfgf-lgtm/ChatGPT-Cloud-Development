@@ -22,7 +22,7 @@ jobs:
           python -m unittest discover -s tests -v > build/test-report.txt 2>&1 || { cat build/test-report.txt; exit 1; }
           cat build/test-report.txt
           python build.py
-          python -m compileall -q core.py build.py director.py compiler.py role_composer.py review.py conflicts.py constrained_composer.py deep_research.py repair.py research_bridge.py export_bundle.py brief_cli.py research_audit.py domain_schema.py migration_preflight.py source_registry.py asset_quality.py dimension_registry.py dimension_engine.py typed_delivery.py task_store.py visual_cli.py studio.py tests
+          python -m compileall -q core.py build.py director.py compiler.py role_composer.py review.py conflicts.py constrained_composer.py deep_research.py repair.py research_bridge.py export_bundle.py brief_cli.py research_audit.py domain_schema.py migration_preflight.py source_registry.py asset_quality.py dimension_registry.py dimension_engine.py typed_delivery.py task_store.py visual_cli.py studio.py database_v2.py research_queue.py tests
           python role_composer.py --role subject=D01_1 --role material=D12_2 > build/role-demo.json
           python conflicts.py --tags '{"lighting":["hard_shadow","shadowless"]}' > build/conflict-demo.json
           python constrained_composer.py --role subject=D01_1 --role material=D12_2 --tags '{"subject":{"lighting":["hard_shadow"]},"material":{"lighting":["shadowless"]}}' > build/constraint-demo.json
@@ -71,6 +71,20 @@ jobs:
           python -m json.tool build/task-run.json > /dev/null
           python -m json.tool build/task-results.json > /dev/null
           python studio.py --help > /dev/null
+      - name: SQLite v2 and queue smoke
+        working-directory: visual-engine
+        run: |
+          python database_v2.py --build --output build/visual-v2.sqlite > build/db-v2-build.json
+          python database_v2.py --output build/visual-v2.sqlite --search 引力透镜 --limit 5 > build/db-v2-search.json
+          python database_v2.py --output build/visual-v2.sqlite --stats > build/db-v2-stats.json
+          python database_v2.py --output build/visual-v2.sqlite --backup build/visual-v2-backup.sqlite > build/db-v2-backup.json
+          python research_queue.py --output build/research-queue.json > build/research-queue-output.json
+          python -m json.tool build/db-v2-build.json > /dev/null
+          python -m json.tool build/db-v2-search.json > /dev/null
+          python -m json.tool build/db-v2-stats.json > /dev/null
+          python -m json.tool build/db-v2-backup.json > /dev/null
+          python -m json.tool build/research-queue.json > /dev/null
+          python -c "import json; s=json.load(open('build/db-v2-stats.json')); assert s['counts']['assets']==63 and s['counts']['sources']==6 and s['counts']['dimensions']==36; assert s['formal_asset_count']==0"
       - name: Delivery gate smoke test
         working-directory: visual-engine
         run: |

@@ -1,0 +1,251 @@
+"""Multi-table SQLite index for legacy assets, sources, taxonomy and dimensions.
+
+This is a local index, not a formal migration: legacy assets are marked
+`is_formal=0` and their original JSON remains the source of truth.
+"""
+from contextlib import closing
+import argparse
+import json
+from pathlib import Path
+import sqlite3
+
+from core import load_assets
+from dimension_registry import load_dimensions
+from source_registry import load_sources
+
+ROOT = Path(__file__).resolve().parent
+
+
+def _read(root, relative, default=None):
+    path = Path(root) / relative
+    if not path.exists():
+        if default is not None:
+            return default
+        raise ValueError(f"missing {relative}")
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"invalid {relative}: {exc}") from exc
+
+
+def _categories(root):
+    taxonomy = _read(root, "research/taxonomy.json")
+    mapping = _read(root, "research/asset-categories.json")
+    categories = {}
+    domains = {}
+    for domain in taxonomy:
+        if not isinstance(domain, dict):
+            raise ValueError("invalid taxonomy domain")
+        domains[domain["domain_id"]] = domain["domain"]
+        for category in domain.get("categories", []):
+            categories[category["category_id"]] = {
+                "domain_id": domain["domain_id"], "name": category["name"],
+            }
+    return taxonomy, mapping, categories, domains
+
+
+def _asset_text(asset, category_name):
+    return " ".join(str(value) for value in [
+        asset.get("asset_id", ""), asset.get("name", ""), asset.get("domain", ""),
+        category_name, *asset.get("visual_features", []),
+        *asset.get("creative_applications", []), asset.get("definition", ""),
+        asset.get("visual_description", ""), *asset.get("aliases", []),
+    ]).casefold()
+
+
+def build(root=ROOT, path=None):
+    root = Path(root)
+    path = Path(path or root / "build" / "visual-v2.sqlite")
+    assets = load_assets(root / "assets")
+    sources = load_sources(root)
+    dimensions = load_dimensions(root)
+    taxonomy, mapping, categories, domains = _categories(root)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    with closing(sqlite3.connect(path)) as db:
+        db.execute("PRAGMA foreign_keys=ON")
+        with db:
+            db.executescript("""
+                CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS domains (domain_id TEXT PRIMARY KEY, name TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS categories (
+                    category_id TEXT PRIMARY KEY, domain_id TEXT NOT NULL,
+                    name TEXT NOT NULL,
+                    FOREIGN KEY (domain_id) REFERENCES domains(domain_id)
+                );
+                CREATE TABLE IF NOT EXISTS assets (
+                    asset_id TEXT PRIMARY KEY, name TEXT NOT NULL, domain TEXT NOT NULL,
+                    category_id TEXT, category_name TEXT, is_formal INTEGER NOT NULL,
+                    record_status TEXT NOT NULL, payload TEXT NOT NULL, search_text TEXT NOT NULL,
+                    FOREIGN KEY (category_id) REFERENCES categories(category_id)
+                );
+                CREATE TABLE IF NOT EXISTS sources (
+                    source_id TEXT PRIMARY KEY, title TEXT NOT NULL, organization TEXT,
+                    url TEXT NOT NULL, verification_status TEXT NOT NULL, payload TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS dimensions (
+                    dimension_id TEXT PRIMARY KEY, name TEXT NOT NULL, weight REAL NOT NULL,
+                    payload TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS asset_sources (
+                    asset_id TEXT NOT NULL, source_id TEXT NOT NULL,
+                    PRIMARY KEY (asset_id, source_id),
+                    FOREIGN KEY (asset_id) REFERENCES assets(asset_id),
+                    FOREIGN KEY (source_id) REFERENCES sources(source_id)
+                );
+                CREATE TABLE IF NOT EXISTS messages (
+                    message_id TEXT PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS concepts (
+                    concept_id TEXT PRIMARY KEY, title TEXT NOT NULL, payload TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS director_plans (
+                    plan_id TEXT PRIMARY KEY, concept_id TEXT, payload TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS evaluations (
+                    evaluation_id TEXT PRIMARY KEY, target_id TEXT NOT NULL, payload TEXT NOT NULL
+                );
+            """)
+            for table in ("messages", "concepts", "director_plans", "evaluations", "asset_sources", "assets", "categories", "domains", "sources", "dimensions"):
+                db.execute(f"DELETE FROM {table}")
+            for domain_id, name in sorted(domains.items()):
+                db.execute("INSERT INTO domains VALUES (?,?)", (domain_id, name))
+            for category_id, category in sorted(categories.items()):
+                db.execute("INSERT INTO categories VALUES (?,?,?)",
+                           (category_id, category["domain_id"], category["name"]))
+            for asset in assets:
+                cid = mapping.get(asset["asset_id"])
+                category = categories.get(cid, {"name": "未分类"})
+                status = asset.get("research_status") or asset.get("review_status") or "status_unspecified"
+                db.execute(
+                    "INSERT INTO assets VALUES (?,?,?,?,?,?,?,?,?)",
+                    (asset["asset_id"], asset["name"], asset["domain"], cid, category["name"],
+                     0, status, json.dumps(asset, ensure_ascii=False),
+                     _asset_text(asset, category["name"])),
+                )
+            for source in sources:
+                db.execute(
+                    "INSERT INTO sources VALUES (?,?,?,?,?,?)",
+                    (source.source_id, source.title, source.author_or_organization,
+                     source.source_url_or_identifier, source.verification_status,
+                     json.dumps(source.to_dict(), ensure_ascii=False)),
+                )
+            for dimension in dimensions:
+                db.execute(
+                    "INSERT INTO dimensions VALUES (?,?,?,?)",
+                    (dimension.dimension_id, dimension.name, dimension.weight,
+                     json.dumps(dimension.to_dict(), ensure_ascii=False)),
+                )
+            db.execute("INSERT OR REPLACE INTO meta VALUES ('schema_version','2')")
+            db.execute("INSERT OR REPLACE INTO meta VALUES ('formal_asset_count',?)",
+                       (str(sum(1 for asset in assets if "evidence_level" in asset)),))
+            fts_available = False
+            try:
+                db.execute("CREATE VIRTUAL TABLE IF NOT EXISTS asset_fts USING fts5(asset_id UNINDEXED, search_text, tokenize='trigram')")
+                db.execute("DELETE FROM asset_fts")
+                db.executemany("INSERT INTO asset_fts VALUES (?,?)",
+                               [(asset["asset_id"], _asset_text(asset, categories.get(mapping.get(asset["asset_id"]), {"name": ""})["name"])) for asset in assets])
+                fts_available = True
+            except sqlite3.OperationalError:
+                pass
+            db.execute("INSERT OR REPLACE INTO meta VALUES ('fts5_trigram',?)", ("1" if fts_available else "0",))
+    return path
+
+
+def _meta(db, key):
+    row = db.execute("SELECT value FROM meta WHERE key=?", (key,)).fetchone()
+    return row[0] if row else None
+
+
+def search(path, query, domain=None, limit=50, use_fts=True):
+    if not isinstance(query, str):
+        raise ValueError("query must be a string")
+    if type(limit) is not int or not 1 <= limit <= 500:
+        raise ValueError("limit must be 1..500")
+    with closing(sqlite3.connect(path)) as db:
+        db.row_factory = sqlite3.Row
+        # The trigram tokenizer cannot match 1–2 character queries; fall back so
+        # short Chinese terms such as 珐琅 remain searchable.
+        fts = use_fts and _meta(db, "fts5_trigram") == "1" and len(query.strip()) >= 3
+        rows = []
+        if fts:
+            match = '"' + query.replace('"', '""') + '"'
+            sql = ("SELECT a.payload FROM asset_fts f JOIN assets a ON a.asset_id=f.asset_id "
+                   "WHERE asset_fts MATCH ?")
+            params = [match]
+            if domain:
+                sql += " AND a.domain=?"
+                params.append(domain)
+            sql += " ORDER BY a.asset_id LIMIT ?"
+            params.append(limit)
+            try:
+                rows = [json.loads(row[0]) for row in db.execute(sql, params).fetchall()]
+            except sqlite3.OperationalError:
+                fts = False
+        if not fts:
+            sql = "SELECT payload FROM assets WHERE instr(search_text, ?) > 0"
+            params = [query.casefold()]
+            if domain:
+                sql += " AND domain=?"
+                params.append(domain)
+            sql += " ORDER BY asset_id LIMIT ?"
+            params.append(limit)
+            rows = [json.loads(row[0]) for row in db.execute(sql, params).fetchall()]
+    return {"query": query, "domain": domain, "count": len(rows), "items": rows, "matched_by": "fts5_trigram" if fts else "substring_fallback"}
+
+
+def stats(path):
+    with closing(sqlite3.connect(path)) as db:
+        db.row_factory = sqlite3.Row
+        counts = {}
+        for table in ("assets", "sources", "dimensions", "domains", "categories", "concepts", "director_plans", "evaluations", "asset_sources"):
+            counts[table] = db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+        return {
+            "counts": counts,
+            "schema_version": _meta(db, "schema_version"),
+            "fts5_trigram": _meta(db, "fts5_trigram") == "1",
+            "formal_asset_count": counts["assets"] if _meta(db, "formal_asset_count") is None else int(_meta(db, "formal_asset_count")),
+            "notice": "SQLite index counts; legacy rows are not formal assets and no approval is inferred.",
+        }
+
+
+def backup(path, target):
+    path, target = Path(path), Path(target)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with closing(sqlite3.connect(path)) as source, closing(sqlite3.connect(target)) as dest:
+        source.backup(dest)
+    return target
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--build", action="store_true")
+    parser.add_argument("--output", type=Path, default=ROOT / "build" / "visual-v2.sqlite")
+    parser.add_argument("--search")
+    parser.add_argument("--domain")
+    parser.add_argument("--limit", type=int, default=50)
+    parser.add_argument("--stats", action="store_true")
+    parser.add_argument("--backup", type=Path)
+    args = parser.parse_args()
+    try:
+        if args.build:
+            built = build(args.root, args.output)
+        if args.search is not None:
+            result = search(args.output, args.search, args.domain, args.limit)
+        elif args.stats:
+            result = stats(args.output)
+        elif args.backup:
+            result = {"backup": str(backup(args.output, args.backup))}
+        elif args.build:
+            result = {"built": str(built), "stats": stats(args.output)}
+        else:
+            result = {"output": str(args.output), "usage": "use --build, --search, --stats or --backup"}
+    except (ValueError, OSError, sqlite3.Error) as exc:
+        parser.error(str(exc))
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
