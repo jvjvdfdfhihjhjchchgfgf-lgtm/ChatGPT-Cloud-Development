@@ -71,4 +71,4 @@
 - 审计器提交 `ca19d69979f28626a706a6aa4b2b33811794b66a`；Actions run [52809096757](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52809096757) success，full suite 215 tests；artifact ID `18265675411`（到期时间见 TEST_REPORT）。
 - 清洁打包提交 `d405485ee85ddb66bef3a79e4cd36bb12d838663`；run `52809779043` success，下载 artifact clean-extract smoke 通过。
 - schema commit `a095a536d7fe07b9c001f2989cf52e2da08dae4d`；Actions run `52810619371` success，227 tests；artifact ID `18263554904`，ZIP SHA-256 见 TEST_REPORT，下载后 clean-extract 业务 smoke 通过。
-- 当前 migration-preflight 工作树：232 tests pass，完整本地测试/compile/build/preflight JSON 生成与 SQLite 63 行对账通过；未执行迁移，CI 待提交验证。
+- migration-preflight commit `f2205a314eeac20106ccba7aa6b1756aea682fa8`；Actions run `52812959922` success，232 tests；artifact `18265598159` 下载后 clean-extract，预检 JSON 和 SQLite 63 行对账通过；无数据迁移。

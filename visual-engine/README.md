@@ -54,4 +54,4 @@ python migration_preflight.py
 python migration_preflight.py --output docs/MIGRATION_PREFLIGHT.json
 ```
 
-The report identifies safe draft mappings, missing formal fields, duplicate-name candidates and source-note links. It does not modify source records or database. `--strict` exits with code 2 while any record fails formal Asset v1 validation. See [`docs/MIGRATION_PREFLIGHT.md`](docs/MIGRATION_PREFLIGHT.md) and the per-record JSON report. Schema batch passed 227 tests in Actions run `52810619371`. The latest local migration-preflight batch has 232 tests passed and awaits its Actions run.
+The report identifies safe draft mappings, missing formal fields, duplicate-name candidates and source-note links. It does not modify source records or database. `--strict` exits with code 2 while any record fails formal Asset v1 validation. See [`docs/MIGRATION_PREFLIGHT.md`](docs/MIGRATION_PREFLIGHT.md) and the per-record JSON report. Schema batch passed 227 tests in Actions run `52810619371`; migration-preflight passed 232 tests in Actions run `52812959922`. The latest artifact was downloaded and its clean extraction/smoke checks passed.
