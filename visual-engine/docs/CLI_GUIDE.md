@@ -29,7 +29,7 @@ python3 cku_visual.py validate --db build/cku-public.sqlite
 - `doctor` 只检查本地文件、build 写权限和 36 维 registry；不检查网络、凭据或发布状态。
 - `concept`、`dimension-brief` 和 `director` 是确定性候选/文本结构工具。`director` 只输出 generic 适配标记，没有厂商专属参数。
 - `knowledge` 查询 `data/cku-public/` 构建的公开知识层；默认 `build/cku-public.sqlite`。公开子集 7,232 条、1,090 关系、12 领域、0 条 S01；知识资产不计视觉资产。
-- `cku_visual.py` 校验 12 条公开视觉候选：它们全部是 `creative_candidate`、来源为 S02、不是正式资产。
+- `cku_visual.py` 校验 100 条公开视觉候选：12 条 `creative_candidate` + 88 条 `auto_candidate`/`pending_review`，全部不是正式资产；`cku_visual_factory.py` 可重建自动候选队列。
 
 ## 任务命令
 

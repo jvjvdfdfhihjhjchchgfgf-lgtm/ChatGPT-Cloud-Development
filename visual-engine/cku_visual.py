@@ -12,6 +12,8 @@ from dimension_registry import load_dimensions
 
 ROOT = Path(__file__).resolve().parent
 CANDIDATES = ROOT / "data" / "cku-public" / "visual_candidates.jsonl"
+AUTO_CANDIDATES = ROOT / "data" / "cku-public" / "visual_candidates_auto.jsonl"
+ALLOWED_STATUSES = {"creative_candidate", "auto_candidate"}
 REQUIRED = (
     "mapping_id", "source_asset_id", "source_name_en", "source_ids", "source_license",
     "source_fact", "visual_feature_origin", "visual_features", "dimension_tags",
@@ -40,8 +42,10 @@ def load(path=CANDIDATES):
             if item["mapping_id"] in seen:
                 raise ValueError(f"duplicate visual mapping: {item['mapping_id']}")
             seen.add(item["mapping_id"])
-            if item["validation_status"] != "creative_candidate" or item["not_formal_asset"] is not True:
+            if item["validation_status"] not in ALLOWED_STATUSES or item["not_formal_asset"] is not True:
                 raise ValueError(f"visual candidate {item['mapping_id']} must remain a candidate")
+            if item["validation_status"] == "auto_candidate" and item.get("review_status") != "pending_review":
+                raise ValueError(f"auto candidate {item['mapping_id']} must be pending_review")
             if item["visual_feature_origin"] != "design_derivation":
                 raise ValueError(f"visual candidate {item['mapping_id']} must declare design derivation")
             if not item["source_ids"] or any(source not in {"S02", "S03", "S04", "S05"} for source in item["source_ids"]):
@@ -57,20 +61,30 @@ def load(path=CANDIDATES):
     return candidates
 
 
-def stats(path=CANDIDATES):
-    items = load(path)
+def load_all():
+    items = load(CANDIDATES)
+    if AUTO_CANDIDATES.exists():
+        items += load(AUTO_CANDIDATES)
+    return items
+
+
+def stats(path=None):
+    items = load(path) if path else load_all()
     return {
         "candidates": len(items),
+        "curated_candidates": sum(1 for item in items if item["validation_status"] == "creative_candidate"),
+        "auto_candidates": sum(1 for item in items if item["validation_status"] == "auto_candidate"),
+        "pending_review": sum(1 for item in items if item.get("review_status") == "pending_review"),
         "formal_assets": 0,
         "source_asset_ids": sorted({item["source_asset_id"] for item in items}),
         "source_ids": sorted({source for item in items for source in item["source_ids"]}),
         "dimension_coverage": sorted({tag for item in items for tag in item["dimension_tags"]}),
-        "notice": "All entries are creative_candidate design derivations; none count as formal visual assets.",
+        "notice": "All entries are creative/auto candidates; none count as formal visual assets.",
     }
 
 
 def validate_db(path, db_path):
-    items = load(path)
+    items = load(path) if path else load_all()
     with closing(sqlite3.connect(db_path)) as db:
         existing = {row[0] for row in db.execute("SELECT asset_id FROM cku_assets WHERE public_safe=1")}
     missing = sorted({item["source_asset_id"] for item in items} - existing)
@@ -84,9 +98,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     stats_p = sub.add_parser("stats")
-    stats_p.add_argument("--file", type=Path, default=CANDIDATES)
+    stats_p.add_argument("--file", type=Path)
     check_p = sub.add_parser("validate")
-    check_p.add_argument("--file", type=Path, default=CANDIDATES)
+    check_p.add_argument("--file", type=Path)
     check_p.add_argument("--db", type=Path, default=ROOT / "build" / "cku-public.sqlite")
     args = parser.parse_args(argv)
     try:

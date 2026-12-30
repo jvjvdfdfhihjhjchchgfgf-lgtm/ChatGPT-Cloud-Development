@@ -37,6 +37,7 @@ python cku_import.py stats --db build/cku-public.sqlite
 python cku_import.py search --db build/cku-public.sqlite Bacteria --limit 5
 python cku_visual.py stats
 python cku_visual.py validate --db build/cku-public.sqlite
+python cku_visual_factory.py --db build/cku-public.sqlite --output data/cku-public/visual_candidates_auto.jsonl --limit 88
 ```
 
 统一 CLI：
@@ -69,7 +70,7 @@ python cku_import.py build \
 - `SOURCE_LINKED` 只表示来源可追溯，不表示已验证或专家审核。
 - 公开子集中 7,050 条有定义，但很多是英文 MeSH/GO 条目，没有官方中文名；不自动翻译。
 - 私有库的 32 条视觉映射全部来自 S01 资产，不能进入公开库；CKU 原始公开子集的视觉映射为 0。
-- 本批次另做了 **12 条公开视觉候选** `data/cku-public/visual_candidates.jsonl`：来源为 S02，全部标记 `creative_candidate` / `not_formal_asset`，带 36 维标签和提示词，但仍不是正式视觉资产。
+- 本批次另做了 **100 条公开视觉候选**：12 条手工种子 `visual_candidates.jsonl` + 88 条自动候选 `visual_candidates_auto.jsonl`。自动候选由 `cku_visual_factory.py` 从公开定义/名称按规则生成，全部 `auto_candidate` / `pending_review` / `not_formal_asset`；12 条手工种子为 `creative_candidate`。两者都不是正式视觉资产。
 - CKU 的 50 领域 taxonomy 与当前 20 视觉领域不同，需要桥接；不要合并两套分类。
 - 公开库的关系是 S03 等公开来源关系；不是跨领域视觉语义关系。
-- 这批知识资产和 12 条视觉候选不会自动增加“正式视觉资产”数量，也不会改变 10,000 视觉资产的验收状态。视觉候选必须经过独立审核和正式质量门后，才有资格进入视觉资产表。
+- 这批知识资产和 100 条视觉候选不会自动增加“正式视觉资产”数量，也不会改变 10,000 视觉资产的验收状态。自动候选 88 条仍需人工审核；任何候选必须经过独立审核和正式质量门后，才有资格进入视觉资产表。

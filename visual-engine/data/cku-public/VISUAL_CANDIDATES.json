@@ -1,15 +1,25 @@
 {
   "schema_version": 1,
-  "file": "visual_candidates.jsonl",
-  "count": 12,
-  "sha256": "2e929eadaf3245b567a10d0bb21166941a37cd4aac4b25fbf75c3465ff1df5f4",
-  "source_ids": ["S02"],
-  "source_asset_ids": [
-    "CKU-BIO-000141", "CKU-BIO-000174", "CKU-BIO-000183", "CKU-BIO-000187",
-    "CKU-BIO-000197", "CKU-BIO-000219", "CKU-BIO-000225", "CKU-BIO-000236",
-    "CKU-BIO-000260", "CKU-BIO-000267", "CKU-BIO-000295", "CKU-BIO-000316"
-  ],
-  "validation_status": "creative_candidate",
+  "files": {
+    "visual_candidates.jsonl": {
+      "count": 12,
+      "sha256": "2e929eadaf3245b567a10d0bb21166941a37cd4aac4b25fbf75c3465ff1df5f4",
+      "validation_status": "creative_candidate",
+      "review_status": "curated_seed"
+    },
+    "visual_candidates_auto.jsonl": {
+      "count": 88,
+      "sha256": "d2d13ce98f9e85fd08c99539b2f69cd0a8186693abc13f0e4ca341a234a50007",
+      "validation_status": "auto_candidate",
+      "review_status": "pending_review"
+    }
+  },
+  "total_candidates": 100,
+  "curated_candidates": 12,
+  "auto_candidates": 88,
+  "pending_review": 88,
+  "source_ids": ["S02", "S03", "S04"],
+  "validation_status": "creative_candidate_or_auto_candidate",
   "formal_assets": 0,
-  "notice": "Twelve design derivations linked to public CKU knowledge. They are not formal visual assets, not source facts and not expert-reviewed. Source list includes a record whose ID must be checked against visual_candidates.jsonl; the file itself is authoritative."
+  "notice": "All 100 entries are candidate design derivations linked to public CKU knowledge. None are formal visual assets, source facts or expert-reviewed."
 }
