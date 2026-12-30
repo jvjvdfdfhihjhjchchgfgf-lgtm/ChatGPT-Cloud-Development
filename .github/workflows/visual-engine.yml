@@ -41,13 +41,14 @@ jobs:
           python path_diagnostics.py examples/decision-brief.json > build/diagnostic-demo.json
           python path_search.py --subject R005 --goal 材质 --count 5 > build/path-search-demo.json
           python brief_cli.py examples/brief-request.json --output build/creative-brief
+          python asset_delivery.py --subject R005 --max-per-role 1 --max-per-domain 1 > build/role-delivery-demo.json
       - name: Package
         run: |
           mkdir -p dist
-          python -c "import shutil; shutil.make_archive('dist/visual-engine-round49', 'zip', '.', 'visual-engine')"
+          python -c "import shutil; shutil.make_archive('dist/visual-engine-round64', 'zip', '.', 'visual-engine')"
           cp visual-engine/build/test-report.txt dist/
       - uses: actions/upload-artifact@v4
         with:
-          name: visual-engine-round49
+          name: visual-engine-round64
           path: dist/
           retention-days: 7
