@@ -7,12 +7,13 @@ from evidence_review import audit
 from compatibility import analyze
 from weighted_decision import weights_for
 from decision_engine import infer_roles
+from role_policy import normalize, assess
 
 ROLES = ("material", "structure", "lighting", "space")
 
 def search(subject, profile="poster", goals=(), count=5, reviews=(), weights=None,
            tags=None, require_accepted=False, pool_limit=100, candidate_order=None,
-           role_goals=None, max_per_role=None, max_per_domain=None):
+           role_goals=None, max_per_role=None, max_per_domain=None, role_policy=None):
     if type(count) is not int or not 1 <= count <= 10:
         raise ValueError("count must be 1..10")
     if type(pool_limit) is not int or not 1 <= pool_limit <= 10000:
@@ -32,6 +33,8 @@ def search(subject, profile="poster", goals=(), count=5, reviews=(), weights=Non
     for limit in (max_per_role, max_per_domain):
         if limit is not None and (type(limit) is not int or not 1 <= limit <= 10):
             raise ValueError("diversity limits must be integers 1..10")
+    policy = normalize(role_policy)
+    policy_excluded = 0
     w = weights_for(weights)
     catalog = {c["id"]: c for c in cards()}
     evidence = {e["card_id"]: e for e in audit(reviews)}
@@ -61,6 +64,10 @@ def search(subject, profile="poster", goals=(), count=5, reviews=(), weights=Non
         if eligible > pool_limit:
             continue
         for role in ROLES:
+            fit = assess(card, role, policy)
+            if not fit["eligible"]:
+                policy_excluded += 1
+                continue
             comp = compose({"subject": subject, role: cid}, profile)
             structural = evaluate(comp)
             role_tags = {"subject": tags[subject]} if subject in tags else {}
@@ -70,7 +77,7 @@ def search(subject, profile="poster", goals=(), count=5, reviews=(), weights=Non
             fields = " ".join(str(card[k]) for k in ("name","domain","fact","mechanism","translation")).casefold()
             fields += " " + " ".join(card["atoms"]).casefold()
             matched = [term for term in role_goals.get(role, ()) if term in fields]
-            candidates.append({"role_matches": matched, "secondary_card": cid, "role": role, "domain": card["domain"],
+            candidates.append({"role_policy": fit, "role_matches": matched, "secondary_card": cid, "role": role, "domain": card["domain"],
                 "composition": comp, "evaluation": structural, "compatibility": compatibility,
                 "tag_coverage": len(role_tags), "reviews": [evidence[subject], evidence[cid]]})
     # Hard conflicts and structural failures are excluded, not silently repaired.
@@ -103,7 +110,7 @@ def search(subject, profile="poster", goals=(), count=5, reviews=(), weights=Non
         chosen.append({"number": len(chosen)+1, "secondary_card": best["secondary_card"],
             "role": best["role"], "domain": best["domain"], "prompt": comp["prompt"],
             "provenance": comp["provenance"], "ranking": {"score": round(score(best),6), "components": parts},
-            "compatibility": best["compatibility"], "role_matches": best["role_matches"], "warnings": warnings, "reviews": best["reviews"]})
+            "compatibility": best["compatibility"], "role_policy": best["role_policy"], "role_matches": best["role_matches"], "warnings": warnings, "reviews": best["reviews"]})
         role_counts[best["role"]] = role_counts.get(best["role"],0)+1
         domain_counts[best["domain"]] = domain_counts.get(best["domain"],0)+1
         used_cards.add(best["secondary_card"])
@@ -113,7 +120,7 @@ def search(subject, profile="poster", goals=(), count=5, reviews=(), weights=Non
     return {"subject": subject, "profile": profile, "requested": count, "produced": len(chosen),
             "eligible_cards": eligible, "searched_cards": min(eligible,pool_limit),
             "candidate_paths": len(candidates), "hard_excluded": sum(not c["evaluation"]["structural_pass"] or c["compatibility"]["has_errors"] for c in candidates),
-            "pool_truncated": eligible > pool_limit, "role_goals": role_goals, "diversity_limits": {"per_role":max_per_role,"per_domain":max_per_domain}, "weights": w, "candidate_order": candidate_order, "paths": chosen,
+            "role_policy": policy, "policy_excluded_paths": policy_excluded, "pool_truncated": eligible > pool_limit, "role_goals": role_goals, "diversity_limits": {"per_role":max_per_role,"per_domain":max_per_domain}, "weights": w, "candidate_order": candidate_order, "paths": chosen,
             "notice": "确定性启发式搜索；标签和证据由调用者提供，不代表语义理解或审美验证。"}
 def main():
     p=argparse.ArgumentParser()
