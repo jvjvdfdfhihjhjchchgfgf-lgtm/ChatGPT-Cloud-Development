@@ -22,7 +22,7 @@ jobs:
           python -m unittest discover -s tests -v > build/test-report.txt 2>&1 || { cat build/test-report.txt; exit 1; }
           cat build/test-report.txt
           python build.py
-          python -m compileall -q core.py build.py director.py compiler.py role_composer.py review.py conflicts.py constrained_composer.py deep_research.py repair.py research_bridge.py export_bundle.py brief_cli.py research_audit.py domain_schema.py migration_preflight.py source_registry.py asset_quality.py dimension_registry.py dimension_engine.py typed_delivery.py tests
+          python -m compileall -q core.py build.py director.py compiler.py role_composer.py review.py conflicts.py constrained_composer.py deep_research.py repair.py research_bridge.py export_bundle.py brief_cli.py research_audit.py domain_schema.py migration_preflight.py source_registry.py asset_quality.py dimension_registry.py dimension_engine.py typed_delivery.py task_store.py visual_cli.py studio.py tests
           python role_composer.py --role subject=D01_1 --role material=D12_2 > build/role-demo.json
           python conflicts.py --tags '{"lighting":["hard_shadow","shadowless"]}' > build/conflict-demo.json
           python constrained_composer.py --role subject=D01_1 --role material=D12_2 --tags '{"subject":{"lighting":["hard_shadow"]},"material":{"lighting":["shadowless"]}}' > build/constraint-demo.json
@@ -56,6 +56,21 @@ jobs:
           python brief_cli.py examples/brief-request.json --output build/creative-brief
           python asset_delivery.py --subject R005 --max-per-role 1 --max-per-domain 1 > build/role-delivery-demo.json
           python evidence_provenance.py --request examples/delivery-request.json --provenance examples/provenance.json > build/provenance-demo.json
+      - name: CLI and task smoke
+        working-directory: visual-engine
+        run: |
+          python visual_cli.py status > build/cli-status.json
+          python visual_cli.py dimensions > build/cli-dimensions.json
+          python visual_cli.py search --query 珐琅 --limit 3 > build/cli-search.json
+          TASK_ID=$(python visual_cli.py task create --asset-id CX001 --db build/tasks-ci.sqlite | python -c 'import json,sys; print(json.load(sys.stdin)["task_id"])')
+          python visual_cli.py task run "$TASK_ID" --db build/tasks-ci.sqlite > build/task-run.json
+          python visual_cli.py task results "$TASK_ID" --db build/tasks-ci.sqlite > build/task-results.json
+          python -m json.tool build/cli-status.json > /dev/null
+          python -m json.tool build/cli-dimensions.json > /dev/null
+          python -m json.tool build/cli-search.json > /dev/null
+          python -m json.tool build/task-run.json > /dev/null
+          python -m json.tool build/task-results.json > /dev/null
+          python studio.py --help > /dev/null
       - name: Delivery gate smoke test
         working-directory: visual-engine
         run: |

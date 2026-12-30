@@ -1,42 +1,126 @@
-"""Local-only visual seed browser and concept composer."""
+"""Local-only visual asset studio: search, detail, dimensions and composition."""
 import argparse
 import html
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
+
+from asset_engine import catalog as full_catalog
+from dimension_engine import decompose_brief, dimensions as dimension_evidence
+from research_audit import audit
 from seed_studio import catalog, compose
+from task_store import TaskStore
+
+ROOT = Path(__file__).resolve().parent
+
+
+def _esc(value):
+    return html.escape(str(value), quote=True)
+
+
+def _field_list(values):
+    return "；".join(_esc(item) for item in values) if values else "未提供"
+
 
 def page(query):
-    assets = catalog()
-    esc = lambda x: html.escape(str(x), quote=True)
+    seeds = catalog()
+    full = {item["asset_id"]: item for item in full_catalog()}
     q = query.get("q", [""])[0]
     domain = query.get("domain", [""])[0]
-    domains = sorted({a["domain"] for a in assets.values()})
+    selected_asset = query.get("asset", [""])[0]
+    brief = query.get("brief", [""])[0]
+    domains = sorted({a["domain"] for a in seeds.values()})
+
     options = '<option value="">全部领域</option>' + "".join(
-        f'<option value="{esc(d)}" {"selected" if d == domain else ""}>{esc(d)}</option>' for d in domains)
-    cards = []
-    for a in assets.values():
-        if domain and a["domain"] != domain:
+        f'<option value="{_esc(d)}" {"selected" if d == domain else ""}>{_esc(d)}</option>'
+        for d in domains)
+
+    seed_cards, full_cards = [], []
+    for asset in seeds.values():
+        if domain and asset["domain"] != domain:
             continue
-        if q.casefold() not in " ".join([a["name"], a["domain"], *a["visual_features"]]).casefold():
+        if q.casefold() not in " ".join([asset["name"], asset["domain"], *asset["visual_features"]]).casefold():
             continue
-        cards.append(f'<article><small>{esc(a["asset_id"])} · {esc(a["domain"])}</small><h3>{esc(a["name"])}</h3><p>{esc("；".join(a["visual_features"]))}</p></article>')
+        seed_cards.append(
+            f'<article><small>{_esc(asset["asset_id"])} · {_esc(asset["domain"])}</small>'
+            f'<h3>{_esc(asset["name"])}</h3><p>{_esc("；".join(asset["visual_features"]))}</p>'
+            f'<a href="?asset={_esc(asset["asset_id"])}">查看详情</a></article>')
+    for asset in full.values():
+        if domain and asset["domain"] != domain:
+            continue
+        text = " ".join([asset["name"], asset["domain"], asset["category_name"], *asset["visual_features"]])
+        if q.casefold() not in text.casefold():
+            continue
+        full_cards.append(
+            f'<article><small>{_esc(asset["asset_id"])} · {_esc(asset["domain"])} · '
+            f'{_esc(asset["category_name"])}</small><h3>{_esc(asset["name"])}</h3>'
+            f'<p>{_esc("；".join(asset["visual_features"]))}</p>'
+            f'<a href="?asset={_esc(asset["asset_id"])}">查看详情</a></article>')
+
     fields = ""
     for role in ("subject", "structure", "material"):
-        opts = "".join(f'<option value="{esc(a["asset_id"])}">{esc(a["name"])} · {esc(a["domain"])}</option>' for a in assets.values())
+        opts = "".join(
+            f'<option value="{_esc(a["asset_id"])}">{_esc(a["name"])} · {_esc(a["domain"])}</option>'
+            for a in seeds.values())
         fields += f'<label>{role}<select name="{role}">{opts}</select></label>'
+
     result = ""
     if "subject" in query:
         try:
-            out = compose(*(query.get(k, [""])[0] for k in ("subject", "structure", "material")), assets=assets)
-            result = f'<h2>生成结果</h2><textarea readonly rows="8">{esc(out["prompt"])}</textarea>'
+            out = compose(*(query.get(k, [""])[0] for k in ("subject", "structure", "material")), assets=seeds)
+            result = f'<h2>生成结果</h2><textarea readonly rows="8">{_esc(out["prompt"])}</textarea>'
         except ValueError as exc:
-            result = f'<p>组合失败：{esc(exc)}</p>'
+            result = f'<p>组合失败：{_esc(exc)}</p>'
+
+    detail = ""
+    if selected_asset:
+        asset = full.get(selected_asset)
+        if asset is None:
+            detail = '<section><h2>资产详情</h2><p>未找到该资产。</p></section>'
+        else:
+            evidence = dimension_evidence(asset)
+            matched = [f"{key}：{_esc('；'.join(values))}" for key, values in evidence.items() if values]
+            detail = f"""<section><h2>资产详情 · {_esc(asset['name'])}</h2>
+<p><code>{_esc(asset['asset_id'])}</code> · {_esc(asset['domain'])} · {_esc(asset['category_name'])}</p>
+<p><strong>视觉特征：</strong>{_field_list(asset['visual_features'])}</p>
+<p><strong>应用：</strong>{_field_list(asset.get('creative_applications', []))}</p>
+<p><strong>研究状态：</strong>{_esc(asset.get('research_status', asset.get('review_status', '未声明')))}</p>
+<p><strong>来源注释：</strong>{_esc(len(asset.get('source_notes', [])))} 条（有链接不等于已独立核验）</p>
+<p><strong>36 维词汇证据：</strong>{'；'.join(matched) if matched else '当前视觉特征没有命中维度线索。'}</p>
+<p><a href="/">返回目录</a></p></section>"""
+
+    brief_result = ""
+    if brief:
+        decomposition = decompose_brief(brief)
+        matched_ids = "、".join(decomposition["matched_dimension_ids"]) or "无"
+        unknown_count = len(decomposition["unknown_dimension_ids"])
+        brief_result = f"""<section><h2>Brief 词汇拆解</h2>
+<p><strong>命中维度：</strong>{_esc(matched_ids)}</p>
+<p><strong>未知维度：</strong>{unknown_count} 个（未推断值）</p>
+<p class="muted">查询文本：{_esc(brief)}</p></section>"""
+
+    report = audit()
+    tasks = {"total": 0, "result_rows": 0}
+    task_path = ROOT / "build" / "tasks.sqlite"
+    if task_path.exists():
+        tasks = TaskStore(task_path).stats()
+    status = f"""<section><h2>系统状态</h2>
+<p>资产记录 {_esc(report['assets']['records'])} · 唯一名称 {_esc(report['assets']['unique_normalized_names'])} · 领域 {_esc(report['assets']['domain_count'])}</p>
+<p>Source {_esc(report['source_registry']['registered_sources'])} · research refs {_esc(report['source_registry']['research_source_reference_count'])} · 悬空引用 {_esc(len(report['source_registry']['unresolved_research_source_ids']))}</p>
+<p>36 维 {_esc(report['dimension_registry']['dimension_count'])} · formal schema-valid {_esc(report['formal_asset_quality_gate']['schema_valid_records'])} · promotion {_esc(report['formal_asset_quality_gate']['promotion_count'])}</p>
+<p>任务 {_esc(tasks['total'])} · 任务结果 {_esc(tasks['result_rows'])} · 研究卡来源状态仅代表本地声明。</p></section>"""
+
     return f"""<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>视觉资产工作台</title>
-<style>body{{font:16px system-ui;background:#11151c;color:#e9edf4;max-width:1100px;margin:auto;padding:20px}}article,section{{background:#202631;padding:16px;border-radius:12px}}main{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}}input,select,button,textarea{{font:inherit;padding:8px;margin:5px;max-width:95%}}label{{display:inline-block}}small{{color:#b7c6da}}textarea{{width:95%}}</style>
-<h1>全域视觉资产工作台</h1><p>本地原创概念种子 · 非独立核验研究库</p>
-<form method="get"><input name="q" value="{esc(q)}" placeholder="检索视觉特征"><select name="domain">{options}</select><button>检索</button></form>
+<style>body{{font:16px system-ui;background:#11151c;color:#e9edf4;max-width:1200px;margin:auto;padding:20px}}a{{color:#9bd1ff}}article,section{{background:#202631;padding:16px;border-radius:12px}}main{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}}input,select,button,textarea{{font:inherit;padding:8px;margin:5px;max-width:95%}}label{{display:inline-block}}small,.muted{{color:#b7c6da}}textarea{{width:95%}}</style>
+<h1>全域视觉资产工作台</h1><p class="muted">本地确定性工具 · 非独立核验知识库 · 状态 PARTIAL</p>
+<form method="get"><input name="q" value="{_esc(q)}" placeholder="检索名称或视觉特征"><select name="domain">{options}</select><button>检索</button></form>
+{status}
+{detail}
+<section><h2>Brief 词汇拆解</h2><form method="get"><input name="brief" value="{_esc(brief)}" size="50" placeholder="例如：月白色角色，浅景深"><button>拆解</button></form>{brief_result}</section>
 <section><h2>三域概念组合</h2><form method="get">{fields}<button>生成概念</button></form>{result}</section>
-<h2>资产列表 · {len(cards)} 条</h2><main>{"".join(cards)}</main></html>"""
+<h2>资产列表 · 原创概念种子 · {len(seed_cards)} 条</h2><main>{"".join(seed_cards)}</main>
+<h2>全域研究目录 · {len(full_cards)} 条</h2><main>{"".join(full_cards)}</main></html>"""
+
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -51,13 +135,15 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+
 def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("--port", type=int, default=8765)
-    args = p.parse_args()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--port", type=int, default=8765)
+    args = parser.parse_args()
     with HTTPServer(("127.0.0.1", args.port), Handler) as server:
         print(f"Local studio: http://127.0.0.1:{server.server_port}", flush=True)
         server.serve_forever()
+
 
 if __name__ == "__main__":
     main()

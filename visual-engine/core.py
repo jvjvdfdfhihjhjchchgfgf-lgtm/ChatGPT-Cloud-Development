@@ -1,3 +1,4 @@
+from contextlib import closing
 import json
 import sqlite3
 from pathlib import Path
@@ -37,7 +38,7 @@ def load_assets(directory):
 def build_database(assets, path):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with sqlite3.connect(path) as db:
+    with closing(sqlite3.connect(path)) as db:
         db.execute("CREATE TABLE IF NOT EXISTS assets (id TEXT PRIMARY KEY, name TEXT NOT NULL, domain TEXT NOT NULL, payload TEXT NOT NULL)")
         with db:
             db.execute("DELETE FROM assets")
@@ -47,6 +48,6 @@ def build_database(assets, path):
     return path
 
 def search(path, term):
-    with sqlite3.connect(path) as db:
+    with closing(sqlite3.connect(path)) as db:
         rows = db.execute("SELECT payload FROM assets WHERE instr(payload, ?) > 0 ORDER BY id", (term,)).fetchall()
     return [json.loads(row[0]) for row in rows]

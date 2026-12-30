@@ -8,7 +8,8 @@
 - 只读迁移预检工具和逐条 JSON/Markdown 报告已提交；63 条均需人工补充，0 条自动迁移。Actions run `52812959922` 通过 232/232；下载 artifact clean-extract smoke 通过。数据库迁移仍未做。
 - Source registry / asset quality gate 已提交；Actions run `52814114214` 通过 250/250。真实研究 batch 001 已提交，Actions run `52815971646` 通过 254/254，6 条 Source records（5 accessible、1 429 failed），12 条 research refs 可解析；formal legacy Asset schema-valid 仍为 0、promotion 0。
 - 36 维 registry 与词汇 brief decomposition 已提交；Actions run `52817604350` 通过 258/258，artifact clean-extract 通过。unknown 保持显式；不是语义解析，权重未校准，冲突规则未全部可执行。
-- 当前 typed Concept/DirectorPlan/Evaluation 适配器本地 suite 264 tests；有严格 schema、稳定 concept ID 和五项确定性评估。尚未提交/Actions 验证，不是原创性、美学或图像质量评估。
+- typed Concept/DirectorPlan/Evaluation 适配器已提交；Actions run `52820836794` 通过 264/264，artifact clean-extract 通过。有严格 schema、稳定 concept ID 和五项确定性评估；不是原创性、美学或图像质量评估。
+- 当前 unified CLI、本地 UI 和 SQLite 任务恢复工作树本地 suite 278 tests；init、中断/resume、幂等、取消和 CLI task 持久化通过。尚待 Actions；无完整导入导出、浏览器 E2E 或并发进程验证。
 
 - 仓库/分支/main SHA 和最近 Actions 已确认，基线 CI run `52804790999` 成功。
 - 当前本地 Python 测试 215/215 通过，审计 JSON 可生成和解析。

@@ -13,9 +13,10 @@
 - 资产目录和编译：`asset_engine.py`、`director.py`、`compiler.py`
 - 研究卡与来源关联：`deep_research.py`、`research_enrichment.py`、`research/`
 - 维度词汇匹配：`dimension_engine.py` + `dimension_registry.py` + `research/dimensions.json`；当前本地工作树登记 36 个 ID，依旧是确定性 substring cues，unknown 保持显式，权重未校准/冲突规则尚非全执行。dimension commit `9ec75d65c1ef3af8286a8b70277c70cb2b92d10e` 的 Actions run `52817604350` 通过 258 tests；artifact clean-extract/36-dimension brief smoke passed。
-- 概念/交付：`concept_search.py`、`creative_delivery.py`、`master_template.py`；当前本地 typed 适配器为 `typed_delivery.py`（严格 Concept/DirectorPlan/Evaluation，Actions 待验证）。
+- 概念/交付：`concept_search.py`、`creative_delivery.py`、`master_template.py`；typed 适配器为 `typed_delivery.py`（严格 Concept/DirectorPlan/Evaluation；Actions run `52820836794` 通过 264 tests，artifact clean-extract）。
 - 规则评估/冲突：`conflicts.py`、`quality_gate.py`、`delivery_eval.py`、typed evaluation；不是图像美学模型。typed evaluation 只检查五项文本/结构性质，documents 在 `docs/EVALUATION_ENGINE.md`。
-- 本地 UI：`studio.py`；默认只监听 loopback。
+- 本地 UI：`studio.py`；默认只监听 loopback。当前本地工作树增加状态、全域搜索/详情、brief 拆解；不是完整管理 UI，Actions 待验证。
+- Unified CLI / 任务：`visual_cli.py`、`task_store.py`；SQLite task checkpoint/resume 本地 tests 覆盖，当前只注册只读 asset audit handler。
 - 审计命令：`cd visual-engine && python3 research_audit.py`
 - 迁移只读预检：`migration_preflight.py`；报告 `docs/MIGRATION_PREFLIGHT.md` / `.json`。确认 63 条当前均未通过 formal Asset v1 校验；没有实际改写或迁移。Actions run `52812959922` 通过 232 tests；artifact `18265598159` 下载并 clean-extract smoke 通过。
 - Source lifecycle / quality checks：`source_registry.py`、`asset_quality.py`、`research/sources.json`、`docs/RESEARCH_WORKFLOW.md`。真实研究 batch 001 有 6 条 source records、12 条可解析 research refs；报告在 `docs/RESEARCH_BATCH_001.md`。Actions run `52815971646` 通过 254 tests；artifact 已 clean-extract。source status 不构成独立事实审核。

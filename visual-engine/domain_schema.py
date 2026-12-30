@@ -342,6 +342,8 @@ class Task(StrictModel):
     retry_count: int = 0
     checkpoint: dict = field(default_factory=dict)
     errors: list[str] = field(default_factory=list)
+    created_at: str | None = None
+    updated_at: str | None = None
     schema_version: int = SCHEMA_VERSION
 
     def __post_init__(self):
@@ -357,4 +359,6 @@ class Task(StrictModel):
             raise ModelError("Task.retry_count: expected non-negative integer")
         _mapping(self.checkpoint, "Task.checkpoint")
         _strings(self.errors, "Task.errors")
+        _timestamp(self.created_at, "Task.created_at", optional=True)
+        _timestamp(self.updated_at, "Task.updated_at", optional=True)
         _schema(self.schema_version, "Task.schema_version")

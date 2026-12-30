@@ -55,9 +55,9 @@
 
 | ID | 优先级 | 目标 / 前置 | 验收标准与测试 | 状态 | 证据 |
 |---|---|---|---|---|---|
-| CLI-001 | P2 | 统一 CLI | init/status/search/show/import/export/validate/report/doctor 等有真实功能、帮助、退出码、JSON 和中文测试 | OPEN | 现有多个分离 CLI |
-| UI-001 | P2 | 本地真实操作 UI | 搜索、详情、来源、维度、概念、导演、评估、任务、导入导出实际调用引擎；手机/桌面测试 | OPEN | `studio.py` 当前是轻量种子浏览/组合页 |
-| TASK-001 | P2 | 可恢复批量任务 | persisted state、检查点、幂等、取消和进程重启恢复；并发冲突回归测试 | OPEN | 完整任务系统未验证 |
+| CLI-001 | P2 | 统一 CLI | init/status/search/show/import/export/validate/report/doctor 等有真实功能、帮助、退出码、JSON 和中文测试 | IN PROGRESS | `visual_cli.py` 有 status/search/show/validate/report via status/doctor/dimensions/dimension-brief/concept/director/task；import/export/init 未完成，Actions 待验证 |
+| UI-001 | P2 | 本地真实操作 UI | 搜索、详情、来源、维度、概念、导演、评估、任务、导入导出实际调用引擎；手机/桌面测试 | IN PROGRESS | `studio.py` 增加状态、全域搜索/详情、brief 拆解、分页目录和原有组合；无导入导出/导演编辑/浏览器 E2E，Actions 待验证 |
+| TASK-001 | P2 | 可恢复批量任务 | persisted state、检查点、幂等、取消和进程重启恢复；并发冲突回归测试 | IN PROGRESS | `task_store.py` SQLite checkpoint/results/cancel/idempotent tests pass locally; 只注册只读 audit handler，多进程并发与真实 OS kill 未测，Actions 待验证 |
 | DOC-001 | P3 | 文档与示例 | 文档每条命令在干净环境运行；端到端示例由系统实际产出 | OPEN | 多份模块文档已有，完整手册/案例不足 |
 | CI-001 | P2 | CI/数据质量/构建工作流 | 测试、编译、数据门、安全静态检查、构建/校验和；只报真实结果 | OPEN | 现有单 workflow CI 基础有效 |
 | CI-002 | P2 | 清洁源代码包 | 下载 artifact 并检查 ZIP 不含 build/cache/venv/secret；解压干净目录做安装与 smoke test | DONE | Run 52809779043 artifact 18264238859；ZIP clean/single-root，下载后 clean extraction 通过 215 tests + SQLite build/audit/search/concept/creative delivery/UI CLI smoke。完整发行验收仍由 REL-001 跟踪 |
@@ -75,4 +75,5 @@
 - Source registry/质量门 commit `b6328640c3b9547f0249507b40ea8b5f1b122334`；Actions run `52814114214` 通过 250 tests。
 - 真实研究 batch 001 commit `982b475e6ef0477272a54e5b1c50761827fc053f`；Actions run `52815971646` 通过 254 tests；artifact `18266913854` clean-extract，6 Source records/12 research refs/0 dangling IDs checked。正式 Asset 仍 0 valid / 0 promotion。
 - Dimension commit `9ec75d65c1ef3af8286a8b70277c70cb2b92d10e`；Actions run `52817604350` 通过 258 tests；artifact `18267499288` clean-extract，36-dimension registry/brief demo pass。
-- 当前 typed delivery/36-ID role mapping 扩展本地 suite 264 tests；3 个 distinct concept、36 维 unknown 保留和 deterministic output smoke 通过，尚未提交/Actions 验证。
+- Typed delivery/36-ID role mapping commit `8ba79440c29800786b431d618dc2685e70862df3`；Actions run `52820836794` 通过 264 tests；artifact `18270950064` clean-extract，3 distinct concept/36 dimensions/unknown preserved。
+- 当前 unified CLI/local UI/task batch 本地 suite 278 tests；init、任务中断恢复、幂等、取消与 CLI 创建/运行/结果持久化 tests 通过，尚未提交/Actions 验证。

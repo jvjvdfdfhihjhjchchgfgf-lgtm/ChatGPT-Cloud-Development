@@ -68,7 +68,21 @@ The report identifies safe draft mappings, missing formal fields, duplicate-name
 python typed_delivery.py examples/creative-delivery.json --created-at 2026-12-30T19:00:00Z
 ```
 
-Concept IDs are derived from the canonical brief/role hash, selected asset IDs and research links remain in provenance, and all 36 dimensions preserve explicit unknowns. Evaluation is limited to five deterministic text/structure checks; it is not aesthetic or image-quality scoring. See [`docs/TYPED_DELIVERY.md`](docs/TYPED_DELIVERY.md), [`docs/CONCEPT_ENGINE.md`](docs/CONCEPT_ENGINE.md), [`docs/DIRECTOR_ENGINE.md`](docs/DIRECTOR_ENGINE.md), [`docs/EVALUATION_ENGINE.md`](docs/EVALUATION_ENGINE.md).
+Concept IDs are derived from the canonical brief/role hash, selected asset IDs and research links remain in provenance, and all 36 dimensions preserve explicit unknowns. Evaluation is limited to five deterministic text/structure checks; it is not aesthetic or image-quality scoring. Actions run `52820836794` passed 264 tests; its artifact clean-extraction checks also passed. See [`docs/TYPED_DELIVERY.md`](docs/TYPED_DELIVERY.md), [`docs/CONCEPT_ENGINE.md`](docs/CONCEPT_ENGINE.md), [`docs/DIRECTOR_ENGINE.md`](docs/DIRECTOR_ENGINE.md), [`docs/EVALUATION_ENGINE.md`](docs/EVALUATION_ENGINE.md).
+
+## Unified CLI, local UI and resumable tasks (local batch, Actions pending)
+
+```bash
+python visual_cli.py init
+python visual_cli.py status
+python visual_cli.py search --query 珐琅 --limit 5
+python visual_cli.py dimensions
+python visual_cli.py task create --asset-id CX001 --db build/tasks.sqlite
+python visual_cli.py task list --db build/tasks.sqlite
+python studio.py --port 8765
+```
+
+`task_store.py` persists tasks and per-item checkpoints in SQLite; `run`/`resume` continue from the last committed item after a process interruption. It does not start a daemon. The current CLI task handler is read-only asset auditing. The local UI is loopback-only and currently exposes status, search/detail, brief decomposition and deterministic composition, not a full editor or public deployment. See `docs/CLI_GUIDE.md`, `docs/BATCH_TASKS.md`, `docs/WEB_UI_GUIDE.md`.
 
 ## Source registry and asset evidence gate
 
