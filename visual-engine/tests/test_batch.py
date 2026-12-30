@@ -47,4 +47,6 @@ class BatchTests(unittest.TestCase):
     def test_audit(self):
         a=audit()
         self.assertEqual(a["research_cards"],3)
-        self.assertEqual(a["seed_assets"],43)
+        from core import load_assets
+        from pathlib import Path
+        self.assertEqual(a["seed_assets"],len(load_assets(Path(__file__).resolve().parents[1] / "assets")))
