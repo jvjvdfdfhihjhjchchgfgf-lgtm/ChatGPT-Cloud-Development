@@ -4,7 +4,7 @@ from retrieval import retrieve
 from path_search import search
 
 def build(subject, profile="poster", goals=(), count=5, reviews=(), tags=None, require_accepted=False, pool_limit=100):
-    retrieval=retrieve(subject,goals)
+    retrieval=retrieve(subject,goals,reviews,require_accepted)
     result=search(subject,profile,goals,count,reviews,None,tags,require_accepted,pool_limit,
                   [r["card_id"] for r in retrieval])
     templates=[]
@@ -13,7 +13,12 @@ def build(subject, profile="poster", goals=(), count=5, reviews=(), tags=None, r
                 "\n【角色策略】辅助资产承担"+p["role"]+"角色。\n"
                 "【输出约束】保持主体辨识度，避免无意义堆叠、乱码、水印与重复元素。")
         templates.append(dict(p,prompt=prompt))
-    return {"subject":subject,"profile":profile,"requested":count,"produced":len(templates),
+    coverage={"roles":sorted({t["role"] for t in templates}),
+              "domains":sorted({t["domain"] for t in templates}),
+              "unique_secondary_cards":len({t["secondary_card"] for t in templates}),
+              "unfilled":count-len(templates),
+              "goal_matches":{g:sum(g.strip().casefold() in row["matched_goals"] for row in retrieval) for g in goals}}
+    return {"subject":subject,"profile":profile,"requested":count,"produced":len(templates),"coverage":coverage,
             "retrieval":retrieval,"search_diagnostics":{k:v for k,v in result.items() if k!="paths"},
             "templates":templates,"notice":"词面检索与规则排序；不代表事实核验、语义理解或审美评价。"}
 def main():
