@@ -17,7 +17,7 @@
   - `Visual_Engine_Development_PARTIAL-src.zip` `e1485b001f52df02f6d2e9ba293a3ce3000d1ec00dcd69c50158fff7978c7b4c`
   - `Visual_Asset_Data_PARTIAL.zip` `def141a5215ec376a718e1311d60fd3eac2223b8cad43f06ce5937ebae07d1f7`
   - `visual-v2.sqlite` `4861c6aac18c8f5b883ef004afbc9b44d51459a396af48cd224ef25fb0715e92`
-  - GitHub Actions run `52825166346` 通过 288 tests，artifact `18269869437` 当前有效至 `2027-01-06T19:37:47Z`。
+  - GitHub Actions run `52825166346` 通过 288 tests，artifact `18269869437` 有效至 `2027-01-06T19:37:47Z`；发布包提交 run `52825613816` 通过 288 tests，artifact `18271846503` 有效至 `2027-01-06T19:40:48Z`。后者 development ZIP 曾包含已提交 dist，workflow 已改为复制 release source ZIP 并断言不含 `/dist/`，最终布局由后续 run 验证。
 - 资产目录和编译：`asset_engine.py`、`director.py`、`compiler.py`
 - 研究卡与来源关联：`deep_research.py`、`research_enrichment.py`、`research/`
 - 维度词汇匹配：`dimension_engine.py` + `dimension_registry.py` + `research/dimensions.json`；当前本地工作树登记 36 个 ID，依旧是确定性 substring cues，unknown 保持显式，权重未校准/冲突规则尚非全执行。dimension commit `9ec75d65c1ef3af8286a8b70277c70cb2b92d10e` 的 Actions run `52817604350` 通过 258 tests；artifact clean-extract/36-dimension brief smoke passed。
