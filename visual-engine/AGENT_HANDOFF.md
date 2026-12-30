@@ -118,3 +118,9 @@ Commit 317197b18ee014c8f3f41f4e76d606af4302bdd4 adds role_policy lexical require
 - Initial CI failed due to missing taxonomy mappings; corrected in 74d63b475db329f30dd9764116cb71b1924c8cc7. Next CI 52802662587 failed one stale count assertion (43 vs 63); corrected in ccba9f5f485d9c07eb79c61512586ed8adf549ff; CI 52802766876 succeeded.
 - Studio commit 14f251ea92c19f7bbad139fc9d2cba21e130f08e; CI 52802857039 queued at last check. Verify before release.
 - V1.0 is NOT complete: 63 catalog assets, not 10,000 researched assets. Source verification, richer creative generation and evaluation, and full acceptance remain pending. No deployment or paid API. Do not label seed assets verified.
+
+## Unified creative delivery (development, not V1.0 release)
+- Added asset_engine.py unified catalog search and role compilation; concept_search.py cross-domain candidate ranking; research_enrichment.py links three sourced research cards to creative seeds; creative_delivery.py brief-to-Markdown/JSON export with coverage gaps.
+- Run: python creative_delivery.py examples/creative-delivery.json --output build/delivery
+- Initial CI 52804413401 failed due to literal newline escaping in JSON export; fixed in 5cbbacf247e65f4ea5cced134f8c7718f34af25e, CI 52804459776 pending at handoff. Verify latest run.
+- Remaining: research breadth and independent review, scalable asset acquisition, meaningful dimension-aware generation and evaluation, end-to-end release acceptance. Current catalog 63 assets, not 10,000; only three new enrichment cards. No paid APIs or deployment.

@@ -56,13 +56,19 @@ jobs:
           python batch_delivery.py --help
           python -m unittest discover -s tests -p 'test_scoped_delivery.py' -v
           python -m unittest discover -s tests -p 'test_batch_delivery.py' -v
+      - name: Creative delivery smoke
+        working-directory: visual-engine
+        run: |
+          python creative_delivery.py examples/creative-delivery.json --output build/delivery
+          python -m json.tool build/delivery/concepts.json > /dev/null
+          python -m json.tool research/enrichment.json > /dev/null
       - name: Package
         run: |
           mkdir -p dist
-          python -c "import shutil; shutil.make_archive('dist/visual-engine-round114', 'zip', '.', 'visual-engine')"
+          python -c "import shutil; shutil.make_archive('dist/visual-engine-development', 'zip', '.', 'visual-engine')"
           cp visual-engine/build/test-report.txt dist/
       - uses: actions/upload-artifact@v4
         with:
-          name: visual-engine-round114
+          name: visual-engine-development
           path: dist/
           retention-days: 7
