@@ -88,3 +88,6 @@ Rounds 35–39: goal-role mapping, decision ordering, diversity, exact constrain
 - Artifact 18259761027 downloaded; outer and inner ZIP integrity passed. SHA256 918672b490eb15082aadda08980c3b31739d3822c1966cbebd7de0eebc40aec7 matches GitHub digest. Expires 2027-01-06 16:51:02 UTC.
 - Eligibility filtering precedes lexical retrieval and cap; normalized goals deduplicated, matched fields and role/domain coverage reported. Coverage is descriptive, not semantic or aesthetic validation. No deployment or paid APIs.
 - Next: improve role-aware goal matching, explicit diversity controls and reproducible delivery evaluation.
+
+## Rounds 60–64
+Implementation 544acb1c0279fc501c6ea9b8c4b82fddf80db954: role-goal lexical matching, optional role/domain caps, delivery audit and fingerprint. Follow-up 04a055c610fccd2abcae4b174508845c7246feef moves tests into discovery directory and adds CLI demo. CI 52798291506 queued at last check; verify before declaring success. Earlier run 52798164651 passed 121 tests but new tests were outside discovery; do not count as validated. See visual-engine/ROUND_60_64.md. No deployment or paid APIs. Next: verify CI and artifact, then improve role assignment and research quality.
