@@ -106,3 +106,9 @@ Commit 317197b18ee014c8f3f41f4e76d606af4302bdd4 adds role_policy lexical require
 - Commits c7a2fc9442e844772630841667308f25c68df251, f75701c62842f86b4dd1f12637cca6a68aaeeef4, 521a48d4fc0daf4fe44b729a87001f5f97f3458c, 438cc714b9ed829923079e7418f6381980a14c5d. CI runs 52800013230, 52800092075, 52800156432, 52800236617 succeeded. Final CI 165 tests passed plus 4 smoke tests.
 - Artifact 18259524682 visual-engine-round94 downloaded, outer and inner ZIP integrity passed; SHA256 8e9a09188afbb508a1d39a7d61858e2d38af3539d67866a8103cfdf949676de5 matches GitHub. Artifact is temporary; Git is durable source.
 - Gate relies on caller-declared review records; no authentication or independent factual verification. Empty provenance cannot pass subject gate. Next: improve evidence provenance scope, gate diagnostics and reproducible batch delivery; continue 95–114.
+
+## Rounds 95–114 verified
+- Commits 4039c931e377214089f05462a275030cbacb02f7, c43f55fcc82b225e0a8bfa246902a1480a135ed5, e7050d6a11622aba93fbfd3aeb598de7e085cee3. CI 52800809043 and 52800968710 succeeded. Final: 179 tests passed, scoped batch smoke passed.
+- Artifact 18260273655 downloaded; outer and inner ZIP integrity passed; SHA256 73166118ab4c83bd6d4f395ad6ced30791e7d1950a289da31e71c533b4f7966d matches GitHub.
+- Scope matching is exact and caller-declared, not authentication or factual verification. Batch ZIPs use fixed metadata; empty example provenance intentionally fails. No deployment or paid APIs.
+- Next batch 115–134: improve batch validation, failure reporting and reproducible delivery verification. Continue 20 rounds per user request.
