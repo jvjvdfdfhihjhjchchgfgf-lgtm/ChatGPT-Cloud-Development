@@ -55,3 +55,5 @@ Rounds 15–19 verification: run 52788517765; 57 tests passed; artifact 18254799
 Rounds 20–24: see ROUND_20_24.md. Candidate selection is keyword-based, role rotation deterministic, template output retains provenance. CI pending. Next verify CI and artifact; then improve diversity and source review. No deployment or paid API.
 
 Rounds 20–24 verification: CI 52789564199; 65 tests passed. Artifact 18257011263 downloaded; outer and inner ZIP integrity passed; SHA256 fd9b3b0d7e3e2d13d8352ef42bcced4130ba37769f2706e44c208b6d1c686166 matches GitHub digest. No deployment or paid API. Next: diversity-aware selection and research review.
+
+Rounds 25–29: diversity selection, duplicate suppression, review metadata and evidence-gated production pipeline. See visual-engine/ROUND_25_29.md. CI pending; no deployment or paid API.
