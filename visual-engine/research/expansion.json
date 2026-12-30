@@ -1,0 +1,44 @@
+[
+  {
+    "id": "R004",
+    "name": "薄膜干涉",
+    "domain": "光学",
+    "fact": "薄膜上下界面反射光的相位差可形成随厚度和角度变化的颜色。",
+    "mechanism": "光程差与相位变化产生干涉。",
+    "atoms": [
+      "角度依赖色带",
+      "薄层边缘"
+    ],
+    "translation": "以薄层边缘的渐变色带表现表面光学变化。",
+    "limit": "颜色取决于材料、厚度、角度和光谱；非任意彩虹。",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/3-4-interference-in-thin-films"
+  },
+  {
+    "id": "R005",
+    "name": "哥特式肋拱",
+    "domain": "建筑",
+    "fact": "肋拱以拱肋组织拱顶几何，荷载传递取决于具体结构。",
+    "mechanism": "交叉拱肋形成可辨识的顶面分格。",
+    "atoms": [
+      "交叉拱肋",
+      "扇形分格"
+    ],
+    "translation": "以交叉拱肋组织巨大空间的顶面节奏。",
+    "limit": "扇形分格并非所有肋拱的特征；不作为结构工程计算。",
+    "source": "https://www.metmuseum.org/toah/hd/mgot/hd_mgot.htm"
+  },
+  {
+    "id": "R006",
+    "name": "仿生蜻蜓翅脉",
+    "domain": "生物形态",
+    "fact": "蜻蜓翅由翅脉支撑，形成多尺度网格。",
+    "mechanism": "主脉与细脉构成分级网络。",
+    "atoms": [
+      "分级翅脉",
+      "不规则网格"
+    ],
+    "translation": "将分级网络转译为透明翼状装饰的结构线。",
+    "limit": "视觉仿生不等于真实飞行性能。",
+    "source": "https://www.nhm.ac.uk/discover/dragonflies-and-damselflies.html"
+  }
+]
