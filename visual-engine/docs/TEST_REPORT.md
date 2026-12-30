@@ -12,8 +12,9 @@
 | 基线审计 | 修改前现有测试套件 | 211 | 211 | 0 | 0 |
 | 本批次审计器 | 加入 `test_research_audit.py` 后 | 215 | 215 | 0 | 0 |
 | schema commit / Actions run `52810619371` | `test_domain_schema.py` 纳入 CI | 227 | 227 | 0 | 0 |
+| 当前 migration-preflight 本地工作树 | 加入 `test_migration_preflight.py` 后 | 232 | 232 | 0 | 0 |
 
-审计器批次测试覆盖记录/规范化名称重复和状态拆分、taxonomy/来源统计、损坏 JSON 明确失败、空目录拒绝。schema 批次新增 12 项测试，覆盖七种 schema object 的 round-trip、未知/缺失字段、schema version、时间/分数约束、nested JSON 和拒绝将旧 seed 静默迁移。完整本地 suite 及 Actions run `52810619371` 均为 227/227 通过；`compileall` 通过。清洁包从下载 artifact 干净解压后再跑 227 tests、SQLite build、audit/search/concept/creative delivery 和 UI CLI help，均成功。审计器批次之前按 workflow 执行所有 demos/smokes 并成功。
+审计器批次测试覆盖记录/规范化名称重复和状态拆分、taxonomy/来源统计、损坏 JSON 明确失败、空目录拒绝。schema 批次新增 12 项测试，覆盖模型 round-trip、未知/缺失字段、schema version、时间/分数约束、nested JSON 和拒绝将旧 seed 静默迁移。migration preflight 再新增 5 项测试，覆盖只读不变、重复候选、formal record 检测、strict 退出码、输出不覆盖和坏输入。当前本地 suite 232/232 通过，`compileall`、SQLite 63 行、preflight JSON 生成/解析通过；migration-preflight 改动尚待 Actions 验证。上次下载包 clean extraction 证据见下方。
 
 ## GitHub Actions
 

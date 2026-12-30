@@ -17,6 +17,7 @@
 - 规则评估/冲突：`conflicts.py`、`quality_gate.py`、`delivery_eval.py`；不是图像美学模型。
 - 本地 UI：`studio.py`；默认只监听 loopback。
 - 审计命令：`cd visual-engine && python3 research_audit.py`
+- 迁移只读预检：`migration_preflight.py`；报告 `docs/MIGRATION_PREFLIGHT.md` / `.json`。确认 63 条当前均未通过 formal Asset v1 校验；没有实际改写或迁移。
 - 资产统计：`docs/ASSET_COVERAGE_REPORT.md`
 - 基线审计：`docs/BASELINE_AUDIT.md`
 - 主任务表：`docs/MASTER_TASKS.md`

@@ -1,0 +1,3143 @@
+{
+  "report_schema_version": 1,
+  "mode": "read_only_preflight",
+  "formal_asset_schema_version": 1,
+  "summary": {
+    "legacy_records": 63,
+    "unique_nonempty_ids": 63,
+    "duplicate_id_groups": 0,
+    "normalized_name_groups": 60,
+    "duplicate_name_groups": 3,
+    "already_formal_v1": 0,
+    "requires_manual_enrichment": 63,
+    "source_note_linked_asset_ids": 4,
+    "formal_migration_applied": false
+  },
+  "safe_field_presence_counts": {
+    "aliases": 0,
+    "asset_id": 63,
+    "creative_applications": 43,
+    "domain": 63,
+    "name": 63,
+    "visual_features": 63
+  },
+  "missing_formal_fields_after_safe_mapping_counts": {
+    "asset_type": 63,
+    "combination_rules": 63,
+    "confidence": 63,
+    "created_at": 63,
+    "definition": 63,
+    "dimension_tags": 63,
+    "evidence_level": 63,
+    "incompatibilities": 63,
+    "language": 63,
+    "quality_status": 63,
+    "related_assets": 63,
+    "source_refs": 63,
+    "updated_at": 63,
+    "usage_scenarios": 20,
+    "visual_description": 63
+  },
+  "preflight_status_counts": {
+    "manual_enrichment_required": 63
+  },
+  "duplicate_ids": [],
+  "duplicate_names": [
+    {
+      "normalized_name": "引力透镜",
+      "records": [
+        {
+          "asset_id": "ASTRO_0001",
+          "file": "seed.json",
+          "name": "引力透镜"
+        },
+        {
+          "asset_id": "D01_1",
+          "file": "domain-seeds.json",
+          "name": "引力透镜"
+        }
+      ],
+      "action": "manual_duplicate_review; keep IDs until references are migrated"
+    },
+    {
+      "normalized_name": "硅藻壳",
+      "records": [
+        {
+          "asset_id": "BIO_0001",
+          "file": "seed.json",
+          "name": "硅藻壳"
+        },
+        {
+          "asset_id": "D04_1",
+          "file": "domain-seeds.json",
+          "name": "硅藻壳"
+        }
+      ],
+      "action": "manual_duplicate_review; keep IDs until references are migrated"
+    },
+    {
+      "normalized_name": "莫比乌斯带",
+      "records": [
+        {
+          "asset_id": "TOPO_0001",
+          "file": "seed.json",
+          "name": "莫比乌斯带"
+        },
+        {
+          "asset_id": "D03_1",
+          "file": "domain-seeds.json",
+          "name": "莫比乌斯带"
+        }
+      ],
+      "action": "manual_duplicate_review; keep IDs until references are migrated"
+    }
+  ],
+  "records": [
+    {
+      "file": "seed.json",
+      "record_index": 0,
+      "asset_id": "ASTRO_0001",
+      "legacy_name": "引力透镜",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "ASTRO_0001",
+        "canonical_name": "引力透镜",
+        "domain": "天体物理",
+        "visual_features": [
+          "弧形光带",
+          "背景星光扭曲"
+        ],
+        "usage_scenarios": [
+          "神性光环",
+          "宇宙入口"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "空间光学",
+        "legacy_source_type": "scientific_concept"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "seed.json",
+      "record_index": 1,
+      "asset_id": "TOPO_0001",
+      "legacy_name": "莫比乌斯带",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "TOPO_0001",
+        "canonical_name": "莫比乌斯带",
+        "domain": "数学拓扑",
+        "visual_features": [
+          "单侧连续曲面",
+          "扭转闭环"
+        ],
+        "usage_scenarios": [
+          "首饰",
+          "空间结构"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "曲面",
+        "legacy_source_type": "mathematical_concept"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 1,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "seed.json",
+      "record_index": 2,
+      "asset_id": "BIO_0001",
+      "legacy_name": "硅藻壳",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "BIO_0001",
+        "canonical_name": "硅藻壳",
+        "domain": "微观生物",
+        "visual_features": [
+          "规则微孔",
+          "硅质几何纹理"
+        ],
+        "usage_scenarios": [
+          "建筑表皮",
+          "材质设计"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "生物结构",
+        "legacy_source_type": "biological_structure"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 0,
+      "asset_id": "D01_1",
+      "legacy_name": "引力透镜",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D01_1",
+        "canonical_name": "引力透镜",
+        "domain": "天体物理",
+        "visual_features": [
+          "弧形光带",
+          "背景星光扭曲"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 1,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 1,
+      "asset_id": "D01_2",
+      "legacy_name": "恒星光谱",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D01_2",
+        "canonical_name": "恒星光谱",
+        "domain": "天体物理",
+        "visual_features": [
+          "窄带谱线",
+          "离散亮纹"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 2,
+      "asset_id": "D02_1",
+      "legacy_name": "波函数",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D02_1",
+        "canonical_name": "波函数",
+        "domain": "量子物理",
+        "visual_features": [
+          "概率分布",
+          "干涉条纹"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 3,
+      "asset_id": "D02_2",
+      "legacy_name": "量子隧穿",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D02_2",
+        "canonical_name": "量子隧穿",
+        "domain": "量子物理",
+        "visual_features": [
+          "势垒",
+          "跨越路径"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 4,
+      "asset_id": "D03_1",
+      "legacy_name": "莫比乌斯带",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D03_1",
+        "canonical_name": "莫比乌斯带",
+        "domain": "数学拓扑",
+        "visual_features": [
+          "单侧连续曲面",
+          "扭转闭环"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 1,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 5,
+      "asset_id": "D03_2",
+      "legacy_name": "彭罗斯铺砌",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D03_2",
+        "canonical_name": "彭罗斯铺砌",
+        "domain": "数学拓扑",
+        "visual_features": [
+          "非周期拼接",
+          "菱形单元"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 6,
+      "asset_id": "D04_1",
+      "legacy_name": "硅藻壳",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D04_1",
+        "canonical_name": "硅藻壳",
+        "domain": "微观生物",
+        "visual_features": [
+          "规则微孔",
+          "硅质几何纹理"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 7,
+      "asset_id": "D04_2",
+      "legacy_name": "放射虫骨架",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D04_2",
+        "canonical_name": "放射虫骨架",
+        "domain": "微观生物",
+        "visual_features": [
+          "放射对称",
+          "网格骨架"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 8,
+      "asset_id": "D05_1",
+      "legacy_name": "蜂巢结构",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D05_1",
+        "canonical_name": "蜂巢结构",
+        "domain": "仿生学",
+        "visual_features": [
+          "六边形阵列",
+          "轻质空腔"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 9,
+      "asset_id": "D05_2",
+      "legacy_name": "翠鸟喙形",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D05_2",
+        "canonical_name": "翠鸟喙形",
+        "domain": "仿生学",
+        "visual_features": [
+          "流线尖端",
+          "渐变截面"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 10,
+      "asset_id": "D06_1",
+      "legacy_name": "柱状节理",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D06_1",
+        "canonical_name": "柱状节理",
+        "domain": "地质矿物",
+        "visual_features": [
+          "多边形柱体",
+          "纵向裂隙"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 11,
+      "asset_id": "D06_2",
+      "legacy_name": "玛瑙条带",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D06_2",
+        "canonical_name": "玛瑙条带",
+        "domain": "地质矿物",
+        "visual_features": [
+          "同心色带",
+          "半透明层"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 12,
+      "asset_id": "D07_1",
+      "legacy_name": "生物发光",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D07_1",
+        "canonical_name": "生物发光",
+        "domain": "海洋科学",
+        "visual_features": [
+          "暗场点光",
+          "蓝绿色辉光"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 13,
+      "asset_id": "D07_2",
+      "legacy_name": "海底热液烟囱",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D07_2",
+        "canonical_name": "海底热液烟囱",
+        "domain": "海洋科学",
+        "visual_features": [
+          "矿物柱体",
+          "羽流"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 14,
+      "asset_id": "D08_1",
+      "legacy_name": "向日葵叶序",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D08_1",
+        "canonical_name": "向日葵叶序",
+        "domain": "植物形态",
+        "visual_features": [
+          "螺旋排列",
+          "密集种子"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 15,
+      "asset_id": "D08_2",
+      "legacy_name": "蕨类卷叶",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D08_2",
+        "canonical_name": "蕨类卷叶",
+        "domain": "植物形态",
+        "visual_features": [
+          "卷曲尖端",
+          "递归展开"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 16,
+      "asset_id": "D09_1",
+      "legacy_name": "哥特飞扶壁",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D09_1",
+        "canonical_name": "哥特飞扶壁",
+        "domain": "建筑空间",
+        "visual_features": [
+          "外部拱撑",
+          "高耸轮廓"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 17,
+      "asset_id": "D09_2",
+      "legacy_name": "中庭天窗",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D09_2",
+        "canonical_name": "中庭天窗",
+        "domain": "建筑空间",
+        "visual_features": [
+          "顶部采光",
+          "纵深光束"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 18,
+      "asset_id": "D10_1",
+      "legacy_name": "万向节",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D10_1",
+        "canonical_name": "万向节",
+        "domain": "工业设计",
+        "visual_features": [
+          "交叉轴线",
+          "环形连接"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 19,
+      "asset_id": "D10_2",
+      "legacy_name": "涡轮叶片",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D10_2",
+        "canonical_name": "涡轮叶片",
+        "domain": "工业设计",
+        "visual_features": [
+          "扭转叶面",
+          "径向阵列"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 20,
+      "asset_id": "D11_1",
+      "legacy_name": "立体剪裁",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D11_1",
+        "canonical_name": "立体剪裁",
+        "domain": "高级时装",
+        "visual_features": [
+          "曲面分割",
+          "体积塑形"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 21,
+      "asset_id": "D11_2",
+      "legacy_name": "褶裥结构",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D11_2",
+        "canonical_name": "褶裥结构",
+        "domain": "高级时装",
+        "visual_features": [
+          "平行折线",
+          "展开扇面"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 22,
+      "asset_id": "D12_1",
+      "legacy_name": "爪镶",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D12_1",
+        "canonical_name": "爪镶",
+        "domain": "珠宝金工",
+        "visual_features": [
+          "金属爪托",
+          "悬置宝石"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 23,
+      "asset_id": "D12_2",
+      "legacy_name": "珐琅工艺",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D12_2",
+        "canonical_name": "珐琅工艺",
+        "domain": "珠宝金工",
+        "visual_features": [
+          "玻璃质色面",
+          "金属边界"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 1,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 24,
+      "asset_id": "D13_1",
+      "legacy_name": "衔尾蛇",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D13_1",
+        "canonical_name": "衔尾蛇",
+        "domain": "世界神话",
+        "visual_features": [
+          "首尾相接",
+          "环形轮廓"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 25,
+      "asset_id": "D13_2",
+      "legacy_name": "世界树",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D13_2",
+        "canonical_name": "世界树",
+        "domain": "世界神话",
+        "visual_features": [
+          "分层枝冠",
+          "根系延伸"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 26,
+      "asset_id": "D14_1",
+      "legacy_name": "忒修斯之船",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D14_1",
+        "canonical_name": "忒修斯之船",
+        "domain": "哲学意识",
+        "visual_features": [
+          "替换部件",
+          "身份延续"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 27,
+      "asset_id": "D14_2",
+      "legacy_name": "洞穴寓言",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D14_2",
+        "canonical_name": "洞穴寓言",
+        "domain": "哲学意识",
+        "visual_features": [
+          "投影墙面",
+          "明暗分层"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 28,
+      "asset_id": "D15_1",
+      "legacy_name": "阴阳鱼",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D15_1",
+        "canonical_name": "阴阳鱼",
+        "domain": "东方幻想",
+        "visual_features": [
+          "旋转双形",
+          "黑白互嵌"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 29,
+      "asset_id": "D15_2",
+      "legacy_name": "云纹",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D15_2",
+        "canonical_name": "云纹",
+        "domain": "东方幻想",
+        "visual_features": [
+          "卷曲轮廓",
+          "连续云带"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 30,
+      "asset_id": "D16_1",
+      "legacy_name": "逆光轮廓",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D16_1",
+        "canonical_name": "逆光轮廓",
+        "domain": "电影摄影",
+        "visual_features": [
+          "明亮边缘",
+          "暗部剪影"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 31,
+      "asset_id": "D16_2",
+      "legacy_name": "荷兰角",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D16_2",
+        "canonical_name": "荷兰角",
+        "domain": "电影摄影",
+        "visual_features": [
+          "倾斜地平线",
+          "不稳定构图"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 32,
+      "asset_id": "D17_1",
+      "legacy_name": "立体主义",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D17_1",
+        "canonical_name": "立体主义",
+        "domain": "艺术史",
+        "visual_features": [
+          "多视点",
+          "几何切面"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 33,
+      "asset_id": "D17_2",
+      "legacy_name": "浮世绘",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D17_2",
+        "canonical_name": "浮世绘",
+        "domain": "艺术史",
+        "visual_features": [
+          "平面色块",
+          "清晰轮廓"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 34,
+      "asset_id": "D18_1",
+      "legacy_name": "反应扩散",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D18_1",
+        "canonical_name": "反应扩散",
+        "domain": "生成艺术",
+        "visual_features": [
+          "斑点迷宫",
+          "连续边界"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 35,
+      "asset_id": "D18_2",
+      "legacy_name": "沃罗诺伊图",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D18_2",
+        "canonical_name": "沃罗诺伊图",
+        "domain": "生成艺术",
+        "visual_features": [
+          "不规则胞格",
+          "共享边界"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 36,
+      "asset_id": "D19_1",
+      "legacy_name": "光子晶体",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D19_1",
+        "canonical_name": "光子晶体",
+        "domain": "材料科学",
+        "visual_features": [
+          "周期微结构",
+          "结构色"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 37,
+      "asset_id": "D19_2",
+      "legacy_name": "形状记忆合金",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D19_2",
+        "canonical_name": "形状记忆合金",
+        "domain": "材料科学",
+        "visual_features": [
+          "相变形变",
+          "金属表面"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 38,
+      "asset_id": "D20_1",
+      "legacy_name": "轨道电梯",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D20_1",
+        "canonical_name": "轨道电梯",
+        "domain": "未来科幻",
+        "visual_features": [
+          "垂直缆索",
+          "高空平台"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "domain-seeds.json",
+      "record_index": 39,
+      "asset_id": "D20_2",
+      "legacy_name": "模块化星舰",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, creative_applications, name, review_status, source_type",
+      "safe_draft_mapping": {
+        "asset_id": "D20_2",
+        "canonical_name": "模块化星舰",
+        "domain": "未来科幻",
+        "visual_features": [
+          "分段舱体",
+          "对接接口"
+        ],
+        "usage_scenarios": [
+          "概念设计",
+          "视觉研究"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "研究种子",
+        "legacy_source_type": "research_seed",
+        "legacy_review_status": "待来源核验"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "creative_seeds_115.json",
+      "record_index": 0,
+      "asset_id": "CX001",
+      "legacy_name": "脉冲星灯塔",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, name, provenance, research_status, roles, source_type, usage",
+      "safe_draft_mapping": {
+        "asset_id": "CX001",
+        "canonical_name": "脉冲星灯塔",
+        "domain": "天体物理",
+        "visual_features": [
+          "双锥光束绕轴扫掠",
+          "暗背景中周期性亮带",
+          "将旋转节律转译为环形光源"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "usage_scenarios",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "恒星与星云",
+        "legacy_source_type": "original_design_concept",
+        "legacy_research_status": "creative_seed_unverified",
+        "legacy_provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+        "legacy_roles": [
+          "subject",
+          "structure"
+        ],
+        "legacy_usage": "概念设计与视觉组合；需人工审查事实与审美"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "creative_seeds_115.json",
+      "record_index": 1,
+      "asset_id": "CX002",
+      "legacy_name": "干涉织幕",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, name, provenance, research_status, roles, source_type, usage",
+      "safe_draft_mapping": {
+        "asset_id": "CX002",
+        "canonical_name": "干涉织幕",
+        "domain": "量子物理",
+        "visual_features": [
+          "明暗条纹随相位错移",
+          "两组波纹叠加形成节点",
+          "以薄纱承载条纹而非实体发光"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "usage_scenarios",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "波动与干涉",
+        "legacy_source_type": "original_design_concept",
+        "legacy_research_status": "creative_seed_unverified",
+        "legacy_provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+        "legacy_roles": [
+          "subject",
+          "structure"
+        ],
+        "legacy_usage": "概念设计与视觉组合；需人工审查事实与审美"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "creative_seeds_115.json",
+      "record_index": 2,
+      "asset_id": "CX003",
+      "legacy_name": "单面回廊",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, name, provenance, research_status, roles, source_type, usage",
+      "safe_draft_mapping": {
+        "asset_id": "CX003",
+        "canonical_name": "单面回廊",
+        "domain": "数学拓扑",
+        "visual_features": [
+          "连续扭转的带状表面",
+          "路径绕行后回到起点",
+          "以扶栏和接缝强调拓扑连续"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "usage_scenarios",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "曲面与结",
+        "legacy_source_type": "original_design_concept",
+        "legacy_research_status": "creative_seed_unverified",
+        "legacy_provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+        "legacy_roles": [
+          "subject",
+          "structure"
+        ],
+        "legacy_usage": "概念设计与视觉组合；需人工审查事实与审美"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "creative_seeds_115.json",
+      "record_index": 3,
+      "asset_id": "CX004",
+      "legacy_name": "细胞器星图",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, name, provenance, research_status, roles, source_type, usage",
+      "safe_draft_mapping": {
+        "asset_id": "CX004",
+        "canonical_name": "细胞器星图",
+        "domain": "微观生物",
+        "visual_features": [
+          "半透明膜包围层叠结构",
+          "微小颗粒形成尺度参照",
+          "以显微视角构建虚构空间"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "usage_scenarios",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "细胞结构",
+        "legacy_source_type": "original_design_concept",
+        "legacy_research_status": "creative_seed_unverified",
+        "legacy_provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+        "legacy_roles": [
+          "subject",
+          "structure"
+        ],
+        "legacy_usage": "概念设计与视觉组合；需人工审查事实与审美"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "creative_seeds_115.json",
+      "record_index": 4,
+      "asset_id": "CX005",
+      "legacy_name": "翠羽微结构",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, name, provenance, research_status, roles, source_type, usage",
+      "safe_draft_mapping": {
+        "asset_id": "CX005",
+        "canonical_name": "翠羽微结构",
+        "domain": "仿生学",
+        "visual_features": [
+          "层级分叉的细密羽枝",
+          "轻质网状支撑",
+          "以羽枝秩序构建透光外壳"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "usage_scenarios",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "轻质结构",
+        "legacy_source_type": "original_design_concept",
+        "legacy_research_status": "creative_seed_unverified",
+        "legacy_provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+        "legacy_roles": [
+          "subject",
+          "structure"
+        ],
+        "legacy_usage": "概念设计与视觉组合；需人工审查事实与审美"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "creative_seeds_115.json",
+      "record_index": 5,
+      "asset_id": "CX006",
+      "legacy_name": "柱状玄武岩",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, name, provenance, research_status, roles, source_type, usage",
+      "safe_draft_mapping": {
+        "asset_id": "CX006",
+        "canonical_name": "柱状玄武岩",
+        "domain": "地质矿物",
+        "visual_features": [
+          "多边形柱体密集排列",
+          "断面高低错落",
+          "冷灰岩面保留风化纹理"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "usage_scenarios",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "岩石构造",
+        "legacy_source_type": "original_design_concept",
+        "legacy_research_status": "creative_seed_unverified",
+        "legacy_provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+        "legacy_roles": [
+          "subject",
+          "structure"
+        ],
+        "legacy_usage": "概念设计与视觉组合；需人工审查事实与审美"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "creative_seeds_115.json",
+      "record_index": 6,
+      "asset_id": "CX007",
+      "legacy_name": "深海热泉城",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, name, provenance, research_status, roles, source_type, usage",
+      "safe_draft_mapping": {
+        "asset_id": "CX007",
+        "canonical_name": "深海热泉城",
+        "domain": "海洋科学",
+        "visual_features": [
+          "烟囱状矿物塔群",
+          "浑浊水体中的局部光晕",
+          "以海底热泉轮廓组织空间"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "usage_scenarios",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "深海生态",
+        "legacy_source_type": "original_design_concept",
+        "legacy_research_status": "creative_seed_unverified",
+        "legacy_provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+        "legacy_roles": [
+          "subject",
+          "structure"
+        ],
+        "legacy_usage": "概念设计与视觉组合；需人工审查事实与审美"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "creative_seeds_115.json",
+      "record_index": 7,
+      "asset_id": "CX008",
+      "legacy_name": "螺旋叶序冠",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, name, provenance, research_status, roles, source_type, usage",
+      "safe_draft_mapping": {
+        "asset_id": "CX008",
+        "canonical_name": "螺旋叶序冠",
+        "domain": "植物形态",
+        "visual_features": [
+          "叶片沿轴错位展开",
+          "中心紧密外缘舒展",
+          "将生长序列转译为冠饰"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "usage_scenarios",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "叶序与排列",
+        "legacy_source_type": "original_design_concept",
+        "legacy_research_status": "creative_seed_unverified",
+        "legacy_provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+        "legacy_roles": [
+          "subject",
+          "structure"
+        ],
+        "legacy_usage": "概念设计与视觉组合；需人工审查事实与审美"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "creative_seeds_115.json",
+      "record_index": 8,
+      "asset_id": "CX009",
+      "legacy_name": "光井圣殿",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, name, provenance, research_status, roles, source_type, usage",
+      "safe_draft_mapping": {
+        "asset_id": "CX009",
+        "canonical_name": "光井圣殿",
+        "domain": "建筑空间",
+        "visual_features": [
+          "高耸承重柱与中央天井",
+          "顶光沿墙面递减",
+          "以空间纵深塑造仪式感"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "usage_scenarios",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "结构与支撑",
+        "legacy_source_type": "original_design_concept",
+        "legacy_research_status": "creative_seed_unverified",
+        "legacy_provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+        "legacy_roles": [
+          "subject",
+          "structure"
+        ],
+        "legacy_usage": "概念设计与视觉组合；需人工审查事实与审美"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "creative_seeds_115.json",
+      "record_index": 9,
+      "asset_id": "CX010",
+      "legacy_name": "折叠仪器",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, name, provenance, research_status, roles, source_type, usage",
+      "safe_draft_mapping": {
+        "asset_id": "CX010",
+        "canonical_name": "折叠仪器",
+        "domain": "工业设计",
+        "visual_features": [
+          "铰链连接多层壳体",
+          "展开与收拢形成形态对比",
+          "金属接缝与受力节点清晰"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "usage_scenarios",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "机械连接",
+        "legacy_source_type": "original_design_concept",
+        "legacy_research_status": "creative_seed_unverified",
+        "legacy_provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+        "legacy_roles": [
+          "subject",
+          "structure"
+        ],
+        "legacy_usage": "概念设计与视觉组合；需人工审查事实与审美"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "creative_seeds_115.json",
+      "record_index": 10,
+      "asset_id": "CX011",
+      "legacy_name": "雕塑褶衣",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, name, provenance, research_status, roles, source_type, usage",
+      "safe_draft_mapping": {
+        "asset_id": "CX011",
+        "canonical_name": "雕塑褶衣",
+        "domain": "高级时装",
+        "visual_features": [
+          "连续折线塑造宽肩窄腰",
+          "褶裥随身体运动展开",
+          "织物厚度与重力方向一致"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "usage_scenarios",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "廓形与剪裁",
+        "legacy_source_type": "original_design_concept",
+        "legacy_research_status": "creative_seed_unverified",
+        "legacy_provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+        "legacy_roles": [
+          "subject",
+          "structure"
+        ],
+        "legacy_usage": "概念设计与视觉组合；需人工审查事实与审美"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "creative_seeds_115.json",
+      "record_index": 11,
+      "asset_id": "CX012",
+      "legacy_name": "掐丝珐琅星盘",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, name, provenance, research_status, roles, source_type, usage",
+      "safe_draft_mapping": {
+        "asset_id": "CX012",
+        "canonical_name": "掐丝珐琅星盘",
+        "domain": "珠宝金工",
+        "visual_features": [
+          "金属细线分隔色块",
+          "凹格填釉形成光泽差",
+          "以金属边界组织星盘纹样"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "usage_scenarios",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "镶嵌结构",
+        "legacy_source_type": "original_design_concept",
+        "legacy_research_status": "creative_seed_unverified",
+        "legacy_provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+        "legacy_roles": [
+          "subject",
+          "structure"
+        ],
+        "legacy_usage": "概念设计与视觉组合；需人工审查事实与审美"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "creative_seeds_115.json",
+      "record_index": 12,
+      "asset_id": "CX013",
+      "legacy_name": "世界树之门",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, name, provenance, research_status, roles, source_type, usage",
+      "safe_draft_mapping": {
+        "asset_id": "CX013",
+        "canonical_name": "世界树之门",
+        "domain": "世界神话",
+        "visual_features": [
+          "根系与枝冠构成门框",
+          "中央留出通行空隙",
+          "神话意象作为原创建筑隐喻"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "usage_scenarios",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "神话生物",
+        "legacy_source_type": "original_design_concept",
+        "legacy_research_status": "creative_seed_unverified",
+        "legacy_provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+        "legacy_roles": [
+          "subject",
+          "structure"
+        ],
+        "legacy_usage": "概念设计与视觉组合；需人工审查事实与审美"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "creative_seeds_115.json",
+      "record_index": 13,
+      "asset_id": "CX014",
+      "legacy_name": "忒修斯镜廊",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, name, provenance, research_status, roles, source_type, usage",
+      "safe_draft_mapping": {
+        "asset_id": "CX014",
+        "canonical_name": "忒修斯镜廊",
+        "domain": "哲学意识",
+        "visual_features": [
+          "连续镜面反射同一轮廓",
+          "局部替换构件形成身份差异",
+          "用可见接缝表达变化"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "usage_scenarios",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "身份与变化",
+        "legacy_source_type": "original_design_concept",
+        "legacy_research_status": "creative_seed_unverified",
+        "legacy_provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+        "legacy_roles": [
+          "subject",
+          "structure"
+        ],
+        "legacy_usage": "概念设计与视觉组合；需人工审查事实与审美"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "creative_seeds_115.json",
+      "record_index": 14,
+      "asset_id": "CX015",
+      "legacy_name": "云雷纹器",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, name, provenance, research_status, roles, source_type, usage",
+      "safe_draft_mapping": {
+        "asset_id": "CX015",
+        "canonical_name": "云雷纹器",
+        "domain": "东方幻想",
+        "visual_features": [
+          "方折回旋的连续纹带",
+          "纹样沿器物边缘展开",
+          "以留白控制密度"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "usage_scenarios",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "传统纹样",
+        "legacy_source_type": "original_design_concept",
+        "legacy_research_status": "creative_seed_unverified",
+        "legacy_provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+        "legacy_roles": [
+          "subject",
+          "structure"
+        ],
+        "legacy_usage": "概念设计与视觉组合；需人工审查事实与审美"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "creative_seeds_115.json",
+      "record_index": 15,
+      "asset_id": "CX016",
+      "legacy_name": "逆光剪影",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, name, provenance, research_status, roles, source_type, usage",
+      "safe_draft_mapping": {
+        "asset_id": "CX016",
+        "canonical_name": "逆光剪影",
+        "domain": "电影摄影",
+        "visual_features": [
+          "明亮轮廓包围暗部主体",
+          "前景遮挡制造层次",
+          "以单一主光建立叙事焦点"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "usage_scenarios",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "镜头与视角",
+        "legacy_source_type": "original_design_concept",
+        "legacy_research_status": "creative_seed_unverified",
+        "legacy_provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+        "legacy_roles": [
+          "subject",
+          "structure"
+        ],
+        "legacy_usage": "概念设计与视觉组合；需人工审查事实与审美"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "creative_seeds_115.json",
+      "record_index": 16,
+      "asset_id": "CX017",
+      "legacy_name": "铜版蚀刻",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, name, provenance, research_status, roles, source_type, usage",
+      "safe_draft_mapping": {
+        "asset_id": "CX017",
+        "canonical_name": "铜版蚀刻",
+        "domain": "艺术史",
+        "visual_features": [
+          "密集交叉线形成明暗",
+          "线条疏密控制体积",
+          "纸张纤维与墨色保留质感"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "usage_scenarios",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "绘画形式",
+        "legacy_source_type": "original_design_concept",
+        "legacy_research_status": "creative_seed_unverified",
+        "legacy_provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+        "legacy_roles": [
+          "subject",
+          "structure"
+        ],
+        "legacy_usage": "概念设计与视觉组合；需人工审查事实与审美"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "creative_seeds_115.json",
+      "record_index": 17,
+      "asset_id": "CX018",
+      "legacy_name": "反应扩散纹",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, name, provenance, research_status, roles, source_type, usage",
+      "safe_draft_mapping": {
+        "asset_id": "CX018",
+        "canonical_name": "反应扩散纹",
+        "domain": "生成艺术",
+        "visual_features": [
+          "斑点与迷宫纹相互过渡",
+          "局部规则生成整体图案",
+          "将参数变化映射为纹理尺度"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "usage_scenarios",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "程序图案",
+        "legacy_source_type": "original_design_concept",
+        "legacy_research_status": "creative_seed_unverified",
+        "legacy_provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+        "legacy_roles": [
+          "subject",
+          "structure"
+        ],
+        "legacy_usage": "概念设计与视觉组合；需人工审查事实与审美"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "creative_seeds_115.json",
+      "record_index": 18,
+      "asset_id": "CX019",
+      "legacy_name": "二向色薄膜",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, name, provenance, research_status, roles, source_type, usage",
+      "safe_draft_mapping": {
+        "asset_id": "CX019",
+        "canonical_name": "二向色薄膜",
+        "domain": "材料科学",
+        "visual_features": [
+          "观察角度改变反射色",
+          "薄层叠置产生干涉色",
+          "区分透射与反射区域"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "usage_scenarios",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "光学材料",
+        "legacy_source_type": "original_design_concept",
+        "legacy_research_status": "creative_seed_unverified",
+        "legacy_provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+        "legacy_roles": [
+          "subject",
+          "structure"
+        ],
+        "legacy_usage": "概念设计与视觉组合；需人工审查事实与审美"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    },
+    {
+      "file": "creative_seeds_115.json",
+      "record_index": 19,
+      "asset_id": "CX020",
+      "legacy_name": "轨道栖居环",
+      "preflight_status": "manual_enrichment_required",
+      "formal_schema_valid": false,
+      "schema_error": "Asset: missing fields: asset_type, canonical_name, combination_rules, confidence, created_at, definition, dimension_tags, evidence_level, incompatibilities, language, quality_status, related_assets, source_refs, updated_at, usage_scenarios, visual_description; unknown fields: category, name, provenance, research_status, roles, source_type, usage",
+      "safe_draft_mapping": {
+        "asset_id": "CX020",
+        "canonical_name": "轨道栖居环",
+        "domain": "未来科幻",
+        "visual_features": [
+          "环形舱段围绕中轴排列",
+          "远处行星提供尺度参照",
+          "结构连接与舱段分区清晰"
+        ]
+      },
+      "missing_formal_fields_after_safe_mapping": [
+        "asset_type",
+        "combination_rules",
+        "confidence",
+        "created_at",
+        "definition",
+        "dimension_tags",
+        "evidence_level",
+        "incompatibilities",
+        "language",
+        "quality_status",
+        "related_assets",
+        "source_refs",
+        "updated_at",
+        "usage_scenarios",
+        "visual_description"
+      ],
+      "review_only_fields": {
+        "legacy_category": "未来交通",
+        "legacy_source_type": "original_design_concept",
+        "legacy_research_status": "creative_seed_unverified",
+        "legacy_provenance": "原创视觉设计种子；非经独立核验的科学研究结论",
+        "legacy_roles": [
+          "subject",
+          "structure"
+        ],
+        "legacy_usage": "概念设计与视觉组合；需人工审查事实与审美"
+      },
+      "unmapped_legacy_fields_preserved_in_source": [],
+      "source_note_rows": 0,
+      "source_note_is_formal_source_ref": false,
+      "migration_applied": false
+    }
+  ],
+  "migration_policy": [
+    "No source JSON or database was changed.",
+    "name/domain/visual_features/asset_id and existing creative_applications/aliases are listed as safe draft mappings only.",
+    "category and source_type remain review-only metadata; neither proves a formal asset type, source, evidence level or quality status.",
+    "A source note is not a formal Source ID and does not prove access, factual correctness, independent review or approval.",
+    "Missing formal fields must be researched or reviewed by a person; no placeholder facts or approval states are synthesized.",
+    "Duplicate names are candidates only; preserve stable IDs until an explicit reference migration is reviewed and tested."
+  ]
+}

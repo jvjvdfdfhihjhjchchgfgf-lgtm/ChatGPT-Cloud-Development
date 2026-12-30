@@ -5,6 +5,7 @@
 ## 已有证据
 
 - 严格 schema v1 模型（Asset/Source/Dimension/Concept/DirectorPlan/Evaluation/Task）已提交；Actions run `52810619371` 通过 227/227。模型仍待接入遗留模块与 SQLite。
+- 只读迁移预检工具和逐条 JSON/Markdown 报告已在当前工作树生成：63 条均需人工补充，0 条自动迁移；本地总测试 232/232。该增量尚待 Actions 验证，数据库迁移仍未做。
 
 - 仓库/分支/main SHA 和最近 Actions 已确认，基线 CI run `52804790999` 成功。
 - 当前本地 Python 测试 215/215 通过，审计 JSON 可生成和解析。

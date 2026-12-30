@@ -45,4 +45,13 @@ formal_asset = Asset.from_dict(asset_payload)
 json_object = formal_asset.to_dict()
 ```
 
-Validate with `python -m unittest discover -s tests -p 'test_domain_schema.py' -v`. The schemas are additive; existing engines and SQLite have not all migrated to them yet. Current verified full-suite result after this additive schema batch: 227 tests passed in Actions run `52810619371`; details are in `docs/TEST_REPORT.md`.
+Validate with `python -m unittest discover -s tests -p 'test_domain_schema.py' -v`. The schemas are additive; existing engines and SQLite have not all migrated to them yet.
+
+## Legacy migration preflight (read-only)
+
+```bash
+python migration_preflight.py
+python migration_preflight.py --output docs/MIGRATION_PREFLIGHT.json
+```
+
+The report identifies safe draft mappings, missing formal fields, duplicate-name candidates and source-note links. It does not modify source records or database. `--strict` exits with code 2 while any record fails formal Asset v1 validation. See [`docs/MIGRATION_PREFLIGHT.md`](docs/MIGRATION_PREFLIGHT.md) and the per-record JSON report. Schema batch passed 227 tests in Actions run `52810619371`. The latest local migration-preflight batch has 232 tests passed and awaits its Actions run.
