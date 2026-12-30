@@ -4,8 +4,9 @@
 
 - 仓库：`https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development`
 - 审计基线 SHA：`7fb98e93f7715600f59330bd1ef2ba89a3cce1de`
-- 当前审计提交 SHA：`ca19d69979f28626a706a6aa4b2b33811794b66a`
-- Actions run：`52809096757` success（Python 3.12，215 tests；artifact ID `18265675411`，7 天到期）。下载后发现 ZIP 包含运行生成的 `build/` 和 `__pycache__/`；后续 workflow 清洁打包改动等待新的 Actions 验证。
+- 基线审计提交 SHA：`ca19d69979f28626a706a6aa4b2b33811794b66a`
+- 当前打包修正提交 SHA：`998281e91f5a37da1cd6dec3feeeb7370777aeee`
+- Actions run：`52809437474` success（Python 3.12，215 tests；artifact ID `18265506119`，7 天到期）。ZIP SHA-256 `9255d8b91325a850aa5a35b1f90470560f3eff0a24c67c44bfa525091a15f3fc`，147 entries，无 build/cache/venv/.env，但路径多嵌套一层；新的 archive root 修正已在本地 clean extraction 测试通过、待 Actions 验证。此前 run `52809096757` 的 ZIP 曾包含临时目录，完整迭代证据见 TEST_REPORT。
 - 核心目录：`visual-engine/`
 - 资产加载/SQLite 基础：`core.py`、`build.py`
 - 资产目录和编译：`asset_engine.py`、`director.py`、`compiler.py`

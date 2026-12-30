@@ -14,7 +14,7 @@
 - 合格独立资产数 0，远低于 10,000。
 - 六大引擎都只有部分实现；数据协议/迁移/关系型数据库、中文全文检索、36 维引擎、完整 Director/Evaluation 等未满足完整目标。
 - 无研究来源独立核验、完整断点续跑任务、统一 CLI 和完整可操作 UI。
-- 本批次 Actions run `52809096757` 已通过，但其 ZIP 检查发现包内带有 `build/` 与 `__pycache__/`；干净打包 workflow 修正等待后续 run。安全/完整端到端/大规模性能测试也未全部执行。
+- Actions run `52809096757` 与 `52809437474` 均通过；第二个 artifact 不含 build/cache/venv/.env，但目录重复嵌套导致其 clean extraction 不可直接运行。新的 archive-root 修正已通过本地 clean extraction smoke，尚待 Actions 复验；完整端到端、安全和大规模性能测试未全部执行。
 - 最终发行包、数据库/数据包、SHA-256 与完整审计包尚未交付。
 
 下一步依 `MASTER_TASKS.md` 推进；任何功能只有完成对应验收和证据后才可改状态。
