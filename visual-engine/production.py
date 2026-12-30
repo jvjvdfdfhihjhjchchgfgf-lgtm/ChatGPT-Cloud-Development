@@ -11,6 +11,8 @@ def produce(subject, profile="poster", keywords=(), count=3, reviews=(), require
     evidence = {r["card_id"]: r for r in audit(reviews)}
     if subject not in evidence:
         raise ValueError("unknown subject")
+    if evidence[subject]["status"] == "rejected":
+        raise ValueError("subject rejected")
     if require_accepted and evidence[subject]["status"] != "accepted":
         raise ValueError("subject not accepted")
     candidates = plan(subject, profile, keywords, 10)["variants"]

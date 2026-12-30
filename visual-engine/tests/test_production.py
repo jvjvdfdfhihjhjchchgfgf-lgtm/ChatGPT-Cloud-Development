@@ -35,3 +35,6 @@ class ProductionTests(unittest.TestCase):
         self.assertTrue(all(t["structural_pass"] for t in result["templates"]))
     def test_count(self):
         with self.assertRaises(ValueError): produce("R005",count=0)
+    def test_rejected_subject(self):
+        with self.assertRaises(ValueError):
+            produce("R005", reviews=[{"card_id":"R005","status":"rejected","note":"test"}])
