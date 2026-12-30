@@ -154,3 +154,8 @@ Implementation 544acb1c0279fc501c6ea9b8c4b82fddf80db954: role-goal lexical match
 
 ## Rounds 65–69 verified
 Commit 317197b18ee014c8f3f41f4e76d606af4302bdd4 adds role_policy lexical require/exclude gates, diagnostics, CLI and tests. CI 52798862714: test/build and demo steps passed, 137 tests; artifact 18261122685 SHA256 e2f9bc448de943c942a2c4d6ec718d1340a20233a96fbfd5e8ad683323dddd7f; outer and inner ZIP integrity checked. Prior round 64 CI 52798291506 passed 131 tests. No deployment or paid API. Next: richer evidence provenance and delivery evaluation; lexical rules are not semantic verification.
+
+## Rounds 70–74 verification
+- Structured review provenance and delivery audit implemented in 49d16e156bed5a1eeb16bdb48d4f76dd41e31344; initial CI 52799359552 failed in demo due to wrong request schema. Fixed in 4f17b76e57832fd71d8d8148740171dd8fd01b1e.
+- CI 52799419870 success, 143 tests passed. Artifact 18260043134 downloaded; outer and inner ZIP integrity passed; SHA256 db1a31cfecb56141dcf71606ee2f1346c0359c37615653ca33899512e1d736a6 matches GitHub digest.
+- Provenance is caller-declared; no authentication or factual verification. No deployment or paid APIs. Next: integrate evidence provenance into optional eligibility and delivery quality gates, with regression tests.
