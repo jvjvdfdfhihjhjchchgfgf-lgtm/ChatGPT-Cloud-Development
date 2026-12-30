@@ -31,9 +31,18 @@ def _public_assets(db_path):
     return {row[0]: {"name_en": row[1], "name_zh": row[2], "domain": row[3]} for row in rows}
 
 
-def audit(db_path, output=None):
+def audit(db_path, output=None, formal_db=None):
     candidates = load_all()
     public = _public_assets(db_path)
+    promoted = 0
+    if formal_db:
+        formal_db = Path(formal_db)
+        if formal_db.exists():
+            con = sqlite3.connect(formal_db)
+            try:
+                promoted = con.execute("SELECT COUNT(*) FROM visual_assets").fetchone()[0]
+            finally:
+                con.close()
     dimensions = {item.dimension_id for item in load_dimensions()}
     source_counts = {}
     for item in candidates:
@@ -75,7 +84,7 @@ def audit(db_path, output=None):
         "generated_at": _now(),
         "candidates": len(rows),
         "counts": counts,
-        "promoted_formal_assets": 0,
+        "promoted_formal_assets": promoted,
         "notice": "Pre-review is deterministic and not human approval. Auto candidates remain pending_review; promotion requires a human decision.",
         "records": rows,
     }
@@ -142,6 +151,7 @@ def main(argv=None):
     audit_p = sub.add_parser("audit")
     audit_p.add_argument("--db", type=Path, default=ROOT / "build" / "cku-public.sqlite")
     audit_p.add_argument("--output", type=Path, default=REPORT)
+    audit_p.add_argument("--formal-db", type=Path, default=ROOT / "build" / "visual-assets.sqlite")
     decide_p = sub.add_parser("decide")
     decide_p.add_argument("mapping_id")
     decide_p.add_argument("--decision", choices=("accept", "reject"), required=True)
@@ -156,7 +166,7 @@ def main(argv=None):
         if args.command == "audit":
             if not args.db.exists():
                 raise ValueError("public CKU DB missing; run cku_import.py build-public first")
-            result = audit(args.db, args.output)
+            result = audit(args.db, args.output, args.formal_db)
         elif args.command == "decide":
             result = record_decision(args.mapping_id, args.decision, args.reviewer, args.reason,
                                      args.reviewer_kind, args.path)

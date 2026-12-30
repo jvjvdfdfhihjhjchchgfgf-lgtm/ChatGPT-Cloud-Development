@@ -6,7 +6,7 @@ import unittest
 from contextlib import closing
 
 from cku_visual import load_all
-from cku_visual_promote import promote, stats
+from cku_visual_promote import export_jsonl, promote, stats
 from cku_visual_review import record_decision
 
 
@@ -25,11 +25,14 @@ class CkuVisualPromoteTests(unittest.TestCase):
             decisions = root / "decisions.jsonl"
             record_decision(item["mapping_id"], "accept", "curator-a", "checked source and prompt", "human", decisions)
             out = root / "visual-assets.sqlite"
-            result = promote(db, decisions, out)
+            result = promote(db, decisions, out, False, root / "none-batches.jsonl")
             self.assertEqual(result["promotable"], 1)
             self.assertEqual(result["formal_assets_written"], 1)
             self.assertEqual(stats(out)["formal_visual_assets"], 1)
             self.assertEqual(stats(out)["promotion_log_rows"], 1)
+            exported = export_jsonl(out, root / "formal.jsonl")
+            self.assertEqual(exported["formal_visual_assets"], 1)
+            self.assertIn('"review_status": "human_accepted"', (root / "formal.jsonl").read_text(encoding="utf-8"))
             with closing(sqlite3.connect(out)) as con:
                 row = con.execute("SELECT visual_asset_id,quality_status,review_status,reviewer FROM visual_assets").fetchone()
             self.assertEqual(row[1], "researched")
@@ -46,7 +49,7 @@ class CkuVisualPromoteTests(unittest.TestCase):
                 con.execute("INSERT INTO cku_assets VALUES (?,1)", (item["source_asset_id"],))
             decisions = root / "decisions.jsonl"
             record_decision(item["mapping_id"], "accept", "auto-editor", "heuristic check", "ai_assisted", decisions)
-            result = promote(db, decisions, root / "out.sqlite")
+            result = promote(db, decisions, root / "out.sqlite", False, root / "none-batches.jsonl")
             self.assertEqual(result["promotable"], 0)
             self.assertEqual(result["formal_assets_written"], 0)
 
@@ -61,7 +64,7 @@ class CkuVisualPromoteTests(unittest.TestCase):
             decisions = root / "decisions.jsonl"
             record_decision(item["mapping_id"], "accept", "curator-a", "checked", "human", decisions)
             out = root / "out.sqlite"
-            result = promote(db, decisions, out, dry_run=True)
+            result = promote(db, decisions, out, True, root / "none-batches.jsonl")
             self.assertTrue(result["dry_run"])
             self.assertFalse(out.exists())
 
@@ -74,7 +77,7 @@ class CkuVisualPromoteTests(unittest.TestCase):
                 con.execute("CREATE TABLE cku_assets (asset_id TEXT, public_safe INTEGER)")
             decisions = root / "decisions.jsonl"
             record_decision(item["mapping_id"], "accept", "curator-a", "checked", "human", decisions)
-            result = promote(db, decisions, root / "out.sqlite")
+            result = promote(db, decisions, root / "out.sqlite", False, root / "none-batches.jsonl")
             self.assertEqual(result["promotable"], 0)
             self.assertTrue(result["rejected"])
 

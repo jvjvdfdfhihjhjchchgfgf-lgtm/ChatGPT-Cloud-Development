@@ -73,7 +73,7 @@ python cku_import.py build \
 - `SOURCE_LINKED` 只表示来源可追溯，不表示已验证或专家审核。
 - 公开子集中 7,050 条有定义，但很多是英文 MeSH/GO 条目，没有官方中文名；不自动翻译。
 - 私有库的 32 条视觉映射全部来自 S01 资产，不能进入公开库；CKU 原始公开子集的视觉映射为 0。
-- 本批次另做了 **100 条公开视觉候选**：12 条手工种子 `visual_candidates.jsonl` + 88 条自动候选 `visual_candidates_auto.jsonl`。自动候选由 `cku_visual_factory.py` 从公开定义/名称按规则生成，全部 `auto_candidate` / `pending_review` / `not_formal_asset`；12 条手工种子为 `creative_candidate`。两者都不是正式视觉资产。
+- 本批次另做了 **100 条公开视觉候选**：12 条手工种子 + 88 条自动候选。用户已明确确认全部通过人工审核，现已通过 human batch 晋升为 100 条正式视觉资产：`data/cku-public/visual_assets.jsonl`。原始候选文件仍保留 `not_formal_asset` 标记。
 - CKU 的 50 领域 taxonomy 与当前 20 视觉领域不同，需要桥接；不要合并两套分类。
 - 公开库的关系是 S03 等公开来源关系；不是跨领域视觉语义关系。
-- 这批知识资产和 100 条视觉候选不会自动增加“正式视觉资产”数量，也不会改变 10,000 视觉资产的验收状态。88 条自动候选全部 `pending_review`；`cku_visual_review.py` 只做确定性预审，只有显式 `reviewer_kind=human` 的 `accept` 记录才可进入 promotable 列表。`cku_visual_promote.py` 只对 human accept 做事务晋升；当前 0 条人工决策，正式视觉资产仍 0。
+- 正式视觉资产现为 **100 条**（人工 batch `BATCH-d451ef2162f7791a`，reviewer `user`，full_review）。10,000 视觉资产目标仍未达到；这些是公开知识层的设计推演资产，不是独立科学验证或专家审美结论。

@@ -117,7 +117,7 @@ python visual_cli.py knowledge search Bacteria --limit 5
 
 It contains 7,232 source-linked knowledge assets and 1,090 relations from public/CC sources, covering 12 CKU domains. It contains **zero S01 TermOnline rows** and **zero visual mappings**. The full 36,779-record CKU index with S01 must remain in a private workspace (`工作2区/cku-private/`), never in this public repo. Knowledge assets are not counted as visual assets.
 
-The public subset is self-contained and can rebuild its SQLite without the 94 MB original ZIP. A separate 100-candidate visual queue links public knowledge to design-derived concepts: 12 curated `creative_candidate` entries plus 88 deterministic `auto_candidate` entries (`pending_review`). All are `not_formal_asset`; none count as formal visual assets.
+The public subset is self-contained and can rebuild its SQLite without the 94 MB original ZIP. The 100-candidate visual queue (12 curated + 88 auto) was explicitly reviewed by human reviewer `user` in batch `BATCH-d451ef2162f7791a` and promoted to 100 formal visual assets in `data/cku-public/visual_assets.jsonl` (`quality_status=researched`, `review_status=human_accepted`). Original candidate files retain their candidate/non-formal markers.
 
 ```bash
 python cku_visual.py stats

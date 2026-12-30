@@ -53,7 +53,7 @@ python3 visual_cli.py knowledge stats
 python3 visual_cli.py knowledge search Bacteria --limit 5
 ```
 
-公开子集包含 S02-S05 的 7,232 条知识资产、1,090 条关系、12 个 CKU 领域；不包含 S01 术语在线内容。另有 100 条公开视觉候选（12 curated + 88 auto pending_review），预审 88 auto_pre_review、12 curated、0 needs_fix、0 promoted；只有人工 accept 或 human batch 才可进入正式晋升事务；batch 默认至少抽样 10%，当前人工决策 0，正式视觉资产 0。
+公开子集包含 S02-S05 的 7,232 条知识资产、1,090 条关系、12 个 CKU 领域；不包含 S01 术语在线内容。另有 100 条公开视觉候选已由用户人工 full_review batch 晋升为 100 条正式视觉资产（`BATCH-d451ef2162f7791a`）；正式导出在 `data/cku-public/visual_assets.jsonl`。
 
 ## 7. 已知限制
 

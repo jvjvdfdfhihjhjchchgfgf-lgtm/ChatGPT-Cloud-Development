@@ -4,7 +4,7 @@
 
 - 100 条公开视觉候选：12 条 `creative_candidate` + 88 条 `auto_candidate`。
 - 自动候选由 `cku_visual_factory.py` 从公开 CKU 定义/名称生成。
-- 全部 `not_formal_asset`，正式视觉资产仍为 **0**。
+- 100 条候选已由用户明确确认全部通过人工审核并晋升为正式视觉资产；原始候选文件仍保留 `not_formal_asset` 标记，正式表在 `build/visual-assets.sqlite` / `data/cku-public/visual_assets.jsonl`。
 - 审核报告：`data/cku-public/visual_review_report.json`。
 
 ```bash
@@ -31,7 +31,7 @@ python cku_visual_review.py promotable
 - `curated`: 12
 - `auto_pre_review`: 88
 - `needs_fix`: 0
-- `promoted_formal_assets`: 0
+- `promoted_formal_assets`: 100（人工 batch `BATCH-d451ef2162f7791a`）
 
 预审不是人工审核，也不等于审美评价。
 
@@ -55,5 +55,5 @@ python cku_visual_review.py promotable
 
 - 88 条自动候选全部 `pending_review`。
 - 12 条手工候选也需要人工确认。
-- 任何候选都不得因为“预审通过”而变成正式视觉资产。
+- 预审通过本身不会自动变成正式资产；本批是用户明确人工确认后的 batch 晋升。
 - 10,000 条视觉资产目标仍未达到。

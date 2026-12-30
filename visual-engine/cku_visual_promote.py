@@ -158,6 +158,25 @@ def stats(out_path=DEFAULT_OUT):
             "notice": "Formal visual assets promoted only by explicit human accept decisions."}
 
 
+def export_jsonl(out_path=DEFAULT_OUT, jsonl_path=None):
+    out_path = Path(out_path)
+    if not out_path.exists():
+        raise ValueError("promotion database does not exist")
+    jsonl_path = Path(jsonl_path or (ROOT / "data" / "cku-public" / "visual_assets.jsonl"))
+    with closing(sqlite3.connect(out_path)) as db:
+        db.row_factory = sqlite3.Row
+        rows = db.execute("SELECT * FROM visual_assets ORDER BY visual_asset_id").fetchall()
+    lines = []
+    for row in rows:
+        item = dict(row)
+        for key in ("source_ids", "source_licenses", "visual_features", "dimension_tags", "provenance"):
+            item[key] = json.loads(item[key])
+        lines.append(json.dumps(item, ensure_ascii=False, sort_keys=True))
+    jsonl_path.parent.mkdir(parents=True, exist_ok=True)
+    jsonl_path.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+    return {"formal_visual_assets": len(lines), "jsonl": str(jsonl_path)}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -169,12 +188,17 @@ def main(argv=None):
     promote_p.add_argument("--dry-run", action="store_true")
     stats_p = sub.add_parser("stats")
     stats_p.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    export_p = sub.add_parser("export")
+    export_p.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    export_p.add_argument("--jsonl", type=Path, default=ROOT / "data" / "cku-public" / "visual_assets.jsonl")
     args = parser.parse_args(argv)
     try:
         if args.command == "run":
             if not args.db.exists():
                 raise ValueError("public CKU DB missing; run cku_import.py build-public first")
             result = promote(args.db, args.decisions, args.out, args.dry_run, args.batches)
+        elif args.command == "export":
+            result = export_jsonl(args.out, args.jsonl)
         else:
             result = stats(args.out)
     except (ValueError, OSError, sqlite3.Error) as exc:

@@ -9,8 +9,9 @@
 
 - 公开子集 `data/cku-public/`：7,232 条知识资产、1,090 条关系、4 个公开/CC 来源、12 个 CKU 领域；0 条 S01、0 条视觉映射。
 - 私有全量 `工作2区/cku-private/cku-private.sqlite`：36,779 条、6,135 条关系、32 条视觉映射，含 29,547 条 S01 受限记录，不进入公开仓库。
-- 知识资产与视觉资产是两个计数器；CKU 不增加正式视觉资产数量。
-- 公开视觉候选：12 条 `creative_candidate` + 88 条 `auto_candidate`/`pending_review`，共 100 条；预审 88 auto_pre_review、12 curated、0 needs_fix、0 promoted；human-only 晋升事务和 batch 抽样审核已实现，但当前人工 accept=0，正式视觉资产仍 0，候选不计入覆盖率。
+- 知识资产与视觉资产是两个计数器；CKU 知识资产不直接计入视觉资产。
+- 公开视觉候选 100 条（12 curated + 88 auto）已由用户 `user` 以 full_review 人工 batch 晋升为 100 条正式视觉资产：`data/cku-public/visual_assets.jsonl`，`quality_status=researched`、`review_status=human_accepted`。
+- 正式视觉资产为 100 条，但距离 10,000 条仍差 9,900 条；其中 88 条自动候选的视觉特征仍是设计推演，不是独立科学核验。
 
 ## 总量
 
@@ -23,7 +24,7 @@
 | 20 领域分类节点 | 20 | 有分类节点不代表专业知识覆盖完成 |
 | 二级类别节点 | 60 | taxonomy 中的分类节点数量 |
 | 成功分类映射 | 63 / 63 | 仅映射存在性，不表示分类语义审核 |
-| 合格正式资产 | 0 | 无记录显式达到审核通过/已验证状态，且当前质量字段缺失 |
+| legacy 合格正式资产 | 0 | 63 条 legacy 记录无正式审核/来源字段；另有 CKU 视觉正式资产 100 条 |
 | 状态未声明 | 3 | 历史 seed 文件无审核状态字段 |
 
 ## 状态与来源

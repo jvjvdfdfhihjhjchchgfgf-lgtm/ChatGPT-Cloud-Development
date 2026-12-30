@@ -39,10 +39,12 @@ python cku_visual_promote.py run \
 
 ## 当前状态
 
-- 100 条候选
-- 88 条 auto candidate pending_review
-- 12 条 curated candidate
-- 人工 accept 决策：0
-- 正式视觉资产：0
+- 100 条候选已由人工 reviewer `user` 以 `full_review` 批量 accept
+- `BATCH-d451ef2162f7791a`
+- `reviewer_kind=human`，`sample_rate=1.0`
+- 已写入正式视觉资产：100 条
+- `quality_status=researched`，`review_status=human_accepted`
+- `promotion_log`：100 行
+- 正式 JSONL：`data/cku-public/visual_assets.jsonl`
 
-正式晋升后还需要进一步的来源/许可审计和抽样复核；本事务不自动扩大 10,000 条视觉资产目标。
+正式晋升后仍需要进一步来源/许可审计和独立复核；本事务不自动扩大 10,000 条视觉资产目标。

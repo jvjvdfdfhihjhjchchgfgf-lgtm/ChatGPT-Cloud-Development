@@ -57,7 +57,7 @@
 - 公开子集 7,232 条可独立重建/检索，私有 36,779 条仅留工作区；公开/私有分流、S01 排除和 12 条手工候选通过。
 - 当前新增 88 条自动候选（`cku_visual_factory.py`，全部 auto_candidate/pending_review），合计 100 条候选全部通过公开来源/36 维/公开 DB 关联校验；factory 输出确定性已本地验证。
 - 新增 `cku_visual_review.py`：预审 100 条候选，88 auto_pre_review、12 curated、0 needs_fix、0 promoted；human accept 才进入 promotable，ai_assisted 不可晋升。Actions run [52846592152](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52846592152) 通过 298 tests；artifact `18281025370` 有效至 `2027-01-06T21:47:16Z`。
-- 当前新增 `cku_visual_promote.py` 晋升事务和 `cku_visual_batch.py` 批量人工审核：human accept 可晋升、AI assisted 不晋升、batch 样本不足/manifest 篡改拒绝、dry-run 不写库；当前无人工决策，dry-run promotable=0，正式视觉资产仍 0。本地 307 tests，Actions 待验证。
+- 当前新增 `cku_visual_promote.py` 晋升事务和 `cku_visual_batch.py` 批量人工审核：human accept 可晋升、AI assisted 不晋升、batch 样本不足/manifest 篡改拒绝、dry-run 不写库。用户确认全部 100 条候选通过人工审核后，已以 human batch `BATCH-d451ef2162f7791a`（reviewer=user，full_review=true，sample_rate=1.0）晋升 100 条正式视觉资产；`quality_status=researched`、`review_status=human_accepted`，`promotion_log=100`。本地 307 tests，Actions 待验证。
 - 这些包不是最终 V1.0；完整 UI 浏览器交互、真实图像评估和 10,000 正式资产仍未验收。
 - Runner 输出 Node.js 20 deprecation annotation；checkout/setup-python/upload-artifact 步骤被 runner 强制切换到 Node.js 24，当前 run 成功，后续需跟踪依赖版本迁移。
 

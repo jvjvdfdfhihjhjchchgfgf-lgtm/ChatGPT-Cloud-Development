@@ -20,6 +20,9 @@
   "pending_review": 88,
   "source_ids": ["S02", "S03", "S04"],
   "validation_status": "creative_candidate_or_auto_candidate",
-  "formal_assets": 0,
-  "notice": "All 100 entries are candidate design derivations linked to public CKU knowledge. None are formal visual assets, source facts or expert-reviewed."
+  "formal_assets": 100,
+  "formal_file": "visual_assets.jsonl",
+  "batch_file": "visual_batch_decisions.jsonl",
+  "promoted_batch_id": "BATCH-d451ef2162f7791a",
+  "notice": "All 100 candidates were explicitly accepted by human reviewer 'user' in a full-review batch and promoted as researched/human_accepted formal visual assets. They are design derivations, not source facts or expert-verified claims."
 }

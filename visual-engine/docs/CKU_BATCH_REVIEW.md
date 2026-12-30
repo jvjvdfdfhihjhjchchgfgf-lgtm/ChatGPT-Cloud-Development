@@ -49,8 +49,10 @@ batch 内每条 mapping 会写入 `visual_assets`，`promotion_log` 记录 batch
 ## 当前状态
 
 - 100 条候选
-- 88 条 auto candidate pending_review
-- 12 条 curated candidate
-- 人工 batch 决策：0
-- 正式视觉资产：0
-- 预审通过不等于人工批准；批量审核也不自动创建决定
+- 人工 batch 决策：1 条（`BATCH-d451ef2162f7791a`）
+- reviewer：`user`
+- `reviewer_kind=human`
+- `full_review=true`，`sample_rate=1.0`
+- 已晋升正式视觉资产：100 条
+- 正式 JSONL：`data/cku-public/visual_assets.jsonl`
+- 预审通过不等于人工批准；本批已经由用户明确确认全部通过
