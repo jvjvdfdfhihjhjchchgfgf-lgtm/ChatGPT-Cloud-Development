@@ -63,6 +63,16 @@ class ResearchAuditTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "no asset records"):
                 audit(root)
 
+    def test_source_registry_and_quality_gate_are_reported_separately(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.make_root(root)
+            result = audit(root)
+        self.assertEqual(result["source_registry"]["registered_sources"], 0)
+        self.assertEqual(result["source_registry"]["assets_without_source_refs"], 2)
+        self.assertEqual(result["formal_asset_quality_gate"]["schema_valid_records"], 0)
+        self.assertEqual(result["formal_asset_quality_gate"]["promotion_count"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

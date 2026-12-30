@@ -23,9 +23,9 @@
 
 | ID | 优先级 | 目标 / 前置 | 验收标准与测试 | 状态 | 证据 |
 |---|---|---|---|---|---|
-| RES-001 | P1 | 来源/证据对象和审核状态 | 声明来源、访问状态、引用片段位置、审核者声明与独立核验状态分离；禁止无证据晋升 | OPEN | 当前 source notes 与资产记录分离 |
+| RES-001 | P1 | 来源/证据对象和审核状态 | 声明来源、访问状态、引用片段位置、审核者声明与独立核验状态分离；禁止无证据晋升 | IN PROGRESS | `source_registry.py` + `research/sources.json` 建立正式 Source registry；本地引用/状态检查不联网、不认证。逐条 claim locator、真实来源录入和 review attestation 尚缺 |
 | RES-002 | P1 | 离线可用的研究队列与增量导入 | 任务 ID、幂等、失败重试/隔离、检查点与 resume；模拟进程中断测试 | OPEN | 现有 batch delivery 不等于研究断点恢复 |
-| RES-003 | P1 | 资产质量门 | 必需字段、状态、来源证据与重复报告；正式库只收人工/规则门槛允许记录 | OPEN | 当前 approved/verified 数量 0 |
+| RES-003 | P1 | 资产质量门 | 必需字段、状态、来源证据与重复报告；正式库只收人工/规则门槛允许记录 | IN PROGRESS | `asset_quality.py` 只做 strict schema/Source refs/声明状态一致性，不自动 promotion；本地 0 条 legacy Asset 可过 formal schema，Actions 待本批次 |
 | RES-004 | P2 | 真实来源研究批次 | 每条有可追溯来源和短证据说明；访问失败明确标记；独立去重；不将创意推演标成事实 | OPEN | 研究数据现为少量卡片，未独立核验 |
 | AST-001 | P1 | 重复候选与稳定引用 | 对三组历史同名概念输出可解释候选；定义人工合并/别名/redirect 迁移，不自动删除 | OPEN | baseline 三组同名，ID 不同 |
 | AST-002 | P2 | V1.0 资产规模建设 | 逐批有来源、字段完整、独立价值、去重与质量复核；达到 10,000 合格资产才可通过数据门 | OPEN | 目前 63 记录、0 合格正式资产；不可合成填数 |
@@ -72,3 +72,4 @@
 - 清洁打包提交 `d405485ee85ddb66bef3a79e4cd36bb12d838663`；run `52809779043` success，下载 artifact clean-extract smoke 通过。
 - schema commit `a095a536d7fe07b9c001f2989cf52e2da08dae4d`；Actions run `52810619371` success，227 tests；artifact ID `18263554904`，ZIP SHA-256 见 TEST_REPORT，下载后 clean-extract 业务 smoke 通过。
 - migration-preflight commit `f2205a314eeac20106ccba7aa6b1756aea682fa8`；Actions run `52812959922` success，232 tests；artifact `18265598159` 下载后 clean-extract，预检 JSON 和 SQLite 63 行对账通过；无数据迁移。
+- 当前 Source registry/质量门本地工作树：250 tests pass，审计器报告 0 registry sources / 63 assets without source refs / 0 schema-valid / 0 promotions；workflow 已加入测试/demo 命令，Actions 待提交验证。

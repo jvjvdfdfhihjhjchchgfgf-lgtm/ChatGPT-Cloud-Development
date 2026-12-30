@@ -21,6 +21,8 @@
 
 ## 状态与来源
 
+- 新增正式 Source registry `research/sources.json`，当前登记来源数：0；63 条资产记录均没有 formal `source_refs`。
+- deterministic formal asset quality gate：schema-valid 0、ready-for-curator-review 0、promotion 0。该 gate 只查 schema/link/status 一致性，不做事实判断。
 - `待来源核验`：40 条。
 - `creative_seed_unverified`：20 条原创设计种子，明示为未核验。
 - status 未声明：3 条。

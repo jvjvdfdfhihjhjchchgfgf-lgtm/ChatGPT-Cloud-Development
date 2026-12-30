@@ -62,6 +62,8 @@
 
 追加建立 `domain_schema.py` strict schema v1：Asset、Source、Dimension、Concept、DirectorPlan、EvaluationCriterion/EvaluationResult、Task；包含版本字段、JSON 兼容约束、字段路径错误、enum/分数/时间校验。schema commit `a095a536d7fe07b9c001f2989cf52e2da08dae4d` 的 Actions run `52810619371` 通过 227 tests；后续只读迁移预检 commit `f2205a314eeac20106ccba7aa6b1756aea682fa8` 的 run `52812959922` 通过 232 tests。最新 artifact 下载后 clean-extract，预检/SQLite 对账通过。schema 尚未全面接入旧 CLI/SQLite；没有实际迁移，见 CORE-003。
 
+后续新增 `source_registry.py`、`asset_quality.py` 和空 `research/sources.json`：本地只读校验 source IDs、Asset source_refs、声明状态与 evidence level；审核状态只视为 caller-declared，永不自动 promotion。当前源 registry 0 条，63 条 legacy assets 的 formal schema-valid / curator-review-ready / promotion 都是 0。该 batch 本地 250 tests 通过；Actions 结果待提交触发。
+
 ## 剩余工作与验收差距
 
 完整分阶段任务和验收标准见 `MASTER_TASKS.md`。当前阶段为“基线审计与可复跑数据质量盘点”；V1.0 状态为 **PARTIAL**，不可标记 release complete。最优先工作是收敛统一数据协议和质量门、真正可追溯研究/审核流，再扩充有来源的资产；之后完善数据库、六引擎闭环、CLI/UI/任务恢复、测试和交付包。

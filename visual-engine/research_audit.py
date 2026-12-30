@@ -8,6 +8,9 @@ import json
 from pathlib import Path
 import re
 
+from asset_quality import audit_assets
+from source_registry import audit_references, load_sources
+
 ROOT = Path(__file__).resolve().parent
 ASSET_FILES = ("seed.json", "domain-seeds.json", "creative_seeds_115.json")
 QUALITY_FIELDS = (
@@ -96,6 +99,9 @@ def audit(root=ROOT):
             if isinstance(url, str) and url.startswith(("http://", "https://")):
                 urls.add(url)
     mapped = {asset_id for asset_id in asset_ids if asset_id in mapping and mapping[asset_id] in category_ids}
+    sources = load_sources(root)
+    source_links = audit_references(assets, sources)
+    quality = audit_assets(assets, sources)
 
     # Keep the original three top-level counters as a backwards-compatible API.
     legacy = {
@@ -136,6 +142,20 @@ def audit(root=ROOT):
             "distinct_urls_across_research_files": len(urls),
             "url_verification_performed": False,
             "human_review_verification_performed": False,
+        },
+        "source_registry": {
+            "registered_sources": len(sources),
+            "source_reference_count": source_links["source_reference_count"],
+            "assets_without_source_refs": source_links["assets_without_source_refs"],
+            "unresolved_source_ids": source_links["unresolved_source_ids"],
+            "caller_declared_source_status_counts": source_links["linked_source_status_counts"],
+        },
+        "formal_asset_quality_gate": {
+            "schema_valid_records": quality["schema_valid_records"],
+            "ready_for_curator_review_records": quality["ready_for_curator_review_records"],
+            "promotion_count": quality["promotion_count"],
+            "finding_counts": quality["finding_counts"],
+            "notice": "Deterministic consistency checks only; no source claims or caller-supplied statuses are independently verified.",
         },
         "limitations": [
             "Counts describe repository records; they do not prove factual correctness or independent review.",

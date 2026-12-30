@@ -13,8 +13,9 @@
 | 本批次审计器 | 加入 `test_research_audit.py` 后 | 215 | 215 | 0 | 0 |
 | schema commit / Actions run `52810619371` | `test_domain_schema.py` 纳入 CI | 227 | 227 | 0 | 0 |
 | migration-preflight commit / Actions run `52812959922` | 只读预检纳入 CI | 232 | 232 | 0 | 0 |
+| 当前 source/evidence gate 工作树 | Source registry + asset quality gate | 250 | 250 | 0 | 0 |
 
-审计器批次测试覆盖记录/规范化名称重复和状态拆分、taxonomy/来源统计、损坏 JSON 明确失败、空目录拒绝。schema 批次新增 12 项测试，覆盖模型 round-trip、未知/缺失字段、schema version、时间/分数约束、nested JSON 和拒绝将旧 seed 静默迁移。migration preflight 再新增 5 项测试，覆盖只读不变、重复候选、formal record 检测、strict 退出码、输出不覆盖和坏输入。Actions run `52812959922` 的完整 suite 232/232 通过；`compileall`、SQLite 63 行、CI preflight JSON 生成/解析通过。最新 artifact 已下载并 clean-extract，再跑 232 tests 和 preflight/SQLite checks 通过。
+审计器批次测试覆盖记录/规范化名称重复和状态拆分、taxonomy/来源统计、损坏 JSON 明确失败、空目录拒绝。schema 批次新增 12 项测试，覆盖模型 round-trip、未知/缺失字段、schema version、时间/分数约束、nested JSON 和拒绝将旧 seed 静默迁移。migration preflight 再新增 5 项测试，覆盖只读不变、重复候选、formal record 检测、strict 退出码、输出不覆盖和坏输入；source registry + quality gate 新增 18 项测试，覆盖来源 schema/ID、悬空引用、证据状态和禁止 promotion。当前本地 suite 250/250 通过，`compileall` 和完整审计 JSON 通过；source/evidence batch 尚待 Actions 验证。上次 Actions artifact clean-extract 证据见下方。
 
 ## GitHub Actions
 

@@ -18,6 +18,7 @@
 - 本地 UI：`studio.py`；默认只监听 loopback。
 - 审计命令：`cd visual-engine && python3 research_audit.py`
 - 迁移只读预检：`migration_preflight.py`；报告 `docs/MIGRATION_PREFLIGHT.md` / `.json`。确认 63 条当前均未通过 formal Asset v1 校验；没有实际改写或迁移。Actions run `52812959922` 通过 232 tests；artifact `18265598159` 下载并 clean-extract smoke 通过。
+- Source lifecycle / quality checks：`source_registry.py`、`asset_quality.py`、`research/sources.json`、`docs/RESEARCH_WORKFLOW.md`。目前 registry 空；本地当前 batch 250 tests，通过情况待 Actions 复验；不做联网来源核查。
 - 资产统计：`docs/ASSET_COVERAGE_REPORT.md`
 - 基线审计：`docs/BASELINE_AUDIT.md`
 - 主任务表：`docs/MASTER_TASKS.md`

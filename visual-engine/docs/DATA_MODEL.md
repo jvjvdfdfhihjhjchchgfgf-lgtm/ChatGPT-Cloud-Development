@@ -12,7 +12,7 @@
 - `EvaluationCriterion` / `EvaluationResult`：逐项分数、依据、问题、证据、建议、评估方法、置信度和目标/时间。方法只能标记为确定性规则、词汇/统计、模型或人工；schema 不会使声明本身变成真实测量。
 - `Task`：任务 ID/类型/状态、输入 payload、进度、起止时间、重试数、checkpoint 与错误记录。
 
-`quality_status` 与 `evidence_level` 分开：资产审核流状态不代表来源真实性；`Source.verification_status` 记录访问/审核过程状态，也不会自动把 Asset 提升为 `verified`。`confidence` 是显式输入，不由 schema 随机赋值。
+`quality_status` 与 `evidence_level` 分开：资产审核流状态不代表来源真实性；`Source.verification_status` 记录访问/审核过程状态，也不会自动把 Asset 提升为 `verified`。`confidence` 是显式输入，不由 schema 随机赋值。正式 Source registry 在 `research/sources.json`；旧 `source-notes.json` 不会自动升格成 Source。当前 registry 为空，见 [`docs/RESEARCH_WORKFLOW.md`](RESEARCH_WORKFLOW.md)。
 
 ## 使用
 

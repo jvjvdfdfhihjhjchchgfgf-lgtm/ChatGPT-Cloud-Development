@@ -22,7 +22,7 @@ jobs:
           python -m unittest discover -s tests -v > build/test-report.txt 2>&1 || { cat build/test-report.txt; exit 1; }
           cat build/test-report.txt
           python build.py
-          python -m compileall -q core.py build.py director.py compiler.py role_composer.py review.py conflicts.py constrained_composer.py deep_research.py repair.py research_bridge.py export_bundle.py brief_cli.py research_audit.py domain_schema.py migration_preflight.py tests
+          python -m compileall -q core.py build.py director.py compiler.py role_composer.py review.py conflicts.py constrained_composer.py deep_research.py repair.py research_bridge.py export_bundle.py brief_cli.py research_audit.py domain_schema.py migration_preflight.py source_registry.py asset_quality.py tests
           python role_composer.py --role subject=D01_1 --role material=D12_2 > build/role-demo.json
           python conflicts.py --tags '{"lighting":["hard_shadow","shadowless"]}' > build/conflict-demo.json
           python constrained_composer.py --role subject=D01_1 --role material=D12_2 --tags '{"subject":{"lighting":["hard_shadow"]},"material":{"lighting":["shadowless"]}}' > build/constraint-demo.json
@@ -37,6 +37,10 @@ jobs:
           python research_audit.py > build/research-audit.json
           python migration_preflight.py --output build/migration-preflight.json
           python -m json.tool build/migration-preflight.json > /dev/null
+          python source_registry.py > build/source-registry-audit.json
+          python asset_quality.py > build/asset-quality-audit.json
+          python -m json.tool build/source-registry-audit.json > /dev/null
+          python -m json.tool build/asset-quality-audit.json > /dev/null
           python intent_pipeline.py examples/intent-brief.json > build/intent-demo.json
           python decision_engine.py examples/decision-brief.json > build/decision-demo.json
           python weighted_decision.py examples/decision-brief.json > build/weighted-demo.json
