@@ -58,7 +58,17 @@ The report identifies safe draft mappings, missing formal fields, duplicate-name
 
 ## 36-dimension engine (deterministic lexical matching)
 
-`research/dimensions.json` defines 36 stable dimensions. `python dimension_registry.py` lists the registry; `python dimension_engine.py --brief "..."` reports literal cue matches and unknown dimensions without filling values; `--subject ... --dimension ...` compares asset feature strings. This is deterministic lexical matching, not semantic understanding. See [`docs/DIMENSION_ENGINE.md`](docs/DIMENSION_ENGINE.md).
+`research/dimensions.json` defines 36 stable dimensions. `python dimension_registry.py` lists the registry; `python dimension_engine.py --brief "..."` reports literal cue matches and unknown dimensions without filling values; `--subject ... --dimension ...` compares asset feature strings. `python dimension_delivery.py --subject CX009 --dimension form --count 3` passes lexical candidates into existing role compilation. Its role map is heuristic. This is deterministic lexical matching, not semantic understanding. See [`docs/DIMENSION_ENGINE.md`](docs/DIMENSION_ENGINE.md).
+
+## Typed concept, director and evaluation adapter (local batch, Actions pending)
+
+`typed_delivery.py` converts the existing deterministic creative brief flow into strict `Concept`, `DirectorPlan` and `EvaluationResult` records:
+
+```bash
+python typed_delivery.py examples/creative-delivery.json --created-at 2026-12-30T19:00:00Z
+```
+
+Concept IDs are derived from the canonical brief/role hash, selected asset IDs and research links remain in provenance, and all 36 dimensions preserve explicit unknowns. Evaluation is limited to five deterministic text/structure checks; it is not aesthetic or image-quality scoring. See [`docs/TYPED_DELIVERY.md`](docs/TYPED_DELIVERY.md), [`docs/CONCEPT_ENGINE.md`](docs/CONCEPT_ENGINE.md), [`docs/DIRECTOR_ENGINE.md`](docs/DIRECTOR_ENGINE.md), [`docs/EVALUATION_ENGINE.md`](docs/EVALUATION_ENGINE.md).
 
 ## Source registry and asset evidence gate
 

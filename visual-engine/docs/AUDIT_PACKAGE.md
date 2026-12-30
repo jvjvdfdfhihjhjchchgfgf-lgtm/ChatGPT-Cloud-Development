@@ -13,8 +13,8 @@
 - 资产目录和编译：`asset_engine.py`、`director.py`、`compiler.py`
 - 研究卡与来源关联：`deep_research.py`、`research_enrichment.py`、`research/`
 - 维度词汇匹配：`dimension_engine.py` + `dimension_registry.py` + `research/dimensions.json`；当前本地工作树登记 36 个 ID，依旧是确定性 substring cues，unknown 保持显式，权重未校准/冲突规则尚非全执行。dimension commit `9ec75d65c1ef3af8286a8b70277c70cb2b92d10e` 的 Actions run `52817604350` 通过 258 tests；artifact clean-extract/36-dimension brief smoke passed。
-- 概念/交付：`concept_search.py`、`creative_delivery.py`、`master_template.py`
-- 规则评估/冲突：`conflicts.py`、`quality_gate.py`、`delivery_eval.py`；不是图像美学模型。
+- 概念/交付：`concept_search.py`、`creative_delivery.py`、`master_template.py`；当前本地 typed 适配器为 `typed_delivery.py`（严格 Concept/DirectorPlan/Evaluation，Actions 待验证）。
+- 规则评估/冲突：`conflicts.py`、`quality_gate.py`、`delivery_eval.py`、typed evaluation；不是图像美学模型。typed evaluation 只检查五项文本/结构性质，documents 在 `docs/EVALUATION_ENGINE.md`。
 - 本地 UI：`studio.py`；默认只监听 loopback。
 - 审计命令：`cd visual-engine && python3 research_audit.py`
 - 迁移只读预检：`migration_preflight.py`；报告 `docs/MIGRATION_PREFLIGHT.md` / `.json`。确认 63 条当前均未通过 formal Asset v1 校验；没有实际改写或迁移。Actions run `52812959922` 通过 232 tests；artifact `18265598159` 下载并 clean-extract smoke 通过。

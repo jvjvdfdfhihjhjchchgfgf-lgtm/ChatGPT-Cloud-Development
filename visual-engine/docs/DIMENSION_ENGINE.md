@@ -23,4 +23,4 @@ python3 dimension_engine.py --brief "月白色角色，旋转光束，浅景深�
 python3 -m unittest discover -s tests -p 'test_dimension_engine.py' -v
 ```
 
-测试覆盖 registry 数量/ID、旧 alias、线索证据、未知维度保持空值以及既有资产 cross-domain lexical comparison。它不证明语义分解或 36 个维度都有高质量资产覆盖。
+`dimension_delivery.py` 将 36 个 canonical dimensions 映射到现有四种组合角色，作为启发式分工；没有线索时返回空 variants，不编造候选。测试覆盖 registry 数量/ID、旧 alias、线索证据、未知维度保持空值、角色映射和既有资产 cross-domain lexical comparison。它不证明语义分解或 36 个维度都有高质量资产覆盖。

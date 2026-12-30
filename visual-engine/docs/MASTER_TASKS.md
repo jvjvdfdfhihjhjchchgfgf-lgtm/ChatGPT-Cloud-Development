@@ -44,12 +44,12 @@
 
 | ID | 优先级 | 目标 / 前置 | 验收标准与测试 | 状态 | 证据 |
 |---|---|---|---|---|---|
-| CON-001 | P1 | 有解释的跨域概念机制 | 记录资产 ID、推理机制、支持/推演边界、变化维度和风险；差异不止改名/颜色 | OPEN | 当前为关键词和确定性模板 |
-| CON-002 | P2 | 五个实质差异变体 | 至少在视觉机制/构图/材质/空间/叙事中多项不同；变体去重测试 | OPEN | 现有变体不等同完整验收 |
-| DIR-001 | P1 | 结构化导演方案与提示词 | camera/light/material/composition/aspect/negative constraints 结构字段；完整、短版、高阶版和变量表 | OPEN | 现有 profiles 为简化编译模板 |
-| DIR-002 | P2 | 通用语言模型适配器 | 不硬编码未经确认的模型参数；适配与核心导演逻辑分离 | OPEN | 目前无模型调用，离线运行可用 |
-| EVA-001 | P1 | 可解释的文本/结构质量评分 | 明确规则、分数、证据、置信度和建议；禁止随机评分 | OPEN | 当前只有局部结构/规则 gate |
-| EVA-002 | P2 | 视觉评估边界 | 无真实图像和视觉模型时必须拒绝声称评图；文本/图像评估分离 | OPEN | 当前无视觉模型 |
+| CON-001 | P1 | 有解释的跨域概念机制 | 记录资产 ID、推理机制、支持/推演边界、变化维度和风险；差异不止改名/颜色 | IN PROGRESS | `typed_delivery.py` 输出严格 Concept、资产/研究 provenance、36 维 unknown 和限制；仍为关键词角色轮换，变体差异与创造力机制未验收 |
+| CON-002 | P2 | 五个实质差异变体 | 至少在视觉机制/构图/材质/空间/叙事中多项不同；变体去重测试 | OPEN | 当前 typed demo 3 个候选仅角色/资产变化；五变体差异门未实现 |
+| DIR-001 | P1 | 结构化导演方案与提示词 | camera/light/material/composition/aspect/negative constraints 结构字段；完整、短版、高阶版和变量表 | IN PROGRESS | typed DirectorPlan 有结构字段和明确未指定值；完整/短版/高阶版、镜头视角和变量表仍未完成 |
+| DIR-002 | P2 | 通用语言模型适配器 | 不硬编码未经确认的模型参数；适配与核心导演逻辑分离 | IN PROGRESS | 当前只输出 generic_natural_language 标记；没有外部模型调用，也没有编造厂商参数 |
+| EVA-001 | P1 | 可解释的文本/结构质量评分 | 明确规则、分数、证据、置信度和建议；禁止随机评分 | IN PROGRESS | typed adapter 输出五项 deterministic criteria（subject/provenance/source coverage/unknown preservation/prompt presence）；不是完整 18 项评估 |
+| EVA-002 | P2 | 视觉评估边界 | 无真实图像和视觉模型时必须拒绝声称评图；文本/图像评估分离 | IN PROGRESS | typed target_type 明确为 prompt_text_and_structure；没有实际图像或视觉模型评估 |
 
 ## 阶段 5 — 产品化与可靠交付
 
@@ -75,3 +75,4 @@
 - Source registry/质量门 commit `b6328640c3b9547f0249507b40ea8b5f1b122334`；Actions run `52814114214` 通过 250 tests。
 - 真实研究 batch 001 commit `982b475e6ef0477272a54e5b1c50761827fc053f`；Actions run `52815971646` 通过 254 tests；artifact `18266913854` clean-extract，6 Source records/12 research refs/0 dangling IDs checked。正式 Asset 仍 0 valid / 0 promotion。
 - Dimension commit `9ec75d65c1ef3af8286a8b70277c70cb2b92d10e`；Actions run `52817604350` 通过 258 tests；artifact `18267499288` clean-extract，36-dimension registry/brief demo pass。
+- 当前 typed delivery/36-ID role mapping 扩展本地 suite 264 tests；3 个 distinct concept、36 维 unknown 保留和 deterministic output smoke 通过，尚未提交/Actions 验证。
