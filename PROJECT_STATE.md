@@ -64,3 +64,9 @@ Test cross-conversation recovery by reading this file and repository history. Ve
 - Added mapping/reference tests and two Möbius-strip source notes (D03_1 and TOPO_0001 refer to the same concept). Four notes cover three distinct concepts, not four independent discoveries.
 - CI 52781919337 success: 8 tests passed. Artifact 18253717546 downloaded and inspected; expires 2027-01-06 15:34:02 UTC. Outer ZIP SHA256 9779aa7cb26f1164c17f4b682c3586b6a7c1e267e3bd8754cbd764c530776eea.
 - Next: source-backed research for additional distinct concepts; expose category and source notes in search; add cross-domain composition with explicit provenance and tests. No deployment or paid APIs.
+
+## Visual engine Round 4
+- Added director.py: catalog enriched with taxonomy and source notes; substring lookup, domain and note-presence filters; deterministic two-domain creative sketches with provenance and explicit limits. Not an embedding model or finished prompt generator.
+- Commit a253464e1c8e137e22749bbfc336a38ec6086792: CI 52782652715 success, 12 tests passed. Artifact 18253543518 downloaded, outer SHA256 d0d7fb164d1b4715efef7ae25a35c1b9063b8109b4c786b6f42933e19ce5a856; report and inner ZIP integrity inspected. Expires 2027-01-06 15:38:09 UTC.
+- README documentation commit 3c82a2ba628af0641c7bbf14865138abbe6b441c CI 52782729376 success.
+- Next: richer composition rules, visual language compiler and quality evaluation; expand source-backed research. No deployment or paid APIs.

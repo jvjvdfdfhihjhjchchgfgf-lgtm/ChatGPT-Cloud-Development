@@ -16,3 +16,5 @@ Source notes added for D01_1 and D12_2, with source, fact, creative translation 
 Latest CI 52781221469 passed 6 tests; artifact 18252484330 inspected. Next: map 43 seeds to categories, expand sourced research; 2 source notes only. No 1,000-record milestone yet.
 
 Round 3: all 43 assets mapped to primary categories; source notes now cover 3 distinct concepts (4 asset references, including duplicate Möbius seed). CI 52781919337 passed 8 tests; artifact 18253717546 downloaded and inspected. Next: expand sourced concepts, integrate category/source lookup and cross-domain composition with provenance; test before scaling.
+
+Round 4: director.py provides catalog lookup and deterministic cross-domain sketches with provenance. Run python director.py --help. CI 52782652715 passed 12 tests; artifact 18253543518 inspected. Documentation CI 52782729376 passed. Next: richer composition rules, visual language compiler, quality evaluation and source-backed research. Source notes do not imply review; sketches are not finished prompts.
