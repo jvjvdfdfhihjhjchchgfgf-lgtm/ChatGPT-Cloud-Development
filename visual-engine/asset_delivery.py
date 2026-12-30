@@ -3,10 +3,11 @@ import argparse,json
 from retrieval import retrieve
 from path_search import search
 
-def build(subject, profile="poster", goals=(), count=5, reviews=(), tags=None, require_accepted=False, pool_limit=100):
+def build(subject, profile="poster", goals=(), count=5, reviews=(), tags=None, require_accepted=False, pool_limit=100,
+          role_goals=None, max_per_role=None, max_per_domain=None):
     retrieval=retrieve(subject,goals,reviews,require_accepted)
     result=search(subject,profile,goals,count,reviews,None,tags,require_accepted,pool_limit,
-                  [r["card_id"] for r in retrieval])
+                  [r["card_id"] for r in retrieval], role_goals, max_per_role, max_per_domain)
     templates=[]
     for p in result["paths"]:
         prompt=("【视觉工程母模板｜"+str(p["number"])+"】\n"+p["prompt"]+
@@ -31,13 +32,16 @@ def main():
     p.add_argument("--tags")
     p.add_argument("--reviews")
     p.add_argument("--require-accepted",action="store_true")
+    p.add_argument("--role-goals")
+    p.add_argument("--max-per-role", type=int)
+    p.add_argument("--max-per-domain", type=int)
     p.add_argument("--format",choices=["json","text"],default="json")
     a=p.parse_args()
     def read(path,default):
         if not path: return default
         with open(path,encoding="utf-8") as f: return json.load(f)
     try:
-        r=build(a.subject,a.profile,a.goal,a.count,read(a.reviews,[]),read(a.tags,{}),a.require_accepted,a.pool_limit)
+        r=build(a.subject,a.profile,a.goal,a.count,read(a.reviews,[]),read(a.tags,{}),a.require_accepted,a.pool_limit,read(a.role_goals,{}),a.max_per_role,a.max_per_domain)
         print("\n\n".join(t["prompt"] for t in r["templates"]) if a.format=="text" else json.dumps(r,ensure_ascii=False,indent=2))
     except (ValueError,OSError) as e: p.error(str(e))
 if __name__=="__main__": main()
