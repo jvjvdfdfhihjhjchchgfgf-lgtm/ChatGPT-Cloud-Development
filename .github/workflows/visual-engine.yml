@@ -43,6 +43,12 @@ jobs:
           python brief_cli.py examples/brief-request.json --output build/creative-brief
           python asset_delivery.py --subject R005 --max-per-role 1 --max-per-domain 1 > build/role-delivery-demo.json
           python evidence_provenance.py --request examples/delivery-request.json --provenance examples/provenance.json > build/provenance-demo.json
+      - name: Delivery gate smoke test
+        working-directory: visual-engine
+        run: |
+          python -m unittest discover -s tests -p 'test_delivery_bundle.py' -v
+          python delivery_manifest.py --help
+          python quality_gate.py --help
       - name: Package
         run: |
           mkdir -p dist
