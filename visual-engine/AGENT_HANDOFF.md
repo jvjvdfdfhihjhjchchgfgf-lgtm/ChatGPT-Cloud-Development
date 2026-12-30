@@ -99,3 +99,10 @@ Commit 317197b18ee014c8f3f41f4e76d606af4302bdd4 adds role_policy lexical require
 - Structured review provenance and delivery audit implemented in 49d16e156bed5a1eeb16bdb48d4f76dd41e31344; initial CI 52799359552 failed in demo due to wrong request schema. Fixed in 4f17b76e57832fd71d8d8148740171dd8fd01b1e.
 - CI 52799419870 success, 143 tests passed. Artifact 18260043134 downloaded; outer and inner ZIP integrity passed; SHA256 db1a31cfecb56141dcf71606ee2f1346c0359c37615653ca33899512e1d736a6 matches GitHub digest.
 - Provenance is caller-declared; no authentication or factual verification. No deployment or paid APIs. Next: integrate evidence provenance into optional eligibility and delivery quality gates, with regression tests.
+
+## Rounds 75–94: 20-round delivery cadence
+- User requests one delivery per 20 rounds, no intermediate approval. Continue in batches of 20 when asked; no deployment, paid APIs or secrets.
+- 75–79 provenance eligibility gate; 80–84 deterministic manifests and comparison; 85–89 quality policy; 90–94 JSON delivery bundle and CI smoke tests. See visual-engine/ROUND_75_94.md.
+- Commits c7a2fc9442e844772630841667308f25c68df251, f75701c62842f86b4dd1f12637cca6a68aaeeef4, 521a48d4fc0daf4fe44b729a87001f5f97f3458c, 438cc714b9ed829923079e7418f6381980a14c5d. CI runs 52800013230, 52800092075, 52800156432, 52800236617 succeeded. Final CI 165 tests passed plus 4 smoke tests.
+- Artifact 18259524682 visual-engine-round94 downloaded, outer and inner ZIP integrity passed; SHA256 8e9a09188afbb508a1d39a7d61858e2d38af3539d67866a8103cfdf949676de5 matches GitHub. Artifact is temporary; Git is durable source.
+- Gate relies on caller-declared review records; no authentication or independent factual verification. Empty provenance cannot pass subject gate. Next: improve evidence provenance scope, gate diagnostics and reproducible batch delivery; continue 95–114.
