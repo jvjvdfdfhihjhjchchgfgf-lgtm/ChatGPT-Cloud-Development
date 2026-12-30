@@ -30,3 +30,5 @@ Round 6 verification: CI 52784350705 succeeded; 23 tests passed. Artifact 182539
 Round 7: review.py reports evidence coverage by role, without claiming aesthetic quality. CI pending. Next verify artifact, then expand source-backed research and creative conflict rules.
 
 Round 7 verification: CI 52785362283 succeeded; 27 tests passed. Artifact 18255955637 downloaded; outer and inner ZIP integrity passed, SHA256 eee1f48af9b97ca7fb964bb6c1fabe56a3b68f466c9ce3a4e004c7306a6a1f69 matches GitHub digest. Expires 2027-01-06 15:53:19 UTC. Next: source-backed research and conflict detection. No deployment.
+
+Round 8: conflicts.py checks explicit dimension tags; six rules, seven tests. CI pending. No aesthetic validation or automatic inference. Next verify CI and artifact; expand source-backed research.

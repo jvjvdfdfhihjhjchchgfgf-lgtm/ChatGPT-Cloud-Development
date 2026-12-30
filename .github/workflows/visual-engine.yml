@@ -22,16 +22,17 @@ jobs:
           python -m unittest discover -s tests -v > build/test-report.txt 2>&1 || { cat build/test-report.txt; exit 1; }
           cat build/test-report.txt
           python build.py
-          python -m compileall -q core.py build.py director.py compiler.py role_composer.py review.py tests
+          python -m compileall -q core.py build.py director.py compiler.py role_composer.py review.py conflicts.py tests
           python role_composer.py --role subject=D01_1 --role material=D12_2 > build/role-demo.json
+          python conflicts.py --tags '{"lighting":["hard_shadow","shadowless"]}' > build/conflict-demo.json
           python review.py --role subject=D01_1 --role material=D12_2 > build/review-demo.json
       - name: Package
         run: |
           mkdir -p dist
-          python -c "import shutil; shutil.make_archive('dist/visual-engine-round7', 'zip', '.', 'visual-engine')"
+          python -c "import shutil; shutil.make_archive('dist/visual-engine-round8', 'zip', '.', 'visual-engine')"
           cp visual-engine/build/test-report.txt dist/
       - uses: actions/upload-artifact@v4
         with:
-          name: visual-engine-round7
+          name: visual-engine-round8
           path: dist/
           retention-days: 7

@@ -87,3 +87,6 @@ Round 6 verification: CI 52784350705 succeeded; 23 tests passed. Artifact 182539
 - Added review.py evidence coverage report and tests; documented notes are not verified facts. No deployment or paid APIs. New source research and aesthetic evaluation remain pending.
 
 Round 7 verification: CI 52785362283 succeeded; 27 tests passed. Artifact 18255955637 downloaded; outer and inner ZIP integrity passed, SHA256 eee1f48af9b97ca7fb964bb6c1fabe56a3b68f466c9ce3a4e004c7306a6a1f69 matches GitHub digest. Expires 2027-01-06 15:53:19 UTC. Next: source-backed research and conflict detection. No deployment.
+
+## Round 8
+Explicit-tag conflict checker: six advisory rules, seven tests, CLI demo. CI pending. No automatic semantic inference, deployment or paid APIs. Source research expansion remains pending.
