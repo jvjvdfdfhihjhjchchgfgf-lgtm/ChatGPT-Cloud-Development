@@ -91,3 +91,6 @@ Rounds 35–39: goal-role mapping, decision ordering, diversity, exact constrain
 
 ## Rounds 60–64
 Implementation 544acb1c0279fc501c6ea9b8c4b82fddf80db954: role-goal lexical matching, optional role/domain caps, delivery audit and fingerprint. Follow-up 04a055c610fccd2abcae4b174508845c7246feef moves tests into discovery directory and adds CLI demo. CI 52798291506 queued at last check; verify before declaring success. Earlier run 52798164651 passed 121 tests but new tests were outside discovery; do not count as validated. See visual-engine/ROUND_60_64.md. No deployment or paid APIs. Next: verify CI and artifact, then improve role assignment and research quality.
+
+## Rounds 65–69 verified
+Commit 317197b18ee014c8f3f41f4e76d606af4302bdd4 adds role_policy lexical require/exclude gates, diagnostics, CLI and tests. CI 52798862714: test/build and demo steps passed, 137 tests; artifact 18261122685 SHA256 e2f9bc448de943c942a2c4d6ec718d1340a20233a96fbfd5e8ad683323dddd7f; outer and inner ZIP integrity checked. Prior round 64 CI 52798291506 passed 131 tests. No deployment or paid API. Next: richer evidence provenance and delivery evaluation; lexical rules are not semantic verification.
