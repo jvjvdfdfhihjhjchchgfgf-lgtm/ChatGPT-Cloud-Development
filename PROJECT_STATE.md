@@ -67,7 +67,7 @@ Test cross-conversation recovery by reading this file and repository history. Ve
 - Task store persists per-item results/checkpoints and resumes after failure; CLI currently registers only read-only asset auditing. Multi-process concurrency, real OS-kill recovery and import/export remain open.
 - SQLite v2/research queue commit `00600f73811499dfc59b049de38982161ab2fb61` is pushed; Actions run `52823875756` passed 286 tests. Artifact `18271865064`, ZIP SHA-256 `3236b3011824fdcbd197f959702291c6ccc9903717b5ae7d11b1517b771e8b1c`; clean extraction and v2/queue checks passed.
 - `is_formal=0` for 63 legacy rows; 18 queue items are research targets, not assets. The 10,000 formal-asset gate remains BLOCKED/unmet.
-- Current uncommitted release-package batch adds `release_package.py`, packaging docs and security/installation guides. Local suite 288 tests; pre-release ZIP/SQLite/manifest/SHA-256 and clean archive guards pass. Package output is explicitly PARTIAL; final build evidence pending.
+- Release package commit `32f1530b066026f34420908d6c5379498c18c2ee`; Actions run `52825166346` passed 288 tests and built artifact `18269869437`. Local `dist/` packages (`PARTIAL`) and SHA-256 were verified by clean extraction; source ZIP `e1485b00...`, data ZIP `def141a5...`, DB `4861c6aa...`. This is still not final V1.0 because the 10k data gate and multiple functional gates remain unmet.
 
 - Round 1 CI run 52780367266 completed successfully. Artifact visual-engine-round1 ID 18251693994, expires 2027-01-06 15:25:34 UTC. Artifact contents not yet independently inspected. Next: verify artifact and expand taxonomy.
 

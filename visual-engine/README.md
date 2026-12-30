@@ -92,7 +92,7 @@ Actions run `52822572147` passed 278 tests; its downloaded artifact clean-extrac
 python release_package.py --out dist
 ```
 
-This produces source/data ZIPs, SQLite v2, `DATA_MANIFEST.json`, `RELEASE_INFO.json` and `SHA256SUMS.txt`. The package is explicitly `PARTIAL`; it excludes build/cache/venv and refuses secret-like content. See `docs/RELEASE_NOTES.md` and `docs/KNOWN_LIMITATIONS.md`.
+This produces source/data ZIPs, SQLite v2, `DATA_MANIFEST.json`, `RELEASE_INFO.json` and `SHA256SUMS.txt`. The package is explicitly `PARTIAL`; it excludes build/cache/venv and refuses secret-like content. The local `dist/` package built at `32f1530b066026f34420908d6c5379498c18c2ee` passed a clean extraction and 288-test run; see `docs/RELEASE_NOTES.md`, `docs/TEST_REPORT.md` and `docs/KNOWN_LIMITATIONS.md`.
 
 ## SQLite v2 index and research queue
 

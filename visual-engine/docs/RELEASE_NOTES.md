@@ -15,6 +15,13 @@
 - SQLite v2 多表索引、FTS5/短中文 fallback、备份和 18 个空分类研究队列。
 - 清洁打包：git archive 不再包含 build/cache，下载 artifact 已验证。
 
+### 预发布包
+
+- 源码 `Visual_Engine_Development_PARTIAL-src.zip`：SHA-256 `e1485b001f52df02f6d2e9ba293a3ce3000d1ec00dcd69c50158fff7978c7b4c`
+- 数据 `Visual_Asset_Data_PARTIAL.zip`：SHA-256 `def141a5215ec376a718e1311d60fd3eac2223b8cad43f06ce5937ebae07d1f7`
+- SQLite `visual-v2.sqlite`：SHA-256 `4861c6aac18c8f5b883ef004afbc9b44d51459a396af48cd224ef25fb0715e92`
+- 构建 commit `32f1530b066026f34420908d6c5379498c18c2ee`；包内 `RELEASE_INFO.json` 和 `DATA_MANIFEST.json` 记录完整清单；本地解包验证 288 tests。GitHub Actions artifact `18269869437` 是限时副本。
+
 ### 明确不含
 
 - 10,000 条合格资产（当前正式合格 0 条，legacy 63 条）；
