@@ -62,7 +62,7 @@
 
 追加建立 `domain_schema.py` strict schema v1：Asset、Source、Dimension、Concept、DirectorPlan、EvaluationCriterion/EvaluationResult、Task；包含版本字段、JSON 兼容约束、字段路径错误、enum/分数/时间校验。schema commit `a095a536d7fe07b9c001f2989cf52e2da08dae4d` 的 Actions run `52810619371` 通过 227 tests；后续只读迁移预检 commit `f2205a314eeac20106ccba7aa6b1756aea682fa8` 的 run `52812959922` 通过 232 tests。最新 artifact 下载后 clean-extract，预检/SQLite 对账通过。schema 尚未全面接入旧 CLI/SQLite；没有实际迁移，见 CORE-003。
 
-后续新增 `source_registry.py`、`asset_quality.py` 和空 `research/sources.json`：本地只读校验 source IDs、Asset source_refs、声明状态与 evidence level；审核状态只视为 caller-declared，永不自动 promotion。当前源 registry 0 条，63 条 legacy assets 的 formal schema-valid / curator-review-ready / promotion 都是 0。该 batch 本地 250 tests 通过；Actions 结果待提交触发。
+后续新增 `source_registry.py`、`asset_quality.py` 和空 `research/sources.json`：只校验 Source IDs、Asset source_refs、声明状态与 evidence level；审核状态只视为 caller-declared，永不自动 promotion。当前 registry 0 条，63 条 legacy assets 的 formal schema-valid / curator-review-ready / promotion 都是 0。Commit `b6328640c3b9547f0249507b40ea8b5f1b122334` 的 Actions run `52814114214` 通过 250 tests，下载 artifact clean-extract 检查通过。
 
 ## 剩余工作与验收差距
 
