@@ -35,6 +35,29 @@ def load_sources(root=ROOT):
     return result
 
 
+def load_research_reference_records(root=ROOT):
+    """Load legacy research rows for ID-link auditing without rewriting them."""
+    root = Path(root)
+    rows = []
+    for relative in ("research/source-notes.json", "research/enrichment.json", "research/deep-research.json"):
+        path = root / relative
+        if not path.exists():
+            continue
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ValueError(f"invalid {relative}: {exc}") from exc
+        if not isinstance(data, list) or any(not isinstance(item, dict) for item in data):
+            raise ValueError(f"{relative}: expected array of objects")
+        for item in data:
+            rows.append({
+                "asset_id": item.get("asset_id") or item.get("id") or item.get("asset"),
+                "source_refs": item.get("source_refs", []),
+                "record_file": relative,
+            })
+    return rows
+
+
 def audit_references(assets, sources):
     """Report registry link coverage; caller-declared states remain unverified claims."""
     index = {}
@@ -88,6 +111,7 @@ def audit_references(assets, sources):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT, help="visual-engine project root")
+    parser.add_argument("--strict", action="store_true", help="exit 2 if any Asset or research Source ID is unresolved")
     args = parser.parse_args(argv)
     try:
         sources = load_sources(args.root)
@@ -97,10 +121,19 @@ def main(argv=None):
             if path.exists():
                 raw_assets.extend(json.loads(path.read_text(encoding="utf-8")))
         result = audit_references(raw_assets, sources)
+        research_links = audit_references(load_research_reference_records(args.root), sources)
+        result["research_reference_audit"] = {
+            "research_records": research_links["asset_records"],
+            "source_reference_count": research_links["source_reference_count"],
+            "records_without_source_refs": research_links["assets_without_source_refs"],
+            "unresolved_source_ids": research_links["unresolved_source_ids"],
+            "caller_declared_source_status_counts": research_links["linked_source_status_counts"],
+        }
     except (OSError, ValueError, json.JSONDecodeError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    return 0
+    has_unresolved = bool(result["unresolved_source_ids"] or result["research_reference_audit"]["unresolved_source_ids"])
+    return 2 if args.strict and has_unresolved else 0
 
 
 if __name__ == "__main__":

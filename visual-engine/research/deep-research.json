@@ -11,7 +11,9 @@
     ],
     "translation": "将金属分隔线转译为服饰结构线，彩釉作为局部嵌饰。",
     "limit": "服饰应用为创意转译，不代表传统用途或耐磨性能。",
-    "source": "https://www.metmuseum.org/essays/chinese-cloisonne"
+    "source": "https://jameelcentre.ashmolean.org/collection/6/659/666",
+    "source_refs": ["SRC-ASHMOLEAN-CLOISONNE-001"],
+    "evidence_status": "source_accessed_claim_paraphrased_not_independently_reviewed"
   },
   {
     "id": "R002",
@@ -25,7 +27,9 @@
     ],
     "translation": "以弧形背景光像围绕主体形成尺度叙事。",
     "limit": "形状取决于质量分布和观察几何，不是玻璃折射。",
-    "source": "https://science.nasa.gov/missions/hubble/hubble-watches-cosmic-light-bend/"
+    "source": "https://science.nasa.gov/missions/hubble/hubble-watches-cosmic-light-bend/",
+    "source_refs": ["SRC-NASA-LENSING-001"],
+    "evidence_status": "source_accessed_claim_paraphrased_not_independently_reviewed"
   },
   {
     "id": "R003",
@@ -39,6 +43,7 @@
     ],
     "translation": "以小型前景天体与明亮背景星形成尺度对照。",
     "limit": "静态画面不能完整表达时间变化。",
-    "source": "https://science.nasa.gov/mission/roman-space-telescope/microlensing/"
+    "source": "https://science.nasa.gov/mission/roman-space-telescope/microlensing/",
+    "evidence_status": "source_url_not_accessed_in_current_batch"
   }
 ]

@@ -1,1 +1,84 @@
-[]
+[
+  {
+    "source_id": "SRC-NASA-PULSARS-001",
+    "title": "Pulsars",
+    "author_or_organization": "NASA Science",
+    "source_type": "government_science_explainer",
+    "source_url_or_identifier": "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-pulsars/",
+    "accessed_at": "2026-12-30T18:37:18Z",
+    "relevant_claims": [
+      "The page describes pulsars as rapidly rotating, strongly magnetic neutron stars whose radiation beams sweep through space; an observer sees pulses when a beam sweeps across the line of sight."
+    ],
+    "license_or_usage_note": "Claim paraphrased; no NASA image or animation is bundled or reused.",
+    "verification_status": "accessible",
+    "schema_version": 1
+  },
+  {
+    "source_id": "SRC-NASA-LENSING-001",
+    "title": "Hubble Watches Cosmic Light Bend",
+    "author_or_organization": "NASA Science",
+    "source_type": "government_science_explainer",
+    "source_url_or_identifier": "https://science.nasa.gov/missions/hubble/hubble-watches-cosmic-light-bend/",
+    "accessed_at": "2026-12-30T18:37:19Z",
+    "relevant_claims": [
+      "The page explains that mass bends light and identifies curved arcs in the Abell 2813 image as gravitationally lensed background galaxies rather than intrinsically curved galaxies."
+    ],
+    "license_or_usage_note": "Claim paraphrased; no NASA image is bundled or reused.",
+    "verification_status": "accessible",
+    "schema_version": 1
+  },
+  {
+    "source_id": "SRC-MATHWORLD-MOBIUS-001",
+    "title": "Möbius Strip",
+    "author_or_organization": "Wolfram MathWorld",
+    "source_type": "mathematical_reference",
+    "source_url_or_identifier": "https://mathworld.wolfram.com/MoebiusStrip.html",
+    "accessed_at": "2026-12-30T18:37:20Z",
+    "relevant_claims": [
+      "MathWorld defines the Möbius strip as a one-sided nonorientable surface made by giving a band a half twist and reattaching its ends."
+    ],
+    "license_or_usage_note": "Definition paraphrased; no diagrams or substantial text copied.",
+    "verification_status": "accessible",
+    "schema_version": 1
+  },
+  {
+    "source_id": "SRC-UIUC-TOPOLOGY-001",
+    "title": "Surface Classification — Computational Topology course notes",
+    "author_or_organization": "University of Illinois Urbana-Champaign",
+    "source_type": "university_course_notes",
+    "source_url_or_identifier": "https://jeffe.cs.illinois.edu/teaching/comptop/2020/notes/20-surface-classification.html",
+    "accessed_at": "2026-12-30T18:37:20Z",
+    "relevant_claims": [
+      "The course notes use the Möbius band in the definition and discussion of orientability of surfaces."
+    ],
+    "license_or_usage_note": "Claim paraphrased; no course diagrams or substantial text copied.",
+    "verification_status": "accessible",
+    "schema_version": 1
+  },
+  {
+    "source_id": "SRC-ASHMOLEAN-CLOISONNE-001",
+    "title": "Cloisonné enamel — Eastern Art Online collection resource",
+    "author_or_organization": "Ashmolean Museum, University of Oxford",
+    "source_type": "museum_collection_resource",
+    "source_url_or_identifier": "https://jameelcentre.ashmolean.org/collection/6/659/666",
+    "accessed_at": "2026-12-30T18:37:22Z",
+    "relevant_claims": [
+      "The page describes powdered glass fused to a copper or other metal body, separated by metal strips; it notes repeated firing and polishing for the characteristic smooth surface."
+    ],
+    "license_or_usage_note": "Process claim paraphrased; no collection image is bundled or reused.",
+    "verification_status": "accessible",
+    "schema_version": 1
+  },
+  {
+    "source_id": "SRC-MET-CLOISONNE-001",
+    "title": "Chinese Cloisonné",
+    "author_or_organization": "The Metropolitan Museum of Art",
+    "source_type": "museum_essay",
+    "source_url_or_identifier": "https://www.metmuseum.org/essays/chinese-cloisonne",
+    "accessed_at": "2026-12-30T18:37:23Z",
+    "relevant_claims": [],
+    "license_or_usage_note": "Direct request returned HTTP 429; no claim was extracted from this attempted access.",
+    "verification_status": "access_failed",
+    "schema_version": 1
+  }
+]

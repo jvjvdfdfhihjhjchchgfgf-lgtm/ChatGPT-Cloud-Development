@@ -1,6 +1,6 @@
 # Source registry 与资产证据一致性门
 
-本批次增加 `research/sources.json`（当前为空）、`source_registry.py` 和 `asset_quality.py`。这些模块只验证本地 JSON 的 schema、引用完整性和调用者声明状态，不联网、不读取网页、不验证来源真伪，也不验证审核者身份。
+本批次增加 `research/sources.json`、`source_registry.py` 和 `asset_quality.py`。当前 6 条来源记录中 5 条页面返回 HTTP 200 并读到相关段落，Met 页面 1 条返回 HTTP 429、声明留空并标记访问失败。这些模块只验证本地 JSON 的 schema、引用完整性和调用者声明状态，不认证来源真伪或审核者身份。
 
 ## Source registry 格式
 
@@ -43,4 +43,4 @@ python3 research_audit.py
 
 ## 当前真实状态
 
-当前 Source registry 是空列表；现有 63 条旧资产没有 formal `source_refs`，因此 0 条通过 strict Asset schema、0 条进入 curator review、0 条被 promotion。历史 source-note 行仍保留在原文件，既不丢失也不冒充正式 Source 关联。
+当前 Source registry 有 6 条记录（5 accessible、1 access_failed）；研究卡/notes 共 10 条记录、12 个可解析 source refs、无悬空 ID。现有 63 条旧资产仍没有 formal `source_refs`，因此 0 条通过 strict Asset schema、0 条进入 curator review、0 条被 promotion。研究卡来源关联不等于资产迁移或批准。

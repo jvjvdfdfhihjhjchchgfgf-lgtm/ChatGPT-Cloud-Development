@@ -70,7 +70,19 @@ class ResearchAuditTests(unittest.TestCase):
             result = audit(root)
         self.assertEqual(result["source_registry"]["registered_sources"], 0)
         self.assertEqual(result["source_registry"]["assets_without_source_refs"], 2)
+        self.assertEqual(result["source_registry"]["research_records"], 1)
+        self.assertEqual(result["source_registry"]["research_source_reference_count"], 0)
         self.assertEqual(result["formal_asset_quality_gate"]["schema_valid_records"], 0)
+        self.assertEqual(result["formal_asset_quality_gate"]["promotion_count"], 0)
+
+    def test_live_research_source_ids_resolve_without_asset_promotion(self):
+        result = audit()
+        registry = result["source_registry"]
+        self.assertEqual(registry["registered_sources"], 6)
+        self.assertEqual(registry["research_records"], 10)
+        self.assertEqual(registry["research_source_reference_count"], 12)
+        self.assertEqual(registry["unresolved_research_source_ids"], [])
+        self.assertEqual(registry["assets_without_source_refs"], 63)
         self.assertEqual(result["formal_asset_quality_gate"]["promotion_count"], 0)
 
 

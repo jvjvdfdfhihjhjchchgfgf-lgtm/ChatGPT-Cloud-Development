@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 
 from asset_quality import audit_assets
-from source_registry import audit_references, load_sources
+from source_registry import audit_references, load_research_reference_records, load_sources
 
 ROOT = Path(__file__).resolve().parent
 ASSET_FILES = ("seed.json", "domain-seeds.json", "creative_seeds_115.json")
@@ -101,6 +101,7 @@ def audit(root=ROOT):
     mapped = {asset_id for asset_id in asset_ids if asset_id in mapping and mapping[asset_id] in category_ids}
     sources = load_sources(root)
     source_links = audit_references(assets, sources)
+    research_source_links = audit_references(load_research_reference_records(root), sources)
     quality = audit_assets(assets, sources)
 
     # Keep the original three top-level counters as a backwards-compatible API.
@@ -145,10 +146,15 @@ def audit(root=ROOT):
         },
         "source_registry": {
             "registered_sources": len(sources),
-            "source_reference_count": source_links["source_reference_count"],
+            "asset_source_reference_count": source_links["source_reference_count"],
             "assets_without_source_refs": source_links["assets_without_source_refs"],
-            "unresolved_source_ids": source_links["unresolved_source_ids"],
-            "caller_declared_source_status_counts": source_links["linked_source_status_counts"],
+            "unresolved_asset_source_ids": source_links["unresolved_source_ids"],
+            "research_records": research_source_links["asset_records"],
+            "research_source_reference_count": research_source_links["source_reference_count"],
+            "research_records_without_source_refs": research_source_links["assets_without_source_refs"],
+            "unresolved_research_source_ids": research_source_links["unresolved_source_ids"],
+            "caller_declared_asset_source_status_counts": source_links["linked_source_status_counts"],
+            "caller_declared_research_source_status_counts": research_source_links["linked_source_status_counts"],
         },
         "formal_asset_quality_gate": {
             "schema_valid_records": quality["schema_valid_records"],

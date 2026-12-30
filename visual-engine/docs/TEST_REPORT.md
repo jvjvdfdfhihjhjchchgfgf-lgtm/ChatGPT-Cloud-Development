@@ -14,6 +14,7 @@
 | schema commit / Actions run `52810619371` | `test_domain_schema.py` 纳入 CI | 227 | 227 | 0 | 0 |
 | migration-preflight commit / Actions run `52812959922` | 只读预检纳入 CI | 232 | 232 | 0 | 0 |
 | source/evidence gate commit / Actions run `52814114214` | Source registry + asset quality gate 纳入 CI | 250 | 250 | 0 | 0 |
+| 当前真实研究批次本地工作树 | 5 条可访问来源 + 1 条访问失败 + research refs | 254 | 254 | 0 | 0 |
 
 审计器批次测试覆盖记录/规范化名称重复和状态拆分、taxonomy/来源统计、损坏 JSON 明确失败、空目录拒绝。schema 批次新增 12 项测试，覆盖模型 round-trip、未知/缺失字段、schema version、时间/分数约束、nested JSON 和拒绝将旧 seed 静默迁移。migration preflight 再新增 5 项测试，覆盖只读不变、重复候选、formal record 检测、strict 退出码、输出不覆盖和坏输入；source registry + quality gate 新增 18 项测试，覆盖来源 schema/ID、悬空引用、证据状态和禁止 promotion。Actions run `52814114214` 的完整 suite 250/250 通过，`compileall`、source/quality/audit JSON 和 CI demos 成功。最新 artifact 已下载并 clean-extract，再跑 250 tests、registry/quality/SQLite 检查通过。
 

@@ -37,7 +37,7 @@ jobs:
           python research_audit.py > build/research-audit.json
           python migration_preflight.py --output build/migration-preflight.json
           python -m json.tool build/migration-preflight.json > /dev/null
-          python source_registry.py > build/source-registry-audit.json
+          python source_registry.py --strict > build/source-registry-audit.json
           python asset_quality.py > build/asset-quality-audit.json
           python -m json.tool build/source-registry-audit.json > /dev/null
           python -m json.tool build/asset-quality-audit.json > /dev/null
