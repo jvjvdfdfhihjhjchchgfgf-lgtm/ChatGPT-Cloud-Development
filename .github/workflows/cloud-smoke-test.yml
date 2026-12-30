@@ -1,0 +1,28 @@
+name: Cloud smoke test
+on:
+  push:
+    paths:
+      - 'cloud-smoke-test/**'
+      - '.github/workflows/cloud-smoke-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test synthetic project
+        run: |
+          mkdir -p reports
+          python3 cloud-smoke-test/hello.py | tee reports/test.txt
+          python3 -m py_compile cloud-smoke-test/hello.py
+          zip -r smoke-test.zip cloud-smoke-test/hello.py reports/test.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cloud-smoke-test
+          path: |
+            smoke-test.zip
+            reports/test.txt
+          retention-days: 7
