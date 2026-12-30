@@ -14,5 +14,21 @@
     "fact": "金属丝分隔区域内填入彩色珐琅，烧制后磨光。",
     "translation": "用金属细线分隔彩色玻璃质色面，设计未来饰件。",
     "limit": "创意应用不等于历史器物复刻。"
+  },
+  {
+    "asset_id": "D03_1",
+    "url": "https://mathworld.wolfram.com/MoebiusStrip.html",
+    "source": "Wolfram MathWorld",
+    "fact": "带状曲面经过半扭转后首尾连接，形成单侧不可定向曲面。",
+    "translation": "用连续扭转的金属带构造无明显正反面的环形首饰。",
+    "limit": "视觉透视可能遮挡扭转；创意首饰不是数学证明。"
+  },
+  {
+    "asset_id": "TOPO_0001",
+    "url": "https://mathworld.wolfram.com/MoebiusStrip.html",
+    "source": "Wolfram MathWorld",
+    "fact": "带状曲面经过半扭转后首尾连接，形成单侧不可定向曲面。",
+    "translation": "用连续扭转的金属带构造无明显正反面的环形首饰。",
+    "limit": "视觉透视可能遮挡扭转；创意首饰不是数学证明。"
   }
 ]
