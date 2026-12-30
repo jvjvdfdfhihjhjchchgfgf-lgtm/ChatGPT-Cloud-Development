@@ -22,18 +22,23 @@ jobs:
           python -m unittest discover -s tests -v > build/test-report.txt 2>&1 || { cat build/test-report.txt; exit 1; }
           cat build/test-report.txt
           python build.py
-          python -m compileall -q core.py build.py director.py compiler.py role_composer.py review.py conflicts.py constrained_composer.py tests
+          python -m compileall -q core.py build.py director.py compiler.py role_composer.py review.py conflicts.py constrained_composer.py deep_research.py repair.py research_bridge.py export_bundle.py brief_cli.py research_audit.py tests
           python role_composer.py --role subject=D01_1 --role material=D12_2 > build/role-demo.json
           python conflicts.py --tags '{"lighting":["hard_shadow","shadowless"]}' > build/conflict-demo.json
           python constrained_composer.py --role subject=D01_1 --role material=D12_2 --tags '{"subject":{"lighting":["hard_shadow"]},"material":{"lighting":["shadowless"]}}' > build/constraint-demo.json
           python review.py --role subject=D01_1 --role material=D12_2 > build/review-demo.json
+      - name: Research and brief demo
+        working-directory: visual-engine
+        run: |
+          python research_audit.py > build/research-audit.json
+          python brief_cli.py examples/brief-request.json --output build/creative-brief
       - name: Package
         run: |
           mkdir -p dist
-          python -c "import shutil; shutil.make_archive('dist/visual-engine-round9', 'zip', '.', 'visual-engine')"
+          python -c "import shutil; shutil.make_archive('dist/visual-engine-round14', 'zip', '.', 'visual-engine')"
           cp visual-engine/build/test-report.txt dist/
       - uses: actions/upload-artifact@v4
         with:
-          name: visual-engine-round9
+          name: visual-engine-round14
           path: dist/
           retention-days: 7

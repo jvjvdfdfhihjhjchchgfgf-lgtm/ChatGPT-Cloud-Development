@@ -1,0 +1,44 @@
+[
+  {
+    "id": "R001",
+    "name": "掐丝珐琅",
+    "domain": "工艺美术",
+    "fact": "金属丝分隔内填入彩色玻璃质珐琅，烧制、补填并磨光。",
+    "mechanism": "金属线限定色块边界，磨光后边缘显露。",
+    "atoms": [
+      "金属细线分区",
+      "彩色玻璃质填充"
+    ],
+    "translation": "将金属分隔线转译为服饰结构线，彩釉作为局部嵌饰。",
+    "limit": "服饰应用为创意转译，不代表传统用途或耐磨性能。",
+    "source": "https://www.metmuseum.org/essays/chinese-cloisonne"
+  },
+  {
+    "id": "R002",
+    "name": "引力透镜",
+    "domain": "天体物理",
+    "fact": "大质量天体可使背景光偏折，形成弧状、放大或扭曲的像。",
+    "mechanism": "质量改变时空几何，光沿弯曲路径传播。",
+    "atoms": [
+      "弧形光像",
+      "前景质量中心"
+    ],
+    "translation": "以弧形背景光像围绕主体形成尺度叙事。",
+    "limit": "形状取决于质量分布和观察几何，不是玻璃折射。",
+    "source": "https://science.nasa.gov/missions/hubble/hubble-watches-cosmic-light-bend/"
+  },
+  {
+    "id": "R003",
+    "name": "引力微透镜",
+    "domain": "天体物理",
+    "fact": "恒星或行星等质量也能产生引力透镜效应，近似对齐时可放大背景星光。",
+    "mechanism": "前景天体与背景光源的相对位置影响观测亮度。",
+    "atoms": [
+      "点状背景光",
+      "前景天体"
+    ],
+    "translation": "以小型前景天体与明亮背景星形成尺度对照。",
+    "limit": "静态画面不能完整表达时间变化。",
+    "source": "https://science.nasa.gov/mission/roman-space-telescope/microlensing/"
+  }
+]

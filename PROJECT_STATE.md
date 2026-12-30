@@ -96,3 +96,10 @@ Round 8 verification: CI run 52785747849 build, tests, package and upload succee
 Round 9: constrained_composer.py integrates explicit role tags, conflict origins and non-destructive repair plans; five tests, CI pending. No automatic semantic inference or prompt rewriting. Next verify CI and artifact, expand sourced research.
 
 Round 9 verification: CI 52786866802 test/build and packaging succeeded; 39 tests passed. Artifact 18255839008 downloaded; outer and inner ZIP integrity passed, SHA256 c0e23cccbc4ffb624e4135454f662c761a7ceea3f104e6cdc7cddbcd8f5872fc matches GitHub digest. Expires 2027-01-06 16:01:41 UTC. Next: source-backed research and executable repair proposals with explicit approval; no deployment.
+
+## Rounds 10–14 batch (CI pending)
+10: three source-documented research cards (two related lensing concepts and cloisonné); independent from seed assets, not human-verified.
+11: non-destructive repair proposals with explicit approval; appends constraints, does not prove resolution.
+12: research references attached to roles with provenance.
+13: Markdown and JSON brief export and JSON request CLI.
+14: research coverage audit and end-to-end tests and artifact workflow. Verify CI and artifact before declaring success. No deployment or paid APIs.

@@ -1,0 +1,29 @@
+{
+  "assignments": {
+    "subject": "D01_1",
+    "material": "D12_2"
+  },
+  "tags": {
+    "subject": {
+      "lighting": [
+        "hard_shadow"
+      ]
+    },
+    "material": {
+      "lighting": [
+        "shadowless"
+      ]
+    }
+  },
+  "research_roles": {
+    "subject": [
+      "R002"
+    ],
+    "material": [
+      "R001"
+    ]
+  },
+  "approved_ids": [
+    "P1"
+  ]
+}
