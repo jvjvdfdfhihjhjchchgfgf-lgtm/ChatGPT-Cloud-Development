@@ -47,12 +47,12 @@
 - 下载 artifact 并 clean-extract 后 286 tests；v2 索引 63 assets/6 sources/36 dimensions、formal_asset_count=0、queue 18 个空分类（counts_as_asset=false）通过。
 - 最新发布包提交 `557bcfff2feb5fc87533d7104f547ebfe2fb28b6` 的 Actions run [52825959007](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52825959007) `completed/success`，288 tests；artifact ID `18271384993`，642,987 bytes，到期 `2027-01-06T19:42:36Z`。下载后确认 development/source/data ZIP 均不含 `/dist/`、`/build/`、`__pycache__`，数据包含 49 个文件。
 - 提交到 `dist/` 的预发布包（PARTIAL）：
-  - 源码 ZIP `Visual_Engine_Development_PARTIAL-src.zip` SHA-256 `959553dec50157d6bd26790cd225355facf697dbde610bef413eefe6167e9a45`
-  - 数据 ZIP `Visual_Asset_Data_PARTIAL.zip` SHA-256 `80b9f55bfa047aeec10864e5eb573d7b468bd830a6c3f0155dcf3cff8650b3fa`
+  - 源码 ZIP `Visual_Engine_Development_PARTIAL-src.zip` SHA-256 `051801898ecf0bc09c2e2c5c6a0d386c2a0daf2a0cc033e3aaa20239535f866d`
+  - 数据 ZIP `Visual_Asset_Data_PARTIAL.zip` SHA-256 `40e26309344a40f0e79f9b71668f28467f5a6b7be7a206809250856ae4f358c3`
   - SQLite `visual-v2.sqlite` SHA-256 `4861c6aac18c8f5b883ef004afbc9b44d51459a396af48cd224ef25fb0715e92`
   - 这些 hash 与 `dist/SHA256SUMS.txt` 一致；包内 `RELEASE_INFO.json` 明确 `release_status: PARTIAL`。
 - 最终交付提交 `921331dda9c0b49116ea7e7abd20fb578b39ed14` 的 Actions run [52827737478](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52827737478) 通过 288 tests；artifact `18271343651`，到期 `2027-01-06T19:53:23Z`。已提交 `dist/` 包仍是 `557bcff...` 构建物。
-- CKU 知识层+视觉候选 commit `78230984414ad71d022c6d631e48b5fb11102030` 的 Actions run [52838086999](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52838086999) `completed/success`，294 tests；artifact ID `18276253256`，4,752,209 bytes，到期 `2027-01-06T20:55:06Z`。
+- CKU 100 候选 commit `e8777bc0d42b47ef36e17c086f5a3607d4a86f66` 的 Actions run [52844573445](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52844573445) `completed/success`，295 tests；artifact ID `18279403609`，4,822,732 bytes，到期 `2027-01-06T21:34:37Z`。下载/本地 dist 检查包含 100 条候选与 CKU 公开数据。
 - 公开子集 7,232 条可独立重建/检索，私有 36,779 条仅留工作区；公开/私有分流、S01 排除和 12 条手工候选通过。
 - 当前新增 88 条自动候选（`cku_visual_factory.py`，全部 auto_candidate/pending_review），合计 100 条候选全部通过公开来源/36 维/公开 DB 关联校验；factory 输出确定性已本地验证。自动候选尚待 Actions 和人工审核。
 - 这些包不是最终 V1.0；完整 UI 浏览器交互、真实图像评估和 10,000 正式资产仍未验收。

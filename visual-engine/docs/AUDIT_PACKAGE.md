@@ -17,10 +17,10 @@
 - CKU 知识层：`cku_import.py`、`data/cku-public/`、`docs/CKU_INTEGRATION.md`。公开子集 7,232 条/1,090 关系/12 领域，排除全部 S01；私有全量 36,779 条/32 视觉映射只留工作区。知识资产不计视觉资产。
 - CKU 视觉候选：`cku_visual.py`、`cku_visual_factory.py`、`data/cku-public/visual_candidates*.jsonl`。100 条：12 条手工 `creative_candidate` + 88 条自动 `auto_candidate`/`pending_review`；公开来源、36 维标签和公开 DB 关联校验通过；不是正式视觉资产。
 - 预发布打包：`release_package.py`；本地 `dist/` 已生成源码/数据 ZIP、SQLite、manifest、SHA-256，明确 PARTIAL；本源码/数据包均从该 commit 构建。
-  - `Visual_Engine_Development_PARTIAL-src.zip` `959553dec50157d6bd26790cd225355facf697dbde610bef413eefe6167e9a45`
-  - `Visual_Asset_Data_PARTIAL.zip` `80b9f55bfa047aeec10864e5eb573d7b468bd830a6c3f0155dcf3cff8650b3fa`
+  - `Visual_Engine_Development_PARTIAL-src.zip` `051801898ecf0bc09c2e2c5c6a0d386c2a0daf2a0cc033e3aaa20239535f866d`
+  - `Visual_Asset_Data_PARTIAL.zip` `40e26309344a40f0e79f9b71668f28467f5a6b7be7a206809250856ae4f358c3`
   - `visual-v2.sqlite` `4861c6aac18c8f5b883ef004afbc9b44d51459a396af48cd224ef25fb0715e92`
-  - 包构建 commit `78230984414ad71d022c6d631e48b5fb11102030`；run `52838086999` 通过 294 tests，artifact `18276253256` 有效至 `2027-01-06T20:55:06Z`。下载后 source/data ZIP 均不含 `/dist/`、`/build/`、`__pycache__`，并包含 CKU 公开子集与视觉候选。
+  - 包构建 commit `e8777bc0d42b47ef36e17c086f5a3607d4a86f66`；run `52844573445` 通过 295 tests，artifact `18279403609` 有效至 `2027-01-06T21:34:37Z`。下载后 source/data ZIP 均不含 `/dist/`、`/build/`、`__pycache__`，并包含 CKU 公开子集与 100 条视觉候选。
   - 更早的 run 是交付迭代记录；当前包是包含 CKU 公开数据和视觉候选的最新预发布构建。
 - 资产目录和编译：`asset_engine.py`、`director.py`、`compiler.py`
 - 研究卡与来源关联：`deep_research.py`、`research_enrichment.py`、`research/`

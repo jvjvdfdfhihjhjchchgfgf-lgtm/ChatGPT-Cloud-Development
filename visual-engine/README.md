@@ -124,7 +124,7 @@ python cku_visual.py stats
 python cku_visual.py validate --db build/cku-public.sqlite
 ```
 
-Current local suite: 295 tests; latest CKU Actions run `52838086999` passed 294 tests before the auto-candidate factory was added. See `docs/CKU_INTEGRATION.md`.
+Actions run `52844573445` passed 295 tests/artifact `18279403609` for the 100-candidate queue. See `docs/CKU_INTEGRATION.md`.
 
 ## Source registry and asset evidence gate
 
