@@ -69,3 +69,10 @@ Rounds 35–39: goal-role mapping, decision ordering, diversity, exact constrain
 - Artifact 18256204934 downloaded; outer and inner ZIP integrity passed. SHA256 9f56555d54de114542a15017146509ebe09effb143f6c5753ae1b6786b226102 matches GitHub digest. Expires 2027-01-06 16:32:16 UTC.
 - Weighted ranking, explicit-tag compatibility and path diagnostics are heuristic; no semantic or aesthetic validation. Ranking only reorders already selected candidates. No deployment or paid API.
 - Next batch 45–49: broaden candidate pool, improve path diversity, compatibility-aware selection, quality diagnostics and regression tests.
+
+## Rounds 45–49 verification
+- Full research-card pool role search, explicit compatibility gate, weighted diversity and diagnostics implemented. See visual-engine/ROUND_45_49.md.
+- First CI 52793882741 failed 2 of 109 tests due to incorrect pool-size assumptions. Fixed tests in 07e59cd63f30b2bd847cb71880abb1742d12316e; CI 52794005306 succeeded, 109 tests passed.
+- Artifact 18257424909 downloaded; outer and inner ZIP integrity passed. SHA256 fa6258e9f262adfc9ae8347a2f101933505283aeb198f18cec66a7e8c669483b matches GitHub digest. Expires 2027-01-06 16:40:48 UTC.
+- R005 has 5 eligible cross-domain cards; search covers research cards, not entire seed catalog. No semantic or aesthetic validation, deployment or paid API.
+- Next batch 50–54: expand source-documented research coverage, improve role diversity and retrieval, integrate diagnostics into deliverable templates and regression.
