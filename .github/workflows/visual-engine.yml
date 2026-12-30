@@ -95,10 +95,10 @@ jobs:
           python visual_cli.py knowledge search Bacteria --db build/cku-public.sqlite --limit 3 > build/cli-knowledge-search.json
           python cku_visual.py stats > build/cku-visual-stats.json
           python cku_visual.py validate --db build/cku-public.sqlite > build/cku-visual-validate.json
-          python cku_visual_review.py audit --db build/cku-public.sqlite --output build/cku-visual-review.json > build/cku-visual-review-stdout.json
           python cku_visual_promote.py run --db build/cku-public.sqlite --out build/visual-assets.sqlite --dry-run > build/cku-promote-dry-run.json
           python cku_visual_promote.py run --db build/cku-public.sqlite --out build/visual-assets.sqlite > build/cku-promote-run.json
           python cku_visual_promote.py export --out build/visual-assets.sqlite --jsonl build/visual-assets.jsonl > build/cku-promote-export.json
+          python cku_visual_review.py audit --db build/cku-public.sqlite --output build/cku-visual-review.json > build/cku-visual-review-stdout.json
           python -m json.tool build/cku-build.json > /dev/null
           python -m json.tool build/cku-visual-review.json > /dev/null
           python -m json.tool build/cku-visual-stats.json > /dev/null
