@@ -1,0 +1,34 @@
+name: Round 2 cloud build
+on:
+  push:
+    paths:
+      - 'round2/**'
+      - '.github/workflows/round2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test and package
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reports dist
+          python3 -m unittest discover -s round2 -v 2>&1 | tee reports/tests.txt
+          python3 -m py_compile round2/*.py
+          zip -r dist/round2-source.zip round2/*.py reports/tests.txt
+          sha256sum dist/round2-source.zip > dist/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: round2-build
+          path: |
+            dist/
+            reports/
+          retention-days: 7
+          if-no-files-found: error
