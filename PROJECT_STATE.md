@@ -110,3 +110,6 @@ Rounds 10–14 verification: CI 52787999196 test/build, demo, packaging and uplo
 Implementation commit 899c2bbd07292f64650319a699dcf58169ef4e73: three source-linked research cards, traceable visual atoms, cross-domain role composition, three profiles and structural evaluation. See visual-engine/ROUND_15_19.md. CI and artifact verification pending. No deployment or paid APIs. Research references are not independently verified.
 
 Rounds 15–19 verification: run 52788517765; 57 tests passed; artifact 18254799268 downloaded, outer and inner ZIP integrity passed; SHA256 a4f1881685c45cddbdfbf836cfd924bcc6a37ed7e72f24a0c12b74bde526ba49 matches GitHub digest. Expires 2027-01-06 16:10:41 UTC. No deployment. Research links are not independently verified.
+
+## Rounds 20–24 (CI pending)
+Added deterministic candidate selection, role strategies, variant planning and copy-ready template export. See visual-engine/ROUND_20_24.md. No deployment or paid API. Verify CI and artifact before declaring success.
