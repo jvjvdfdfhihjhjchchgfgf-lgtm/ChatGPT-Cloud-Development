@@ -1,20 +1,29 @@
 {
-  "commit": "eb86facbb9e41c81a01cdb51ff1baa361d8555af",
+  "commit": "8f7c56d03d277224bd79cdade4698d4a503eadc2",
+  "counts": {
+    "complete_assets_schema_valid": 400,
+    "complete_visual_assets": 400,
+    "legacy_asset_records": 63,
+    "mapping_layer_visual_assets": 400,
+    "registered_sources": 12,
+    "remaining_to_10000": 9600,
+    "target_10000": 10000
+  },
   "database": {
-    "bytes": 233472,
+    "bytes": 7880704,
     "path": "visual-v2.sqlite",
-    "sha256": "4861c6aac18c8f5b883ef004afbc9b44d51459a396af48cd224ef25fb0715e92"
+    "sha256": "a2a1364568db3214f0ba4f6db1064c81c2065797e4b8d94d96eaf06a65cdbcbb"
   },
   "files": [
     {
-      "bytes": 25999,
+      "bytes": 30273,
       "path": "visual-engine/AGENT_HANDOFF.md",
-      "sha256": "ac21c286058f3b80cb8656277f57f5c87e60a99a053538cf7e51594136a2d1f8"
+      "sha256": "4d78e50fbf85d2e0ea51cc8adeb97d4cf80201cc82e5e76ae72a5540fc862bf3"
     },
     {
-      "bytes": 9665,
+      "bytes": 14211,
       "path": "visual-engine/README.md",
-      "sha256": "9c41a8875804cd30ca47e3c82d51b417d24fb8f3d248bd6e558aece62a9a4c9b"
+      "sha256": "a7bc9a427f9fcf0c8062d988253ef08e10199f374f07e90b0c3aea69dc7e8ac5"
     },
     {
       "bytes": 305,
@@ -57,6 +66,11 @@
       "sha256": "40b6b762ca99346397bc975e6a89e90b84ca74a7e45dba1dfe69b391e793cfc5"
     },
     {
+      "bytes": 2705,
+      "path": "visual-engine/data/cku-public/formal_visual_audit.json",
+      "sha256": "9e72ec47152130b0eda6bce448401248d4e5a0e40c87e574a9b324e278d83a34"
+    },
+    {
       "bytes": 1300799,
       "path": "visual-engine/data/cku-public/knowledge_assets.public.jsonl.gz",
       "sha256": "12a22f805416f21b7dabc22ba52580e5b7c8bda6ce86589b9ad57d5ed744bb35"
@@ -77,14 +91,14 @@
       "sha256": "4229c9d0c4aedc8764a9e12ee332a91b2341c6c58b85ccb067ebe23618b77c46"
     },
     {
-      "bytes": 179324,
+      "bytes": 718514,
       "path": "visual-engine/data/cku-public/visual_assets.jsonl",
-      "sha256": "abb2545bfa3bec16e992450f5ded9ba12ff732ade7d89b66c25cd0742f7deb65"
+      "sha256": "24d7d0ac4bf0b0ee900016fad39348f3c2dcd960170d1e87071ad60b15375680"
     },
     {
-      "bytes": 2650,
+      "bytes": 10185,
       "path": "visual-engine/data/cku-public/visual_batch_decisions.jsonl",
-      "sha256": "7efad103de4ab4758e2a1c636559701fc760a30e7ac177dd18286baa920cae8a"
+      "sha256": "b1e9ad7764e02d1d7b84c7f295cc1f3736e4479ecc473645c635c8734d34f8c2"
     },
     {
       "bytes": 18584,
@@ -97,29 +111,89 @@
       "sha256": "d2d13ce98f9e85fd08c99539b2f69cd0a8186693abc13f0e4ca341a234a50007"
     },
     {
-      "bytes": 52723,
+      "bytes": 415312,
+      "path": "visual-engine/data/cku-public/visual_candidates_expansion.jsonl",
+      "sha256": "c4bd97ac216f5af1d1344cc2f1345e674292c2f9688c49a40ba0f00545a3a696"
+    },
+    {
+      "bytes": 378284,
+      "path": "visual-engine/data/cku-public/visual_candidates_expansion_wave3.jsonl",
+      "sha256": "80ca906e6d80195c7d62891a39164be1ebc4726b56ad4c88bdd501901171f73e"
+    },
+    {
+      "bytes": 7486,
+      "path": "visual-engine/data/cku-public/visual_expansion_plan.json",
+      "sha256": "6fb402511e140faa7e0c8c58582ca1c08d61e18e492d0b581bad30c30e84f0cd"
+    },
+    {
+      "bytes": 211649,
       "path": "visual-engine/data/cku-public/visual_review_report.json",
-      "sha256": "cc65a1b1461bef8502fdd7ee9fea14cbab42e886b97fe06b55a2ba9cba56dd2e"
+      "sha256": "1792a26d7b6b6f7d3b46307d3189a889216a216bffe5475d7647767085ddfff3"
     },
     {
-      "bytes": 3900,
+      "bytes": 3345,
+      "path": "visual-engine/data/complete-assets/manifest.json",
+      "sha256": "a083528d3b86898104dc174f1e5d3d2111f3039d37517ab1a046a289b8b6b50f"
+    },
+    {
+      "bytes": 3459,
+      "path": "visual-engine/data/complete-assets/mapping_baseline.json",
+      "sha256": "374c0f8429e57ef5a9700d7d948e2ce05a19046eeddcdc9488c8d3115ddd49d5"
+    },
+    {
+      "bytes": 5864,
+      "path": "visual-engine/data/complete-assets/six_engine_trial.json",
+      "sha256": "dace538e4304afab58b782d619549d632101c33852208a8a6175bbb4f241bec5"
+    },
+    {
+      "bytes": 2256314,
+      "path": "visual-engine/data/complete-assets/visual_assets_v1.jsonl",
+      "sha256": "25717d161a85346205433dc463950a731eae03174705ee3b73e20344852942f3"
+    },
+    {
+      "bytes": 9803,
+      "path": "visual-engine/data/expansion/pipeline_report.json",
+      "sha256": "9528e48206121478a6d7d43e408e287f37da547588534944164a3f4deefa8a38"
+    },
+    {
+      "bytes": 86279,
+      "path": "visual-engine/data/public-external/assets.jsonl",
+      "sha256": "f7bebd9601c44f6b57dacf7093f09593ecbe39f7c92bd851eece3d2e08b1b351"
+    },
+    {
+      "bytes": 375005,
+      "path": "visual-engine/data/public-external/assets_wave2.jsonl",
+      "sha256": "fdd0f01db32e867f2c9532ce35f5f0ade55fbc58cc4921e6ca7d6e7f7803f0d9"
+    },
+    {
+      "bytes": 210499,
+      "path": "visual-engine/data/public-external/visual_candidates_external.jsonl",
+      "sha256": "961a985dc88bbfb38839d57528d98d7c87bad0098f754dfbd60e3576f2e489e9"
+    },
+    {
+      "bytes": 864121,
+      "path": "visual-engine/data/public-external/visual_candidates_external_wave2.jsonl",
+      "sha256": "9c55228d48e91ac988c7c10b29ba0fa22bea6b2b545caa2956d079c680b8c5ab"
+    },
+    {
+      "bytes": 5627,
       "path": "visual-engine/docs/ACCEPTANCE_REPORT.md",
-      "sha256": "1c08aa5f47e55452db12d2e2a39cfa967e220fd53a00c15877af8431cd680e52"
+      "sha256": "421e03b1dffb62467ca4a0931329fd488aec50baa97e752cd109f85165fff5d1"
     },
     {
-      "bytes": 1704,
+      "bytes": 3273,
       "path": "visual-engine/docs/ARCHITECTURE.md",
-      "sha256": "ad051301bc506f02e0d6be76f108366220d6dde649c9bf5bc1e18b1407f9ae80"
+      "sha256": "cc02170d8ed72ada04de5d5a7f3d9277db4005a92e3bbf9a9aef0957339aa0af"
     },
     {
-      "bytes": 5053,
+      "bytes": 4636,
       "path": "visual-engine/docs/ASSET_COVERAGE_REPORT.md",
-      "sha256": "3d8255cbcc30c0bbd9a1b6935ea58f08eb8174d76d595ce0ee5fe7a3c389d496"
+      "sha256": "54efc27fa64c1caf05c4a459827239dc22b6b6caea89e88ca4dbf55896527441"
     },
     {
-      "bytes": 6434,
+      "bytes": 7219,
       "path": "visual-engine/docs/AUDIT_PACKAGE.md",
-      "sha256": "9588304e5e10e2e1a21b3098e251a5f3852142debe2998d8b4ddc5c053580c0d"
+      "sha256": "002ef787c10a8cb916493fc341f21d5c709803466a9012388b8d6d4918a8ec5b"
     },
     {
       "bytes": 10387,
@@ -132,29 +206,34 @@
       "sha256": "78ccf61585c594888008799470b48a01a59a631922ee64db5db119e92a2e6440"
     },
     {
-      "bytes": 2041,
+      "bytes": 2357,
       "path": "visual-engine/docs/CKU_BATCH_REVIEW.md",
-      "sha256": "1d9d2353fd909e1e4738958ee407c2db1c5dea7c0046b655f99bcdfbdfbe9227"
+      "sha256": "d1d856dc17cfe7961d8538dee43908adab125c7590d2781eb323874f4d668e14"
     },
     {
-      "bytes": 3589,
+      "bytes": 4566,
+      "path": "visual-engine/docs/CKU_EXPANSION.md",
+      "sha256": "88238f1ff4ac7d1bffe326595da2baba2166ada6d8ce34f604ba3a9fa7ee88bc"
+    },
+    {
+      "bytes": 4029,
       "path": "visual-engine/docs/CKU_INTEGRATION.md",
-      "sha256": "22e05202f832ded7d75dd50ece33c7a33122111e30182901e8c5daa7a8b09dc1"
+      "sha256": "457697a8498e19ad381b34eeaf9c0f1aab74cd501361931e51337495bc4a31ce"
     },
     {
-      "bytes": 1652,
+      "bytes": 1968,
       "path": "visual-engine/docs/CKU_PROMOTION.md",
-      "sha256": "e2fc07c4274a86e0ea04a496195d54f563cd58b43bdc71041c0f8f2d9face4e6"
+      "sha256": "cedf3f1202a9da87afbf7e4ba12f5ba2393c502e86ae700de0b9b070b032bf44"
     },
     {
-      "bytes": 2189,
+      "bytes": 2452,
       "path": "visual-engine/docs/CKU_VISUAL_REVIEW.md",
-      "sha256": "8a6becdd45928fb59fee25ef013f069307a6731610eb9875dfe7af420ba27881"
+      "sha256": "66610d73ba70a784792ce26274c5ddb0a8b281d54d846b1f5680a93085c2df64"
     },
     {
-      "bytes": 3254,
+      "bytes": 5072,
       "path": "visual-engine/docs/CLI_GUIDE.md",
-      "sha256": "4e288cc54c4d2b5befcd18a49584f99581156365d576869752a13ac86899d9c5"
+      "sha256": "1cb247183b7ad3f4e3e88929f20008361c38523e62b44c7b9a20feb711852f5c"
     },
     {
       "bytes": 1073,
@@ -162,14 +241,14 @@
       "sha256": "dae8da59a21dcae6a076f732dea7a2340d1f4ad2a6fccc8fa58116371216b843"
     },
     {
-      "bytes": 1822,
+      "bytes": 2799,
       "path": "visual-engine/docs/DATABASE.md",
-      "sha256": "2258c7268965f71e44a333d9834516e0c156090b0caf255d989309a43903623a"
+      "sha256": "39fccb46d6146894e7671a1540990666e76219b7c224d3b98efd354ef9cfd5e0"
     },
     {
-      "bytes": 3368,
+      "bytes": 4574,
       "path": "visual-engine/docs/DATA_MODEL.md",
-      "sha256": "09e069991ef6965181e1e8e5f888dbd80c313935607b6da1e292726c695774db"
+      "sha256": "fea3c344f1f62f21cf487b08305a84c1dae8d2a38f964e616d6e10c43ceaf30c"
     },
     {
       "bytes": 1403,
@@ -197,14 +276,14 @@
       "sha256": "2ba894c3bfc3a553d8dd9dc3e15450ae107c8c134ef06a1e769e593fc8806d6e"
     },
     {
-      "bytes": 2087,
+      "bytes": 3432,
       "path": "visual-engine/docs/KNOWN_LIMITATIONS.md",
-      "sha256": "ce476aeb6e0d11f94aee562acfb3584f70af7fca2d497f3561580f64cd14416b"
+      "sha256": "65234c28a3168e669f37bc3c8d8237275453f3d3aee0728b5186fdb3dbd872dd"
     },
     {
-      "bytes": 14438,
+      "bytes": 21327,
       "path": "visual-engine/docs/MASTER_TASKS.md",
-      "sha256": "83479aa3b8fc97d20b9458a8f3eb4d4b840cd95e5bcefc2cb0f27cc7dda5e308"
+      "sha256": "c9b3a110eab9bf1c3107e17fb8add3f6e14afa3f6f1e33e8e1ce7e82842b56db"
     },
     {
       "bytes": 114702,
@@ -217,14 +296,19 @@
       "sha256": "56df85405c52247bf5b82e4344ac44bc008c50d0a0716e439a6448ec6a5fab30"
     },
     {
-      "bytes": 1945,
+      "bytes": 4453,
       "path": "visual-engine/docs/PROJECT_OVERVIEW.md",
-      "sha256": "dd65c22ddfeb18af2537ab4794fba5a85b391cb8afd2b4f8b6108d68cc7f2174"
+      "sha256": "432800a6f387d0ebe2ccaab68b9d96a8eb0bfd9f28a9ec018e492f41ac10282f"
     },
     {
-      "bytes": 2115,
+      "bytes": 2371,
+      "path": "visual-engine/docs/PUBLIC_EXTERNAL_SOURCES.md",
+      "sha256": "10d7f40d901080c22959e787171a4a9489303e9177cc8666d260667316c3df90"
+    },
+    {
+      "bytes": 6050,
       "path": "visual-engine/docs/RELEASE_NOTES.md",
-      "sha256": "ceb589012bffa60b6479f20265302b193e6da6e80e2399b883acd584257d3142"
+      "sha256": "9d19bbf3381156e6ca10ea91b27312429d3b7bdeaa1de2be23b5cfa88cd4fee4"
     },
     {
       "bytes": 3516,
@@ -247,9 +331,9 @@
       "sha256": "9853e27b6af8b0fc519359f177ef5859eb645c640b9ce155b8de60ceff0b8221"
     },
     {
-      "bytes": 2818,
+      "bytes": 4308,
       "path": "visual-engine/docs/RESEARCH_WORKFLOW.md",
-      "sha256": "b877e34e54ad1ac8fb16a574680c3ac417e4946c1aa3638f2833a69528ed5872"
+      "sha256": "eef5ee312db4df9646deeb3975e4a840718688e3779b14555b68859c5868b87f"
     },
     {
       "bytes": 1485,
@@ -257,29 +341,34 @@
       "sha256": "065dac0f1b291fc0185f8dee7af692b84a767c279f529e49256f680e5f671f02"
     },
     {
+      "bytes": 8113,
+      "path": "visual-engine/docs/SIX_ENGINE_LOOP.md",
+      "sha256": "668462f54dbd25a65852795d93281c3730383636bec886f3a0ef11dfc5a6b5db"
+    },
+    {
       "bytes": 300,
       "path": "visual-engine/docs/TAXONOMY.md",
       "sha256": "840ebd8010cc3bad5e63f81cca1e5eb7dcca4157016e46ed20d0489f8141c80b"
     },
     {
-      "bytes": 12289,
+      "bytes": 16747,
       "path": "visual-engine/docs/TEST_REPORT.md",
-      "sha256": "33b0db6580481e88332bef73563e56e051b4ab7a6453648e7ad7de0443563b7f"
+      "sha256": "9c5c3ccdc1ae631cf7dd59912599106215fecc4c96d84e35dfe32d794eb6b8f5"
     },
     {
-      "bytes": 1703,
+      "bytes": 2732,
       "path": "visual-engine/docs/TYPED_DELIVERY.md",
-      "sha256": "285de6a82e8755c18b93da1507835b71fe767be3c785df6d89981c4f72dc7cc0"
+      "sha256": "49e635c5a0f1f64d530dfb5a2868d5c26b4c9556fb2821efa55f5a4b55e18976"
     },
     {
-      "bytes": 2281,
+      "bytes": 3620,
       "path": "visual-engine/docs/USER_GUIDE.md",
-      "sha256": "f17d1e77ddabe25cb8606de441d7e28b386cacebe2bbe33e0e00c1c649230f20"
+      "sha256": "e4c968e95ef5e88cfa616c26e8e00e8d6dffee4a74e1f07f0b7dcd091c28808e"
     },
     {
-      "bytes": 1323,
+      "bytes": 2014,
       "path": "visual-engine/docs/WEB_UI_GUIDE.md",
-      "sha256": "8b15bce6b6c4d6584dcf65cd7c65f8b16ea39b9ccc70bdc4190c610241e38139"
+      "sha256": "6e3e8639d675dd660046ef9b4c90f9e2e46cadadd9ba839e216f3adf48ff2d40"
     },
     {
       "bytes": 1338,
@@ -317,9 +406,9 @@
       "sha256": "2c7791aff3cbdc1632003b3e08fd0bde64016ac723dffc8801b4048b835481d2"
     },
     {
-      "bytes": 4125,
+      "bytes": 8202,
       "path": "visual-engine/research/sources.json",
-      "sha256": "942795f16dd98de6cdcfb86a0f5f963242b69c467c4ff51037d5bc55808535ea"
+      "sha256": "d8765e09b4ff25730e3a1333165dd3aa6bba9a11c9ca3e9efc39d39638b2b3eb"
     },
     {
       "bytes": 6673,
@@ -327,11 +416,12 @@
       "sha256": "503def3ba6cf4794fd2d38d230e168b683c94f02919c02da9dad53523ba4ce9d"
     }
   ],
-  "generated_at": "2026-12-30T23:01:10Z",
+  "generated_at": "2026-12-31T08:21:45Z",
   "limitations": [
-    "63 legacy records are not 10,000 qualified formal assets.",
-    "formal asset count is zero; no research approval is implied.",
-    "SQLite v2 marks legacy rows with is_formal=0."
+    "63 legacy records are not formal complete visual assets.",
+    "400 complete Asset v1 records are schema-valid upgrades from human-accepted mappings; enrichment is rule-derived and not independently human-reviewed.",
+    "10,000 target is unmet: 9600 complete visual assets remain; release remains PARTIAL.",
+    "SQLite v2 marks legacy rows with is_formal=0 and stores mapping-layer rows separately from complete_assets."
   ],
   "release_status": "PARTIAL",
   "schema_version": 1

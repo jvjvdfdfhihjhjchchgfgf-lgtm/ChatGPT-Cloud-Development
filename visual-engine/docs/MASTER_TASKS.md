@@ -110,3 +110,4 @@
 - `research/sources.json` 12 条（11 accessible、1 access_failed），研究引用 12/12 可解析。
 - 本地：`python3 -m unittest discover -s tests` → **334 tests OK**；本地 CI 等价 smoke 全部通过；`release_package.py --out build/dist-test --include-untracked` 验证 PARTIAL/400/400/12/9600，data 包包含 complete-assets、expansion/pipeline_report、wave2/wave3 候选与 SQLite。
 - 远端 GitHub Actions：workflow 已更新但尚未推送/运行；旧的 run/artifact 记录仅代表历史构建，不能作为当前完整资产层的 CI 证据。
+- 远端验证：commit `8f7c56d03d277224bd79cdade4698d4a503eadc2` 的 Actions run `52930191591` success（334 tests，全部 smoke/package）；artifact `18314348484` 下载校验 SHA256SUMS/ZIP/clean-extract（仓库外）334 tests 通过；`dist/` 已按该 commit/run 重建并更新哈希（见 `docs/RELEASE_NOTES.md`）。文档/dist 提交触发的后续 run 仅作最终 HEAD 状态确认。

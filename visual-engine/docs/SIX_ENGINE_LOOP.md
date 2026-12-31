@@ -87,6 +87,8 @@ python database_v2.py --build --output build/visual-v2.sqlite
 python database_v2.py --output build/visual-v2.sqlite --complete-search Biomineralization
 ```
 
+验证：本地 334 tests OK；commit `8f7c56d...` 的 Actions run [52930191591](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52930191591) success，artifact `18314348484` clean-extract 334 tests 通过。
+
 完整数据文件：
 - `data/complete-assets/mapping_baseline.json`
 - `data/complete-assets/visual_assets_v1.jsonl`

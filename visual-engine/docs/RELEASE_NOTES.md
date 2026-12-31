@@ -16,7 +16,14 @@
 - **扩量准备**：`candidate_pipeline.py` 盘点 600 条待审自动候选（外部 wave2 `CVE-101`–`CVE-500` 400 条 + 公开 CKU wave3 `CVA-301`–`CVA-500` 200 条），生成 `data/expansion/pipeline_report.json` 与两个 `pending_human_review` 审核请求（`human_accepted=0`、`promoted=false`）；候选不计入 10,000 目标。
 - **来源**：`research/sources.json` 共 12 条 Source（11 accessible、1 access_failed），0 悬空引用。
 - **本地测试**：`python3 -m unittest discover -s tests` 334 tests OK（2026-12-31 本地工作树）。
-- **CI**：`.github/workflows/visual-engine.yml` 已更新（含完整资产层、六引擎试验、候选流水线与扩展打包断言），但本次更新尚未在 GitHub Actions 上运行；不以本地运行冒充远端 CI 证据。
+- **CI**：commit `8f7c56d03d277224bd79cdade4698d4a503eadc2` 的 Actions run [52930191591](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52930191591) `completed/success`，334 tests；artifact `18314348484`（到期 `2027-01-07T08:19:24Z`），下载校验 SHA256SUMS/ZIP/clean-extract 334 tests 全部通过。
+- **当前 PARTIAL 包（由 commit `8f7c56d...` / run `52930191591` 构建并提交到 `dist/`）**：
+  - 源码 `Visual_Engine_Development_PARTIAL-src.zip`：SHA-256 `f92cf7e9dcc553185d1f74fe9dc14799043819255ccce050d53b0963e3e27054`
+  - 数据 `Visual_Asset_Data_PARTIAL.zip`：SHA-256 `fd025f1c7cb79b8c4fa52eed8262b5efcdae892951a06e8ecc890a9d3bdb1307`
+  - SQLite `visual-v2.sqlite`：SHA-256 `a2a1364568db3214f0ba4f6db1064c81c2065797e4b8d94d96eaf06a65cdbcbb`
+  - `DATA_MANIFEST.json`：SHA-256 `3f525fccf595f79866b74dda29fbab21210135c73ed2c2795976f761e9a55c19`；`RELEASE_INFO.json`：SHA-256 `247eb1d9b17bc62539195d7c5c6dd3997eca238860aace531423d313e298ab42`
+  - 包内 `RELEASE_INFO.json` 明确 `release_status=PARTIAL`、`complete_visual_assets=400`、`complete_assets_schema_valid=400`、`mapping_layer_visual_assets=400`、`registered_sources=12`、`remaining_to_10000=9600`。
+  - 注意：CI artifact 内的 ZIP 由当次 CI 环境重新构建，哈希与提交到 `dist/` 的包不同（`ac150b00...` / `feee48c9...`），但内容计数与校验结果一致；以 `SHA256SUMS.txt` 对应关系为准。
 
 ### 明确不含
 
@@ -28,7 +35,7 @@
 - 真实图像生成、图像/审美/原创性评估；
 - 完整导入导出、多进程并发任务、浏览器 E2E、公网部署或最终 Release。
 
-历史预发布构建记录见下方“2026-12-30 预发布状态（历史）”。`dist/` 中现有包属于旧构建，不代表当前完整资产层；须以按当前工作树重新构建并标注 PARTIAL 的包为准。
+历史预发布构建记录见下方“2026-12-30 预发布状态（历史）”。`dist/` 中当前包为上述 2026-12-31 PARTIAL 构建；更早哈希见历史段与 `docs/TEST_REPORT.md`。
 
 ## 预发布状态（2026-12-30）：历史
 

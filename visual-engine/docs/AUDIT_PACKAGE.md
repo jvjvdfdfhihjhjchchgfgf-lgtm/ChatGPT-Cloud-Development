@@ -4,8 +4,8 @@
 
 - 仓库：`https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development`
 - 代码根：`visual-engine/`
-- 基线 HEAD：`9d89cf8f97618cb613ed694406dfc2f0fbcdbe5a`；当前完整资产层/六引擎/候选流水线改动为本地未提交工作树，尚未推送。
-- 历史 CI 最后一次成功 run：`52857930271`（commit `eb86facb...`，307 tests，旧版构建）；**当前工作树尚未运行远端 CI**，本地验证见 `docs/TEST_REPORT.md`。不得引用旧 run 作为当前完整资产层的 CI 证据。
+- 完整资产层提交：`8f7c56d03d277224bd79cdade4698d4a503eadc2`（已推送 `main`）。
+- 当前 CI：Visual engine run [52930191591](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52930191591) `completed/success`（334 tests），artifact `18314348484`（到期 `2027-01-07T08:19:24Z`）；下载校验、clean-extract 334 tests 与各 smoke 通过。后续文档/dist 更新提交也会触发 CI；以最新 run 为准，但功能证据由 52930191591 建立。
 
 ## 当前核心入口与事实
 
@@ -44,7 +44,7 @@ python3 -m unittest discover -s tests
 python3 release_package.py --out build/dist-verify --include-untracked
 ```
 
-当前本地结果：**334 tests OK**；CI 等价 smoke 全部通过；`dist/` 中已提交包为历史构建（旧 307-test 版本），须按当前工作树重新构建并保持 PARTIAL 标注。
+当前结果：本地 **334 tests OK**，远端 CI run `52930191591` **334 tests success**，下载 artifact clean-extract 通过；`dist/` 已按 commit `8f7c56d...` / run `52930191591` 重新构建并保持 PARTIAL 标注（哈希见 `docs/RELEASE_NOTES.md` 与 `dist/SHA256SUMS.txt`）。
 
 ## 仍未完成（不得声称通过）
 
