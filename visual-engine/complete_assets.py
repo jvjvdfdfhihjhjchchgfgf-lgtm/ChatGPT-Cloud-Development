@@ -725,6 +725,17 @@ def load_complete_assets(path: Path = DEFAULT_OUTPUT) -> list[dict]:
     return rows
 
 
+def _legacy_rows(root: Path) -> list[dict]:
+    from legacy_migration import load_migrated
+    path = Path(root) / "data" / "legacy-migration" / "legacy_assets_v1.jsonl"
+    if not path.exists():
+        return []
+    try:
+        return load_migrated(path)
+    except (ValueError, OSError, json.JSONDecodeError):
+        return []
+
+
 def audit(root: Path = ROOT, path: Path | None = None) -> dict:
     root = Path(root)
     path = Path(path or _paths(root)["output"])
@@ -737,6 +748,8 @@ def audit(root: Path = ROOT, path: Path | None = None) -> dict:
             "notice": "complete asset layer not built",
         }
     rows = load_complete_assets(path)
+    legacy_rows = _legacy_rows(root)
+    total = len(rows) + len(legacy_rows)
     taxonomy = _taxonomy_domains(root) if _paths(root)["taxonomy"].exists() else []
     by_domain = Counter(item["domain"] for item in rows)
     sources = _source_map(root) if _paths(root)["sources"].exists() else {}
@@ -744,37 +757,44 @@ def audit(root: Path = ROOT, path: Path | None = None) -> dict:
     dimension_ids = {item.dimension_id for item in load_dimensions(root)} if _paths(root)["dimensions"].exists() else set()
     unknown_dimensions = sorted({tag for item in rows for tag in item["dimension_tags"] if tag not in dimension_ids})
     known_domains = set(taxonomy)
+    records = rows + legacy_rows
+    by_domain = Counter(item["domain"] for item in records)
+    by_origin = {
+        "mapping_upgraded": len(rows),
+        "legacy_migrated": len(legacy_rows),
+    }
     return {
-        "complete_visual_assets": len(rows),
-        "schema_valid_count": len(rows),
+        "complete_visual_assets": len(records),
+        "schema_valid_count": len(records),
         "target_1000": MILESTONE_1000,
-        "milestone_1000_reached": len(rows) >= MILESTONE_1000,
-        "remaining_to_1000": max(0, MILESTONE_1000 - len(rows)),
+        "milestone_1000_reached": len(records) >= MILESTONE_1000,
+        "remaining_to_1000": max(0, MILESTONE_1000 - len(records)),
         "target_10000": TARGET_TOTAL,
-        "remaining_to_10000": TARGET_TOTAL - len(rows),
+        "remaining_to_10000": TARGET_TOTAL - len(records),
         "release_status": "PARTIAL",
+        "by_origin": by_origin,
         "domains_covered": sorted(by_domain),
         "domains_missing": [domain for domain in taxonomy if domain not in by_domain],
         "by_domain": dict(sorted(by_domain.items())),
-        "by_subdomain": dict(sorted(Counter(item.get("subdomain") or "未分类" for item in rows).items())),
-        "by_source_ref": dict(sorted(Counter(source for item in rows for source in item["source_refs"]).items())),
+        "by_subdomain": dict(sorted(Counter(item.get("subdomain") or "未分类" for item in records).items())),
+        "by_source_ref": dict(sorted(Counter(source for item in records for source in item["source_refs"]).items())),
         "by_domain_method": dict(sorted(Counter(
-            item.get("research", {}).get("domain_assignment", {}).get("method", "missing") for item in rows
+            item.get("research", {}).get("domain_assignment", {}).get("method", "missing") for item in records
         ).items())),
-        "by_evidence_level": dict(sorted(Counter(item["evidence_level"] for item in rows).items())),
-        "by_quality_status": dict(sorted(Counter(item["quality_status"] for item in rows).items())),
+        "by_evidence_level": dict(sorted(Counter(item["evidence_level"] for item in records).items())),
+        "by_quality_status": dict(sorted(Counter(item["quality_status"] for item in records).items())),
         "by_domain_rule_kind": dict(sorted(Counter(
             item.get("research", {}).get("domain_assignment", {}).get("rule", "missing").split(":", 1)[0]
-            for item in rows
+            for item in records
         ).items())),
         "research_fields": {
-            "with_fact": sum(bool(item.get("research", {}).get("fact")) for item in rows),
-            "with_mechanism": sum(bool(item.get("research", {}).get("mechanism")) for item in rows),
-            "with_visual_atoms": sum(bool(item.get("research", {}).get("visual_atoms")) for item in rows),
-            "with_creative_translation": sum(bool(item.get("research", {}).get("creative_translation")) for item in rows),
-            "with_limits": sum(bool(item.get("research", {}).get("limits")) for item in rows),
+            "with_fact": sum(bool(item.get("research", {}).get("fact")) for item in records),
+            "with_mechanism": sum(bool(item.get("research", {}).get("mechanism")) for item in records),
+            "with_visual_atoms": sum(bool(item.get("research", {}).get("visual_atoms")) for item in records),
+            "with_creative_translation": sum(bool(item.get("research", {}).get("creative_translation")) for item in records),
+            "with_limits": sum(bool(item.get("research", {}).get("limits")) for item in records),
             "fact_status_counts": dict(sorted(Counter(
-                item.get("research", {}).get("fact_status", "missing") for item in rows
+                item.get("research", {}).get("fact_status", "missing") for item in records
             ).items())),
         },
         "review": {
@@ -783,14 +803,16 @@ def audit(root: Path = ROOT, path: Path | None = None) -> dict:
                 if item.get("review", {}).get("mapping_review_status") == "human_accepted"
                 and item.get("review", {}).get("reviewer_kind") == "human"
             ),
+            "legacy_migrated": len(legacy_rows),
+            "legacy_migration_review_scope": "legacy_seed_migration",
             "enrichment_human_reviewed": sum(
-                1 for item in rows
+                1 for item in records
                 if item.get("review", {}).get("enrichment_review_status") == "human_reviewed"
             ),
-            "notice": "Human acceptance covers the mapping batch manifest; enrichment is rule-derived.",
+            "notice": "Human acceptance covers the mapping batch manifest; legacy migration is rule-derived; enrichment is not human-reviewed.",
         },
-        "unresolved_source_refs": unresolved,
-        "unknown_dimension_tags": unknown_dimensions,
+        "unresolved_source_refs": sorted({source for item in records for source in item["source_refs"] if source not in sources}),
+        "unknown_dimension_tags": sorted({tag for item in records for tag in item["dimension_tags"] if tag not in dimension_ids}),
         "unknown_domains": sorted(set(by_domain) - known_domains) if known_domains else [],
         "notice": "Complete Asset v1 layer counts only; legacy seeds, research atoms, knowledge assets and unreviewed candidates are separate layers.",
     }

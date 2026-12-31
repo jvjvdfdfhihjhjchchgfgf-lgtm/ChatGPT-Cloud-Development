@@ -4,7 +4,7 @@
     "all_20_visual_domains_covered": true,
     "all_complete_assets_schema_valid": true,
     "all_source_refs_resolved": true,
-    "complete_asset_layer_1000": true,
+    "complete_asset_layer_1063": true,
     "complete_asset_search_hits_trial_subject": true,
     "dimension_unknowns_preserved": true,
     "enrichment_not_claimed_human_reviewed": true,
@@ -15,48 +15,50 @@
     "status_stays_partial": true,
     "typed_models_valid": true
   },
-  "created_at": "2026-12-31T09:16:33Z",
+  "created_at": "2026-12-31T09:57:28Z",
   "dataset": "six-engine-trial-complete-assets-v1",
   "engines": {
     "asset": {
       "by_domain": {
-        "世界神话": 9,
-        "东方幻想": 50,
-        "仿生学": 9,
-        "哲学意识": 112,
-        "地质矿物": 27,
-        "天体物理": 50,
-        "工业设计": 59,
-        "建筑空间": 50,
-        "微观生物": 133,
-        "数学拓扑": 50,
-        "未来科幻": 50,
-        "材料科学": 68,
-        "植物形态": 14,
-        "海洋科学": 51,
-        "珠宝金工": 9,
-        "生成艺术": 52,
-        "电影摄影": 10,
-        "艺术史": 93,
-        "量子物理": 50,
-        "高级时装": 54
+        "世界神话": 12,
+        "东方幻想": 53,
+        "仿生学": 12,
+        "哲学意识": 115,
+        "地质矿物": 30,
+        "天体物理": 54,
+        "工业设计": 62,
+        "建筑空间": 53,
+        "微观生物": 137,
+        "数学拓扑": 54,
+        "未来科幻": 53,
+        "材料科学": 71,
+        "植物形态": 17,
+        "海洋科学": 54,
+        "珠宝金工": 12,
+        "生成艺术": 55,
+        "电影摄影": 13,
+        "艺术史": 96,
+        "量子物理": 53,
+        "高级时装": 57
       },
       "by_domain_rule_kind": {
+        "assets/*.json record domain field": 63,
         "exact_title": 9,
         "external_assets.primary_domain": 500,
         "keyword": 71,
         "source_default": 420
       },
       "by_evidence_level": {
-        "derived": 1000
+        "derived": 1063
       },
       "by_quality_status": {
+        "candidate": 63,
         "researched": 1000
       },
-      "complete_visual_assets": 1000,
+      "complete_visual_assets": 1063,
       "domains_covered": 20,
       "domains_missing": [],
-      "schema_valid_count": 1000,
+      "schema_valid_count": 1063,
       "search_hits_for_trial_subject": 1
     },
     "concept": {
@@ -164,12 +166,18 @@
         "S04": 42,
         "S06": 60,
         "S07": 70,
-        "S09": 370
+        "S09": 370,
+        "SRC-ASHMOLEAN-CLOISONNE-001": 1,
+        "SRC-MATHWORLD-MOBIUS-001": 2,
+        "SRC-NASA-LENSING-001": 1,
+        "SRC-UIUC-TOPOLOGY-001": 2
       },
       "enrichment_human_reviewed": 0,
       "fact_status_counts": {
         "identifier_only_no_definition_in_selected_public_metadata": 41,
-        "source_documented_public_definition": 959
+        "legacy_seed_rule_derived_description": 59,
+        "source_documented_public_definition": 959,
+        "source_note_documented_fact": 4
       },
       "mapping_human_accepted": 1000,
       "registered_sources": 12,
@@ -179,7 +187,7 @@
     }
   },
   "layers": {
-    "complete_asset": 1000,
+    "complete_asset": 1063,
     "legacy_seed": 63,
     "research_atom": 12,
     "visual_mapping": 1000
@@ -194,8 +202,8 @@
   "release_status": "PARTIAL",
   "schema_version": 1,
   "target": {
-    "complete_visual_assets": 1000,
-    "remaining_to_10000": 9000,
+    "complete_visual_assets": 1063,
+    "remaining_to_10000": 8937,
     "target_10000": 10000
   }
 }

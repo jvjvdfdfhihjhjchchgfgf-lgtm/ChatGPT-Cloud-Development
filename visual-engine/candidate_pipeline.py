@@ -303,9 +303,9 @@ def build_report() -> dict:
         for row in wave_rows
     )
     checks = {
-        "complete_assets_1000": complete_count == EXPECTED_COMPLETE_TOTAL,
+        "complete_assets_milestone_1000": complete_count >= EXPECTED_COMPLETE_TOTAL,
         "pending_candidates_zero": pending_count == 0,
-        "pipeline_total_1000": complete_count + pending_count == EXPECTED_COMPLETE_TOTAL,
+        "pipeline_total_at_least_1000": complete_count + pending_count >= EXPECTED_COMPLETE_TOTAL,
         "milestone_1000_reached": complete_count >= EXPECTED_COMPLETE_TOTAL,
         "all_candidate_records_accounted_as_promoted": promoted_candidate_records == len(all_candidate_ids) == EXPECTED_COMPLETE_TOTAL,
         "raw_wave_candidates_600_preserved_historical_markers": len(wave_rows) == 600 and raw_wave_all_non_formal,

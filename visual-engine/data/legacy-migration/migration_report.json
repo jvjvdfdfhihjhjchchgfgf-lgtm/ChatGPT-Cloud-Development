@@ -1,0 +1,24 @@
+{
+  "already_formal_before": 0,
+  "by_migration_status": {
+    "legacy_seed_migration": 63
+  },
+  "fact_status_counts": {
+    "legacy_seed_rule_derived_description": 59,
+    "source_note_documented_fact": 4
+  },
+  "generated_at": "2026-12-31T10:07:44Z",
+  "legacy_records": 63,
+  "migrated_records": 63,
+  "migration_policy": [
+    "Original asset_ids, names, domains, features and aliases are preserved.",
+    "Definitions without a documented source note are rule-derived structural descriptions, never synthesized facts.",
+    "review_scope is legacy_seed_migration with reviewer_kind=system_rule; enrichment is not human-reviewed.",
+    "quality_status stays candidate; no promotion to researched/verified/approved is claimed.",
+    "Re-running produces identical records (idempotent); source JSON is never modified."
+  ],
+  "mode": "rule_derived_migration",
+  "output": "data/legacy-migration/legacy_assets_v1.jsonl",
+  "schema_version": 1,
+  "with_documented_definition": 4
+}

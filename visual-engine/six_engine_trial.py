@@ -81,8 +81,8 @@ def run_trial(created_at: str | None = None) -> dict:
             valid_models = False
 
     checks = {
-        "complete_asset_layer_1000": complete.get("complete_visual_assets") == 1000,
-        "all_complete_assets_schema_valid": complete.get("schema_valid_count") == 1000,
+        "complete_asset_layer_1063": complete.get("complete_visual_assets") == 1063,
+        "all_complete_assets_schema_valid": complete.get("schema_valid_count") == 1063,
         "all_20_visual_domains_covered": not complete.get("domains_missing"),
         "all_source_refs_resolved": not complete.get("unresolved_source_refs"),
         "research_mechanism_not_invented": research["complete_visual_assets"]["research_fields"]["with_mechanism"] == 0,

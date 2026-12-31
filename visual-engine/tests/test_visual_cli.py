@@ -40,12 +40,12 @@ class VisualCliTests(unittest.TestCase):
         self.assertTrue(report["valid"])
         self.assertEqual(report["formal_asset_quality_gate"]["schema_valid_records"], 0)
         complete = report["complete_visual_assets"]
-        self.assertEqual(complete["complete_visual_assets"], 1000)
-        self.assertEqual(complete["schema_valid_count"], 1000)
+        self.assertEqual(complete["complete_visual_assets"], 1063)
+        self.assertEqual(complete["schema_valid_count"], 1063)
         self.assertEqual(complete["release_status"], "PARTIAL")
         strict = validate_payload(require_formal=True)
         self.assertTrue(strict["valid"])
-        self.assertEqual(strict["complete_visual_assets"]["schema_valid_count"], 1000)
+        self.assertEqual(strict["complete_visual_assets"]["schema_valid_count"], 1063)
 
     def test_layer_search_and_show(self):
         result = search_payload("Biomineralization", limit=5, layer="complete_asset")

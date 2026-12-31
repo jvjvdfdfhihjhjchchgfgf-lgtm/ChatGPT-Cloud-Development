@@ -73,9 +73,12 @@ def _formal_visual_assets(root):
 
 def _complete_assets(root):
     path = Path(root) / "data" / "complete-assets" / "visual_assets_v1.jsonl"
-    if not path.exists():
-        return []
-    return load_complete_assets(path)
+    rows = load_complete_assets(path) if path.exists() else []
+    legacy_path = Path(root) / "data" / "legacy-migration" / "legacy_assets_v1.jsonl"
+    if legacy_path.exists():
+        from legacy_migration import load_migrated
+        rows = rows + load_migrated(legacy_path)
+    return rows
 
 
 def _complete_text(item):

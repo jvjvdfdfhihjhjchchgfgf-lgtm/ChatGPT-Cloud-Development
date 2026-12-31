@@ -264,10 +264,10 @@
   },
   "checks": {
     "all_candidate_records_accounted_as_promoted": true,
-    "complete_assets_1000": true,
+    "complete_assets_milestone_1000": true,
     "milestone_1000_reached": true,
     "pending_candidates_zero": true,
-    "pipeline_total_1000": true,
+    "pipeline_total_at_least_1000": true,
     "raw_wave_candidates_600_preserved_historical_markers": true,
     "release_status_partial": true,
     "target_10000_unmet": true,
@@ -293,7 +293,7 @@
     "世界神话",
     "电影摄影"
   ],
-  "generated_at": "2026-12-31T09:16:33Z",
+  "generated_at": "2026-12-31T09:57:44Z",
   "limitations": [
     "external_wave2 visual domains come from public metadata primary_domain; cku_wave3 visual domains are deterministic retrieval rules and are approximate.",
     "The cku_wave3 batch explicitly accepted 19 S04 placeholder source facts and rule-approximate domains as human-accepted risks; raw candidate files still carry the placeholder text.",

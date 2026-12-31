@@ -98,37 +98,51 @@ def _infer_visual_domain(source_asset_id: str, external_domains: dict[str, str])
     return "未映射领域", "unknown"
 
 
+def _legacy_complete_records() -> list[dict]:
+    path = ROOT / "data" / "legacy-migration" / "legacy_assets_v1.jsonl"
+    if not path.exists():
+        return []
+    from legacy_migration import load_migrated
+    try:
+        return load_migrated(path)
+    except (ValueError, OSError):
+        return []
+
+
+def _adapt_complete_asset(asset: dict) -> dict:
+    research = asset.get("research") or {}
+    review = asset.get("review") or {}
+    aesthetic = asset.get("aesthetic_properties") or {}
+    return {
+        "catalog_id": f"asset:{asset['asset_id']}",
+        "asset_layer": "complete_asset",
+        "asset_id": asset["asset_id"],
+        "name": asset["canonical_name"],
+        "domain": asset["domain"],
+        "category": "完整视觉资产 v1",
+        "status": asset["quality_status"],
+        "evidence_level": asset["evidence_level"],
+        "source_refs": _as_list(asset.get("source_refs")),
+        "source_type": "complete_asset",
+        "subdomain": asset.get("subdomain") or "",
+        "visual_features": _as_list(asset.get("visual_features")),
+        "dimension_tags": _as_list(asset.get("dimension_tags")),
+        "roles": [],
+        "applications": _as_list(asset.get("usage_scenarios")),
+        "prompt": aesthetic.get("prompt", ""),
+        "negative_prompt": aesthetic.get("negative_prompt", ""),
+        "reviewer": review.get("reviewer", ""),
+        "decision_id": review.get("decision_id", ""),
+        "research": research,
+        "review": review,
+        "payload": asset,
+    }
+
+
 def load_complete_asset_layer(path: Path = COMPLETE_ASSETS) -> list[dict]:
     """Adapt strict complete Asset v1 records into the unified read model."""
-    rows = []
-    for asset in load_complete_assets(path):
-        research = asset.get("research") or {}
-        review = asset.get("review") or {}
-        aesthetic = asset.get("aesthetic_properties") or {}
-        rows.append({
-            "catalog_id": f"asset:{asset['asset_id']}",
-            "asset_layer": "complete_asset",
-            "asset_id": asset["asset_id"],
-            "name": asset["canonical_name"],
-            "domain": asset["domain"],
-            "category": "完整视觉资产 v1",
-            "status": asset["quality_status"],
-            "evidence_level": asset["evidence_level"],
-            "source_refs": _as_list(asset.get("source_refs")),
-            "source_type": "complete_asset",
-            "subdomain": asset.get("subdomain") or "",
-            "visual_features": _as_list(asset.get("visual_features")),
-            "dimension_tags": _as_list(asset.get("dimension_tags")),
-            "roles": [],
-            "applications": _as_list(asset.get("usage_scenarios")),
-            "prompt": aesthetic.get("prompt", ""),
-            "negative_prompt": aesthetic.get("negative_prompt", ""),
-            "reviewer": review.get("reviewer", ""),
-            "decision_id": review.get("decision_id", ""),
-            "research": research,
-            "review": review,
-            "payload": asset,
-        })
+    rows = [_adapt_complete_asset(asset) for asset in load_complete_assets(path)]
+    rows.extend(_adapt_complete_asset(asset) for asset in _legacy_complete_records())
     return rows
 
 

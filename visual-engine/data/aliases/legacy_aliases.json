@@ -1,0 +1,78 @@
+{
+  "duplicate_name_groups": 3,
+  "groups": [
+    {
+      "alias_candidates": [
+        "引力透镜"
+      ],
+      "decided_by": null,
+      "decision": null,
+      "decision_reason": null,
+      "normalized_name": "引力透镜",
+      "policy": "keep all IDs; only a recorded human decision may add redirects",
+      "records": [
+        {
+          "asset_id": "ASTRO_0001",
+          "file": "seed.json",
+          "name": "引力透镜"
+        },
+        {
+          "asset_id": "D01_1",
+          "file": "domain-seeds.json",
+          "name": "引力透镜"
+        }
+      ]
+    },
+    {
+      "alias_candidates": [
+        "硅藻壳"
+      ],
+      "decided_by": null,
+      "decision": null,
+      "decision_reason": null,
+      "normalized_name": "硅藻壳",
+      "policy": "keep all IDs; only a recorded human decision may add redirects",
+      "records": [
+        {
+          "asset_id": "BIO_0001",
+          "file": "seed.json",
+          "name": "硅藻壳"
+        },
+        {
+          "asset_id": "D04_1",
+          "file": "domain-seeds.json",
+          "name": "硅藻壳"
+        }
+      ]
+    },
+    {
+      "alias_candidates": [
+        "莫比乌斯带"
+      ],
+      "decided_by": null,
+      "decision": null,
+      "decision_reason": null,
+      "normalized_name": "莫比乌斯带",
+      "policy": "keep all IDs; only a recorded human decision may add redirects",
+      "records": [
+        {
+          "asset_id": "TOPO_0001",
+          "file": "seed.json",
+          "name": "莫比乌斯带"
+        },
+        {
+          "asset_id": "D03_1",
+          "file": "domain-seeds.json",
+          "name": "莫比乌斯带"
+        }
+      ]
+    }
+  ],
+  "mode": "reviewable_alias_migration",
+  "policy": [
+    "Duplicate names are review candidates only; no record is merged, deleted or renamed automatically.",
+    "Each group keeps its original asset_ids until a human records decision/decided_by.",
+    "Redirects, when approved, must be recorded here and applied by a separate reviewed migration."
+  ],
+  "schema_version": 1
+}
