@@ -1,29 +1,28 @@
 {
   "approx_visual_domains_covered": [
     "世界神话",
+    "东方幻想",
     "仿生学",
     "哲学意识",
     "地质矿物",
+    "天体物理",
     "工业设计",
+    "建筑空间",
     "微观生物",
+    "数学拓扑",
+    "未来科幻",
     "材料科学",
     "植物形态",
-    "珠宝金工",
-    "电影摄影",
-    "艺术史"
-  ],
-  "approx_visual_domains_missing": [
-    "天体物理",
-    "量子物理",
-    "数学拓扑",
     "海洋科学",
-    "建筑空间",
-    "高级时装",
-    "东方幻想",
+    "珠宝金工",
     "生成艺术",
-    "未来科幻"
+    "电影摄影",
+    "艺术史",
+    "量子物理",
+    "高级时装"
   ],
-  "average_prompt_chars": 152.4,
+  "approx_visual_domains_missing": [],
+  "average_prompt_chars": 155.3,
   "by_cku_domain": {
     "BIO": 87,
     "CHM": 50,
@@ -35,40 +34,62 @@
     "OPT": 6,
     "PHI": 10,
     "PSY": 25,
+    "S06": 20,
+    "S07": 30,
+    "S09": 50,
     "SOC": 15
   },
   "by_cku_domain_name": {
     "BIO": "生物与生命科学",
     "CHM": "化学与分子科学",
-    "GIS": "GIS",
+    "GIS": "地理与空间信息科学",
     "JWL": "珠宝与首饰艺术",
     "MAT": "材料科学与工程",
     "MED": "医学与人体科学",
     "MFG": "制造科学与工业技术",
     "OPT": "光学与色彩科学",
-    "PHI": "PHI",
-    "PSY": "PSY",
-    "SOC": "SOC"
+    "PHI": "哲学与逻辑",
+    "PSY": "心理学与行为科学",
+    "S06": "NASA Images API",
+    "S07": "Cleveland Museum of Art Open Access",
+    "S09": "OpenAlex",
+    "SOC": "社会与文化科学"
+  },
+  "by_external_visual_domain": {
+    "东方幻想": 10,
+    "哲学意识": 10,
+    "天体物理": 10,
+    "建筑空间": 10,
+    "数学拓扑": 10,
+    "未来科幻": 10,
+    "海洋科学": 10,
+    "生成艺术": 10,
+    "量子物理": 10,
+    "高级时装": 10
   },
   "by_quality_status": {
-    "researched": 300
+    "researched": 400
   },
   "by_review_status": {
-    "human_accepted": 300
+    "human_accepted": 400
   },
   "by_reviewer": {
-    "user": 300
+    "user": 400
   },
   "by_source": {
     "S02": 211,
     "S03": 67,
-    "S04": 23
+    "S04": 23,
+    "S06": 20,
+    "S07": 30,
+    "S09": 50
   },
   "dimension_coverage": [
     "atmosphere",
     "color",
     "composition",
     "craft",
+    "craft_detail",
     "cultural_semantics",
     "depth_of_field",
     "environment",
@@ -80,6 +101,7 @@
     "mood",
     "motion",
     "narrative",
+    "novelty",
     "optics",
     "physical_constraints",
     "scale",
@@ -90,11 +112,11 @@
     "visual_hierarchy"
   ],
   "duplicate_source_asset_ids": {},
-  "formal_assets_with_36_dimension_tags": 300,
-  "formal_assets_with_sources": 300,
-  "formal_visual_assets": 300,
-  "notice": "Domain bridge is approximate. 100 formal visual assets cover 7 CKU source domains; 20 visual domains are not yet covered. Visual features are design derivations, not independent scientific verification.",
-  "unique_mappings": 300,
-  "unique_prompts": 300,
-  "unique_source_assets": 300
+  "formal_assets_with_36_dimension_tags": 400,
+  "formal_assets_with_sources": 400,
+  "formal_visual_assets": 400,
+  "notice": "Domain bridge is approximate. CKU-domain and external visual-domain mappings are both included; visual features are design derivations, not independent scientific verification.",
+  "unique_mappings": 400,
+  "unique_prompts": 395,
+  "unique_source_assets": 400
 }

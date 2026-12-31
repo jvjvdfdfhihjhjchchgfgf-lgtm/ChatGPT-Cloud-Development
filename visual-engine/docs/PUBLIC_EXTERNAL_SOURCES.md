@@ -16,10 +16,10 @@ S08 保留给 Project Gutenberg，但本批网络不稳定未使用。
 
 - 外部公开资产元数据：`data/public-external/assets.jsonl`，100 条
 - 外部视觉候选：`data/public-external/visual_candidates_external.jsonl`，100 条（`CVE-001`–`CVE-100`）
-- 候选状态：`auto_candidate` / `pending_review`，未计入正式资产
+- 人工审核批次：`BATCH-134af71b2e420565`（reviewer=user，human full_review，sample_rate=1.0）
+- 晋升状态：100 条外部候选已晋升为正式视觉资产
 - 预审：400 候选、388 `auto_pre_review`、12 curated、0 needs_fix
-- 候选流水线：400 条（300 正式 + 100 待人工审核）
-- 20 个视觉方向均已达到近似覆盖；此前缺失的 9 个方向各补 10 条候选
+- 候选流水线：400 条（全部正式）；20 个视觉方向均已近似覆盖
 
 ## 命令
 
@@ -31,4 +31,4 @@ python3 cku_visual_review.py audit
 python3 visual_expansion_plan.py
 ```
 
-外部候选仍需人工 batch 审核后才能晋升；AI 预审不等于人工批准。
+本批外部候选已完成人工 full_review 并晋升；后续新增候选仍需人工 batch 审核后才能晋升，AI 预审不等于人工批准。

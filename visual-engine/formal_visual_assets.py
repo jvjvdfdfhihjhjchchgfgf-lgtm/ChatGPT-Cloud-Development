@@ -1,8 +1,10 @@
-"""Query and audit the 100 human-accepted formal visual assets."""
+"""Query and audit the human-accepted formal visual assets."""
 import argparse
 from collections import Counter
 import json
 from pathlib import Path
+
+from external_public_sources import load_assets as load_external_assets
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_PATH = ROOT / "data" / "cku-public" / "visual_assets.jsonl"
@@ -14,7 +16,10 @@ REQUIRED = (
 DOMAIN_CODES = {
     "BIO": "生物与生命科学", "MED": "医学与人体科学", "CHM": "化学与分子科学",
     "MAT": "材料科学与工程", "OPT": "光学与色彩科学", "JWL": "珠宝与首饰艺术",
-    "MFG": "制造科学与工业技术",
+    "MFG": "制造科学与工业技术", "PSY": "心理学与行为科学", "SOC": "社会与文化科学",
+    "PHI": "哲学与逻辑", "GIS": "地理与空间信息科学",
+    "S06": "NASA Images API", "S07": "Cleveland Museum of Art Open Access",
+    "S09": "OpenAlex",
 }
 # Approximate bridge from CKU source domains to the project's 20 visual domains.
 VISUAL_DOMAIN_BRIDGE = {
@@ -67,10 +72,16 @@ def stats(path=DEFAULT_PATH):
     by_review = Counter(item["review_status"] for item in rows)
     by_reviewer = Counter(item["reviewer"] for item in rows)
     dimension_coverage = sorted({tag for item in rows for tag in item.get("dimension_tags", [])})
+    external_domains = {item["asset_id"]: item["primary_domain"] for item in load_external_assets()}
+    by_external = Counter(
+        external_domains[item["source_asset_id"]]
+        for item in rows if item["source_asset_id"] in external_domains
+    )
     return {
         "formal_visual_assets": len(rows),
         "by_cku_domain": dict(sorted(by_domain.items())),
         "by_cku_domain_name": {code: DOMAIN_CODES.get(code, code) for code in sorted(by_domain)},
+        "by_external_visual_domain": dict(sorted(by_external.items())),
         "by_source": dict(sorted(by_source.items())),
         "by_quality_status": dict(sorted(by_quality.items())),
         "by_review_status": dict(sorted(by_review.items())),
@@ -113,7 +124,9 @@ def audit(path=DEFAULT_PATH, output=None):
     result = stats(path)
     taxonomy = json.loads((ROOT / "research" / "taxonomy.json").read_text(encoding="utf-8"))
     visual_domains = [domain["domain"] for domain in taxonomy]
-    covered = sorted({name for code in result["by_cku_domain"] for name in VISUAL_DOMAIN_BRIDGE.get(code, [])})
+    covered_set = {name for code in result["by_cku_domain"] for name in VISUAL_DOMAIN_BRIDGE.get(code, [])}
+    covered_set.update(result["by_external_visual_domain"])
+    covered = sorted(covered_set)
     missing = [name for name in visual_domains if name not in covered]
     source_counts = Counter(item["source_asset_id"] for item in rows)
     duplicates = {key: count for key, count in source_counts.items() if count > 1}
@@ -126,7 +139,7 @@ def audit(path=DEFAULT_PATH, output=None):
         "average_prompt_chars": round(sum(len(prompt) for prompt in prompts) / len(prompts), 1),
         "formal_assets_with_sources": sum(bool(item["source_ids"]) for item in rows),
         "formal_assets_with_36_dimension_tags": sum(bool(item["dimension_tags"]) for item in rows),
-        "notice": "Domain bridge is approximate. 100 formal visual assets cover 7 CKU source domains; 20 visual domains are not yet covered. Visual features are design derivations, not independent scientific verification.",
+        "notice": "Domain bridge is approximate. CKU-domain and external visual-domain mappings are both included; visual features are design derivations, not independent scientific verification.",
     })
     if output:
         output = Path(output)

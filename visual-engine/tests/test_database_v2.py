@@ -26,8 +26,8 @@ class DatabaseV2Tests(unittest.TestCase):
         self.assertEqual(result["counts"]["dimensions"], 36)
         self.assertEqual(result["counts"]["domains"], 20)
         self.assertEqual(result["formal_asset_count"], 0)
-        self.assertEqual(result["formal_visual_asset_count"], 300)
-        self.assertEqual(result["counts"]["formal_visual_assets"], 300)
+        self.assertEqual(result["formal_visual_asset_count"], 400)
+        self.assertEqual(result["counts"]["formal_visual_assets"], 400)
         with closing(sqlite3.connect(self.path)) as db:
             tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         for table in ("assets", "sources", "dimensions", "asset_sources", "concepts", "director_plans", "evaluations", "formal_visual_assets"):
