@@ -1,8 +1,8 @@
 {
   "acceptance": "PARTIAL; see docs/ACCEPTANCE_REPORT.md and docs/KNOWN_LIMITATIONS.md",
-  "artifact_id": "18314348484",
-  "ci_run": "52930191591",
-  "commit": "8f7c56d03d277224bd79cdade4698d4a503eadc2",
+  "artifact_id": "18315274845",
+  "ci_run": "52933227997",
+  "commit": "fdf644edc59a29f3763e6ff0f8dc1d7aa15c0d65",
   "counts": {
     "complete_assets_schema_valid": 400,
     "complete_visual_assets": 400,
@@ -17,7 +17,7 @@
   },
   "data_package": "Visual_Asset_Data_PARTIAL.zip",
   "database": "visual-v2.sqlite",
-  "generated_at": "2026-12-31T08:21:45Z",
+  "generated_at": "2026-12-31T08:42:54Z",
   "product": "全域视觉资产研究与生成引擎",
   "release_status": "PARTIAL",
   "source_package": "Visual_Engine_Development_PARTIAL-src.zip",

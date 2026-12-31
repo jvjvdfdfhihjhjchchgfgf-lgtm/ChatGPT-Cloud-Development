@@ -3,7 +3,7 @@
 ## 最新增量：待审候选人工抽样清单（2026-12-31）
 
 - 状态：**PARTIAL**；完整视觉资产 **400 / 10,000**（尚差 9,600）；映射层 400、legacy 63、research_atom 12、CKU 公开知识 7,232 分账统计。
-- 基线 HEAD：`baf302e0a463011b4f1c625d23c3658365419df3`；新增 `candidate_review_packet.py`、`tests/test_candidate_review_packet.py` 与 `data/expansion/review_packets/` 正在本工作树中，尚未提交。Python 本地 3.14.10；workflow 配置 Python 3.12。
+- 代码提交：`fdf644edc59a29f3763e6ff0f8dc1d7aa15c0d65`（抽样清单增量，含 `candidate_review_packet.py`、`tests/test_candidate_review_packet.py`、`data/expansion/review_packets/`）；文档/dist 追加提交单独记录。Python 本地 3.14.10；workflow 配置 Python 3.12。
 - 本地命令：`cd visual-engine && python3 -m unittest discover -s tests` → **339 tests OK**（0 fail / 0 skip，2026-12-31 本地运行）。
 - 新增/更新测试覆盖：
   - `tests/test_complete_assets.py`（8）：基线冻结与漂移拒绝、400 条 schema round-trip、分层计数与 PARTIAL/9,600、来源引用与视觉域覆盖、映射层人工接受 vs 升级字段未审核、机制留空、领域规则、统一目录分层与 catalog 只读适配。
@@ -25,8 +25,9 @@
 - **GitHub Actions（上一代码版本，2026-12-31）**：commit `8f7c56d03d277224bd79cdade4698d4a503eadc2` 的 Visual engine run [52930191591](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52930191591) `completed/success`，job `163870847277` 全部步骤成功（Test and build、Research/brief、CLI/task、SQLite v2、Complete asset layer & six-engine trial、CKU public knowledge、Delivery gate、Scoped batch、Creative delivery、Package、upload-artifact）；日志确认 `Ran 334 tests`。Artifact `visual-engine-development`，ID `18314348484`，9,157,289 bytes，到期 `2027-01-07T08:19:24Z`。
 - 下载 artifact 校验：`SHA256SUMS.txt` 全部 OK；source ZIP `ac150b00bf4f060bf0a0c0f4b7ab36abe7245e833f0563a50f1e86037b16af97`（248 entries）、data ZIP `feee48c9c1a84b3346fe77a4e8fc3b3336ef3f581715aff1f378158d001fc2dd`（82 entries）、SQLite `c7ca1e9e7ec3ec9225426a5163120293d8ed9b41b9db0dc62b9f82782bbea476`；`RELEASE_INFO.json` 为 PARTIAL、commit `8f7c56d...`、ci_run `52930191591`，counts：complete 400 / schema-valid 400 / mapping 400 / sources 12 / remaining 9600；ZIP 无 `/build/`、`/dist/`、`__pycache__` 或私有数据，data 包含 `data/complete-assets/*`、`data/expansion/pipeline_report.json`、wave2/wave3 待审候选与 SQLite。
 - 下载后 clean-extract：在仓库外临时目录解压 source ZIP，`python3 -m unittest discover -s tests` → **334 tests OK**；`complete_assets.py verify-baseline`（`MAPBASE-569245aa52b19285`）、`complete_assets.py audit`（400/400、PARTIAL、9,600）、`candidate_pipeline.py`（400 + 600 = 1,000 流水线，仅 400 计入）、`database_v2.py`（complete 400 / mapping 400 / legacy formal 0 / sources 12）与 `visual_cli.py validate --require-formal` 均通过。注：若把源码 ZIP 解压到本仓库目录内部，`test_release_package` 的 `git ls-files` 会受外层仓库影响而报 "no tracked project files found"；在仓库外干净目录解压即通过，这是测试环境路径效应，不是包内容问题。
-- `dist/` 已按 commit `8f7c56d...` / run `52930191591` 重新构建并更新 `SHA256SUMS.txt`；当前哈希见 `docs/RELEASE_NOTES.md`。新增抽样清单脚本/数据尚未包含在该历史 `dist/` 中，需在提交并通过新 CI 后按新 commit 重建。
-- **待办**：提交本增量 → 核验新 Actions run（339 tests）与 artifact → 重建 `dist/` 并记录新哈希；在此之前不把 52930191591 当作抽样清单代码的远端 CI 证据。
+- **最新远端 CI（抽样清单增量，2026-12-31）**：commit `fdf644edc59a29f3763e6ff0f8dc1d7aa15c0d65` 的 Visual engine run [52933227997](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52933227997) `completed/success`，job `163880921868` 全部步骤成功，日志确认 `Ran 339 tests`；Steps 新增 `candidate_review_packet.py` smoke 与 data ZIP 清单断言并通过。Artifact `18315274845`，9,273,303 bytes，到期 `2027-01-07T08:41:34Z`。
+- 下载该 artifact 校验：`SHA256SUMS.txt` 全部 OK；CI 内 source ZIP `393e2dfb3c7f7ed869b52b38fa04bbdde0818b3642ac956242e19f57ae9e796a`（255 entries）、data ZIP `344dbb48e1994710c28d7f23670fc53ef28964d298730d10fb0a01b5a5776c3c`（87 entries）、SQLite `c7ca1e9e7ec3ec9225426a5163120293d8ed9b41b9db0dc62b9f82782bbea476`；ZIP 无 build/cache/dist/private，source 含 `candidate_review_packet.py` 与其测试，data 含 `data/expansion/review_packets/` 5 个文件。仓库外 clean-extract 后 **339 tests OK** 且 `candidate_review_packet.py --output-dir ...` 断言 41/42 与 pending 状态通过。
+- `dist/` 已按 commit `fdf644e...` / run `52933227997` 重建并更新 `SHA256SUMS.txt`（当前哈希见 `docs/RELEASE_NOTES.md`）。后续 docs/dist 更新提交仍会触发 CI；功能证据由 run 52933227997 建立。
 - 关键口径：`six_engine_trial` 评估 1.0 仅表示五项确定性文本/结构规则通过；29/36 维保持显式 unknown；机制 0 条；升级字段人工审核 0 条；候选流水线 1,000 不等于 1,000 条完整资产。
 
 ## 历史测试记录（截至 2026-12-30）

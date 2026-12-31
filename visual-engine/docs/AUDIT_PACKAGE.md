@@ -4,8 +4,8 @@
 
 - 仓库：`https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development`
 - 代码根：`visual-engine/`
-- 完整资产层提交：`8f7c56d03d277224bd79cdade4698d4a503eadc2`（已推送 `main`）。
-- 当前 CI：Visual engine run [52930191591](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52930191591) `completed/success`（334 tests），artifact `18314348484`（到期 `2027-01-07T08:19:24Z`）；下载校验、clean-extract 334 tests 与各 smoke 通过。后续文档/dist 更新提交也会触发 CI；以最新 run 为准，但功能证据由 52930191591 建立。
+- 完整资产层提交：`8f7c56d03d277224bd79cdade4698d4a503eadc2`；抽样清单增量提交：`fdf644edc59a29f3763e6ff0f8dc1d7aa15c0d65`（均已推送 `main`）。
+- 当前 CI：commit `fdf644e...` 的 Visual engine run [52933227997](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52933227997) `completed/success`（339 tests），artifact `18315274845`（到期 `2027-01-07T08:41:34Z`）；下载校验、clean-extract 339 tests 与 packet smoke 通过。上一 run 52930191591（334 tests）是完整资产层首次远端验证；后续 docs/dist 更新提交也会触发 CI。
 
 ## 当前核心入口与事实
 
@@ -16,7 +16,7 @@
 - **Research 字段**：`fact` 400/400（378 条公开定义、22 条仅标识无定义）；`mechanism` 0/400，全部留空并标注 `mechanism_status="not_documented_in_selected_public_metadata"`；`visual_atoms`/`creative_translation`/`limits` 400/400；`visual_feature_origin="design_derivation"`。视觉域分配：外部 100 条 `external_source_domain`（`primary_domain`）；CKU 300 条 `cku_visual_domain_rule`（9 exact_title、63 keyword、228 source_default），是近似检索辅助。
 - **统一只读目录**：`asset_catalog.py` 四层：`complete_asset=400`、`legacy_seed=63`、`research_atom=12`、`visual_mapping=400`；仅 `complete_asset` 计入 10,000。
 - **六引擎闭环**：`six_engine_trial.py` + `data/complete-assets/six_engine_trial.json`；在 `VA-CVA-001`（Biomineralization）上跑通 Research → Asset → Dimension → Concept → Director → Evaluation；13 项结构检查通过；3 个严格 `Concept`/`DirectorPlan`/`EvaluationResult`；29/36 维显式 unknown；评估 1.0 仅为五项确定性文本/结构规则。**不是人工验收、事实核查或审美/图像评估。**
-- **扩量候选（未审核、不计数）**：`candidate_pipeline.py` + `data/expansion/pipeline_report.json`；外部 wave2 400 条（`CVE-101`–`CVE-500`，`data/public-external/assets_wave2.jsonl` + 候选文件）与公开 CKU wave3 200 条（`CVA-301`–`CVA-500`，`data/cku-public/visual_candidates_expansion_wave3.jsonl`），全部 `auto_candidate`/`pending_review`/`not_formal_asset=true`；两个 `pending_human_review` 审核请求（`REVIEW-external_wave2`、`REVIEW-cku_wave3`），`human_accepted=0`、`promoted=false`。候选流水线合计 1,000，但只有 400 条计入 10,000。
+- **扩量候选（未审核、不计数）**：`candidate_pipeline.py` + `data/expansion/pipeline_report.json`；`candidate_review_packet.py` + `data/expansion/review_packets/`（外部 41 条、公开 CKU 42 条；决定字段为空、`pending_human_review`）；外部 wave2 400 条（`CVE-101`–`CVE-500`，`data/public-external/assets_wave2.jsonl` + 候选文件）与公开 CKU wave3 200 条（`CVA-301`–`CVA-500`，`data/cku-public/visual_candidates_expansion_wave3.jsonl`），全部 `auto_candidate`/`pending_review`/`not_formal_asset=true`；两个 `pending_human_review` 审核请求（`REVIEW-external_wave2`、`REVIEW-cku_wave3`），`human_accepted=0`、`promoted=false`。候选流水线合计 1,000，但只有 400 条计入 10,000。
 - **统一 CLI / UI / SQLite**：
   - `visual_cli.py`：`status` 报告 `complete_visual_assets=400`、`target.remaining_to_10000=9600`、`catalog.by_layer`；`search`/`show` 支持 `--layer`；`validate --require-formal` 校验完整资产层。
   - `database_v2.py`：`assets=63`（legacy，`is_formal=0`）、`formal_visual_assets=400`（映射层）、`complete_assets=400` + `complete_fts`、`sources=12`、`dimensions=36`；`--complete-search` / `--complete-domain`。
@@ -35,6 +35,7 @@ python3 complete_assets.py audit
 python3 asset_catalog.py stats
 python3 six_engine_trial.py
 python3 candidate_pipeline.py
+python3 candidate_review_packet.py
 python3 visual_cli.py status
 python3 visual_cli.py validate --require-formal
 python3 database_v2.py --build --output build/visual-v2.sqlite
@@ -44,7 +45,7 @@ python3 -m unittest discover -s tests
 python3 release_package.py --out build/dist-verify --include-untracked
 ```
 
-当前结果：本地 **334 tests OK**，远端 CI run `52930191591` **334 tests success**，下载 artifact clean-extract 通过；`dist/` 已按 commit `8f7c56d...` / run `52930191591` 重新构建并保持 PARTIAL 标注（哈希见 `docs/RELEASE_NOTES.md` 与 `dist/SHA256SUMS.txt`）。
+当前结果：本地 **339 tests OK**，远端 CI run `52933227997` **339 tests success**，下载 artifact clean-extract 通过；`dist/` 已按 commit `fdf644e...` / run `52933227997` 重新构建并保持 PARTIAL 标注（哈希见 `docs/RELEASE_NOTES.md` 与 `dist/SHA256SUMS.txt`）。
 
 ## 仍未完成（不得声称通过）
 

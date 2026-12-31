@@ -32,4 +32,4 @@
 
 详细六引擎闭环与试验记录见 [`docs/SIX_ENGINE_LOOP.md`](SIX_ENGINE_LOOP.md)；数量以 `research_audit.py`、`complete_assets.py audit`、`asset_catalog.py stats` 与 `candidate_pipeline.py` 的输出为准。
 
-验证：本地 334 tests OK；commit `8f7c56d03d277224bd79cdade4698d4a503eadc2` 的 Actions run [52930191591](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52930191591) `completed/success`（334 tests），artifact `18314348484` 下载校验与仓库外 clean-extract 334 tests 通过；`dist/` 已按该 commit/run 重建为 PARTIAL 包（400 完整 / 400 映射 / 12 Source / 剩余 9,600）。
+验证：本地 339 tests OK；commit `fdf644edc59a29f3763e6ff0f8dc1d7aa15c0d65` 的 Actions run [52933227997](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52933227997) `completed/success`（339 tests），artifact `18315274845` 下载校验与仓库外 clean-extract 339 tests + packet smoke 通过；`dist/` 已按该 commit/run 重建为 PARTIAL 包（400 完整 / 400 映射 / 12 Source / 剩余 9,600）。上一 run `52930191591` 为 334-test 完整资产层首次验证。待审候选抽样清单见 `data/expansion/review_packets/`（外部 41 / CKU 42，仍无人工接受）。
