@@ -179,3 +179,11 @@ Commit 317197b18ee014c8f3f41f4e76d606af4302bdd4 adds role_policy lexical require
 - **已验证（2026-12-31）**：commit `8f7c56d03d277224bd79cdade4698d4a503eadc2` 已推送 `main`；Actions run `52930191591` `completed/success`（job `163870847277`，334 tests，全部 smoke/package 步骤成功）；artifact `18314348484`（9,157,289 bytes，到期 `2027-01-07T08:19:24Z`）下载校验 SHA256SUMS OK、source/data ZIP 无 build/cache/dist/private、clean-extract（仓库外）334 tests OK 且 baseline/audit/pipeline/SQLite 通过。
 - `dist/` 已按 commit `8f7c56d...` / run `52930191591` 重建并提交：source `f92cf7e9dcc553185d1f74fe9dc14799043819255ccce050d53b0963e3e27054`、data `fd025f1c7cb79b8c4fa52eed8262b5efcdae892951a06e8ecc890a9d3bdb1307`、sqlite `a2a1364568db3214f0ba4f6db1064c81c2065797e4b8d94d96eaf06a65cdbcbb`；CI artifact 内重新构建的 ZIP 哈希为 `ac150b00...`/`feee48c9...`，计数一致。
 - 注意：clean-extract 测试必须在仓库外目录运行；若解压到本仓库内，`test_release_package` 的 `git ls-files` 受外层仓库影响会误报 no tracked files（非包缺陷）。文档/dist 提交后还会触发新的 CI run，应确认最终 HEAD 的最新 run 状态。
+
+## 增量：待审候选抽样清单（2026-12-31，工作树）
+
+- 新增 `candidate_review_packet.py`：为 `REVIEW-external_wave2`、`REVIEW-cku_wave3` 生成确定性 10% 样本 + 高风险全量清单，写入 `data/expansion/review_packets/index.json`、两个 `.md` 与两个 `.json`。所有决定字段仍为 null，`status=pending_human_review`、`human_accepted=0`、`promoted=false`；不是人工接受记录。
+- 外部 wave2：候选 400，10% 抽样 40，高风险 1（`CVE-106` sparse fact）→ 并集 41（实际采样率 0.1025）；manifest `470bb124230435726f04adb5585d85e88f95247a0e4d54bcffdd786884b6df6b`。
+- 公开 CKU wave3：候选 200，10% 抽样 20，高风险 24（15 few visual features、8 keyword domain、1 sparse fact；其中 `CVA-434`、`CVA-491` 同时入样）→ 并集 42（实际采样率 0.21）；manifest `ef85845a6406fcc2cc77198833d31351b0125a9987d495e9f593076eefe8d2ca`。CKU 域均为规则近似（source_default 192 + keyword 8），已在清单中显著提示，确认前需用户明确接受该抽样风险或要求全量复核/拒绝。
+- 若用户确认接受整批：`mapping_ids` 为整批 400/200，`sampled_ids` 为清单 `union_review_ids` 41/42；不得把清单本身写成人工决定。
+- 本地测试 **339 tests OK**（新增 5 项 packet 测试）；workflow 已加入 `candidate_review_packet.py` compile/smoke 与 data ZIP 清单断言。待提交推送并核验新 CI/artifact 后重建 `dist/`；远端 52930191591 仍为 334-test 上一代码版本证据。

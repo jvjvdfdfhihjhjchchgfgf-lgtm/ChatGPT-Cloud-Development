@@ -1,0 +1,1677 @@
+{
+  "batch_notice": "公开 CKU wave3 的视觉域全部由 cku_visual_domain_rule 近似分配（source_default 192 条、keyword 8 条）；这是检索辅助，不是专家分类。本次抽样确认仅覆盖 10% 抽样与高风险项；若不能接受规则近似域，需要全量逐条复核或拒绝。全部 200 条仍为 pending_review，无人工接受记录。",
+  "candidate_count": 200,
+  "candidate_file": "data/cku-public/visual_candidates_expansion_wave3.jsonl",
+  "dataset": "candidate-review-packet-v1",
+  "decision_template": {
+    "decision": null,
+    "notice": "Template only; fill only through an explicit human review action.",
+    "reason": null,
+    "review_scope": "visual_mapping",
+    "reviewer": null,
+    "reviewer_kind": null
+  },
+  "generated_at": "2026-12-31T08:38:41Z",
+  "high_risk_count": 24,
+  "high_risk_ids": [
+    "CVA-313",
+    "CVA-379",
+    "CVA-387",
+    "CVA-394",
+    "CVA-399",
+    "CVA-433",
+    "CVA-434",
+    "CVA-441",
+    "CVA-460",
+    "CVA-484",
+    "CVA-487",
+    "CVA-488",
+    "CVA-489",
+    "CVA-490",
+    "CVA-491",
+    "CVA-492",
+    "CVA-493",
+    "CVA-494",
+    "CVA-495",
+    "CVA-496",
+    "CVA-497",
+    "CVA-498",
+    "CVA-499",
+    "CVA-500"
+  ],
+  "high_risk_in_sample": 2,
+  "high_risk_rules": {
+    "duplicate_source_name": "同 wave 内 source_name_en 规范化后重复",
+    "few_dimension_tags": "dimension_tags 少于 2 个",
+    "few_visual_features": "visual_features 少于 3 个，视觉推演特征不足",
+    "heuristic_keyword_domain": "视觉域由标题关键词规则分配，容易误配（如 Power Plants → 植物形态）",
+    "source_not_accessible_or_missing": "source_ids 含缺失或非 accessible 的 Source",
+    "sparse_source_fact": "source_fact 去空白后少于 40 字符，事实锚点过短"
+  },
+  "human_accepted": 0,
+  "items": [
+    {
+      "decision": null,
+      "dimension_tags": [
+        "cultural_semantics",
+        "composition",
+        "narrative"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:SOC",
+        "source_domain_code": "SOC"
+      },
+      "high_risk": false,
+      "mapping_id": "CVA-384",
+      "not_formal_asset": true,
+      "planned_domain": "艺术史",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "CKU-SOC-000143",
+      "source_fact": "Organized recreational activities involving individuals.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Team Sports",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "文化符号",
+        "仪式性构图",
+        "社会叙事层次"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "composition",
+        "narrative"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:PSY",
+        "source_domain_code": "PSY"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-491",
+      "not_formal_asset": true,
+      "planned_domain": "哲学意识",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "few_visual_features"
+      ],
+      "sample_included": true,
+      "source_asset_id": "CKU-PSY-000075",
+      "source_fact": "A return to earlier, especially to infantile, patterns of thought or behavior, or stage of functioning, e.g., feelings of helplessness and dependency in a patient with a serious physical illness. (From APA, Thesaurus of Psychological Index Terms, 1994).",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Regression, Psychology",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "重复纹样与排列",
+        "行为轨迹与重复节奏"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "surface",
+        "space",
+        "light"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:MAT",
+        "source_domain_code": "MAT"
+      },
+      "high_risk": false,
+      "mapping_id": "CVA-450",
+      "not_formal_asset": true,
+      "planned_domain": "地质矿物",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "CKU-MAT-001837",
+      "source_fact": "Public CKU record identifies this material/compound; no definition text is present in this row.",
+      "source_ids": [
+        "S04"
+      ],
+      "source_license": [
+        "S04:public_domain"
+      ],
+      "source_name_en": "strontium titanate",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "材料截面",
+        "层叠结构",
+        "表面反射"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "cultural_semantics",
+        "composition",
+        "narrative"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:SOC",
+        "source_domain_code": "SOC"
+      },
+      "high_risk": false,
+      "mapping_id": "CVA-330",
+      "not_formal_asset": true,
+      "planned_domain": "艺术史",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "CKU-SOC-000077",
+      "source_fact": "Most frequently refers to the integration of a physically or mentally disabled child into the regular class of normal peers and provision of the appropriately determined educational program.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Mainstreaming, Education",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "文化符号",
+        "仪式性构图",
+        "社会叙事层次"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "cultural_semantics",
+        "composition",
+        "narrative"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:SOC",
+        "source_domain_code": "SOC"
+      },
+      "high_risk": false,
+      "mapping_id": "CVA-320",
+      "not_formal_asset": true,
+      "planned_domain": "艺术史",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "CKU-SOC-000063",
+      "source_fact": "Those educational activities engaged in by holders of a bachelor's degree in nursing, which are primarily designed to prepare them for entrance into a specific field of nursing, and may lead to board certification or a more advanced degree.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Education, Nursing, Graduate",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "文化符号",
+        "仪式性构图",
+        "社会叙事层次"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "cultural_semantics",
+        "composition",
+        "narrative"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:SOC",
+        "source_domain_code": "SOC"
+      },
+      "high_risk": false,
+      "mapping_id": "CVA-317",
+      "not_formal_asset": true,
+      "planned_domain": "艺术史",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "CKU-SOC-000051",
+      "source_fact": "Assistants to a veterinarian, biological or biomedical researcher, or other scientist who are engaged in the care and management of animals, and who are trained in basic principles of animal life processes and routine laboratory and animal health care procedures. (Facts on File D",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Animal Technicians",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "文化符号",
+        "仪式性构图",
+        "社会叙事层次"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "cultural_semantics",
+        "composition",
+        "narrative"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:SOC",
+        "source_domain_code": "SOC"
+      },
+      "high_risk": false,
+      "mapping_id": "CVA-378",
+      "not_formal_asset": true,
+      "planned_domain": "艺术史",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "CKU-SOC-000137",
+      "source_fact": "Organized efforts to insure obedience to the laws of a community.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Law Enforcement",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "文化符号",
+        "仪式性构图",
+        "社会叙事层次"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "mood",
+        "cultural_semantics",
+        "composition",
+        "narrative"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:SOC",
+        "source_domain_code": "SOC"
+      },
+      "high_risk": false,
+      "mapping_id": "CVA-306",
+      "not_formal_asset": true,
+      "planned_domain": "艺术史",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "CKU-SOC-000084",
+      "source_fact": "Education of the individual who markedly deviates intellectually, physically, socially, or emotionally from those considered to be normal, thus requiring special instruction.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Education, Special",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "情绪色彩与心理张力",
+        "文化符号",
+        "仪式性构图",
+        "社会叙事层次"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "craft",
+        "space",
+        "material"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:MFG",
+        "source_domain_code": "MFG"
+      },
+      "high_risk": false,
+      "mapping_id": "CVA-391",
+      "not_formal_asset": true,
+      "planned_domain": "工业设计",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "CKU-MFG-000340",
+      "source_fact": "The aggregate enterprise of manufacturing and technically producing books. (From Random House Unabridged Dictionary, 2d ed)",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Book Industry",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "制造结构、接缝与表面",
+        "制造接缝",
+        "结构层次",
+        "材料表面"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "cultural_semantics",
+        "composition",
+        "narrative"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:SOC",
+        "source_domain_code": "SOC"
+      },
+      "high_risk": false,
+      "mapping_id": "CVA-381",
+      "not_formal_asset": true,
+      "planned_domain": "艺术史",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "CKU-SOC-000140",
+      "source_fact": "Food or financial assistance for food given to those in need.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Food Assistance",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "文化符号",
+        "仪式性构图",
+        "社会叙事层次"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "craft",
+        "space",
+        "material"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:MFG",
+        "source_domain_code": "MFG"
+      },
+      "high_risk": false,
+      "mapping_id": "CVA-420",
+      "not_formal_asset": true,
+      "planned_domain": "工业设计",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "CKU-MFG-000347",
+      "source_fact": "The art, technique, or business of producing motion pictures for entertainment, propaganda, or instruction.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Motion Pictures",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "制造接缝",
+        "结构层次",
+        "材料表面"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "cultural_semantics",
+        "composition",
+        "narrative"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:SOC",
+        "source_domain_code": "SOC"
+      },
+      "high_risk": false,
+      "mapping_id": "CVA-376",
+      "not_formal_asset": true,
+      "planned_domain": "艺术史",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "CKU-SOC-000135",
+      "source_fact": "SPORTS activities designed and/or organized for CHILDREN or YOUTH.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Youth Sports",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "文化符号",
+        "仪式性构图",
+        "社会叙事层次"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "geometry",
+        "cultural_semantics",
+        "composition",
+        "narrative"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:SOC",
+        "source_domain_code": "SOC"
+      },
+      "high_risk": false,
+      "mapping_id": "CVA-301",
+      "not_formal_asset": true,
+      "planned_domain": "艺术史",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "CKU-SOC-000074",
+      "source_fact": "A branch of law that defines criminal offenses, regulates the apprehension, charging and trial of suspected persons, and fixes the penalties and modes of treatment applicable to convicted offenders.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Criminal Law",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "分叉结构",
+        "文化符号",
+        "仪式性构图",
+        "社会叙事层次"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "atmosphere",
+        "geometry",
+        "space"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:PHI",
+        "source_domain_code": "PHI"
+      },
+      "high_risk": false,
+      "mapping_id": "CVA-480",
+      "not_formal_asset": true,
+      "planned_domain": "哲学意识",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "CKU-PHI-000054",
+      "source_fact": "The underlying rationale or theoretical basis for the principles of DENTISTRY.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Philosophy, Dental",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "抽象概念与观念空间",
+        "抽象概念",
+        "象征性几何",
+        "观念空间"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "cultural_semantics",
+        "composition",
+        "narrative"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:SOC",
+        "source_domain_code": "SOC"
+      },
+      "high_risk": false,
+      "mapping_id": "CVA-329",
+      "not_formal_asset": true,
+      "planned_domain": "艺术史",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "CKU-SOC-000073",
+      "source_fact": "An agency of the PUBLIC HEALTH SERVICE concerned with the overall planning, promoting, and administering of programs pertaining to maintaining standards of quality of foods, drugs, therapeutic devices, etc.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "United States Food and Drug Administration",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "文化符号",
+        "仪式性构图",
+        "社会叙事层次"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "atmosphere",
+        "geometry",
+        "space"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:PHI",
+        "source_domain_code": "PHI"
+      },
+      "high_risk": false,
+      "mapping_id": "CVA-481",
+      "not_formal_asset": true,
+      "planned_domain": "哲学意识",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "CKU-PHI-000055",
+      "source_fact": "The underlying rationale or theoretical basis for the principles of MEDICINE.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Philosophy, Medical",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "抽象概念与观念空间",
+        "抽象概念",
+        "象征性几何",
+        "观念空间"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "narrative",
+        "atmosphere",
+        "geometry",
+        "space"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:PHI",
+        "source_domain_code": "PHI"
+      },
+      "high_risk": false,
+      "mapping_id": "CVA-470",
+      "not_formal_asset": true,
+      "planned_domain": "哲学意识",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "CKU-PHI-000027",
+      "source_fact": "The principles of professional conduct concerning the rights and duties of the physician, relations with patients and fellow practitioners, as well as actions of the physician in patient care and interpersonal relations with patient families.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Ethics, Medical",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "伦理张力与象征性构图",
+        "抽象概念",
+        "象征性几何",
+        "观念空间"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "craft",
+        "space",
+        "material"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "keyword:plant",
+        "source_domain_code": "MFG"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-434",
+      "not_formal_asset": true,
+      "planned_domain": "植物形态",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "heuristic_keyword_domain"
+      ],
+      "sample_included": true,
+      "source_asset_id": "CKU-MFG-000363",
+      "source_fact": "Units that convert some other form of energy into electrical energy.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Power Plants",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "制造接缝",
+        "结构层次",
+        "材料表面"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "narrative",
+        "atmosphere",
+        "geometry",
+        "space"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:PHI",
+        "source_domain_code": "PHI"
+      },
+      "high_risk": false,
+      "mapping_id": "CVA-483",
+      "not_formal_asset": true,
+      "planned_domain": "哲学意识",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "CKU-PHI-000058",
+      "source_fact": "The moral and ethical obligations or responsibilities of institutions.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Ethics, Institutional",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "伦理张力与象征性构图",
+        "抽象概念",
+        "象征性几何",
+        "观念空间"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "cultural_semantics",
+        "composition",
+        "narrative"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:SOC",
+        "source_domain_code": "SOC"
+      },
+      "high_risk": false,
+      "mapping_id": "CVA-346",
+      "not_formal_asset": true,
+      "planned_domain": "艺术史",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "CKU-SOC-000100",
+      "source_fact": "A curriculum-centered process of equipping individuals with professional knowledge and skills required to become effective teachers.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Teacher Training",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "文化符号",
+        "仪式性构图",
+        "社会叙事层次"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "cultural_semantics",
+        "composition",
+        "narrative"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "keyword:religion",
+        "source_domain_code": "SOC"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-313",
+      "not_formal_asset": true,
+      "planned_domain": "世界神话",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "heuristic_keyword_domain"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-SOC-000116",
+      "source_fact": "The right to practice, worship, observe, and teach one's beliefs without external constraints.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Freedom of Religion",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "观念符号与信仰空间",
+        "文化符号",
+        "仪式性构图",
+        "社会叙事层次"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "cultural_semantics",
+        "composition",
+        "narrative"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "keyword:plant",
+        "source_domain_code": "SOC"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-379",
+      "not_formal_asset": true,
+      "planned_domain": "植物形态",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "heuristic_keyword_domain"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-SOC-000138",
+      "source_fact": "Operators of industrial equipment to generate electrical power.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Power Plant Operators",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "文化符号",
+        "仪式性构图",
+        "社会叙事层次"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "craft",
+        "space",
+        "material"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "keyword:edible",
+        "source_domain_code": "MFG"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-387",
+      "not_formal_asset": true,
+      "planned_domain": "植物形态",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "heuristic_keyword_domain"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-MFG-000329",
+      "source_fact": "Packaging materials that can be directly consumed. They provide barrier and protection, while enhancing quality and safety of food products. (Bourtoom, 2008).",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Edible Films",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "包装结构、折痕与接缝",
+        "制造接缝",
+        "结构层次",
+        "材料表面"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "craft",
+        "space",
+        "material"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:MFG",
+        "source_domain_code": "MFG"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-394",
+      "not_formal_asset": true,
+      "planned_domain": "工业设计",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "sparse_source_fact"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-MFG-000373",
+      "source_fact": "Mechanical food dispensing machines.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Food Dispensers, Automatic",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "机械结构、接缝与金属高光",
+        "制造接缝",
+        "结构层次",
+        "材料表面"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "craft",
+        "space",
+        "material"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "keyword:plant",
+        "source_domain_code": "MFG"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-399",
+      "not_formal_asset": true,
+      "planned_domain": "植物形态",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "heuristic_keyword_domain"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-MFG-000308",
+      "source_fact": "The purposeful manipulation of plant species with the goal of creating desired genotypes and phenotypes, using techniques such as controlled pollination and or genetic engineering, followed by artificial selection of progeny.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Plant Breeding",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "制造接缝",
+        "结构层次",
+        "材料表面"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "craft",
+        "space",
+        "material"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "keyword:nanoparticle",
+        "source_domain_code": "MFG"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-433",
+      "not_formal_asset": true,
+      "planned_domain": "材料科学",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "heuristic_keyword_domain"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-MFG-000362",
+      "source_fact": "Nanoparticles that are engineered to have two or more physical properties.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Multifunctional Nanoparticles",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "制造接缝",
+        "结构层次",
+        "材料表面"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "surface",
+        "space",
+        "light"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "keyword:iron",
+        "source_domain_code": "MAT"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-441",
+      "not_formal_asset": true,
+      "planned_domain": "地质矿物",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "heuristic_keyword_domain"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-MAT-001828",
+      "source_fact": "Public CKU record identifies this material/compound; no definition text is present in this row.",
+      "source_ids": [
+        "S04"
+      ],
+      "source_license": [
+        "S04:public_domain"
+      ],
+      "source_name_en": "iron oxide",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "材料截面",
+        "层叠结构",
+        "表面反射"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "space",
+        "geometry"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:GIS",
+        "source_domain_code": "GIS"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-460",
+      "not_formal_asset": true,
+      "planned_domain": "地质矿物",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "few_visual_features"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-GIS-000261",
+      "source_fact": "A province of eastern Canada. Its capital is Quebec. The region belonged to France from 1627 to 1763 when it was lost to the British. The name is from the Algonquian quilibek meaning the place where waters narrow, referring to the gradually narrowing channel of the St. Lawrence o",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Quebec",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "地理地貌与空间层次",
+        "河道曲线与流域层次"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "cultural_semantics",
+        "atmosphere",
+        "geometry",
+        "space"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "keyword:religion",
+        "source_domain_code": "PHI"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-484",
+      "not_formal_asset": true,
+      "planned_domain": "世界神话",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "heuristic_keyword_domain"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-PHI-000060",
+      "source_fact": "The interrelationship of religion and sexual practices and beliefs.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Religion and Sex",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "观念符号与信仰空间",
+        "抽象概念",
+        "象征性几何",
+        "观念空间"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "composition",
+        "narrative"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:PSY",
+        "source_domain_code": "PSY"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-487",
+      "not_formal_asset": true,
+      "planned_domain": "哲学意识",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "few_visual_features"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-PSY-000066",
+      "source_fact": "A process by which an individual unconsciously endeavors to pattern himself after another. This process is also important in the development of the personality, particularly the superego or conscience, which is modeled largely on the behavior of adult significant others.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Identification, Psychological",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "重复纹样与排列",
+        "行为轨迹与重复节奏"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "optics",
+        "internal_structure"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:PSY",
+        "source_domain_code": "PSY"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-488",
+      "not_formal_asset": true,
+      "planned_domain": "哲学意识",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "few_visual_features"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-PSY-000070",
+      "source_fact": "The difference between two images on the retina when looking at a visual stimulus. This occurs since the two retinas do not have the same view of the stimulus because of the location of our eyes. Thus the left eye does not get exactly the same view as the right eye.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Vision Disparity",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "光学透镜与膜层",
+        "层状感光界面"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "mood",
+        "narrative"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:PSY",
+        "source_domain_code": "PSY"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-489",
+      "not_formal_asset": true,
+      "planned_domain": "哲学意识",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "few_visual_features"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-PSY-000073",
+      "source_fact": "Field of study concerned with age-related changes in BEHAVIOR that occur in human beings over the course of life, from birth to death. It includes all aspects of human growth, including emotional, intellectual, social, perceptual and personality development.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Psychology, Developmental",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "情绪色彩与心理张力",
+        "行为轨迹与重复节奏"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "composition",
+        "narrative"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:PSY",
+        "source_domain_code": "PSY"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-490",
+      "not_formal_asset": true,
+      "planned_domain": "哲学意识",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "few_visual_features"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-PSY-000074",
+      "source_fact": "A dissociative disorder in which the individual adopts two or more distinct personalities. Each personality is a fully integrated and complex unit with memories, behavior patterns and social friendships. Transition from one personality to another is sudden.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Dissociative Identity Disorder",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "重复纹样与排列",
+        "行为轨迹与重复节奏"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "composition",
+        "narrative"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:PSY",
+        "source_domain_code": "PSY"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-492",
+      "not_formal_asset": true,
+      "planned_domain": "哲学意识",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "few_visual_features"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-PSY-000078",
+      "source_fact": "Instinctual patterns of activity related to a specific area including ability of certain animals to return to a given place when displaced from it, often over great distances using navigational clues such as those used in migration (ANIMAL MIGRATION).",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Homing Behavior",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "重复纹样与排列",
+        "行为轨迹与重复节奏"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "geometry",
+        "narrative"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:PSY",
+        "source_domain_code": "PSY"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-493",
+      "not_formal_asset": true,
+      "planned_domain": "哲学意识",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "few_visual_features"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-PSY-000081",
+      "source_fact": "A branch of psychology in which there is collaboration between psychologists and physicians in the management of medical problems. It differs from clinical psychology, which is concerned with the diagnosis and treatment of behavior disorders.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Psychology, Medical",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "分叉结构",
+        "行为轨迹与重复节奏"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "composition",
+        "narrative"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:PSY",
+        "source_domain_code": "PSY"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-494",
+      "not_formal_asset": true,
+      "planned_domain": "哲学意识",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "few_visual_features"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-PSY-000082",
+      "source_fact": "Disturbances considered to be pathological based on age and stage appropriateness, e.g., conduct disturbances and anaclitic depression. This concept does not include psychoneuroses, psychoses, or personality disorders with fixed patterns.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Child Behavior Disorders",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "重复纹样与排列",
+        "行为轨迹与重复节奏"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "narrative",
+        "composition"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:PSY",
+        "source_domain_code": "PSY"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-495",
+      "not_formal_asset": true,
+      "planned_domain": "哲学意识",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "few_visual_features"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-PSY-000086",
+      "source_fact": "Physical manipulation of animals and humans to induce a behavioral or other psychological reaction. In experimental psychology, the animal is handled to induce a stress situation or to study the effects of gentling or mothering.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Handling, Psychological",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "行为轨迹与重复节奏",
+        "张力线与压迫空间"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "narrative",
+        "atmosphere"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:PSY",
+        "source_domain_code": "PSY"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-496",
+      "not_formal_asset": true,
+      "planned_domain": "哲学意识",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "few_visual_features"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-PSY-000090",
+      "source_fact": "A flexible, stage-based therapy that combines principles of behavior therapy, cognitive behavior therapy, and MINDFULNESS. It concurrently promotes acceptance and change, especially with difficult-to-treat patients.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Dialectical Behavior Therapy",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "行为轨迹与重复节奏",
+        "意识空间与内省氛围"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "mood",
+        "narrative"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:PSY",
+        "source_domain_code": "PSY"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-497",
+      "not_formal_asset": true,
+      "planned_domain": "哲学意识",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "few_visual_features"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-PSY-000095",
+      "source_fact": "A personality disorder characterized by overly reactive and intensely expressed or overly dramatic behavior, proneness to exaggeration, emotional excitability, and disturbances in interpersonal relationships.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Histrionic Personality Disorder",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "情绪色彩与心理张力",
+        "行为轨迹与重复节奏"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "surface",
+        "composition"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:PSY",
+        "source_domain_code": "PSY"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-498",
+      "not_formal_asset": true,
+      "planned_domain": "哲学意识",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "few_visual_features"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-PSY-000108",
+      "source_fact": "The process by which the nature and meaning of gustatory stimuli are recognized and interpreted by the brain. The five basic classes of taste perception are salty, sweet, bitter, sour and umami.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Taste Perception",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "晶粒与粉末表面",
+        "感知界面与注意力焦点"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "composition",
+        "narrative"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:PSY",
+        "source_domain_code": "PSY"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-499",
+      "not_formal_asset": true,
+      "planned_domain": "哲学意识",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "few_visual_features"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-PSY-000114",
+      "source_fact": "Pattern of behavior which predisposes certain individuals to increased risk for contracting disease or sustaining personal injury. These behaviors may cluster into a risky lifestyle.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Health Risk Behaviors",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "重复纹样与排列",
+        "行为轨迹与重复节奏"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "composition",
+        "narrative"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:PSY",
+        "source_domain_code": "PSY"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-500",
+      "not_formal_asset": true,
+      "planned_domain": "哲学意识",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "few_visual_features"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-PSY-000117",
+      "source_fact": "Animal searching behavior. The variable introductory phase of an instinctive behavior pattern or sequence, e.g., looking for food, or sequential courtship patterns prior to mating.",
+      "source_ids": [
+        "S02"
+      ],
+      "source_license": [
+        "S02:public_domain"
+      ],
+      "source_name_en": "Appetitive Behavior",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "重复纹样与排列",
+        "行为轨迹与重复节奏"
+      ]
+    }
+  ],
+  "manifest_hash": "ef85845a6406fcc2cc77198833d31351b0125a9987d495e9f593076eefe8d2ca",
+  "promoted": false,
+  "request_id": "REVIEW-cku_wave3",
+  "review_policy": "10% batch sampling plus full review of high-risk items",
+  "sample_count": 20,
+  "sample_ids": [
+    "CVA-384",
+    "CVA-491",
+    "CVA-450",
+    "CVA-330",
+    "CVA-320",
+    "CVA-317",
+    "CVA-378",
+    "CVA-306",
+    "CVA-391",
+    "CVA-381",
+    "CVA-420",
+    "CVA-376",
+    "CVA-301",
+    "CVA-480",
+    "CVA-329",
+    "CVA-481",
+    "CVA-470",
+    "CVA-434",
+    "CVA-483",
+    "CVA-346"
+  ],
+  "sample_rate": 0.1,
+  "sample_seed": "sample-v1",
+  "schema_version": 1,
+  "status": "pending_human_review",
+  "union_review_count": 42,
+  "union_review_ids": [
+    "CVA-384",
+    "CVA-491",
+    "CVA-450",
+    "CVA-330",
+    "CVA-320",
+    "CVA-317",
+    "CVA-378",
+    "CVA-306",
+    "CVA-391",
+    "CVA-381",
+    "CVA-420",
+    "CVA-376",
+    "CVA-301",
+    "CVA-480",
+    "CVA-329",
+    "CVA-481",
+    "CVA-470",
+    "CVA-434",
+    "CVA-483",
+    "CVA-346",
+    "CVA-313",
+    "CVA-379",
+    "CVA-387",
+    "CVA-394",
+    "CVA-399",
+    "CVA-433",
+    "CVA-441",
+    "CVA-460",
+    "CVA-484",
+    "CVA-487",
+    "CVA-488",
+    "CVA-489",
+    "CVA-490",
+    "CVA-492",
+    "CVA-493",
+    "CVA-494",
+    "CVA-495",
+    "CVA-496",
+    "CVA-497",
+    "CVA-498",
+    "CVA-499",
+    "CVA-500"
+  ],
+  "wave": "cku_wave3"
+}

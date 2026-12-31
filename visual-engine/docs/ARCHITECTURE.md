@@ -22,6 +22,7 @@ complete_assets.py build ──> complete Asset v1 (400, strict domain_schema.As
         │
 pending auto candidates (external wave2 400 + CKU wave3 200, pending_review)
         └─> candidate_pipeline.py (review requests + pipeline report; NOT counted toward 10,000)
+              └─> candidate_review_packet.py (sample + high-risk review sheets; no acceptance recorded)
 
 local entries: visual_cli.py / studio.py / release_package.py
 ```
@@ -36,6 +37,7 @@ local entries: visual_cli.py / studio.py / release_package.py
 - `research_audit.py`、`source_registry.py`、`asset_quality.py`：来源引用与 legacy 迁移门；完整资产层单独审计。
 - `database_v2.py`：多表 SQLite 索引；含 legacy `assets`、映射层 `formal_visual_assets` 与 `complete_assets` + FTS，计数分开。
 - `candidate_pipeline.py`：待审 wave2/wave3 结构校验、来源链接检查、领域规划与人工审核请求；不创建人工决定、不晋升。
+- `candidate_review_packet.py`：对两个待审 wave 生成确定性 10% 抽样 + 高风险全量清单（Markdown/JSON），只写待审清单，不记录决定或晋升。
 - `six_engine_trial.py`：在完整资产层上运行 Research→Asset→Dimension→Concept→Director→Evaluation 结构试验。
 - `visual_cli.py`、`studio.py`：统一 CLI 与 loopback 只读工作台，按层检索/展示。
 - `release_package.py`：生成明确标注 PARTIAL 的源码/数据包、SQLite、manifest 与 SHA-256；排除 build/cache/dist。

@@ -1,0 +1,1646 @@
+{
+  "batch_notice": "外部 wave2 的视觉域来自公开元数据 primary_domain；规则派生视觉特征不是独立科学验证。全部 400 条仍为 pending_review，无人工接受记录。",
+  "candidate_count": 400,
+  "candidate_file": "data/public-external/visual_candidates_external_wave2.jsonl",
+  "dataset": "candidate-review-packet-v1",
+  "decision_template": {
+    "decision": null,
+    "notice": "Template only; fill only through an explicit human review action.",
+    "reason": null,
+    "review_scope": "visual_mapping",
+    "reviewer": null,
+    "reviewer_kind": null
+  },
+  "generated_at": "2026-12-31T08:38:41Z",
+  "high_risk_count": 1,
+  "high_risk_ids": [
+    "CVE-106"
+  ],
+  "high_risk_in_sample": 0,
+  "high_risk_rules": {
+    "duplicate_source_name": "同 wave 内 source_name_en 规范化后重复",
+    "few_dimension_tags": "dimension_tags 少于 2 个",
+    "few_visual_features": "visual_features 少于 3 个，视觉推演特征不足",
+    "heuristic_keyword_domain": "视觉域由标题关键词规则分配，容易误配（如 Power Plants → 植物形态）",
+    "source_not_accessible_or_missing": "source_ids 含缺失或非 accessible 的 Source",
+    "sparse_source_fact": "source_fact 去空白后少于 40 字符，事实锚点过短"
+  },
+  "human_accepted": 0,
+  "items": [
+    {
+      "decision": null,
+      "dimension_tags": [
+        "geometry",
+        "form",
+        "space",
+        "internal_structure"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-440",
+      "not_formal_asset": true,
+      "planned_domain": "数学拓扑",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-085358849B",
+      "source_fact": "Purpose In 2005, Smarandache generalized the Atanassov's intuitionistic fuzzy sets (IFSs) to neutrosophic sets (NS), and other researchers introduced the notion of interval neutrosophic set (INSs), which is an instance of NS, and studied various properties. The notion of neutrosophic topology on the non‐standard interv",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "Interval neutrosophic sets and topology",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "曲面/流形结构",
+        "拓扑变形与连续曲面",
+        "几何网格与空间关系"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "light",
+        "form",
+        "space",
+        "scale"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S06"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-133",
+      "not_formal_asset": true,
+      "planned_domain": "天体物理",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S06-13E59FE2BD",
+      "source_fact": "Huge waves are sculpted in this two-lobed nebula called the Red Spider Nebula, located some 3,000 light-years away in the constellation of Sagittarius. This warm planetary nebula harbors one of the hottest stars known and its powerful stellar winds generate waves 100 billion kilometers (62.4 billion miles) high. The wa",
+      "source_ids": [
+        "S06"
+      ],
+      "source_license": [
+        "S06:public_domain"
+      ],
+      "source_name_en": "Hubble Spins a Web Into a Giant Red Spider Nebula",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "星云气体与尘埃层次",
+        "星体辐射与光谱色",
+        "深空尺度与引力结构"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "geometry",
+        "form",
+        "space",
+        "internal_structure"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-430",
+      "not_formal_asset": true,
+      "planned_domain": "数学拓扑",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-5238B5D4BC",
+      "source_fact": "This text on contact topology is a comprehensive introduction to the subject, including recent striking applications in geometric and differential topology: Eliashberg's proof of Cerf's theorem via the classification of tight contact structures on the 3-sphere, and the Kronheimer-Mrowka proof of property P for knots vi",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "An Introduction to Contact Topology",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "曲面/流形结构",
+        "拓扑变形与连续曲面",
+        "几何网格与空间关系"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "environment",
+        "surface",
+        "space",
+        "material"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-152",
+      "not_formal_asset": true,
+      "planned_domain": "海洋科学",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-94D9A90F81",
+      "source_fact": "The launch of the French/US mission Topex/Poseidon (T/P) (CNES/NASA) in August 1992 was the start of a revolution in oceanography. For the first time, a very precise altimeter system optimized for large-scale sea level and ocean circulation observations was flying. T/P alone could not observe the mesoscale circulation.",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "From satellite altimetry to Argo and operational oceanography: three revolutions in oceanography",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "海流与水体层理",
+        "海床地形与沉积纹理",
+        "海洋生物/矿物群落"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "geometry",
+        "form",
+        "space",
+        "internal_structure"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-443",
+      "not_formal_asset": true,
+      "planned_domain": "数学拓扑",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-141952C254",
+      "source_fact": "Elementary concepts characterizations of $\\overline E^1$ and $S^1$ Locally connected spaces fundamental properties of the euclidean $n$-sphere Peano spaces characterizations of $S^2$ and the 2-manifolds Non-metric $LC$ spaces, with applications to subsets of the 2-sphere Basic algebraic topology Local connectedness and",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "Topology of Manifolds",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "曲面/流形结构",
+        "拓扑变形与连续曲面",
+        "几何网格与空间关系"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "environment",
+        "narrative",
+        "light",
+        "geometry"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-360",
+      "not_formal_asset": true,
+      "planned_domain": "未来科幻",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-630B856BBE",
+      "source_fact": "Taking Tom Godwin’s classic – and controversial – sf short story ‘The Cold Equations’ as its starting point, this essay draws on contemporary genre theory and Bruno Latour’s science studies model of enrolment to argue that there is no such thing as science fiction – just an irresolvable series of discursive and materia",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "There is no such Thing as Science Fiction",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "未来城市/机械结构",
+        "科技光效与界面层次",
+        "异星/未来空间叙事"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "environment",
+        "narrative",
+        "light",
+        "geometry"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-377",
+      "not_formal_asset": true,
+      "planned_domain": "未来科幻",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-F38C8D8DE8",
+      "source_fact": "Science fiction, from Star Trek to Star Wars , is hugely popular and pupils will surely have encountered good and bad physics there, but do they really notice? Discussing the science implied in books and movies, such as in the use of transporters, can be a good way of getting students interested in physics.",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "Science in science fiction",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "未来城市/机械结构",
+        "科技光效与界面层次",
+        "异星/未来空间叙事"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "light",
+        "form",
+        "space",
+        "scale"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S06"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-139",
+      "not_formal_asset": true,
+      "planned_domain": "天体物理",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S06-4E83F424B8",
+      "source_fact": "The Helix nebula exhibits complex structure on the smallest visible scales. It is composed of gaseous shells and disks puffed out by a dying sun-like star.",
+      "source_ids": [
+        "S06"
+      ],
+      "source_license": [
+        "S06:public_domain"
+      ],
+      "source_name_en": "The Infrared Helix",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "星云气体与尘埃层次",
+        "星体辐射与光谱色",
+        "深空尺度与引力结构"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "composition",
+        "cultural_semantics",
+        "surface",
+        "space"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S07"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-298",
+      "not_formal_asset": true,
+      "planned_domain": "东方幻想",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S07-1C512A0645",
+      "source_fact": "Ten Bamboo Studio Painting and Calligraphy Handbook (Shizhuzhai shuhua pu): Bamboo. 1633. ['Southeast China, Jiangsu Province, Nanjing']. Woodblock-printed book; ink and colors on paper; first edition. Chinese Art",
+      "source_ids": [
+        "S07"
+      ],
+      "source_license": [
+        "S07:CC0"
+      ],
+      "source_name_en": "Ten Bamboo Studio Painting and Calligraphy Handbook (Shizhuzhai shuhua pu): Bamboo",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "山水层叠与留白",
+        "祥云/龙纹等东方纹样",
+        "水墨与矿物色层次"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "geometry",
+        "composition",
+        "color",
+        "novelty"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-475",
+      "not_formal_asset": true,
+      "planned_domain": "生成艺术",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-8CA4036BC6",
+      "source_fact": "1. Abstract Abstract: In the Spring of 2011, I developed and taught a course in generative art within the New Media track of the Cinema curriculum at my university. The students ranged from junior and senior undergraduates in cinema, as well as interdisciplinary MFA and PHD graduate students. Because of the range of st",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "Toward a Pedagogy of Generative Art",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "算法生成的重复单元",
+        "参数化网格与秩序",
+        "程序化色彩与节奏"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "light",
+        "form",
+        "space",
+        "scale"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S06"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-130",
+      "not_formal_asset": true,
+      "planned_domain": "天体物理",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S06-FB928DBF9D",
+      "source_fact": "Release Date: May 3, 2004 A Dying Star Shrouded by a Blanket of Hailstones Forms the Bug Nebula (NGC 6302) The Bug Nebula, NGC 6302, is one of the brightest and most extreme planetary nebulae known. The fiery, dying star at its center is shrouded by a blanket of icy hailstones. This NASA Hubble Wide Field Plantery Came",
+      "source_ids": [
+        "S06"
+      ],
+      "source_license": [
+        "S06:public_domain"
+      ],
+      "source_name_en": "Dying Star Shrouded by a Blanket of Hailstones Forms the Bug Nebula",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "星云气体与尘埃层次",
+        "星体辐射与光谱色",
+        "深空尺度与引力结构"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "geometry",
+        "composition",
+        "color",
+        "novelty"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-495",
+      "not_formal_asset": true,
+      "planned_domain": "生成艺术",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-4A33604116",
+      "source_fact": "As artists who choose mathematical principles as their theme, we are blessed with a never-ending stream of content. Many art, writing and film schools offer seminars in content generating. Whether it is basic numerical arithmetic, algebra, topology or other higher-level studies, there is an abundance of fertile areas o",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "Generative Art and Aesthetics",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "算法生成的重复单元",
+        "参数化网格与秩序",
+        "程序化色彩与节奏"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "light",
+        "form",
+        "space",
+        "scale"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S06"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-103",
+      "not_formal_asset": true,
+      "planned_domain": "天体物理",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S06-69A05B1BAC",
+      "source_fact": "NASA Spitzer Space Telescope, formerly known as the Space Infrared Telescope Facility, has captured in stunning detail the spidery filaments and newborn stars of theTarantula Nebula, a rich star-forming region also known as 30 Doradus. This cloud of glowing dust and gas is located in the Large Magellanic Cloud, the nea",
+      "source_ids": [
+        "S06"
+      ],
+      "source_license": [
+        "S06:public_domain"
+      ],
+      "source_name_en": "The Tarantula Nebula",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "星云气体与尘埃层次",
+        "星体辐射与光谱色",
+        "深空尺度与引力结构"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "geometry",
+        "composition",
+        "color",
+        "novelty"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-478",
+      "not_formal_asset": true,
+      "planned_domain": "生成艺术",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-B8B18D0174",
+      "source_fact": "This Special Issue on Software Engineering in Generative Art gathers some of the latest research at the intersection of software and art, from international research groups, art institutions, and open source communities.",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "Software Engineering in Generative Art",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "算法生成的重复单元",
+        "参数化网格与秩序",
+        "程序化色彩与节奏"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "space",
+        "geometry",
+        "material",
+        "light"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-201",
+      "not_formal_asset": true,
+      "planned_domain": "建筑空间",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-B88A8BF6C2",
+      "source_fact": "‘a valuable piece of scholarship, and the definitive reference work on architecture and landscape design’ – Hannah Malone, Architectural HistoryOver 5,000 entriesBeautifully illustrated and written in a clear and concise style, this dictionary covers every period of Western architectural history. The text is complement",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "The Oxford Dictionary of Architecture",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "建筑轮廓与透视",
+        "结构层次与空间纵深",
+        "材质接缝与光影"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "composition",
+        "cultural_semantics",
+        "surface",
+        "space"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S07"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-286",
+      "not_formal_asset": true,
+      "planned_domain": "东方幻想",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S07-BFA5E1218D",
+      "source_fact": "Landscape after Guo Zhongshu. c. 1680–1705. ['China, Qing dynasty (1644–1911)']. Hanging scroll; ink on paper. Chinese Art",
+      "source_ids": [
+        "S07"
+      ],
+      "source_license": [
+        "S07:CC0"
+      ],
+      "source_name_en": "Landscape after Guo Zhongshu",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "山水层叠与留白",
+        "祥云/龙纹等东方纹样",
+        "水墨与矿物色层次"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "silhouette",
+        "craft_detail",
+        "surface",
+        "material"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-221",
+      "not_formal_asset": true,
+      "planned_domain": "高级时装",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-77EA4E0A12",
+      "source_fact": "The Fundamentals of Fashion Design provides a fully illustrated introduction to the key elements of fashion design, from the initial concept of a fashion idea to realizing it in 3D form. Writing with clarity and precision, Richard Sorger and Jenny Udale explain the entire fashion design process, including research and",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "The Fundamentals of Fashion Design",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "服装轮廓与剪裁",
+        "织物经纬与褶皱",
+        "装饰纹样与工艺细节"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "light",
+        "form",
+        "space",
+        "scale"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S06"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-110",
+      "not_formal_asset": true,
+      "planned_domain": "天体物理",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S06-B698273352",
+      "source_fact": "NASA image release April 27, 2012 The NASA/ESA Hubble Space Telescope has been at the cutting edge of research into what happens to stars like our sun at the ends of their lives. One stage that stars pass through as they run out of nuclear fuel is called the preplanetary or protoplanetary nebula stage. This Hubble imag",
+      "source_ids": [
+        "S06"
+      ],
+      "source_license": [
+        "S06:public_domain"
+      ],
+      "source_name_en": "Hubble Images Searchlight Beams from a Preplanetary Nebula",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "星云气体与尘埃层次",
+        "星体辐射与光谱色",
+        "深空尺度与引力结构"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "geometry",
+        "form",
+        "space",
+        "internal_structure"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-435",
+      "not_formal_asset": true,
+      "planned_domain": "数学拓扑",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-D8078BBF5F",
+      "source_fact": "A convergence function is a correspondence between the filters on a given set S and the subsets of S which specifies which filters converge to which points of S. This concept is defined to include types of convergence which are more general than that defined by specifying a topology on S. Thus a convergence function ma",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "Convergence functions and their related topologies",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "曲面/流形结构",
+        "拓扑变形与连续曲面",
+        "几何网格与空间关系"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "space",
+        "geometry",
+        "material",
+        "light"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-211",
+      "not_formal_asset": true,
+      "planned_domain": "建筑空间",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-5D9833F986",
+      "source_fact": "(2013). Architecture and Culture: Architecture's Disciplinarity. Architecture and Culture: Vol. 1, Discipline: Architecture's Disciplinarity, pp. 6-19.",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "Architecture and Culture: Architecture's Disciplinarity",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "建筑轮廓与透视",
+        "结构层次与空间纵深",
+        "材质接缝与光影"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "space",
+        "geometry",
+        "material",
+        "light"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-196",
+      "not_formal_asset": true,
+      "planned_domain": "建筑空间",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-89C42E458C",
+      "source_fact": "Architecture has become an important discourse for new expressions of post-national identity in general and in particular for the emergence of a `spatial' European identity. No longer tied to the state to the same degree as in the period of nation-building, architecture has become a significant cultural expression of p",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "European Identity and Architecture",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "建筑轮廓与透视",
+        "结构层次与空间纵深",
+        "材质接缝与光影"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "environment",
+        "narrative",
+        "light",
+        "geometry"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-355",
+      "not_formal_asset": true,
+      "planned_domain": "未来科幻",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-2F85F82E70",
+      "source_fact": "The term ‘science fiction’ has an established common usage, but close examination reveals that writers, fans, editors, scholars, and publishers often use this word in different ways for different reasons. Exploring how science fiction has emerged through competing versions and the struggle to define its limits, this Co",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "The Routledge Concise History of Science Fiction",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "未来城市/机械结构",
+        "科技光效与界面层次",
+        "异星/未来空间叙事"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "composition",
+        "cultural_semantics",
+        "surface",
+        "space"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S07"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-265",
+      "not_formal_asset": true,
+      "planned_domain": "东方幻想",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S07-B4B3365DBA",
+      "source_fact": "Paintings after Ancient Masters: A Lohan [after Guanxiu]. 1598–1652. ['China, Ming dynasty (1368–1644)']. album leaf, ink and color on silk. Chinese Art",
+      "source_ids": [
+        "S07"
+      ],
+      "source_license": [
+        "S07:CC0"
+      ],
+      "source_name_en": "Paintings after Ancient Masters: A Lohan [after Guanxiu]",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "山水层叠与留白",
+        "祥云/龙纹等东方纹样",
+        "水墨与矿物色层次"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "silhouette",
+        "craft_detail",
+        "surface",
+        "material"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-237",
+      "not_formal_asset": true,
+      "planned_domain": "高级时装",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-99667C6B0A",
+      "source_fact": "Every fashion collection begins with research. But how do you start? How do you use that research? Fashion Design Research answers these questions and demystifies the process. The book begins with the basics of primary and secondary research sources and shows students how and where to gather information. Chapters on co",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "Fashion Design Research",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "服装轮廓与剪裁",
+        "织物经纬与褶皱",
+        "装饰纹样与工艺细节"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "geometry",
+        "form",
+        "space",
+        "internal_structure"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-432",
+      "not_formal_asset": true,
+      "planned_domain": "数学拓扑",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-0CE7A25A37",
+      "source_fact": "The topology of a network, or a group of networks such as the Internet, has a strong bearing on many management and performance issues. Good models of the topological structure of a network are essential for developing and analyzing internetworking technology. This article discusses how graph-based models can be used t",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "Modeling Internet topology",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "曲面/流形结构",
+        "拓扑变形与连续曲面",
+        "几何网格与空间关系"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "light",
+        "form",
+        "space",
+        "scale"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S06"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-135",
+      "not_formal_asset": true,
+      "planned_domain": "天体物理",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S06-04C87806A1",
+      "source_fact": "Release Date March 30, 2010 The raised arcs, lines, dots, and other markings in this 17-by-11-inch Hubble Space Telescope image of the Carina Nebula highlight important features in the giant gas cloud, allowing visually impaired people to feel what they cannot see and form a picture of the nebula in their minds. To rea",
+      "source_ids": [
+        "S06"
+      ],
+      "source_license": [
+        "S06:public_domain"
+      ],
+      "source_name_en": "NASA Explores the Carina Nebula by Touch",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "星云气体与尘埃层次",
+        "星体辐射与光谱色",
+        "深空尺度与引力结构"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "composition",
+        "cultural_semantics",
+        "surface",
+        "space"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S07"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-276",
+      "not_formal_asset": true,
+      "planned_domain": "东方幻想",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S07-BCACCD238A",
+      "source_fact": "Ten Bamboo Studio Collection of Calligraphy and Painting. 1633. ['Southeast China, Jiangsu Province, Nanjing']. Woodblock-printed book; ink and colors on paper; first edition 1633. Chinese Art",
+      "source_ids": [
+        "S07"
+      ],
+      "source_license": [
+        "S07:CC0"
+      ],
+      "source_name_en": "Ten Bamboo Studio Collection of Calligraphy and Painting",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "山水层叠与留白",
+        "祥云/龙纹等东方纹样",
+        "水墨与矿物色层次"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "environment",
+        "surface",
+        "space",
+        "material"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-142",
+      "not_formal_asset": true,
+      "planned_domain": "海洋科学",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-5DB55101CF",
+      "source_fact": "Introduction - what drives the ocean currents? temperature, salinity, density and the oceanic pressure field the Coriolis force, geostropy, Rossby waves and the westwood intensification Ekman layer transports, Ekman pumping and the Sverdrup balance water mass formation, subduction and the oceanic heat budget Antarctic",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "Regional Oceanography: An Introduction",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "海流与水体层理",
+        "海床地形与沉积纹理",
+        "海洋生物/矿物群落"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "environment",
+        "narrative",
+        "light",
+        "geometry"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-362",
+      "not_formal_asset": true,
+      "planned_domain": "未来科幻",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-228DC76451",
+      "source_fact": "To what extent can the future-oriented narratives of science fiction, emerging alongside modernism during the last years of the nineteenth century, be described as 'modernist'? To what extent did modernism, responding to the scientific and technological breakthroughs of Darwin, Edison and Einstein, draw upon a grammar",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "Modernism and Science Fiction",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "未来城市/机械结构",
+        "科技光效与界面层次",
+        "异星/未来空间叙事"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "light",
+        "form",
+        "space",
+        "scale"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S06"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-102",
+      "not_formal_asset": true,
+      "planned_domain": "天体物理",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S06-FB50FA4993",
+      "source_fact": "Rising from a sea of dust and gas like a giant seahorse, the Horsehead nebula is one of the most photographed objects in the sky. NASA Hubble Space Telescope took a close-up look at this heavenly icon, revealing the cloud intricate structure.",
+      "source_ids": [
+        "S06"
+      ],
+      "source_license": [
+        "S06:public_domain"
+      ],
+      "source_name_en": "Horsehead Nebula",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "星云气体与尘埃层次",
+        "星体辐射与光谱色",
+        "深空尺度与引力结构"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "geometry",
+        "form",
+        "space",
+        "internal_structure"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-459",
+      "not_formal_asset": true,
+      "planned_domain": "数学拓扑",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-19CFF51715",
+      "source_fact": "Monoidal Topology describes an active research area that, after various past proposals on how to axiomatize 'spaces' in terms of convergence, began to emerge at the beginning of the millennium. It combines Barr's relational presentation of topological spaces in terms of ultrafilter convergence with Lawvere's interpreta",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "Monoidal Topology: A Categorical Approach to Order, Metric, and Topology",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "曲面/流形结构",
+        "拓扑变形与连续曲面",
+        "几何网格与空间关系"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "silhouette",
+        "craft_detail",
+        "surface",
+        "material"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-244",
+      "not_formal_asset": true,
+      "planned_domain": "高级时装",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-B43FF6B294",
+      "source_fact": "Construction is the foundation of fashion design; it takes passion and great skill to turn a two-dimensional drawing into a successful garment. Construction for Fashion Design guides readers through the process, teaching the theory, practical skills and techniques that they need to succeed. It leads readers through the",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "Construction for Fashion Design",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "服装轮廓与剪裁",
+        "织物经纬与褶皱",
+        "装饰纹样与工艺细节"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "atmosphere",
+        "mood",
+        "narrative",
+        "space"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-312",
+      "not_formal_asset": true,
+      "planned_domain": "哲学意识",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-0992320D3E",
+      "source_fact": "As with any highly systematic body of thought, Hegel's philosophy of mind can be reconstructed from many perspectives. Each one gives us something, though some are more illuminating than others. But I believe that it is particularly illuminating to see Hegel's philosophy of mind through the perspective of his philosoph",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "Hegel's philosophy of mind",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "意识意象与观念空间",
+        "象征性几何与隐喻层次",
+        "内省氛围与留白"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "environment",
+        "surface",
+        "space",
+        "material"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-159",
+      "not_formal_asset": true,
+      "planned_domain": "海洋科学",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-BF0BBD2CD4",
+      "source_fact": "Frontispiece - the global ocean how the science of oceanography developed, M.B. Deacon the atmosphere and the ocean, H. Charnock the role of the ocean circulation in the changing climate, N.C. Wells et al ocean weather - eddies in the sea, K.J. Richards and W.J. Gould observing oceans from space, I.S. Robinson and T. G",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "Oceanography : an illustrated guide",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "海流与水体层理",
+        "海床地形与沉积纹理",
+        "海洋生物/矿物群落"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "geometry",
+        "form",
+        "space",
+        "internal_structure"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-452",
+      "not_formal_asset": true,
+      "planned_domain": "数学拓扑",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-75A066C93D",
+      "source_fact": "It has been suggested recently that the topology of a distribution of galaxies can be characterized by the mean Gaussian curvature per unit volume of surfaces of constant density. An expression is derived which relates the mean curvature of isodensity surfaces to the power spectrum of density fluctuations in the linear",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "The topology of the large-scale structure of the universe",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "曲面/流形结构",
+        "拓扑变形与连续曲面",
+        "几何网格与空间关系"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "space",
+        "geometry",
+        "material",
+        "light"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-207",
+      "not_formal_asset": true,
+      "planned_domain": "建筑空间",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-3E7598DE27",
+      "source_fact": "This book brings together a series of new and historical case studies to show how different phases of globalization are transforming the built environment. Taking a broad interdisciplinary approach, the author draws on sociological, geographical, cultural and postcolonial studies to provide a critical account of the de",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "Spaces of Global Cultures: Architecture, Urbanism, Identity",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "建筑轮廓与透视",
+        "结构层次与空间纵深",
+        "材质接缝与光影"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "silhouette",
+        "craft_detail",
+        "surface",
+        "material"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-222",
+      "not_formal_asset": true,
+      "planned_domain": "高级时装",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-A70B6C318D",
+      "source_fact": "Value streams for collected post-consumer textiles continue to be analyzed within the global challenge to develop and employ commercially viable, yet ethical and sustainable strategies within the fashion industry. Upcycling is an existing strategy applicable to fashion production, with discarded materials used to desig",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "Standard vs. Upcycled Fashion Design and Production",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "服装轮廓与剪裁",
+        "织物经纬与褶皱",
+        "装饰纹样与工艺细节"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "geometry",
+        "composition",
+        "color",
+        "novelty"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-471",
+      "not_formal_asset": true,
+      "planned_domain": "生成艺术",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-19E2B57A3A",
+      "source_fact": "The definitions and taxonomies of Margaret Boden and Philip Galanter are used in this study to explore the interaction between the artist and the artwork that takes place during the creation of generative art. In this study, digital examples of generative art that enable media translations are featured through the work",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "Generative Art and Media Translations",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "算法生成的重复单元",
+        "参数化网格与秩序",
+        "程序化色彩与节奏"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "geometry",
+        "composition",
+        "color",
+        "novelty"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-483",
+      "not_formal_asset": true,
+      "planned_domain": "生成艺术",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-3FD6C0DFA8",
+      "source_fact": "Generative art is an artistic production method that includes an autonomous system that can make decisions on its own within the framework of the rules created by the artist. The works produced in this field can be constructed with a wide variety of techniques, both digital and non-digital (such as dynamic and mechanic",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "Use of Musical Systems in Generative Art",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "算法生成的重复单元",
+        "参数化网格与秩序",
+        "程序化色彩与节奏"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "environment",
+        "narrative",
+        "light",
+        "geometry"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S09"
+      },
+      "high_risk": false,
+      "mapping_id": "CVE-351",
+      "not_formal_asset": true,
+      "planned_domain": "未来科幻",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [],
+      "sample_included": true,
+      "source_asset_id": "EXT-S09-9C1BA4C655",
+      "source_fact": "The Oxford Handbook of Science Fiction attempts to descry the historical and cultural contours of SF in the wake of technoculture studies. Rather than treating the genre as an isolated aesthetic formation, it examines SF’s many lines of cross-pollination with technocultural realities since its inception in the nineteen",
+      "source_ids": [
+        "S09"
+      ],
+      "source_license": [
+        "S09:CC0"
+      ],
+      "source_name_en": "The Oxford Handbook of Science Fiction",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "未来城市/机械结构",
+        "科技光效与界面层次",
+        "异星/未来空间叙事"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "light",
+        "form",
+        "space",
+        "scale"
+      ],
+      "domain_assignment": {
+        "method": "external_source_domain",
+        "rule": "external_assets.primary_domain",
+        "source_domain_code": "S06"
+      },
+      "high_risk": true,
+      "mapping_id": "CVE-106",
+      "not_formal_asset": true,
+      "planned_domain": "天体物理",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "sparse_source_fact"
+      ],
+      "sample_included": false,
+      "source_asset_id": "EXT-S06-4010488176",
+      "source_fact": "Nebula? No, It the Cat Eye Crater!",
+      "source_ids": [
+        "S06"
+      ],
+      "source_license": [
+        "S06:public_domain"
+      ],
+      "source_name_en": "Nebula? No, It the Cat Eye Crater!",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "星云气体与尘埃层次",
+        "星体辐射与光谱色",
+        "深空尺度与引力结构"
+      ]
+    }
+  ],
+  "manifest_hash": "470bb124230435726f04adb5585d85e88f95247a0e4d54bcffdd786884b6df6b",
+  "promoted": false,
+  "request_id": "REVIEW-external_wave2",
+  "review_policy": "10% batch sampling plus full review of high-risk items",
+  "sample_count": 40,
+  "sample_ids": [
+    "CVE-440",
+    "CVE-133",
+    "CVE-430",
+    "CVE-152",
+    "CVE-443",
+    "CVE-360",
+    "CVE-377",
+    "CVE-139",
+    "CVE-298",
+    "CVE-475",
+    "CVE-130",
+    "CVE-495",
+    "CVE-103",
+    "CVE-478",
+    "CVE-201",
+    "CVE-286",
+    "CVE-221",
+    "CVE-110",
+    "CVE-435",
+    "CVE-211",
+    "CVE-196",
+    "CVE-355",
+    "CVE-265",
+    "CVE-237",
+    "CVE-432",
+    "CVE-135",
+    "CVE-276",
+    "CVE-142",
+    "CVE-362",
+    "CVE-102",
+    "CVE-459",
+    "CVE-244",
+    "CVE-312",
+    "CVE-159",
+    "CVE-452",
+    "CVE-207",
+    "CVE-222",
+    "CVE-471",
+    "CVE-483",
+    "CVE-351"
+  ],
+  "sample_rate": 0.1,
+  "sample_seed": "sample-v1",
+  "schema_version": 1,
+  "status": "pending_human_review",
+  "union_review_count": 41,
+  "union_review_ids": [
+    "CVE-440",
+    "CVE-133",
+    "CVE-430",
+    "CVE-152",
+    "CVE-443",
+    "CVE-360",
+    "CVE-377",
+    "CVE-139",
+    "CVE-298",
+    "CVE-475",
+    "CVE-130",
+    "CVE-495",
+    "CVE-103",
+    "CVE-478",
+    "CVE-201",
+    "CVE-286",
+    "CVE-221",
+    "CVE-110",
+    "CVE-435",
+    "CVE-211",
+    "CVE-196",
+    "CVE-355",
+    "CVE-265",
+    "CVE-237",
+    "CVE-432",
+    "CVE-135",
+    "CVE-276",
+    "CVE-142",
+    "CVE-362",
+    "CVE-102",
+    "CVE-459",
+    "CVE-244",
+    "CVE-312",
+    "CVE-159",
+    "CVE-452",
+    "CVE-207",
+    "CVE-222",
+    "CVE-471",
+    "CVE-483",
+    "CVE-351",
+    "CVE-106"
+  ],
+  "wave": "external_wave2"
+}

@@ -28,9 +28,10 @@ python3 complete_assets.py build
 python3 complete_assets.py audit
 python3 six_engine_trial.py
 python3 candidate_pipeline.py
+python3 candidate_review_packet.py
 ```
 
-- `visual_cli.py` 的 `concept` / `director` 当前不暴露 `--layer`，默认使用 legacy 目录；完整资产层检索/组合走 `typed_delivery.py --layer complete_asset`、`creative_delivery.py --layer complete_asset` 与 `six_engine_trial.py`。`complete_assets.py`、`six_engine_trial.py`、`candidate_pipeline.py` 是独立脚本入口。
+- `visual_cli.py` 的 `concept` / `director` 当前不暴露 `--layer`，默认使用 legacy 目录；完整资产层检索/组合走 `typed_delivery.py --layer complete_asset`、`creative_delivery.py --layer complete_asset` 与 `six_engine_trial.py`。`complete_assets.py`、`six_engine_trial.py`、`candidate_pipeline.py`、`candidate_review_packet.py` 是独立脚本入口。
 
 ## 数据与状态
 

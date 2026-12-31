@@ -1,29 +1,32 @@
 # 测试报告
 
-## 当前工作树（2026-12-31，完整资产层与六引擎闭环）
+## 最新增量：待审候选人工抽样清单（2026-12-31）
 
 - 状态：**PARTIAL**；完整视觉资产 **400 / 10,000**（尚差 9,600）；映射层 400、legacy 63、research_atom 12、CKU 公开知识 7,232 分账统计。
-- 基线 HEAD：`9d89cf83`（本地工作树相对该提交有未提交改动）；Python 本地 3.14.10；workflow 配置 Python 3.12。
-- 本地命令：`cd visual-engine && python3 -m unittest discover -s tests` → **334 tests OK**（0 fail / 0 skip，2026-12-31 本地运行）。
+- 基线 HEAD：`baf302e0a463011b4f1c625d23c3658365419df3`；新增 `candidate_review_packet.py`、`tests/test_candidate_review_packet.py` 与 `data/expansion/review_packets/` 正在本工作树中，尚未提交。Python 本地 3.14.10；workflow 配置 Python 3.12。
+- 本地命令：`cd visual-engine && python3 -m unittest discover -s tests` → **339 tests OK**（0 fail / 0 skip，2026-12-31 本地运行）。
 - 新增/更新测试覆盖：
   - `tests/test_complete_assets.py`（8）：基线冻结与漂移拒绝、400 条 schema round-trip、分层计数与 PARTIAL/9,600、来源引用与视觉域覆盖、映射层人工接受 vs 升级字段未审核、机制留空、领域规则、统一目录分层与 catalog 只读适配。
   - `tests/test_six_engine_trial.py`（3）：六引擎试验结构检查、3 个严格 typed 记录与 unknown 保持、研究链接/评估边界、保存的试验报告一致性。
   - `tests/test_candidate_pipeline.py`（5）：600 条待审候选与 400 完整资产无重叠、流水线 1,000 但仅 400 计入目标、两个 pending 审核请求不声称人工接受、manifest 哈希、领域规划与 6 个缺口领域。
+  - `tests/test_candidate_review_packet.py`（5）：抽样清单仍 `pending_human_review` / `human_accepted=0` / `promoted=false`、 deciding fields 为空；确定性 10% 抽样（40/20）；高风险全量合并且并集为 41/42；manifest hash 与流水线/原始候选一致；Markdown 含 ID 与人工确认说明。
   - 更新 `test_visual_cli.py`、`test_studio.py`、`test_release_package.py`、`test_database_v2.py`、`test_research_audit.py`、`test_source_registry.py`：12 Sources、400 完整资产分层、`--layer` / `--complete-search`、完整资产区块与打包计数。
 - 本地 CI 等价检查（2026-12-31 本地工作树，全部通过）：
-  - `python3 -m unittest discover -s tests` → 334 tests OK；`python3 build.py`；`python3 -m compileall -q ...`（workflow 列表含新脚本与 tests）。
+  - `python3 -m unittest discover -s tests` → 339 tests OK；`python3 build.py`；`python3 -m compileall -q ...`（workflow 列表含 `candidate_review_packet.py` 与 tests）。
   - Research/brief/dimension/typed/UI demos 与 JSON 解析；`source_registry.py --strict`、`asset_quality.py`、`research_audit.py`、`migration_preflight.py`。
   - CLI/task smoke：`status`、`dimensions`、`search`、`task create/run/results`、`studio.py --help`。
   - SQLite v2：`--build` + `--stats` 断言 `assets=63, sources=12, dimensions=36, complete_assets=400, formal_asset_count=0, complete_visual_asset_count=400, mapping_layer_visual_asset_count=400, PARTIAL`；`--complete-search Biomineralization` 首条 `VA-CVA-001`；backup 与 research queue 生成成功。
   - 完整资产层 smoke：`complete_assets.py verify-baseline` / `audit`、`asset_catalog.py stats`（`by_layer` 4 层）、`visual_cli.py validate --require-formal`、`six_engine_trial.py`（`all_checks_passed=true`）、`candidate_pipeline.py`（400 完整 + 600 待审 = 1,000 流水线，仅 400 计入目标，PARTIAL）。
+  - 人工抽样清单 smoke：`candidate_review_packet.py` 本地运行通过；index 为 `pending_human_review`、`human_accepted=0`、`promoted=false`；external wave2 `sample=40 / high_risk=1 / union=41`，CKU wave3 `sample=20 / high_risk=24 / union=42`；所有候选仍 `pending_review`、`not_formal_asset=true`。
   - CKU 公开知识 smoke：公开 7,232 条/S01=0；`cku_visual` 校验 400 候选/400 关联；promotion dry-run/run/export 400；review audit 400 promoted。
   - Creative delivery：legacy 与 complete 层（`examples/creative-delivery-complete.json`，subject `VA-CVA-001`）typed delivery 均通过。
   - 本地打包演练：`python3 release_package.py --out build/dist-test --include-untracked` 成功；`RELEASE_INFO.json` / `DATA_MANIFEST.json` 为 `PARTIAL`、`complete_visual_assets=400`、`mapping_layer_visual_assets=400`、`registered_sources=12`、`remaining_to_10000=9600`；source/data ZIP 均无 build/cache/dist/private/S01；data 包含 `data/complete-assets/*`、`data/expansion/pipeline_report.json`、wave2/wave3 待审候选与 `visual-v2.sqlite`。提交后已按 commit `8f7c56d...` / run `52930191591` 重新构建 `dist/`，并随文档更新提交。
 - 本地演练修正：`visual_cli.py status > build/cli-status.json` 原先只在新 smoke 步骤生成，已在 CLI smoke 步骤补上；complete 层 typed delivery 需要 `examples/creative-delivery-complete.json`（subject `VA-CVA-001`），已加入示例并更新 workflow。
-- **GitHub Actions（2026-12-31）**：commit `8f7c56d03d277224bd79cdade4698d4a503eadc2` 的 Visual engine run [52930191591](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52930191591) `completed/success`，job `163870847277` 全部步骤成功（Test and build、Research/brief、CLI/task、SQLite v2、Complete asset layer & six-engine trial、CKU public knowledge、Delivery gate、Scoped batch、Creative delivery、Package、upload-artifact）；日志确认 `Ran 334 tests`。Artifact `visual-engine-development`，ID `18314348484`，9,157,289 bytes，到期 `2027-01-07T08:19:24Z`。
+- **GitHub Actions（上一代码版本，2026-12-31）**：commit `8f7c56d03d277224bd79cdade4698d4a503eadc2` 的 Visual engine run [52930191591](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52930191591) `completed/success`，job `163870847277` 全部步骤成功（Test and build、Research/brief、CLI/task、SQLite v2、Complete asset layer & six-engine trial、CKU public knowledge、Delivery gate、Scoped batch、Creative delivery、Package、upload-artifact）；日志确认 `Ran 334 tests`。Artifact `visual-engine-development`，ID `18314348484`，9,157,289 bytes，到期 `2027-01-07T08:19:24Z`。
 - 下载 artifact 校验：`SHA256SUMS.txt` 全部 OK；source ZIP `ac150b00bf4f060bf0a0c0f4b7ab36abe7245e833f0563a50f1e86037b16af97`（248 entries）、data ZIP `feee48c9c1a84b3346fe77a4e8fc3b3336ef3f581715aff1f378158d001fc2dd`（82 entries）、SQLite `c7ca1e9e7ec3ec9225426a5163120293d8ed9b41b9db0dc62b9f82782bbea476`；`RELEASE_INFO.json` 为 PARTIAL、commit `8f7c56d...`、ci_run `52930191591`，counts：complete 400 / schema-valid 400 / mapping 400 / sources 12 / remaining 9600；ZIP 无 `/build/`、`/dist/`、`__pycache__` 或私有数据，data 包含 `data/complete-assets/*`、`data/expansion/pipeline_report.json`、wave2/wave3 待审候选与 SQLite。
 - 下载后 clean-extract：在仓库外临时目录解压 source ZIP，`python3 -m unittest discover -s tests` → **334 tests OK**；`complete_assets.py verify-baseline`（`MAPBASE-569245aa52b19285`）、`complete_assets.py audit`（400/400、PARTIAL、9,600）、`candidate_pipeline.py`（400 + 600 = 1,000 流水线，仅 400 计入）、`database_v2.py`（complete 400 / mapping 400 / legacy formal 0 / sources 12）与 `visual_cli.py validate --require-formal` 均通过。注：若把源码 ZIP 解压到本仓库目录内部，`test_release_package` 的 `git ls-files` 会受外层仓库影响而报 "no tracked project files found"；在仓库外干净目录解压即通过，这是测试环境路径效应，不是包内容问题。
-- `dist/` 已按 commit `8f7c56d...` / run `52930191591` 重新构建并更新 `SHA256SUMS.txt`；当前哈希见 `docs/RELEASE_NOTES.md`。后续仅文档/dist 提交触发的 CI run 不代表代码变化；功能与 smoke 已由 52930191591 验证。
+- `dist/` 已按 commit `8f7c56d...` / run `52930191591` 重新构建并更新 `SHA256SUMS.txt`；当前哈希见 `docs/RELEASE_NOTES.md`。新增抽样清单脚本/数据尚未包含在该历史 `dist/` 中，需在提交并通过新 CI 后按新 commit 重建。
+- **待办**：提交本增量 → 核验新 Actions run（339 tests）与 artifact → 重建 `dist/` 并记录新哈希；在此之前不把 52930191591 当作抽样清单代码的远端 CI 证据。
 - 关键口径：`six_engine_trial` 评估 1.0 仅表示五项确定性文本/结构规则通过；29/36 维保持显式 unknown；机制 0 条；升级字段人工审核 0 条；候选流水线 1,000 不等于 1,000 条完整资产。
 
 ## 历史测试记录（截至 2026-12-30）
