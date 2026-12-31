@@ -163,7 +163,7 @@ Commit 317197b18ee014c8f3f41f4e76d606af4302bdd4 adds role_policy lexical require
 - Local suite 307 tests; Actions run `52857930271` passed 307 tests/artifact `18283649138`. Formal visual assets 100, still 9,900 short of 10,000; visual features are design derivations, not independent scientific verification.
 - Knowledge assets and candidates do not count toward the 10,000 visual-asset gate. Do not call this final V1.0: 0 formal visual assets vs 10k, partial engines, no image evaluation/complete import-export/browser E2E. `ACCEPTANCE_REPORT.md` remains PARTIAL; data gate BLOCKED.
 
-## 当前状态（2026-12-31）：完整资产层 v1 + 六引擎闭环 + 扩量准备
+## 历史状态（2026-12-31，400 条阶段）：完整资产层 v1 + 六引擎闭环 + 扩量准备
 
 - **状态保持 PARTIAL**：完整视觉资产 **400 / 10,000**，尚差 9,600；1,000 里程碑尚差 600。不得称为最终 V1.0，不得把候选/知识/映射/legacy 计入 10,000。
 - **完整资产层 v1**：`complete_assets.py` 以 `data/complete-assets/mapping_baseline.json`（ID `MAPBASE-569245aa52b19285`）冻结 400 条人工接受映射、4 个候选文件、3 个批次、外部资产、公开知识层、12 条 Source、taxonomy 与 36 维输入的 SHA-256；`build` 生成 `data/complete-assets/visual_assets_v1.jsonl` 400 条严格 `Asset` v1（schema 400/400，`evidence_level=derived`，`quality_status=researched`，20/20 视觉域）。
@@ -180,7 +180,7 @@ Commit 317197b18ee014c8f3f41f4e76d606af4302bdd4 adds role_policy lexical require
 - `dist/` 已按 commit `8f7c56d...` / run `52930191591` 重建并提交：source `f92cf7e9dcc553185d1f74fe9dc14799043819255ccce050d53b0963e3e27054`、data `fd025f1c7cb79b8c4fa52eed8262b5efcdae892951a06e8ecc890a9d3bdb1307`、sqlite `a2a1364568db3214f0ba4f6db1064c81c2065797e4b8d94d96eaf06a65cdbcbb`；CI artifact 内重新构建的 ZIP 哈希为 `ac150b00...`/`feee48c9...`，计数一致。
 - 注意：clean-extract 测试必须在仓库外目录运行；若解压到本仓库内，`test_release_package` 的 `git ls-files` 受外层仓库影响会误报 no tracked files（非包缺陷）。文档/dist 提交后还会触发新的 CI run，应确认最终 HEAD 的最新 run 状态。
 
-## 增量：待审候选抽样清单（2026-12-31，工作树）
+## 历史增量（400 条阶段）：待审候选抽样清单（2026-12-31，工作树）
 
 - 新增 `candidate_review_packet.py`：为 `REVIEW-external_wave2`、`REVIEW-cku_wave3` 生成确定性 10% 样本 + 高风险全量清单，写入 `data/expansion/review_packets/index.json`、两个 `.md` 与两个 `.json`。所有决定字段仍为 null，`status=pending_human_review`、`human_accepted=0`、`promoted=false`；不是人工接受记录。
 - 外部 wave2：候选 400，10% 抽样 40，高风险 1（`CVE-106` sparse fact）→ 并集 41（实际采样率 0.1025）；manifest `470bb124230435726f04adb5585d85e88f95247a0e4d54bcffdd786884b6df6b`。
@@ -191,3 +191,19 @@ Commit 317197b18ee014c8f3f41f4e76d606af4302bdd4 adds role_policy lexical require
 - `dist/` 已按 commit `fdf644e...` / run `52933227997` 重建：source `34da10328de512037c76d6d77a51a333bf36a4121360bb95b10f1c611c5d40cf`、data `c07c5a52e7f2ae589b4b4a1165870ae5d9f5033e40b731c7184b8602b659f24b`、sqlite `5e1b9e7d105dce8a4654572876033dbe4fca613d7f51deabe02d12ce05a6e19b`；包内含抽样清单脚本/测试与 5 个 review packet 文件。
 
 - 最终清单修订（2026-12-31）：发现公开 CKU wave3 有 19 条 S04 材料（`CVA-441`–`CVA-459`）的 `source_fact` 只是占位说明「no definition text is present in this row」，新增 `placeholder_source_fact` 高风险规则；CKU 高风险 24→42、并集 42→59（实际采样率 0.295），external 仍 41。已提交 `cbe82b3514760cc84c17f4229c484e243a9d353d`；Actions run `52933993146` success（339 tests），artifact `18315758756`（9,283,120 bytes，到期 `2027-01-07T08:47:15Z`）；下载校验、仓库外 clean-extract 339 tests 与 41/59 packet smoke 通过。`dist/` 已按该 commit/run 重建：source `64e2737f4500ee5ae761a490eac516b33eb481bcf6dd8e0c766ec9717aef59b2`、data `0b4266a6220231980c518d6a472505117e5bd9344eb41a4d15a9f027a1a0fcc4`、sqlite `3dd683568af61a64da8b20a5391f2eaf5a969f8417a82e720b519a9a88a86783`。待用户确认，未记录任何人工接受或晋升。
+
+
+## 最新状态（2026-12-31）：1,000 完整资产达成，wave2/wave3 已接受并晋升
+
+- **状态保持 PARTIAL**：完整视觉资产 **1,000 / 10,000**，尚差 9,000；1,000 里程碑已达成。不得称为最终 V1.0，不得把候选/知识/映射/legacy 计入 10,000。
+- **真实人工批次（5 个，共 1,000 条映射）**：
+  - 历史三批 human full_review：`BATCH-d451ef2162f7791a` 100、`BATCH-ae1a145e0812bd2b` 200、`BATCH-134af71b2e420565` 100。
+  - 用户于 2026-12-31 对话中确认「确认 external_wave2 整批接受；cku_wave3 整批接受（接受规则近似域与占位事实风险）」：`BATCH-b782f1884794144f` external_wave2 400 条（抽样并集 41 = 40 抽样 + 1 高风险 `CVE-106`，实际采样率 0.1025，manifest `470bb124230435726f04adb5585d85e88f95247a0e4d54bcffdd786884b6df6b`）与 `BATCH-5089a71f248e3190` cku_wave3 200 条（抽样并集 59 = 20 抽样 + 42 高风险含 19 条占位 source_fact，实际采样率 0.295，manifest `ef85845a6406fcc2cc77198833d31351b0125a9987d495e9f593076eefe8d2ca`）。全部 reviewer=user、reviewer_kind=human、full_review=false；无拒绝项；两个批次均于 2026-12-31T09:03:54Z 标记 promoted=true。
+- **晋升与数据层**：`data/cku-public/visual_assets.jsonl` 现有 1,000 条映射；`build/visual-assets.sqlite` 重建/晋升 1,000 条（0 rejected，promotion log 1,000）；`complete_assets.py` 基线刷新为 `MAPBASE-47b94910be6a7389`（version 2，取代 `MAPBASE-569245aa52b19285`，冻结 1,000 映射/1,000 候选/6 个候选文件/500 外部资产/5 批次/12 Source）；`data/complete-assets/visual_assets_v1.jsonl` 重建为 1,000 条严格 `Asset` v1（schema 1,000/1,000，20/20 领域）。原始 400 条映射 JSONL 行在再导出后逐行一致；新 600 条带新批次 ID。
+- **审核边界**：映射层人工接受 1,000 条（400 full_review + 600 抽样风险接受）；升级字段 `enrichment_review_status="not_human_reviewed"`，人工审核 0 条；`mechanism` 0 条；用户明确接受 CKU wave3 规则近似域与 19 条占位事实风险。
+- **Research/领域**：`fact` 1,000/1,000（959 公开定义 + 41 仅标识无定义）；来源 S02 392、S03 67、S04 42、S06 60、S07 70、S09 370；领域分配外部 500 `external_source_domain`、CKU 500 `cku_visual_domain_rule`（9 exact_title、71 keyword、420 source_default）。
+- **领域缺口**：晋升后仍有 6 个视觉域低于每域 50：仿生学 9、地质矿物 27、植物形态 14、珠宝金工 9、世界神话 9、电影摄影 10；需新的许可兼容公开来源。
+- **流水线与清单**：`candidate_pipeline.py` 报告 1,000 原始候选全部晋升、0 待审、`all_checks_passed=true`；原始 wave2/wave3 文件保持历史 `pending_review` / `not_formal_asset=true` 标记；`candidate_review_packet.py` 清单解析为 `status=accepted_and_promoted`、`human_accepted` 400/200（总 600）、`promoted=true`，逐项 decision/reason 保持 null（批次级决定）。
+- **入口与产物**：`cku_visual.py load_all()` 载入 1,000 候选（`pending_review=0`、`promoted_mappings=1000`）；`asset_catalog.py` 四层 `complete_asset=1,000 / legacy_seed=63 / research_atom=12 / visual_mapping=1,000`；`visual_cli.py status` 1,000 / 10,000 / 9,000 / PARTIAL；SQLite v2 `complete_assets=1,000`、`formal_visual_assets=1,000`；`visual_review_report.json`、`formal_visual_audit.json`、`visual_expansion_plan.json`、`six_engine_trial.json`（13 项检查通过）、`pipeline_report.json` 均已按 1,000 条重新生成。
+- **本地验证**：`python3 -m unittest discover -s tests` → **339 tests OK**；workflow 断言已更新为 1,000 / 9,000 / 0 待审 / 批次解析状态。
+- **待办**：提交推送并核验新 CI run/artifact（含仓库外 clean-extract）；按最终 commit/run 重建 `dist/` 为 PARTIAL（1,000 完整 / 1,000 映射 / 12 Source / 剩余 9,000）并记录真实哈希；后续为 6 个缺口领域补充许可兼容公开来源，再走真实人工审核与版本化基线刷新。

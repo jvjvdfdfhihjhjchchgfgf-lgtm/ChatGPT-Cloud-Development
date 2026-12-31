@@ -29,6 +29,7 @@ RESEARCH_FILES = (
 )
 FORMAL_VISUAL_ASSETS = ROOT / "data" / "cku-public" / "visual_assets.jsonl"
 EXTERNAL_ASSETS = ROOT / "data" / "public-external" / "assets.jsonl"
+EXTERNAL_WAVE2_ASSETS = ROOT / "data" / "public-external" / "assets_wave2.jsonl"
 DEFAULT_DB = ROOT / "build" / "asset-catalog.sqlite"
 
 # Approximate bridge from CKU source-domain codes to the project's 20 visual
@@ -80,9 +81,10 @@ def _as_list(value: Any) -> list:
 
 def _external_domain_map() -> dict[str, str]:
     result = {}
-    for row in _read_jsonl(EXTERNAL_ASSETS):
-        if row.get("asset_id") and row.get("primary_domain"):
-            result[row["asset_id"]] = row["primary_domain"]
+    for path in (EXTERNAL_ASSETS, EXTERNAL_WAVE2_ASSETS):
+        for row in _read_jsonl(path):
+            if row.get("asset_id") and row.get("primary_domain"):
+                result[row["asset_id"]] = row["primary_domain"]
     return result
 
 

@@ -22,22 +22,22 @@
     "高级时装"
   ],
   "approx_visual_domains_missing": [],
-  "average_prompt_chars": 155.3,
+  "average_prompt_chars": 161.2,
   "by_cku_domain": {
     "BIO": 87,
     "CHM": 50,
-    "GIS": 1,
-    "JWL": 4,
-    "MAT": 12,
+    "GIS": 3,
+    "JWL": 8,
+    "MAT": 27,
     "MED": 70,
-    "MFG": 20,
+    "MFG": 75,
     "OPT": 6,
-    "PHI": 10,
-    "PSY": 25,
-    "S06": 20,
-    "S07": 30,
-    "S09": 50,
-    "SOC": 15
+    "PHI": 35,
+    "PSY": 39,
+    "S06": 60,
+    "S07": 70,
+    "S09": 370,
+    "SOC": 100
   },
   "by_cku_domain_name": {
     "BIO": "生物与生命科学",
@@ -56,33 +56,33 @@
     "SOC": "社会与文化科学"
   },
   "by_external_visual_domain": {
-    "东方幻想": 10,
-    "哲学意识": 10,
-    "天体物理": 10,
-    "建筑空间": 10,
-    "数学拓扑": 10,
-    "未来科幻": 10,
-    "海洋科学": 10,
-    "生成艺术": 10,
-    "量子物理": 10,
-    "高级时装": 10
+    "东方幻想": 50,
+    "哲学意识": 50,
+    "天体物理": 50,
+    "建筑空间": 50,
+    "数学拓扑": 50,
+    "未来科幻": 50,
+    "海洋科学": 50,
+    "生成艺术": 50,
+    "量子物理": 50,
+    "高级时装": 50
   },
   "by_quality_status": {
-    "researched": 400
+    "researched": 1000
   },
   "by_review_status": {
-    "human_accepted": 400
+    "human_accepted": 1000
   },
   "by_reviewer": {
-    "user": 400
+    "user": 1000
   },
   "by_source": {
-    "S02": 211,
+    "S02": 392,
     "S03": 67,
-    "S04": 23,
-    "S06": 20,
-    "S07": 30,
-    "S09": 50
+    "S04": 42,
+    "S06": 60,
+    "S07": 70,
+    "S09": 370
   },
   "dimension_coverage": [
     "atmosphere",
@@ -112,11 +112,11 @@
     "visual_hierarchy"
   ],
   "duplicate_source_asset_ids": {},
-  "formal_assets_with_36_dimension_tags": 400,
-  "formal_assets_with_sources": 400,
-  "formal_visual_assets": 400,
+  "formal_assets_with_36_dimension_tags": 1000,
+  "formal_assets_with_sources": 1000,
+  "formal_visual_assets": 1000,
   "notice": "Domain bridge is approximate. CKU-domain and external visual-domain mappings are both included; visual features are design derivations, not independent scientific verification.",
-  "unique_mappings": 400,
-  "unique_prompts": 395,
-  "unique_source_assets": 400
+  "unique_mappings": 1000,
+  "unique_prompts": 995,
+  "unique_source_assets": 1000
 }

@@ -2,41 +2,37 @@
 
 ## 预发布状态（2026-12-31）：PARTIAL
 
-本版本是 **V1.0 预发布开发版，状态 PARTIAL**，不是最终 V1.0。**完整视觉资产 400 / 10,000，尚差 9,600 条**；1,000 完整资产里程碑尚差 600 条。
+本版本是 **V1.0 预发布开发版，状态 PARTIAL**，不是最终 V1.0。**完整视觉资产 1,000 / 10,000，尚差 9,000 条**；1,000 完整资产里程碑已达成（尚差 0 条）。
 
-### 本阶段新增（完整资产层与六引擎闭环）
+### 本阶段新增（wave2/wave3 人工接受、晋升与 1,000 完整资产层）
 
-- **完整视觉资产层 v1**：400 条由人工接受视觉映射升级的严格 `Asset` v1 记录（`data/complete-assets/visual_assets_v1.jsonl`），schema 400/400，覆盖 20/20 视觉域；`evidence_level="derived"`、`quality_status="researched"`。
-- **映射基线冻结**：`data/complete-assets/mapping_baseline.json`（ID `MAPBASE-569245aa52b19285`）以 SHA-256 冻结 400 条映射、候选、3 个人工批次、外部资产与来源；`complete_assets.py verify-baseline` 检出漂移。
-- **Research 字段**：400 条均含 `fact`（378 条公开定义、22 条仅有标识无定义）；`mechanism` 全部留空并标注 `not_documented_in_selected_public_metadata`（0 条编造）；视觉特征全部标注 `design_derivation`。
-- **审核边界**：400 条仅保留映射层人工接受记录（`review_scope="visual_mapping"`，3 个 human full_review 批次，manifest 哈希逐一校验）；升级字段 `enrichment_review_status="not_human_reviewed"`，人工审核 0 条。
-- **统一目录**：`asset_catalog.py` 提供 `complete_asset`（400）、`legacy_seed`（63）、`research_atom`（12）、`visual_mapping`（400）四层；只有 `complete_asset` 计入 10,000 目标。`asset_engine.py`、`director.py`、`concept_search.py`、`creative_delivery.py`、`typed_delivery.py` 支持 `layer="complete_asset"`。
-- **入口更新**：`visual_cli.py` 的 `status` 报告完整资产 400/10,000/9,600/PARTIAL，`search`/`show` 支持 `--layer`，`validate --require-formal` 校验完整资产层；`database_v2.py` 新增 `complete_assets` 表与 FTS；`studio.py` 新增“完整视觉资产 v1”检索/详情，并将旧映射区改标为“映射层 · 人工接受视觉映射”；`release_package.py` 与 `research_audit.py` 按层报告。
+- **人工接受与晋升**：用户于 2026-12-31 明确确认整批接受 `external_wave2` 与 `cku_wave3`，并接受 CKU wave3 规则近似域与 19 条 S04 占位 source_fact 风险；无拒绝项。新增真实人类批次：
+  - `BATCH-b782f1884794144f`：external_wave2 400 条映射，抽样并集 41（40 抽样 + 1 高风险），实际采样率 0.1025，manifest `470bb124230435726f04adb5585d85e88f95247a0e4d54bcffdd786884b6df6b`；
+  - `BATCH-5089a71f248e3190`：cku_wave3 200 条映射，抽样并集 59（20 抽样 + 42 高风险，含 19 条占位 source_fact），实际采样率 0.295，manifest `ef85845a6406fcc2cc77198833d31351b0125a9987d495e9f593076eefe8d2ca`。
+- **完整视觉资产层 v1**：1,000 条由人工接受视觉映射升级的严格 `Asset` v1 记录（`data/complete-assets/visual_assets_v1.jsonl`），schema 1,000/1,000，覆盖 20/20 视觉域；`evidence_level="derived"`、`quality_status="researched"`。
+- **映射基线冻结**：`data/complete-assets/mapping_baseline.json`（ID `MAPBASE-47b94910be6a7389`，version 2，取代 `MAPBASE-569245aa52b19285`）以 SHA-256 冻结 1,000 条映射、6 个候选文件、5 个批次、两个外部资产文件与来源；`complete_assets.py verify-baseline` 检出漂移。
+- **Research 字段**：1,000 条均含 `fact`（959 条公开定义、41 条仅有标识无定义，其中含 19 条 S04 占位事实）；`mechanism` 全部留空并标注 `not_documented_in_selected_public_metadata`（0 条编造）；视觉特征全部标注 `design_derivation`。
+- **审核边界**：1,000 条仅保留映射层人工接受记录（`review_scope="visual_mapping"`，5 个批次 manifest 哈希逐一校验；400 full_review + 600 抽样风险接受）；升级字段 `enrichment_review_status="not_human_reviewed"`，人工审核 0 条。
+- **统一目录**：`asset_catalog.py` 提供 `complete_asset`（1,000）、`legacy_seed`（63）、`research_atom`（12）、`visual_mapping`（1,000）四层；只有 `complete_asset` 计入 10,000 目标。`asset_engine.py`、`director.py`、`concept_search.py`、`creative_delivery.py`、`typed_delivery.py` 支持 `layer="complete_asset"`。
+- **入口更新**：`visual_cli.py` 的 `status` 报告完整资产 1,000/10,000/9,000/PARTIAL，`search`/`show` 支持 `--layer`，`validate --require-formal` 校验完整资产层；`database_v2.py` 新增 `complete_assets` 表与 FTS；`studio.py` 新增“完整视觉资产 v1”检索/详情，并将旧映射区改标为“映射层 · 人工接受视觉映射”；`release_package.py` 与 `research_audit.py` 按层报告。
 - **六引擎闭环试验**：`six_engine_trial.py` 在 `VA-CVA-001` 上跑通 Research → Asset → Dimension → Concept → Director → Evaluation，生成 3 个严格 `Concept` / `DirectorPlan` / `EvaluationResult`，13 项结构检查全部通过（`data/complete-assets/six_engine_trial.json`）。评估 1.0 仅为五项确定性文本/结构规则，29/36 维度保持显式 unknown；不是人工、事实、审美或图像验收。
-- **扩量准备**：`candidate_pipeline.py` 盘点 600 条待审自动候选（外部 wave2 `CVE-101`–`CVE-500` 400 条 + 公开 CKU wave3 `CVA-301`–`CVA-500` 200 条），生成 `data/expansion/pipeline_report.json` 与两个 `pending_human_review` 审核请求（`human_accepted=0`、`promoted=false`）；候选不计入 10,000 目标。
+- **扩量流水线**：`candidate_pipeline.py` 盘点 1,000 条原始候选（原 400 + wave2 400 + wave3 200），全部已晋升，`pending_candidates=0`；两个审核请求解析为 `accepted_and_promoted`（`human_accepted` 400/200、`promoted=true`）。`candidate_review_packet.py` 清单保留抽样/高风险快照并记录批次解析结果；原始候选文件保持历史 `pending_review` / `not_formal_asset=true` 标记。
+- **领域缺口**：晋升后仿生学（9）、地质矿物（27）、植物形态（14）、珠宝金工（9）、世界神话（9）、电影摄影（10）6 个视觉域仍低于每域 50 条，需要新的许可兼容公开来源。
 - **来源**：`research/sources.json` 共 12 条 Source（11 accessible、1 access_failed），0 悬空引用。
-- **人工抽样清单**：新增 `candidate_review_packet.py` 与 `data/expansion/review_packets/`；外部 wave2 10% 抽样 40 + 高风险 1 = 41（实际采样率 0.1025），公开 CKU wave3 10% 抽样 20 + 高风险 42 = 59（实际采样率 0.295；高风险含 19 条占位 source_fact）；所有决定字段为空、`status=pending_human_review`、`human_accepted=0`、`promoted=false`。CKU wave3 全批视觉域为规则近似，清单已明确提示。
-- **本地测试**：`python3 -m unittest discover -s tests` **339 tests OK**（2026-12-31）。
-- **CI**：commit `cbe82b3514760cc84c17f4229c484e243a9d353d` 的 Actions run [52933993146](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52933993146) `completed/success`，339 tests；artifact `18315758756`（9,283,120 bytes，到期 `2027-01-07T08:47:15Z`），下载校验 SHA256SUMS/ZIP/clean-extract 339 tests 及 packet smoke（41/59）全部通过。上一提交 run `52933227997`（339 tests）为补充 placeholder 高风险前的清单版本；run `52930191591`（334 tests）为完整资产层首次验证记录。
-- **当前 PARTIAL 包（由 commit `cbe82b3...` / run `52933993146` 构建并提交到 `dist/`）**：
-  - 源码 `Visual_Engine_Development_PARTIAL-src.zip`：SHA-256 `64e2737f4500ee5ae761a490eac516b33eb481bcf6dd8e0c766ec9717aef59b2`
-  - 数据 `Visual_Asset_Data_PARTIAL.zip`：SHA-256 `0b4266a6220231980c518d6a472505117e5bd9344eb41a4d15a9f027a1a0fcc4`
-  - SQLite `visual-v2.sqlite`：SHA-256 `3dd683568af61a64da8b20a5391f2eaf5a969f8417a82e720b519a9a88a86783`
-  - `DATA_MANIFEST.json`：SHA-256 `4c7de1cdf9b97ceed1bf223f8cbca316e3e66f06ff0a46ca56b37f2b245ded5d`；`RELEASE_INFO.json`：SHA-256 `bb99000f1cd177954cfa7c6f88e2c99cedbad5687ba7c0b346a0edae07e069b0`
-  - 包内 `RELEASE_INFO.json` 明确 `release_status=PARTIAL`、`complete_visual_assets=400`、`complete_assets_schema_valid=400`、`mapping_layer_visual_assets=400`、`registered_sources=12`、`remaining_to_10000=9600`；source 包含抽样清单脚本/测试，data 包含 5 个清单文件（external 41 / CKU 59，CKU 高风险含 19 条 placeholder source_fact）。
-  - 注意：CI artifact 内重新构建的 ZIP 哈希为 `579f4aa3...f1ee` / `ba5e939c...27f7`，与提交到 `dist/` 的包不同，但计数与校验一致；以 `SHA256SUMS.txt` 为准。
+- **本地测试**：`python3 -m unittest discover -s tests` **339 tests OK**（2026-12-31 本地运行）。
+- **CI 与包**：本批次提交推送后核验新的 GitHub Actions run/artifact，并按最终 commit/run 重建 `dist/`（PARTIAL，1,000 完整 / 1,000 映射 / 12 Source / 剩余 9,000）；在重建完成前，`dist/` 中旧包（由 commit `cbe82b3...` / run `52933993146` 构建，400 完整资产）仅为历史构建，不得作为当前状态证据。
 
 ### 明确不含
 
-- 10,000 条完整视觉资产（当前 400 条；9,600 条未完成）；1,000 完整资产里程碑（尚差 600 条）；
-- 600 条待审候选的人工审核与晋升；任何自动晋升或 AI 预审冒充人工接受；
+- 10,000 条完整视觉资产（当前 1,000 条；9,000 条未完成）；
+- 缺口领域（仿生学、地质矿物、植物形态、珠宝金工、世界神话、电影摄影）新增许可兼容公开来源与后续人工审核；
 - 完整资产升级字段（research/domain/usage/combination 等）的独立人工复核；
 - 独立事实审核、claim-level 来源定位、完整研究采集与抓取调度；
 - 完整语义维度解析/可执行冲突规则、五差异变体、高阶商业导演模板、完整 18 项评估；
 - 真实图像生成、图像/审美/原创性评估；
 - 完整导入导出、多进程并发任务、浏览器 E2E、公网部署或最终 Release。
 
-历史预发布构建记录见下方“2026-12-30 预发布状态（历史）”。`dist/` 中当前包为上述 2026-12-31 PARTIAL 构建；更早哈希见历史段与 `docs/TEST_REPORT.md`。
+历史预发布构建记录见下方“2026-12-30 预发布状态（历史）”。更早哈希见历史段与 `docs/TEST_REPORT.md`。
 
 ## 预发布状态（2026-12-30）：历史
 

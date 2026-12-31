@@ -1,12 +1,16 @@
 # 人工审核抽样清单 · REVIEW-external_wave2
 
-- 状态：**pending_human_review**（human_accepted=0，promoted=false；本文件不是人工接受记录）
+- 状态：**accepted_and_promoted**（human_accepted=400，promoted=true；已由真实人工批次接受并晋升，清单保留抽样/高风险审核快照）
 - wave：`external_wave2`
 - 候选批次：400 条；manifest_hash：`470bb124230435726f04adb5585d85e88f95247a0e4d54bcffdd786884b6df6b`
 - 审核策略：10% batch sampling plus full review of high-risk items
 - 10% 抽样：40 条（rate=0.10，确定性 seed `sample-v1`）
 - 高风险：1 条；本次需人工查看的并集：**41 条**
-- 批次说明：外部 wave2 的视觉域来自公开元数据 primary_domain；规则派生视觉特征不是独立科学验证。全部 400 条仍为 pending_review，无人工接受记录。
+- 批次说明：外部 wave2 的视觉域来自公开元数据 primary_domain；规则派生视觉特征不是独立科学验证。原始候选文件保留 pending_review / not_formal_asset 历史标记；是否接受以人工批次记录为准。
+- 人工批次：`BATCH-b782f1884794144f` · reviewer `user` (human) · full_review=false · 实际采样率 0.1025 · manifest `470bb124230435726f04adb5585d85e88f95247a0e4d54bcffdd786884b6df6b`
+- 人工确认时间：2026-12-31T09:03:37Z
+- 人工确认理由：用户于2026-12-31在对话中明确确认：「确认 external_wave2 整批接受」。人工按风险抽样策略接受 external_wave2 全部 400 条候选映射：确定性 10% 样本 40 条 + 高风险项 CVE-106 全量复核，并集 41 条（实际采样率 0.1025，manifest 470bb124230435726f04adb5585d85e88f95247a0e4d54bcffdd786884b6df6b，审核包 REVIEW-external_wave2）；无拒绝项。已接受风险：视觉域来自公开元数据 primary_domain；视觉特征为规则设计推演，不是独立科学验证；人工接受仅覆盖映射字段，升级后的 research/domain/usage 等字段仍为规则派生、未单独人工审核。
+- 审核范围：批次映射字段（visual_mapping）；升级为完整资产后的 research/domain/usage 等字段仍为规则派生，未单独人工审核。
 
 ## 抽样清单（样本 + 高风险）
 
@@ -64,10 +68,9 @@
 - `source_not_accessible_or_missing`（0 条）：source_ids 含缺失或非 accessible 的 Source
 - `heuristic_keyword_domain`（0 条）：视觉域由标题关键词规则分配，容易误配（如 Power Plants → 植物形态）
 
-## 如何确认
+## 人工确认结果
 
-1. 人工审阅上表；如需查看完整候选字段，读取同名 JSON 中的 `items`（含完整 fact、visual_features、domain_assignment）或原始候选文件。
-2. 确认后由人工明确说明接受/拒绝及理由；若接受整批，创建 human batch 时 `mapping_ids` 为整批 400 条、`sampled_ids` 为本表 `union_review_ids`（41 条），实际采样率 0.1025，并记录 reviewer、reason 与 `manifest_hash` `470bb124230435726f04adb5585d85e88f95247a0e4d54bcffdd786884b6df6b`。
-3. 本步骤之前不得写入 `reviewer_kind=human` 的接受记录，也不得把这些候选计入 10,000 完整资产目标。
-
-> 审核范围仅限映射层字段（visual_mapping）；升级到完整 Asset v1 后的 research/domain/usage 等字段为规则派生，需另行标注 `not_human_reviewed`。
+- 该 wave 整批 400 条映射已由人工批次 `BATCH-b782f1884794144f` 接受并晋升。
+- 人工审核覆盖并集 41 条（实际采样率 0.1025）；未逐条全量复核，也不将本清单等同于逐条人工审核记录。
+- 原始候选文件继续保持 `pending_review` / `not_formal_asset=true` 历史标记；正式映射与完整资产保存在独立层。
+- 升级字段（research/domain/usage 等）仍标注 `not_human_reviewed`。

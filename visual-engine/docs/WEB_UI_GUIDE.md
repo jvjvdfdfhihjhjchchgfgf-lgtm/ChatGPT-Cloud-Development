@@ -9,9 +9,9 @@ python3 studio.py --port 8765
 
 ## 当前可用
 
-- 系统状态：分层目录计数（`complete_asset=400`、`legacy_seed=63`、`research_atom=12`、`visual_mapping=400`）、12 条 Source、36 维注册、task 统计；明确 400/10,000、剩余 9,600、`PARTIAL`。
-- **完整视觉资产 v1** 区块：检索/查看 400 条严格 `Asset` v1 记录；详情显示 `evidence_level=derived`、`quality_status=researched`、research 字段（fact/mechanism 状态/visual atoms/creative translation/limits）、domain assignment 方法/规则、review 范围（仅映射层人工接受，升级字段 `not_human_reviewed`）。
-- **映射层 · 人工接受视觉映射** 区块：400 条人工接受映射（3 个 human full_review 批次）；页面明确标注“不是完整资产”。
+- 系统状态：分层目录计数（`complete_asset=1000`、`legacy_seed=63`、`research_atom=12`、`visual_mapping=1000`）、12 条 Source、36 维注册、task 统计；明确 1,000/10,000、剩余 9,000、`PARTIAL`。
+- **完整视觉资产 v1** 区块：检索/查看 1,000 条严格 `Asset` v1 记录；详情显示 `evidence_level=derived`、`quality_status=researched`、research 字段（fact/mechanism 状态/visual atoms/creative translation/limits）、domain assignment 方法/规则、review 范围（仅映射层人工接受，升级字段 `not_human_reviewed`）。
+- **映射层 · 人工接受视觉映射** 区块：1,000 条人工接受映射（5 个人工批次：400 条 full_review + 600 条抽样风险接受）；页面明确标注“不是完整资产”。
 - legacy 目录卡片与单资产详情：63 条 legacy 种子、来源 note 数量、研究状态、维度词汇证据。
 - 全文式名称/视觉特征过滤与领域筛选。
 - 原创 seed 三域组合，输出确定性模板，并明确限制。

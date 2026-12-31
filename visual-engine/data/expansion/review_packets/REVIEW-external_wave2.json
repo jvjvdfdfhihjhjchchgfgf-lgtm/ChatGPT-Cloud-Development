@@ -1,17 +1,17 @@
 {
-  "batch_notice": "外部 wave2 的视觉域来自公开元数据 primary_domain；规则派生视觉特征不是独立科学验证。全部 400 条仍为 pending_review，无人工接受记录。",
+  "batch_notice": "外部 wave2 的视觉域来自公开元数据 primary_domain；规则派生视觉特征不是独立科学验证。原始候选文件保留 pending_review / not_formal_asset 历史标记；是否接受以人工批次记录为准。",
   "candidate_count": 400,
   "candidate_file": "data/public-external/visual_candidates_external_wave2.jsonl",
   "dataset": "candidate-review-packet-v1",
   "decision_template": {
     "decision": null,
-    "notice": "Template only; fill only through an explicit human review action.",
+    "notice": "Template only; any recorded resolution is derived from a verified human batch record.",
     "reason": null,
     "review_scope": "visual_mapping",
     "reviewer": null,
     "reviewer_kind": null
   },
-  "generated_at": "2026-12-31T08:45:33Z",
+  "generated_at": "2026-12-31T09:04:53Z",
   "high_risk_count": 1,
   "high_risk_ids": [
     "CVE-106"
@@ -26,7 +26,7 @@
     "source_not_accessible_or_missing": "source_ids 含缺失或非 accessible 的 Source",
     "sparse_source_fact": "source_fact 去空白后少于 40 字符，事实锚点过短"
   },
-  "human_accepted": 0,
+  "human_accepted": 400,
   "items": [
     {
       "decision": null,
@@ -1549,8 +1549,23 @@
     }
   ],
   "manifest_hash": "470bb124230435726f04adb5585d85e88f95247a0e4d54bcffdd786884b6df6b",
-  "promoted": false,
+  "promoted": true,
   "request_id": "REVIEW-external_wave2",
+  "resolution": {
+    "accepted_at": "2026-12-31T09:03:37Z",
+    "batch_id": "BATCH-b782f1884794144f",
+    "decision": "accept",
+    "full_review": false,
+    "manifest_hash": "470bb124230435726f04adb5585d85e88f95247a0e4d54bcffdd786884b6df6b",
+    "mapping_count": 400,
+    "promoted": true,
+    "reason": "用户于2026-12-31在对话中明确确认：「确认 external_wave2 整批接受」。人工按风险抽样策略接受 external_wave2 全部 400 条候选映射：确定性 10% 样本 40 条 + 高风险项 CVE-106 全量复核，并集 41 条（实际采样率 0.1025，manifest 470bb124230435726f04adb5585d85e88f95247a0e4d54bcffdd786884b6df6b，审核包 REVIEW-external_wave2）；无拒绝项。已接受风险：视觉域来自公开元数据 primary_domain；视觉特征为规则设计推演，不是独立科学验证；人工接受仅覆盖映射字段，升级后的 research/domain/usage 等字段仍为规则派生、未单独人工审核。",
+    "reviewer": "user",
+    "reviewer_kind": "human",
+    "sample_rate_actual": 0.1025,
+    "sampled_review_count": 41,
+    "status": "accepted_and_promoted"
+  },
   "review_policy": "10% batch sampling plus full review of high-risk items",
   "sample_count": 40,
   "sample_ids": [
@@ -1598,7 +1613,7 @@
   "sample_rate": 0.1,
   "sample_seed": "sample-v1",
   "schema_version": 1,
-  "status": "pending_human_review",
+  "status": "accepted_and_promoted",
   "union_review_count": 41,
   "union_review_ids": [
     "CVE-440",

@@ -1,12 +1,16 @@
 # 人工审核抽样清单 · REVIEW-cku_wave3
 
-- 状态：**pending_human_review**（human_accepted=0，promoted=false；本文件不是人工接受记录）
+- 状态：**accepted_and_promoted**（human_accepted=200，promoted=true；已由真实人工批次接受并晋升，清单保留抽样/高风险审核快照）
 - wave：`cku_wave3`
 - 候选批次：200 条；manifest_hash：`ef85845a6406fcc2cc77198833d31351b0125a9987d495e9f593076eefe8d2ca`
 - 审核策略：10% batch sampling plus full review of high-risk items
 - 10% 抽样：20 条（rate=0.10，确定性 seed `sample-v1`）
 - 高风险：42 条；本次需人工查看的并集：**59 条**
-- 批次说明：公开 CKU wave3 的视觉域全部由 cku_visual_domain_rule 近似分配（source_default 192 条、keyword 8 条）；这是检索辅助，不是专家分类；另有 19 条 S04 材料的 source_fact 只是占位说明「无定义正文」，均已列为高风险。本次抽样确认仅覆盖 10% 抽样与高风险项；若不能接受规则近似域或占位事实，需要全量逐条复核或拒绝。全部 200 条仍为 pending_review，无人工接受记录。
+- 批次说明：公开 CKU wave3 的视觉域全部由 cku_visual_domain_rule 近似分配（source_default 192 条、keyword 8 条）；这是检索辅助，不是专家分类；另有 19 条 S04 材料的 source_fact 只是占位说明「无定义正文」，均已列为高风险。审核策略为 10% 抽样 + 高风险全量；人工批次若接受，需显式接受规则近似域与占位事实风险。原始候选文件保留 pending_review / not_formal_asset 历史标记；是否接受以人工批次记录为准。
+- 人工批次：`BATCH-5089a71f248e3190` · reviewer `user` (human) · full_review=false · 实际采样率 0.2950 · manifest `ef85845a6406fcc2cc77198833d31351b0125a9987d495e9f593076eefe8d2ca`
+- 人工确认时间：2026-12-31T09:03:37Z
+- 人工确认理由：用户于2026-12-31在对话中明确确认：「cku_wave3 整批接受（接受规则近似域与占位事实风险）」。人工按风险抽样策略接受 cku_wave3 全部 200 条候选映射：确定性 10% 样本 20 条 + 高风险项 42 条（15 few_visual_features、8 heuristic_keyword_domain、1 sparse_source_fact、19 placeholder_source_fact，去重重叠后并集 59 条，实际采样率 0.295，manifest ef85845a6406fcc2cc77198833d31351b0125a9987d495e9f593076eefe8d2ca，审核包 REVIEW-cku_wave3）；无拒绝项。已明确接受风险：全部 200 条视觉域为 cku_visual_domain_rule 近似分配（source_default 192、keyword 8），是检索辅助而非专家分类；19 条 S04 占位来源事实（CVA-441–CVA-459，无定义正文）作为占位事实风险接受，原始候选文件保留占位文本与历史 pending 标记；视觉特征为设计推演，不是独立科学验证；人工接受仅覆盖映射字段，升级后的 research/domain/usage 等字段仍为规则派生、未单独人工审核。
+- 审核范围：批次映射字段（visual_mapping）；升级为完整资产后的 research/domain/usage 等字段仍为规则派生，未单独人工审核。
 
 ## 抽样清单（样本 + 高风险）
 
@@ -82,10 +86,9 @@
 - `source_not_accessible_or_missing`（0 条）：source_ids 含缺失或非 accessible 的 Source
 - `heuristic_keyword_domain`（8 条）：视觉域由标题关键词规则分配，容易误配（如 Power Plants → 植物形态）
 
-## 如何确认
+## 人工确认结果
 
-1. 人工审阅上表；如需查看完整候选字段，读取同名 JSON 中的 `items`（含完整 fact、visual_features、domain_assignment）或原始候选文件。
-2. 确认后由人工明确说明接受/拒绝及理由；若接受整批，创建 human batch 时 `mapping_ids` 为整批 200 条、`sampled_ids` 为本表 `union_review_ids`（59 条），实际采样率 0.2950，并记录 reviewer、reason 与 `manifest_hash` `ef85845a6406fcc2cc77198833d31351b0125a9987d495e9f593076eefe8d2ca`。
-3. 本步骤之前不得写入 `reviewer_kind=human` 的接受记录，也不得把这些候选计入 10,000 完整资产目标。
-
-> 审核范围仅限映射层字段（visual_mapping）；升级到完整 Asset v1 后的 research/domain/usage 等字段为规则派生，需另行标注 `not_human_reviewed`。
+- 该 wave 整批 200 条映射已由人工批次 `BATCH-5089a71f248e3190` 接受并晋升。
+- 人工审核覆盖并集 59 条（实际采样率 0.2950）；未逐条全量复核，也不将本清单等同于逐条人工审核记录。
+- 原始候选文件继续保持 `pending_review` / `not_formal_asset=true` 历史标记；正式映射与完整资产保存在独立层。
+- 升级字段（research/domain/usage 等）仍标注 `not_human_reviewed`。

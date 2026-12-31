@@ -26,11 +26,13 @@ class DatabaseV2Tests(unittest.TestCase):
         self.assertEqual(result["counts"]["dimensions"], 36)
         self.assertEqual(result["counts"]["domains"], 20)
         self.assertEqual(result["formal_asset_count"], 0)
-        self.assertEqual(result["formal_visual_asset_count"], 400)
-        self.assertEqual(result["counts"]["formal_visual_assets"], 400)
+        self.assertEqual(result["formal_visual_asset_count"], 1000)
+        self.assertEqual(result["counts"]["formal_visual_assets"], 1000)
+        self.assertEqual(result["complete_visual_asset_count"], 1000)
+        self.assertEqual(result["counts"]["complete_assets"], 1000)
         with closing(sqlite3.connect(self.path)) as db:
             tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        for table in ("assets", "sources", "dimensions", "asset_sources", "concepts", "director_plans", "evaluations", "formal_visual_assets"):
+        for table in ("assets", "sources", "dimensions", "asset_sources", "concepts", "director_plans", "evaluations", "formal_visual_assets", "complete_assets"):
             self.assertIn(table, tables)
 
     def test_formal_visual_asset_search(self):

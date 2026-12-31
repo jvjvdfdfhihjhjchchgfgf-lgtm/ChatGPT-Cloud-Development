@@ -1,35 +1,41 @@
 {
   "dataset": "candidate-review-packet-index-v1",
-  "generated_at": "2026-12-31T08:45:33Z",
-  "human_accepted": 0,
-  "notice": "Review sheets only. No human acceptance or promotion is recorded.",
+  "generated_at": "2026-12-31T09:04:53Z",
+  "human_accepted": 600,
+  "notice": "Review sheets with deterministic samples/high-risk items. Resolution is derived from verified human batch records; this generator never creates acceptance or promotion by itself.",
   "packets": [
     {
+      "batch_id": "BATCH-b782f1884794144f",
       "candidate_count": 400,
       "high_risk_count": 1,
+      "human_accepted": 400,
       "json": "data/expansion/review_packets/REVIEW-external_wave2.json",
       "manifest_hash": "470bb124230435726f04adb5585d85e88f95247a0e4d54bcffdd786884b6df6b",
       "markdown": "data/expansion/review_packets/REVIEW-external_wave2.md",
+      "promoted": true,
       "request_id": "REVIEW-external_wave2",
       "sample_count": 40,
-      "status": "pending_human_review",
+      "status": "accepted_and_promoted",
       "union_review_count": 41,
       "wave": "external_wave2"
     },
     {
+      "batch_id": "BATCH-5089a71f248e3190",
       "candidate_count": 200,
       "high_risk_count": 42,
+      "human_accepted": 200,
       "json": "data/expansion/review_packets/REVIEW-cku_wave3.json",
       "manifest_hash": "ef85845a6406fcc2cc77198833d31351b0125a9987d495e9f593076eefe8d2ca",
       "markdown": "data/expansion/review_packets/REVIEW-cku_wave3.md",
+      "promoted": true,
       "request_id": "REVIEW-cku_wave3",
       "sample_count": 20,
-      "status": "pending_human_review",
+      "status": "accepted_and_promoted",
       "union_review_count": 59,
       "wave": "cku_wave3"
     }
   ],
-  "promoted": false,
+  "promoted": true,
   "schema_version": 1,
-  "status": "pending_human_review"
+  "status": "accepted_and_promoted"
 }

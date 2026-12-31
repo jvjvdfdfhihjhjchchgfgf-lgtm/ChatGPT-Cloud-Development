@@ -9,10 +9,10 @@ research/*.json (12) ──> source_registry / research_audit / asset_catalog(re
                                       │
 CKU public knowledge (7,232) ──> cku_import / knowledge index            [知识层，不计视觉资产]
                                       │
-human-accepted visual mappings (400, 3 batches)
-        │  mapping_baseline.json (SHA-256 freeze)
+human-accepted visual mappings (1,000, 5 batches: 3 full_review + 2 sampled risk-based)
+        │  mapping_baseline.json (SHA-256 freeze, MAPBASE-47b94910be6a7389 v2)
         ▼
-complete_assets.py build ──> complete Asset v1 (400, strict domain_schema.Asset)
+complete_assets.py build ──> complete Asset v1 (1,000, strict domain_schema.Asset)
         │                         │
         │                         ├─> asset_catalog(complete_asset)
         │                         ├─> asset_engine/director/concept_search
@@ -20,9 +20,9 @@ complete_assets.py build ──> complete Asset v1 (400, strict domain_schema.As
         │                         ├─> database_v2 complete_assets + FTS
         │                         └─> six_engine_trial.py
         │
-pending auto candidates (external wave2 400 + CKU wave3 200, pending_review)
-        └─> candidate_pipeline.py (review requests + pipeline report; NOT counted toward 10,000)
-              └─> candidate_review_packet.py (sample + high-risk review sheets; no acceptance recorded)
+raw wave candidates (external wave2 400 + CKU wave3 200, historical pending_review markers)
+        └─> candidate_pipeline.py (verified human batches -> accepted_and_promoted; 0 pending)
+              └─> candidate_review_packet.py (sample + high-risk sheets with batch resolution)
 
 local entries: visual_cli.py / studio.py / release_package.py
 ```
@@ -36,8 +36,8 @@ local entries: visual_cli.py / studio.py / release_package.py
 - `dimension_engine.py`、`dimension_registry.py`：36 维词汇拆解、显式 unknown、资产特征证据。
 - `research_audit.py`、`source_registry.py`、`asset_quality.py`：来源引用与 legacy 迁移门；完整资产层单独审计。
 - `database_v2.py`：多表 SQLite 索引；含 legacy `assets`、映射层 `formal_visual_assets` 与 `complete_assets` + FTS，计数分开。
-- `candidate_pipeline.py`：待审 wave2/wave3 结构校验、来源链接检查、领域规划与人工审核请求；不创建人工决定、不晋升。
-- `candidate_review_packet.py`：对两个待审 wave 生成确定性 10% 抽样 + 高风险全量清单（Markdown/JSON），只写待审清单，不记录决定或晋升。
+- `candidate_pipeline.py`：对原始 wave2/wave3 候选做结构/来源/历史标记校验，依据已验证人工批次解析审核请求与晋升状态（当前 0 待审）；不自行创建人工决定或晋升。
+- `candidate_review_packet.py`：对两个 wave 生成确定性 10% 抽样 + 高风险全量清单（Markdown/JSON），并从已验证批次派生解析状态；不自行写入接受或晋升。
 - `six_engine_trial.py`：在完整资产层上运行 Research→Asset→Dimension→Concept→Director→Evaluation 结构试验。
 - `visual_cli.py`、`studio.py`：统一 CLI 与 loopback 只读工作台，按层检索/展示。
 - `release_package.py`：生成明确标注 PARTIAL 的源码/数据包、SQLite、manifest 与 SHA-256；排除 build/cache/dist。

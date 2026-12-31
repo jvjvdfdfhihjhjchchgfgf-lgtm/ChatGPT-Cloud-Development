@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 from cku_visual import load_all
-from external_public_sources import load_assets as load_external_assets
+from external_public_sources import load_all_assets
 from formal_visual_assets import load as load_formal
 
 ROOT = Path(__file__).resolve().parent
@@ -64,7 +64,7 @@ def plan(formal_path=None, output=DEFAULT_OUT):
         entry["pipeline"] = entry["formal"] + entry["pending"]
         entry["approx_visual_domains"] = CKU_TO_VISUAL.get(code, [])
 
-    external_domains = {item["asset_id"]: item["primary_domain"] for item in load_external_assets()}
+    external_domains = {item["asset_id"]: item["primary_domain"] for item in load_all_assets()}
     direct_formal = {}
     direct_pending = {}
     for item in formal:

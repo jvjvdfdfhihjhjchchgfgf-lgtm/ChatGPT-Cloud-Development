@@ -4,7 +4,7 @@ from collections import Counter
 import json
 from pathlib import Path
 
-from external_public_sources import load_assets as load_external_assets
+from external_public_sources import load_all_assets
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_PATH = ROOT / "data" / "cku-public" / "visual_assets.jsonl"
@@ -72,7 +72,7 @@ def stats(path=DEFAULT_PATH):
     by_review = Counter(item["review_status"] for item in rows)
     by_reviewer = Counter(item["reviewer"] for item in rows)
     dimension_coverage = sorted({tag for item in rows for tag in item.get("dimension_tags", [])})
-    external_domains = {item["asset_id"]: item["primary_domain"] for item in load_external_assets()}
+    external_domains = {item["asset_id"]: item["primary_domain"] for item in load_all_assets()}
     by_external = Counter(
         external_domains[item["source_asset_id"]]
         for item in rows if item["source_asset_id"] in external_domains

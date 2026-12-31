@@ -1,5 +1,6 @@
 {
-  "baseline_id": "MAPBASE-569245aa52b19285",
+  "baseline_id": "MAPBASE-47b94910be6a7389",
+  "baseline_version": 2,
   "batches": [
     {
       "batch_id": "BATCH-134af71b2e420565",
@@ -11,6 +12,15 @@
       "sample_rate": 1.0
     },
     {
+      "batch_id": "BATCH-5089a71f248e3190",
+      "full_review": false,
+      "manifest_hash": "ef85845a6406fcc2cc77198833d31351b0125a9987d495e9f593076eefe8d2ca",
+      "mapping_count": 200,
+      "reviewer": "user",
+      "reviewer_kind": "human",
+      "sample_rate": 0.295
+    },
+    {
       "batch_id": "BATCH-ae1a145e0812bd2b",
       "full_review": true,
       "manifest_hash": "776ae66481b010a6fbe4dd9eaa3c0377cb1f712aad0b92e7cd4d4497a57c78d8",
@@ -18,6 +28,15 @@
       "reviewer": "user",
       "reviewer_kind": "human",
       "sample_rate": 1.0
+    },
+    {
+      "batch_id": "BATCH-b782f1884794144f",
+      "full_review": false,
+      "manifest_hash": "470bb124230435726f04adb5585d85e88f95247a0e4d54bcffdd786884b6df6b",
+      "mapping_count": 400,
+      "reviewer": "user",
+      "reviewer_kind": "human",
+      "sample_rate": 0.1025
     },
     {
       "batch_id": "BATCH-d451ef2162f7791a",
@@ -30,19 +49,19 @@
     }
   ],
   "counts": {
-    "batches": 3,
-    "candidates": 400,
-    "external_assets": 100,
-    "mappings": 400,
+    "batches": 5,
+    "candidates": 1000,
+    "external_assets": 500,
+    "mappings": 1000,
     "sources": 12
   },
-  "description": "Frozen input layer for upgrading human-accepted visual mappings into complete Asset v1 records; wave2 candidates are intentionally excluded.",
-  "expected_mapping_count": 400,
+  "description": "Frozen input layer for upgrading 1,000 human-accepted visual mappings (400 full-review baseline + 400 external_wave2 + 200 cku_wave3) into complete Asset v1 records.",
+  "expected_mapping_count": 1000,
   "files": {
     "batches": {
-      "bytes": 10185,
+      "bytes": 20343,
       "path": "data/cku-public/visual_batch_decisions.jsonl",
-      "sha256": "b1e9ad7764e02d1d7b84c7f295cc1f3736e4479ecc473645c635c8734d34f8c2"
+      "sha256": "3db2b24dab2dd1004827e63c298fe9f1483cdb50d40d6333c33ab84af485c5d5"
     },
     "candidates_0": {
       "bytes": 18584,
@@ -64,6 +83,16 @@
       "path": "data/public-external/visual_candidates_external.jsonl",
       "sha256": "961a985dc88bbfb38839d57528d98d7c87bad0098f754dfbd60e3576f2e489e9"
     },
+    "candidates_4": {
+      "bytes": 864121,
+      "path": "data/public-external/visual_candidates_external_wave2.jsonl",
+      "sha256": "9c55228d48e91ac988c7c10b29ba0fa22bea6b2b545caa2956d079c680b8c5ab"
+    },
+    "candidates_5": {
+      "bytes": 378284,
+      "path": "data/cku-public/visual_candidates_expansion_wave3.jsonl",
+      "sha256": "80ca906e6d80195c7d62891a39164be1ebc4726b56ad4c88bdd501901171f73e"
+    },
     "dimensions": {
       "bytes": 21748,
       "path": "research/dimensions.json",
@@ -74,15 +103,20 @@
       "path": "data/public-external/assets.jsonl",
       "sha256": "f7bebd9601c44f6b57dacf7093f09593ecbe39f7c92bd851eece3d2e08b1b351"
     },
+    "external_assets_wave2": {
+      "bytes": 375005,
+      "path": "data/public-external/assets_wave2.jsonl",
+      "sha256": "fdd0f01db32e867f2c9532ce35f5f0ade55fbc58cc4921e6ca7d6e7f7803f0d9"
+    },
     "knowledge": {
       "bytes": 1300799,
       "path": "data/cku-public/knowledge_assets.public.jsonl.gz",
       "sha256": "12a22f805416f21b7dabc22ba52580e5b7c8bda6ce86589b9ad57d5ed744bb35"
     },
     "mapping": {
-      "bytes": 718514,
+      "bytes": 1814738,
       "path": "data/cku-public/visual_assets.jsonl",
-      "sha256": "24d7d0ac4bf0b0ee900016fad39348f3c2dcd960170d1e87071ad60b15375680"
+      "sha256": "d7295ced28714357022d78c538af1bdb2d88e75506c3706d50076f8f34db01b0"
     },
     "sources": {
       "bytes": 8202,
@@ -96,5 +130,6 @@
     }
   },
   "notice": "Hashes freeze the mapping layer; changing any input requires an explicit baseline refresh.",
-  "schema_version": 1
+  "schema_version": 1,
+  "supersedes_baseline_id": "MAPBASE-569245aa52b19285"
 }

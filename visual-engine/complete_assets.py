@@ -1,10 +1,12 @@
 """Freeze human-accepted visual mappings and upgrade them into complete Assets.
 
-The original 400 rows in data/cku-public/visual_assets.jsonl are the accepted
-mapping layer. This module keeps that layer untouched, freezes its inputs with
-SHA-256 hashes, and materializes a separate versioned layer of strict
-domain_schema.Asset records. Enrichment fields are labelled as rule-derived;
-mapping-level human acceptance is never relabelled as complete-asset review.
+The 1,000 rows in data/cku-public/visual_assets.jsonl are the accepted mapping
+layer: 400 full-review baseline mappings plus the 400 external_wave2 and 200
+cku_wave3 mappings accepted by sampled risk-based human batches. This module
+keeps that layer untouched, freezes its inputs with SHA-256 hashes, and
+materializes a separate versioned layer of strict domain_schema.Asset records.
+Enrichment fields are labelled as rule-derived; mapping-level human acceptance
+is never relabelled as complete-asset review.
 """
 from __future__ import annotations
 
@@ -38,15 +40,19 @@ CANDIDATE_FILES = (
     ROOT / "data" / "cku-public" / "visual_candidates_auto.jsonl",
     ROOT / "data" / "cku-public" / "visual_candidates_expansion.jsonl",
     ROOT / "data" / "public-external" / "visual_candidates_external.jsonl",
+    ROOT / "data" / "public-external" / "visual_candidates_external_wave2.jsonl",
+    ROOT / "data" / "cku-public" / "visual_candidates_expansion_wave3.jsonl",
 )
 EXTERNAL_ASSETS = ROOT / "data" / "public-external" / "assets.jsonl"
+EXTERNAL_WAVE2_ASSETS = ROOT / "data" / "public-external" / "assets_wave2.jsonl"
 KNOWLEDGE_FILE = ROOT / "data" / "cku-public" / "knowledge_assets.public.jsonl.gz"
 SOURCES_FILE = ROOT / "research" / "sources.json"
 TAXONOMY_FILE = ROOT / "research" / "taxonomy.json"
 DIMENSIONS_FILE = ROOT / "research" / "dimensions.json"
 
 TARGET_TOTAL = 10_000
-EXPECTED_MAPPING_COUNT = 400
+MILESTONE_1000 = 1_000
+EXPECTED_MAPPING_COUNT = 1_000
 ENRICHMENT_CONFIDENCE = 0.6
 ENRICHMENT_NOTICE = (
     "完整资产升级字段（来源定义补全、视觉域规则分配、用法/组合规则、研究字段）"
@@ -160,8 +166,11 @@ def _paths(root: Path) -> dict[str, Path]:
             root / "data" / "cku-public" / "visual_candidates_auto.jsonl",
             root / "data" / "cku-public" / "visual_candidates_expansion.jsonl",
             root / "data" / "public-external" / "visual_candidates_external.jsonl",
+            root / "data" / "public-external" / "visual_candidates_external_wave2.jsonl",
+            root / "data" / "cku-public" / "visual_candidates_expansion_wave3.jsonl",
         ],
         "external_assets": root / "data" / "public-external" / "assets.jsonl",
+        "external_assets_wave2": root / "data" / "public-external" / "assets_wave2.jsonl",
         "knowledge": root / "data" / "cku-public" / "knowledge_assets.public.jsonl.gz",
         "sources": root / "research" / "sources.json",
         "taxonomy": root / "research" / "taxonomy.json",
@@ -196,7 +205,16 @@ def load_candidates(root: Path = ROOT) -> dict[str, dict]:
 
 
 def load_external_assets(root: Path = ROOT) -> dict[str, dict]:
-    return {row["asset_id"]: row for row in _read_jsonl(_paths(root)["external_assets"])}
+    result: dict[str, dict] = {}
+    for key in ("external_assets", "external_assets_wave2"):
+        for row in _read_jsonl(_paths(root)[key]):
+            asset_id = row.get("asset_id")
+            if not asset_id:
+                raise ValueError(f"external asset without asset_id in {_paths(root)[key]}")
+            if asset_id in result:
+                raise ValueError(f"duplicate external asset_id: {asset_id}")
+            result[asset_id] = row
+    return result
 
 
 @lru_cache(maxsize=2)
@@ -286,7 +304,9 @@ def _baseline_payload(root: Path) -> dict:
     files = {}
     for key, path in (
         ("mapping", paths["mapping"]), ("batches", paths["batches"]),
-        ("external_assets", paths["external_assets"]), ("knowledge", paths["knowledge"]),
+        ("external_assets", paths["external_assets"]),
+        ("external_assets_wave2", paths["external_assets_wave2"]),
+        ("knowledge", paths["knowledge"]),
         ("sources", paths["sources"]), ("taxonomy", paths["taxonomy"]),
         ("dimensions", paths["dimensions"]),
     ):
@@ -315,10 +335,12 @@ def _baseline_payload(root: Path) -> dict:
         })
     return {
         "schema_version": 1,
+        "baseline_version": 2,
         "baseline_id": baseline_id,
         "description": (
-            "Frozen input layer for upgrading human-accepted visual mappings into "
-            "complete Asset v1 records; wave2 candidates are intentionally excluded."
+            "Frozen input layer for upgrading 1,000 human-accepted visual mappings "
+            "(400 full-review baseline + 400 external_wave2 + 200 cku_wave3) into "
+            "complete Asset v1 records."
         ),
         "expected_mapping_count": len(mappings),
         "counts": {
@@ -343,6 +365,13 @@ def create_baseline_manifest(root: Path = ROOT, force: bool = False) -> dict:
         if existing.get("baseline_id") != payload["baseline_id"] or existing.get("files") != payload["files"]:
             raise ValueError("mapping baseline drift detected; rerun baseline --force after reviewing changes")
         return existing
+    if target.exists():
+        try:
+            superseded = json.loads(target.read_text(encoding="utf-8")).get("baseline_id")
+        except (OSError, json.JSONDecodeError):
+            superseded = None
+        if superseded:
+            payload["supersedes_baseline_id"] = superseded
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return payload
@@ -625,6 +654,9 @@ def _manifest_for(root: Path, payloads: list[dict], baseline: dict) -> dict:
         "mapping_baseline_id": baseline["baseline_id"],
         "source_mapping_count": baseline["expected_mapping_count"],
         "complete_visual_asset_count": len(payloads),
+        "target_1000": MILESTONE_1000,
+        "milestone_1000_reached": len(payloads) >= MILESTONE_1000,
+        "remaining_to_1000": max(0, MILESTONE_1000 - len(payloads)),
         "target_10000": TARGET_TOTAL,
         "remaining_to_10000": TARGET_TOTAL - len(payloads),
         "all_mappings_upgraded": True,
@@ -663,10 +695,13 @@ def _manifest_for(root: Path, payloads: list[dict], baseline: dict) -> dict:
             "notice": "Research facts come from selected public metadata; mechanisms are not documented in those rows, so they remain empty with explicit status.",
         },
         "limitations": [
-            "These 400 complete assets are upgraded from human-accepted mapping batches; their enrichment fields are rule-derived and not independently human-reviewed.",
+            f"These {len(payloads)} complete assets are upgraded from human-accepted mapping batches "
+            "(400 full-review baseline + 400 external_wave2 + 200 cku_wave3 sampled risk-based acceptance); "
+            "their enrichment fields are rule-derived and not independently human-reviewed.",
             "Visual features are design derivations, not independent scientific verification.",
-            "Visual-domain assignment for CKU rows is a deterministic retrieval rule, not an expert taxonomy decision.",
-            "10,000 target is unmet; 400 complete assets remain PARTIAL and 9,600 short.",
+            "Visual-domain assignment for CKU rows is a deterministic retrieval rule, not an expert taxonomy decision; "
+            "cku_wave3 rule-approximate domains and 19 placeholder S04 source facts were explicitly accepted as risks by the human reviewer.",
+            "10,000 target is unmet; 1,000 complete assets remain PARTIAL and 9,000 short.",
         ],
     }
 
@@ -712,6 +747,9 @@ def audit(root: Path = ROOT, path: Path | None = None) -> dict:
     return {
         "complete_visual_assets": len(rows),
         "schema_valid_count": len(rows),
+        "target_1000": MILESTONE_1000,
+        "milestone_1000_reached": len(rows) >= MILESTONE_1000,
+        "remaining_to_1000": max(0, MILESTONE_1000 - len(rows)),
         "target_10000": TARGET_TOTAL,
         "remaining_to_10000": TARGET_TOTAL - len(rows),
         "release_status": "PARTIAL",

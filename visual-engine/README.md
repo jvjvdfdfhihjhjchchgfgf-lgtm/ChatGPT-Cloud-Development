@@ -8,22 +8,22 @@ Round 1: 资产规范与 SQLite 底座。仅使用 Python 3 标准库。
 
 ## 当前状态（2026-12-31）：PARTIAL
 
-**完整视觉资产 400 / 10,000，尚差 9,600 条；1,000 里程碑尚差 600 条。** 发布状态保持 `PARTIAL`，不得称为最终 V1.0。以下数量以 `python3 visual_cli.py status`、`python3 complete_assets.py audit`、`python3 candidate_pipeline.py` 为准。
+**完整视觉资产 1,000 / 10,000，尚差 9,000 条；1,000 里程碑已达成。** 发布状态保持 `PARTIAL`，不得称为最终 V1.0。以下数量以 `python3 visual_cli.py status`、`python3 complete_assets.py audit`、`python3 candidate_pipeline.py` 为准。
 
 | 层 | 数量 | 计入 10,000？ | 说明 |
 |---|---:|---|---|
-| 完整视觉资产 `complete_asset` | 400 | 是 | 严格 `Asset` v1，schema 400/400，20/20 视觉域；`data/complete-assets/visual_assets_v1.jsonl` |
-| 映射层 `visual_mapping` | 400 | 否 | 3 个人工 full_review 映射批次共 400 条；`data/cku-public/visual_assets.jsonl` |
+| 完整视觉资产 `complete_asset` | 1,000 | 是 | 严格 `Asset` v1，schema 1,000/1,000，20/20 视觉域；`data/complete-assets/visual_assets_v1.jsonl` |
+| 映射层 `visual_mapping` | 1,000 | 否 | 5 个人工审核批次共 1,000 条（400 full_review + 600 抽样风险接受）；`data/cku-public/visual_assets.jsonl` |
 | legacy 种子 `legacy_seed` | 63 | 否 | `is_formal=0`，未迁移 |
 | 研究卡 `research_atom` | 12 | 否 | 来源研究记录 |
 | CKU 公开知识资产 | 7,232 | 否 | 知识层，0 条 S01 |
-| 待审自动候选 | 600 | 否 | 外部 wave2 400 + 公开 CKU wave3 200，全部 `pending_review` / `not_formal_asset=true` |
+| 待审自动候选 | 0 | 否 | 原 600 条 wave2/wave3 已由真实人工批次接受并晋升；原始候选文件保留 `pending_review` / `not_formal_asset=true` 历史标记 |
 
-- **人工审核边界**：400 条完整资产仅声明映射层字段有人工接受记录（`review_scope="visual_mapping"`，批次 manifest 校验通过）；升级字段（research/domain/usage/combination 等）为规则派生，`enrichment_review_status="not_human_reviewed"`，人工审核 0 条。
-- **Research 字段**：400 条均有 `fact`（378 条公开定义 + 22 条仅有标识无定义）；`mechanism` 全部留空并标注 `not_documented_in_selected_public_metadata`（0 条编造）；视觉特征全部标注 `design_derivation`。
+- **人工审核边界**：1,000 条完整资产仅声明映射层字段有人工接受记录（`review_scope="visual_mapping"`，5 个批次 manifest 校验通过）；升级字段（research/domain/usage/combination 等）为规则派生，`enrichment_review_status="not_human_reviewed"`，人工审核 0 条。新增两批为抽样风险接受：`BATCH-b782f1884794144f`（external_wave2 400 条，抽样并集 41，采样率 0.1025）与 `BATCH-5089a71f248e3190`（cku_wave3 200 条，抽样并集 59，采样率 0.295）；用户明确接受 CKU wave3 规则近似域与 19 条占位 source_fact 风险，无拒绝项。
+- **Research 字段**：1,000 条均有 `fact`（959 条公开定义 + 41 条仅有标识无定义）；`mechanism` 全部留空并标注 `not_documented_in_selected_public_metadata`（0 条编造）；视觉特征全部标注 `design_derivation`。
 - **Research 来源**：`research/sources.json` 共 12 条 Source（11 accessible、1 access_failed），0 悬空引用。
-- **六引擎闭环**：`six_engine_trial.py` 在 400 条完整资产上跑通 Research → Asset → Dimension → Concept → Director → Evaluation 结构试验，全部检查通过（`data/complete-assets/six_engine_trial.json`）；这是结构/可追溯性检查，不是人工、事实或审美验收。
-- **扩量流水线**：`candidate_pipeline.py` 盘点 600 条待人工审核候选并生成两个 `pending_human_review` 审核请求（`human_accepted=0`、`promoted=false`）；`candidate_review_packet.py` 生成确定性人工抽样清单（外部 wave2：40 抽样 + 1 高风险 = 41 条；公开 CKU wave3：20 抽样 + 42 高风险 = 59 条（高风险含 19 条占位 source_fact）；`data/expansion/review_packets/`），仍无人工接受、未晋升。流水线合计 1,000 条，但只有 400 条计入 10,000 目标。即使 600 条全部通过，仍有仿生学、地质矿物、植物形态、珠宝金工、世界神话、电影摄影 6 个视觉域低于每域 50 条。
+- **六引擎闭环**：`six_engine_trial.py` 在 1,000 条完整资产上跑通 Research → Asset → Dimension → Concept → Director → Evaluation 结构试验，全部检查通过（`data/complete-assets/six_engine_trial.json`）；这是结构/可追溯性检查，不是人工、事实或审美验收。
+- **扩量流水线**：`candidate_pipeline.py` 报告 1,000 条完整资产、0 条待审候选；原 wave2/wave3 两个审核请求均为 `accepted_and_promoted`（`data/expansion/review_packets/` 保留抽样清单与人工批次解析）。晋升后仍有仿生学（9）、地质矿物（27）、植物形态（14）、珠宝金工（9）、世界神话（9）、电影摄影（10）6 个视觉域低于每域 50 条，需要新的许可兼容公开来源；10,000 目标尚差 9,000 条。
 - 详细说明见 [`docs/SIX_ENGINE_LOOP.md`](docs/SIX_ENGINE_LOOP.md)、[`docs/ACCEPTANCE_REPORT.md`](docs/ACCEPTANCE_REPORT.md)、[`docs/ASSET_COVERAGE_REPORT.md`](docs/ASSET_COVERAGE_REPORT.md)、[`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md)。
 
 ## Round 4: catalog and director sketches
@@ -112,7 +112,7 @@ Actions run `52822572147` passed 278 tests; its downloaded artifact clean-extrac
 python release_package.py --out dist
 ```
 
-This produces source/data ZIPs, SQLite v2, `DATA_MANIFEST.json`, `RELEASE_INFO.json` and `SHA256SUMS.txt`. The package is explicitly `PARTIAL`; it excludes build/cache/venv and refuses secret-like content. `RELEASE_INFO.json` / `DATA_MANIFEST.json` report complete/mapping layer counts, 12 sources and remaining 9,600. The committed `dist/` artifacts are historical builds; rebuild and re-verify before citing hashes. See `docs/RELEASE_NOTES.md`, `docs/TEST_REPORT.md` and `docs/KNOWN_LIMITATIONS.md`.
+This produces source/data ZIPs, SQLite v2, `DATA_MANIFEST.json`, `RELEASE_INFO.json` and `SHA256SUMS.txt`. The package is explicitly `PARTIAL`; it excludes build/cache/venv and refuses secret-like content. `RELEASE_INFO.json` / `DATA_MANIFEST.json` report complete/mapping layer counts, 12 sources and remaining 9,000. The committed `dist/` artifacts are historical builds; rebuild and re-verify before citing hashes. See `docs/RELEASE_NOTES.md`, `docs/TEST_REPORT.md` and `docs/KNOWN_LIMITATIONS.md`.
 
 ## SQLite v2 index and research queue
 
@@ -123,7 +123,7 @@ python database_v2.py --output build/visual-v2.sqlite --stats
 python research_queue.py
 ```
 
-The v2 index stores 63 legacy assets as `is_formal=0`, 12 Sources, 36 dimensions, 20/60 taxonomy nodes, 400 mapping-layer `formal_visual_assets` and 400 `complete_assets` with FTS. It uses FTS5 trigram when available and falls back to substring search for short Chinese queries; it is not semantic search. The research queue reports 18 uncovered taxonomy categories as queued targets, not assets. See `docs/DATABASE.md` and `docs/RESEARCH_QUEUE.md`.
+The v2 index stores 63 legacy assets as `is_formal=0`, 12 Sources, 36 dimensions, 20/60 taxonomy nodes, 1,000 mapping-layer `formal_visual_assets` and 1,000 `complete_assets` with FTS. It uses FTS5 trigram when available and falls back to substring search for short Chinese queries; it is not semantic search. The research queue reports 18 uncovered taxonomy categories as queued targets, not assets. See `docs/DATABASE.md` and `docs/RESEARCH_QUEUE.md`.
 
 ## CKU knowledge layer (public/private split)
 
@@ -137,7 +137,7 @@ python visual_cli.py knowledge search Bacteria --limit 5
 
 It contains 7,232 source-linked knowledge assets and 1,090 relations from public/CC sources, covering 12 CKU domains. It contains **zero S01 TermOnline rows** and **zero visual mappings**. The full 36,779-record CKU index with S01 must remain in a private workspace (`工作2区/cku-private/`), never in this public repo. Knowledge assets are not counted as visual assets.
 
-The public subset is self-contained and can rebuild its SQLite without the 94 MB original ZIP. Three human full_review batches (`BATCH-d451ef2162f7791a` 100, `BATCH-ae1a145e0812bd2b` 200, `BATCH-134af71b2e420565` 100) promoted 400 visual mappings (300 CKU public + 100 external public) in `data/cku-public/visual_assets.jsonl` (`quality_status=researched`, `review_status=human_accepted`). Those 400 mappings are upgraded to the 400 complete Asset v1 records in `data/complete-assets/visual_assets_v1.jsonl`; mapping-level acceptance covers batch manifest fields only, not enrichment fields. Original candidate files retain their candidate/non-formal markers. A further 400 external wave2 candidates (`CVE-101`–`CVE-500`) and 200 public CKU wave3 candidates (`CVA-301`–`CVA-500`) remain unreviewed `pending_review` and are not counted.
+The public subset is self-contained and can rebuild its SQLite without the 94 MB original ZIP. Five human batches promoted 1,000 visual mappings (500 CKU public + 500 external public) in `data/cku-public/visual_assets.jsonl` (`quality_status=researched`, `review_status=human_accepted`): three full_review batches (`BATCH-d451ef2162f7791a` 100, `BATCH-ae1a145e0812bd2b` 200, `BATCH-134af71b2e420565` 100) plus two accepted-risk sampled batches (`BATCH-b782f1884794144f` external_wave2 400, 41 sampled; `BATCH-5089a71f248e3190` cku_wave3 200, 59 sampled). Those 1,000 mappings are upgraded to the 1,000 complete Asset v1 records in `data/complete-assets/visual_assets_v1.jsonl`; mapping-level acceptance covers batch manifest fields only, not enrichment fields. Original candidate files retain their candidate/non-formal markers (`pending_review` / `not_formal_asset=true`) as historical source records. The CKU wave3 batch's rule-approximate visual domains and 19 S04 placeholder source facts were explicitly accepted as risks by the human reviewer.
 
 ```bash
 python cku_visual.py stats
@@ -154,7 +154,7 @@ Actions run `52846592152` passed 298 tests/artifact `18281025370` for the 100-ca
 
 ## Source registry and asset evidence gate
 
-`research/sources.json` is the formal Source registry; it contains 12 records (11 accessible, 1 access_failed: Met HTTP 429). `source_registry.py` checks schema/IDs/reference integrity, `asset_quality.py` checks evidence/status consistency, and `research_audit.py` audits the complete-asset layer (400/400 source refs resolvable, 0 unknown dimension tags, mechanism 0). They do not authenticate reviewers or independently verify facts. Details: [`docs/RESEARCH_WORKFLOW.md`](docs/RESEARCH_WORKFLOW.md).
+`research/sources.json` is the formal Source registry; it contains 12 records (11 accessible, 1 access_failed: Met HTTP 429). `source_registry.py` checks schema/IDs/reference integrity, `asset_quality.py` checks evidence/status consistency, and `research_audit.py` audits the complete-asset layer (1,000/1,000 source refs resolvable, 0 unknown dimension tags, mechanism 0). They do not authenticate reviewers or independently verify facts. Details: [`docs/RESEARCH_WORKFLOW.md`](docs/RESEARCH_WORKFLOW.md).
 
 ## Complete asset layer and six-engine loop
 
@@ -172,7 +172,7 @@ python visual_cli.py search --query Biomineralization --layer complete_asset --l
 python visual_cli.py show VA-CVA-001 --layer complete_asset
 ```
 
-- `complete_assets.py` freezes mapping inputs by SHA-256 (`data/complete-assets/mapping_baseline.json`, ID `MAPBASE-569245aa52b19285`), upgrades 400 human-accepted mappings into strict `Asset` v1 records, and audits the result. `domain_schema.Asset` remains the single core model with optional validated `research`/`review` objects.
-- `asset_catalog.py` exposes four separate layers: `complete_asset` (400), `legacy_seed` (63), `research_atom` (12), `visual_mapping` (400). Only `complete_asset` counts toward 10,000.
-- `six_engine_trial.py` runs the closed loop on `VA-CVA-001` (`Biomineralization`) with 3 concepts; 13 structural checks pass, 29/36 dimensions stay explicitly unknown, mechanism stays empty. Score 1.0 means deterministic text/structure checks only.
-- `candidate_pipeline.py` validates the 600 pending candidates, writes `data/expansion/pipeline_report.json` with planned domains and two pending human-review requests; no human acceptance or promotion is claimed. `candidate_review_packet.py` writes deterministic 10% sample + high-risk review sheets to `data/expansion/review_packets/` (external 41, CKU 42) with decision fields null and `status=pending_human_review`. Details: [`docs/SIX_ENGINE_LOOP.md`](docs/SIX_ENGINE_LOOP.md), [`docs/CKU_EXPANSION.md`](docs/CKU_EXPANSION.md).
+- `complete_assets.py` freezes mapping inputs by SHA-256 (`data/complete-assets/mapping_baseline.json`, ID `MAPBASE-47b94910be6a7389`, version 2 superseding `MAPBASE-569245aa52b19285`), upgrades 1,000 human-accepted mappings into strict `Asset` v1 records, and audits the result. `domain_schema.Asset` remains the single core model with optional validated `research`/`review` objects.
+- `asset_catalog.py` exposes four separate layers: `complete_asset` (1,000), `legacy_seed` (63), `research_atom` (12), `visual_mapping` (1,000). Only `complete_asset` counts toward 10,000.
+- `six_engine_trial.py` runs the closed loop on `VA-CVA-001` (`Biomineralization`) with 3 concepts; 10 structural checks pass, 29/36 dimensions stay explicitly unknown, mechanism stays empty. Score 1.0 means deterministic text/structure checks only.
+- `candidate_pipeline.py` reports 1,000 raw candidate records (600 wave2/wave3 plus the original 400) all promoted, 0 pending; both review requests resolve to `accepted_and_promoted` from verified human batches. `candidate_review_packet.py` keeps deterministic 10% sample + high-risk review sheets and resolution metadata in `data/expansion/review_packets/` (external union 41, CKU union 59; human_accepted 400/200). Details: [`docs/SIX_ENGINE_LOOP.md`](docs/SIX_ENGINE_LOOP.md), [`docs/CKU_EXPANSION.md`](docs/CKU_EXPANSION.md).

@@ -1,9 +1,12 @@
-"""Inventory pending expansion waves and prepare human-review requests.
+"""Inventory expansion waves and report their real acceptance/promotion state.
 
-The 400 complete Asset v1 records stay the only count toward the 10,000 target.
-External wave 2 (400) and CKU wave 3 (200) are pending candidates: they are
-validated structurally and linked to public source metadata, but they are not
-complete assets and no human acceptance is asserted for them.
+After the two human acceptance batches, all 1,000 complete Asset v1 records
+count toward the 10,000 target, and 0 candidates remain pending. The raw
+external_wave2 (400) and CKU wave3 (200) candidate files keep their original
+pending/non-formal markers as historical source records; this report verifies
+that every raw wave mapping is covered by a verified human batch and promoted
+into the accepted mapping and complete-asset layers. The 10,000 target remains
+unmet (9,000 short).
 """
 from __future__ import annotations
 
@@ -14,8 +17,8 @@ import gzip
 import json
 from pathlib import Path
 
-from cku_visual import load as load_candidate_file
-from cku_visual_batch import _manifest_hash
+from cku_visual import load as load_candidate_file, load_all as load_all_candidates
+from cku_visual_batch import _manifest_hash, read_batches
 from complete_assets import (
     TARGET_TOTAL,
     assign_visual_domain,
@@ -45,6 +48,7 @@ WAVES = (
     },
 )
 MILESTONE_1000_PER_DOMAIN = 50
+EXPECTED_COMPLETE_TOTAL = 1000
 
 
 def _now() -> str:
@@ -79,21 +83,25 @@ def _source_ids_for(context_kind: str, context_file: Path) -> set[str]:
     raise ValueError(f"unknown context kind: {context_kind}")
 
 
-def load_pending_waves() -> list[dict]:
-    """Return validated pending candidates tagged with their wave."""
+def load_wave_candidates() -> list[dict]:
+    """Return validated raw wave rows tagged with their wave.
+
+    Raw wave files intentionally keep their original pending_review/non-formal
+    markers; promotion is recorded separately in the mapping and batch layers.
+    """
     rows = []
     for wave in WAVES:
         candidate_file = Path(wave["candidate_file"])
         context_file = Path(wave["context_file"])
         if not candidate_file.exists() or not context_file.exists():
-            raise ValueError(f"pending wave file missing: {wave['wave']}")
+            raise ValueError(f"wave candidate file missing: {wave['wave']}")
         candidates = load_candidate_file(candidate_file)
         source_ids = _source_ids_for(wave["context_kind"], context_file)
         for item in candidates:
             if item.get("review_status") != "pending_review":
-                raise ValueError(f"{item['mapping_id']} must remain pending_review")
+                raise ValueError(f"{item['mapping_id']} must keep its historical pending_review marker")
             if item.get("not_formal_asset") is not True:
-                raise ValueError(f"{item['mapping_id']} must remain non-formal")
+                raise ValueError(f"{item['mapping_id']} must keep its historical non-formal marker")
             if item["source_asset_id"] not in source_ids:
                 raise ValueError(
                     f"{item['mapping_id']} source asset {item['source_asset_id']} not found in public metadata"
@@ -106,11 +114,16 @@ def load_pending_waves() -> list[dict]:
             })
     ids = [row["mapping"]["mapping_id"] for row in rows]
     if len(ids) != len(set(ids)):
-        raise ValueError("duplicate mapping_id across pending waves")
+        raise ValueError("duplicate mapping_id across wave candidate files")
     sources = [row["mapping"]["source_asset_id"] for row in rows]
     if len(sources) != len(set(sources)):
-        raise ValueError("duplicate source_asset_id across pending waves")
+        raise ValueError("duplicate source_asset_id across wave candidate files")
     return rows
+
+
+def load_pending_waves() -> list[dict]:
+    """Backward-compatible alias for the raw wave candidate inventory."""
+    return load_wave_candidates()
 
 
 def _planned_domain(mapping: dict, external: dict | None, taxonomy: list[str]) -> tuple[str, dict]:
@@ -124,65 +137,144 @@ def _planned_domain(mapping: dict, external: dict | None, taxonomy: list[str]) -
     return assign_visual_domain(proxy, external, taxonomy)
 
 
+def accepted_batch_for_wave(wave_rows: list[dict], batches: list[dict] | None = None) -> dict | None:
+    """Return the verified human accept batch covering exactly one wave."""
+    mappings = [row["mapping"] for row in wave_rows]
+    wave_ids = {item["mapping_id"] for item in mappings}
+    expected_hash = _manifest_hash(mappings)
+    batches = read_batches() if batches is None else batches
+    matches = [
+        batch for batch in batches
+        if batch.get("decision") == "accept"
+        and batch.get("reviewer_kind") == "human"
+        and set(batch.get("mapping_ids", [])) == wave_ids
+        and batch.get("manifest_hash") == expected_hash
+    ]
+    if not matches:
+        return None
+    return sorted(matches, key=lambda batch: batch.get("created_at", ""))[-1]
+
+
+def _batch_summary(batch: dict | None) -> dict:
+    if batch is None:
+        return {
+            "batch_id": None,
+            "reviewer": None,
+            "reviewer_kind": None,
+            "full_review": None,
+            "sampled_count": 0,
+            "sample_rate": None,
+            "manifest_hash": None,
+            "accepted_at": None,
+            "promoted": False,
+        }
+    mapping_count = len(batch.get("mapping_ids", []))
+    sampled_count = len(batch.get("sampled_ids", []))
+    return {
+        "batch_id": batch.get("batch_id"),
+        "reviewer": batch.get("reviewer"),
+        "reviewer_kind": batch.get("reviewer_kind"),
+        "full_review": batch.get("full_review"),
+        "sampled_count": sampled_count,
+        "sample_rate": len(batch.get("sampled_ids", [])) / mapping_count if mapping_count else None,
+        "manifest_hash": batch.get("manifest_hash"),
+        "accepted_at": batch.get("created_at"),
+        "promoted": bool(batch.get("promoted")),
+    }
+
+
 def build_report() -> dict:
     complete = load_complete_assets(COMPLETE_FILE)
     complete_by_domain = Counter(item["domain"] for item in complete)
+    complete_by_id = {item["asset_id"]: item for item in complete}
     formal_mappings = load_mappings(ROOT)
     formal_mapping_ids = {item["mapping_id"] for item in formal_mappings}
     taxonomy = _taxonomy_domains(ROOT)
-    pending_rows = load_pending_waves()
-    pending_mapping_ids = {row["mapping"]["mapping_id"] for row in pending_rows}
-    already_complete = sorted(pending_mapping_ids & formal_mapping_ids)
-    if already_complete:
-        raise ValueError("pending wave overlaps accepted mappings: " + ", ".join(already_complete[:5]))
+    wave_rows = load_wave_candidates()
+    wave_mapping_ids = {row["mapping"]["mapping_id"] for row in wave_rows}
+    all_candidates = load_all_candidates()
+    all_candidate_ids = {item["mapping_id"] for item in all_candidates}
+    pending_ids = sorted(all_candidate_ids - formal_mapping_ids)
+    pending_by_domain: Counter = Counter()
+    batches = read_batches()
 
     external_assets = {}
     for wave in WAVES:
         if wave["context_kind"] == "external_assets":
             external_assets.update(_external_map(wave["context_file"]))
     by_wave: dict[str, dict] = {}
-    pending_by_domain: Counter = Counter()
-    pending_rule_kinds: Counter = Counter()
     review_requests = []
     for wave in WAVES:
-        wave_rows = [row for row in pending_rows if row["wave"] == wave["wave"]]
-        methods = Counter()
-        rules = Counter()
-        for row in wave_rows:
+        wave_name = wave["wave"]
+        wave_rows_for_wave = [row for row in wave_rows if row["wave"] == wave_name]
+        mappings = [row["mapping"] for row in wave_rows_for_wave]
+        wave_ids = {item["mapping_id"] for item in mappings}
+        promoted_ids = sorted(wave_ids & formal_mapping_ids)
+        complete_ids = {"VA-" + mapping_id for mapping_id in promoted_ids}
+        promoted_complete = sorted(complete_ids & set(complete_by_id))
+        batch = accepted_batch_for_wave(wave_rows_for_wave, batches)
+        summary = _batch_summary(batch)
+        planned_domains = Counter()
+        planned_methods = Counter()
+        planned_rules = Counter()
+        pending_domain_counts = Counter()
+        for row in wave_rows_for_wave:
             mapping = row["mapping"]
-            external = external_assets.get(mapping["source_asset_id"])
-            domain, assignment = _planned_domain(mapping, external, taxonomy)
-            pending_by_domain[domain] += 1
-            methods[assignment["method"]] += 1
-            rules[assignment["rule"].split(":", 1)[0]] += 1
-            pending_rule_kinds[assignment["rule"].split(":", 1)[0]] += 1
-        mappings = [row["mapping"] for row in wave_rows]
+            domain, assignment = _planned_domain(mapping, external_assets.get(mapping["source_asset_id"]), taxonomy)
+            planned_domains[domain] += 1
+            planned_methods[assignment["method"]] += 1
+            planned_rules[assignment["rule"].split(":", 1)[0]] += 1
+            if mapping["mapping_id"] not in formal_mapping_ids:
+                pending_domain_counts[domain] += 1
+        pending_by_domain.update(pending_domain_counts)
+        wave_complete = [complete_by_id[asset_id] for asset_id in promoted_complete]
+        actual_domains = Counter(item["domain"] for item in wave_complete)
+        actual_methods = Counter(
+            item["research"]["domain_assignment"]["method"] for item in wave_complete
+        )
+        actual_rules = Counter(
+            item["research"]["domain_assignment"]["rule"].split(":", 1)[0] for item in wave_complete
+        )
+        resolved = bool(batch and batch.get("promoted") and len(promoted_ids) == len(wave_ids)
+                        and len(promoted_complete) == len(wave_ids))
+        status = "accepted_and_promoted" if resolved else ("human_accepted_not_promoted" if batch else "pending_human_review")
         review_requests.append({
-            "request_id": "REVIEW-" + wave["wave"],
-            "wave": wave["wave"],
+            "request_id": "REVIEW-" + wave_name,
+            "wave": wave_name,
             "candidate_file": _relative(Path(wave["candidate_file"])),
             "candidate_count": len(mappings),
             "manifest_hash": _manifest_hash(mappings),
             "first_mapping_id": min(item["mapping_id"] for item in mappings),
             "last_mapping_id": max(item["mapping_id"] for item in mappings),
             "review_policy": "10% batch sampling plus full review of high-risk items",
-            "status": "pending_human_review",
-            "human_accepted": 0,
-            "promoted": False,
+            "status": status,
+            "human_accepted": len(promoted_ids),
+            "promoted": resolved,
+            "accepted_batch_id": summary["batch_id"],
+            "reviewer": summary["reviewer"],
+            "reviewer_kind": summary["reviewer_kind"],
+            "full_review": summary["full_review"],
+            "sampled_count": summary["sampled_count"],
+            "actual_sample_rate": summary["sample_rate"],
+            "accepted_at": summary["accepted_at"],
             "notice": (
-                "Review request only. No human acceptance is recorded; promotion to complete Asset v1 "
-                "requires explicit human decisions and a verified batch manifest."
+                "Human acceptance is derived from the verified batch manifest; raw wave candidates retain "
+                "historical pending_review/non-formal markers."
             ),
         })
-        by_wave[wave["wave"]] = {
+        by_wave[wave_name] = {
             "candidates": len(mappings),
-            "by_planned_domain": dict(sorted(Counter(
-                _planned_domain(row["mapping"], external_assets.get(row["mapping"]["source_asset_id"]), taxonomy)[0]
-                for row in wave_rows
-            ).items())),
-            "by_domain_assignment_method": dict(sorted(methods.items())),
-            "by_domain_rule_kind": dict(sorted(rules.items())),
-            "review_status": "pending_human_review",
+            "promoted_mappings": len(promoted_ids),
+            "promoted_complete_assets": len(promoted_complete),
+            "pending_candidates": len(wave_ids - formal_mapping_ids),
+            "complete_asset_ids_first": promoted_complete[0] if promoted_complete else None,
+            "complete_asset_ids_last": promoted_complete[-1] if promoted_complete else None,
+            "by_planned_domain": dict(sorted(planned_domains.items())),
+            "by_domain": dict(sorted(actual_domains.items())),
+            "by_domain_assignment_method": dict(sorted(actual_methods.items())),
+            "by_domain_rule_kind": dict(sorted(actual_rules.items())),
+            "review_status": status,
+            "batch": summary,
         }
 
     by_domain = {}
@@ -198,51 +290,75 @@ def build_report() -> dict:
             "pipeline_deficit_to_50": max(0, MILESTONE_1000_PER_DOMAIN - complete_count - pending_count),
         }
     complete_count = len(complete)
-    pending_count = len(pending_rows)
+    pending_count = len(pending_ids)
+    promoted_candidate_ids = all_candidate_ids & formal_mapping_ids
+    promoted_wave_ids = wave_mapping_ids & formal_mapping_ids
+    promoted_wave_candidates = len(promoted_wave_ids)
+    promoted_candidate_records = len(promoted_candidate_ids)
+    wave_complete_assets = len(
+        {f"VA-{mapping_id}" for mapping_id in promoted_wave_ids} & set(complete_by_id)
+    )
+    raw_wave_all_non_formal = all(
+        row["mapping"]["review_status"] == "pending_review" and row["mapping"]["not_formal_asset"] is True
+        for row in wave_rows
+    )
     checks = {
-        "complete_assets_400": complete_count == 400,
-        "pending_candidates_600": pending_count == 600,
-        "pipeline_1000_not_counted_as_complete": complete_count + pending_count == 1000,
-        "pending_overlap_accepted_mappings_zero": not already_complete,
-        "pending_all_pending_review": all(row["mapping"]["review_status"] == "pending_review" for row in pending_rows),
-        "pending_all_non_formal": all(row["mapping"]["not_formal_asset"] is True for row in pending_rows),
-        "no_human_acceptance_claimed_for_pending": all(
-            request["human_accepted"] == 0 and request["promoted"] is False for request in review_requests
+        "complete_assets_1000": complete_count == EXPECTED_COMPLETE_TOTAL,
+        "pending_candidates_zero": pending_count == 0,
+        "pipeline_total_1000": complete_count + pending_count == EXPECTED_COMPLETE_TOTAL,
+        "milestone_1000_reached": complete_count >= EXPECTED_COMPLETE_TOTAL,
+        "all_candidate_records_accounted_as_promoted": promoted_candidate_records == len(all_candidate_ids) == EXPECTED_COMPLETE_TOTAL,
+        "raw_wave_candidates_600_preserved_historical_markers": len(wave_rows) == 600 and raw_wave_all_non_formal,
+        "wave_candidates_all_promoted": promoted_wave_candidates == len(wave_mapping_ids) == 600
+        and wave_complete_assets == 600,
+        "wave_human_batches_verified": all(
+            request["status"] == "accepted_and_promoted"
+            and request["human_accepted"] == request["candidate_count"]
+            and request["reviewer_kind"] == "human"
+            and request["promoted"] is True
+            for request in review_requests
         ),
         "release_status_partial": True,
+        "target_10000_unmet": complete_count < TARGET_TOTAL,
     }
     return {
-        "schema_version": 1,
-        "dataset": "expansion-pipeline-v1",
+        "schema_version": 2,
+        "dataset": "expansion-pipeline-v2",
         "generated_at": _now(),
         "release_status": "PARTIAL",
-        "target_1000": 1000,
+        "target_1000": EXPECTED_COMPLETE_TOTAL,
         "target_10000": TARGET_TOTAL,
         "complete_visual_assets": complete_count,
         "pending_candidates": pending_count,
         "pipeline_total": complete_count + pending_count,
         "counts_toward_10000": complete_count,
-        "remaining_to_1000_complete": max(0, 1000 - complete_count),
+        "milestone_1000_reached": complete_count >= EXPECTED_COMPLETE_TOTAL,
+        "remaining_to_1000_complete": max(0, EXPECTED_COMPLETE_TOTAL - complete_count),
         "remaining_to_10000": TARGET_TOTAL - complete_count,
+        "raw_candidate_records": len(all_candidate_ids),
+        "raw_wave_candidates": len(wave_rows),
+        "promoted_candidate_records": promoted_candidate_records,
+        "promoted_wave_candidates": promoted_wave_candidates,
         "by_wave": by_wave,
         "review_requests": review_requests,
         "by_domain": by_domain,
         "domains_below_50_complete": [d for d in taxonomy if by_domain[d]["complete_assets"] < 50],
         "domains_below_50_after_pending": [d for d in taxonomy if by_domain[d]["pipeline_approx"] < 50],
-        "by_planned_domain_pending": dict(sorted(pending_by_domain.items())),
-        "by_pending_domain_rule_kind": dict(sorted(pending_rule_kinds.items())),
+        "by_planned_domain_pending": {},
         "checks": checks,
         "all_checks_passed": all(checks.values()),
         "notice": (
-            "Only the 400 complete Asset v1 records count toward the 10,000 target. The 600 pending "
-            "candidates form a 1,000-item candidate pipeline but are not complete assets; human review "
-            "decisions are required before any promotion."
+            "1,000 complete Asset v1 records now count toward the 10,000 target and the 1,000 milestone is reached. "
+            "The 600 external_wave2 and cku_wave3 candidates were accepted by verified human batches and promoted "
+            "to the mapping and complete-asset layers; 0 candidates remain pending. Raw candidate files retain their "
+            "original pending_review/non-formal markers as historical source records."
         ),
         "limitations": [
-            "Pending wave 2 and wave 3 candidates are deterministic auto candidates with design-derived visual features.",
-            "Planned visual domains for pending CKU wave 3 use the same deterministic retrieval rules as complete assets and are approximate.",
-            "No human acceptance exists for the 600 pending candidates; review requests are pending.",
-            "1,000 complete assets is still unreached (600 short); 10,000 target remains unmet (9,600 short).",
+            "external_wave2 visual domains come from public metadata primary_domain; cku_wave3 visual domains are deterministic retrieval rules and are approximate.",
+            "The cku_wave3 batch explicitly accepted 19 S04 placeholder source facts and rule-approximate domains as human-accepted risks; raw candidate files still carry the placeholder text.",
+            "Human acceptance is mapping-level (400 full-review + 600 sampled risk-based acceptance); enrichment fields remain rule-derived and not human-reviewed.",
+            "6 visual domains remain below 50 complete assets: 仿生学 (9), 地质矿物 (27), 植物形态 (14), 珠宝金工 (9), 世界神话 (9), 电影摄影 (10); new license-compatible public sources are required.",
+            "10,000 target remains unmet: 1,000 complete assets count toward it and 9,000 are still missing; release status stays PARTIAL.",
         ],
     }
 

@@ -1,6 +1,16 @@
 # 测试报告
 
-## 最新增量：待审候选人工抽样清单（2026-12-31）
+## 最新增量：wave2/wave3 人工接受、晋升与 1,000 完整资产（2026-12-31）
+
+- 状态：**PARTIAL**；完整视觉资产 **1,000 / 10,000**（尚差 9,000；1,000 里程碑已达成）；映射层 1,000、legacy 63、research_atom 12、CKU 公开知识 7,232、待审候选 0 分账统计。
+- 真实人工批次：`BATCH-d451ef2162f7791a` 100、`BATCH-ae1a145e0812bd2b` 200、`BATCH-134af71b2e420565` 100（full_review）；`BATCH-b782f1884794144f` external_wave2 400（抽样并集 41，采样率 0.1025）、`BATCH-5089a71f248e3190` cku_wave3 200（抽样并集 59，采样率 0.295）。用户明确接受 CKU wave3 规则近似域与 19 条 S04 占位 source_fact 风险；无拒绝项。
+- 本地命令：`cd visual-engine && python3 -m unittest discover -s tests` → **339 tests OK**（0 fail / 0 skip，2026-12-31 本地运行）。
+- 关键测试更新：`test_complete_assets.py`（1,000 条 schema round-trip、基线 v2 冻结 1,000 映射/6 候选/2 外部资产/5 批次、6 个缺口领域、manifest/审计与 1,000 条临时根重建）；`test_candidate_pipeline.py`（1,000 完整、0 待审、600 条原始 wave 候选保留历史标记但已晋升、两个审核请求 accepted_and_promoted 与批次 ID/manifest）；`test_candidate_review_packet.py`（清单解析为 accepted_and_promoted、human_accepted 400/200、promoted=true、逐项决定仍 null、抽样 40/20、高风险并集 41/59）；`test_cku_visual.py`、`test_formal_visual_assets.py`、`test_visual_expansion_plan.py`、`test_database_v2.py`、`test_release_package.py`、`test_six_engine_trial.py`、`test_visual_cli.py` 全部更新为 1,000 条分层计数。
+- 数据产物按新状态重新生成：`data/cku-public/visual_review_report.json`（1,000 候选/1,000 promoted）、`formal_visual_audit.json`（1,000 映射）、`visual_expansion_plan.json`（1,000 正式/0 待审）、`data/complete-assets/six_engine_trial.json`（1,000 条、13 项检查通过）、`data/expansion/pipeline_report.json`（0 待审、all_checks_passed）、`data/expansion/review_packets/*`（accepted_and_promoted）。
+- 本地 CI 等价检查与打包演练（`release_package.py --include-untracked`）结果为 PARTIAL / 1,000 完整 / 1,000 映射 / 12 Source / 剩余 9,000；remote CI 与 `dist/` 重建待提交推送后核验。
+- 关键口径：`six_engine_trial` 评估 1.0 仅表示五项确定性文本/结构规则通过；29/36 维保持显式 unknown；机制 0 条；升级字段人工审核 0 条；映射层人工接受 1,000 条不代表升级字段已人工审核；6 个领域仍低于每域 50 条。
+
+## 历史增量（400 条阶段，已被 1,000 条状态取代）：待审候选人工抽样清单（2026-12-31）
 
 - 状态：**PARTIAL**；完整视觉资产 **400 / 10,000**（尚差 9,600）；映射层 400、legacy 63、research_atom 12、CKU 公开知识 7,232 分账统计。
 - 代码提交：`cbe82b3514760cc84c17f4229c484e243a9d353d`（抽样清单增量，含 placeholder 高风险规则、`candidate_review_packet.py`、测试与 `data/expansion/review_packets/`）；文档/dist 追加提交单独记录。Python 本地 3.14.10；workflow 配置 Python 3.12。

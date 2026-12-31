@@ -4,7 +4,7 @@
     "all_20_visual_domains_covered": true,
     "all_complete_assets_schema_valid": true,
     "all_source_refs_resolved": true,
-    "complete_asset_layer_400": true,
+    "complete_asset_layer_1000": true,
     "complete_asset_search_hits_trial_subject": true,
     "dimension_unknowns_preserved": true,
     "enrichment_not_claimed_human_reviewed": true,
@@ -15,48 +15,48 @@
     "status_stays_partial": true,
     "typed_models_valid": true
   },
-  "created_at": "2026-12-31T08:15:25Z",
+  "created_at": "2026-12-31T09:16:33Z",
   "dataset": "six-engine-trial-complete-assets-v1",
   "engines": {
     "asset": {
       "by_domain": {
-        "世界神话": 7,
-        "东方幻想": 10,
+        "世界神话": 9,
+        "东方幻想": 50,
         "仿生学": 9,
-        "哲学意识": 34,
-        "地质矿物": 10,
-        "天体物理": 10,
-        "工业设计": 8,
-        "建筑空间": 10,
+        "哲学意识": 112,
+        "地质矿物": 27,
+        "天体物理": 50,
+        "工业设计": 59,
+        "建筑空间": 50,
         "微观生物": 133,
-        "数学拓扑": 10,
-        "未来科幻": 10,
-        "材料科学": 67,
-        "植物形态": 10,
-        "海洋科学": 11,
-        "珠宝金工": 5,
-        "生成艺术": 12,
+        "数学拓扑": 50,
+        "未来科幻": 50,
+        "材料科学": 68,
+        "植物形态": 14,
+        "海洋科学": 51,
+        "珠宝金工": 9,
+        "生成艺术": 52,
         "电影摄影": 10,
-        "艺术史": 10,
-        "量子物理": 10,
-        "高级时装": 14
+        "艺术史": 93,
+        "量子物理": 50,
+        "高级时装": 54
       },
       "by_domain_rule_kind": {
         "exact_title": 9,
-        "external_assets.primary_domain": 100,
-        "keyword": 63,
-        "source_default": 228
+        "external_assets.primary_domain": 500,
+        "keyword": 71,
+        "source_default": 420
       },
       "by_evidence_level": {
-        "derived": 400
+        "derived": 1000
       },
       "by_quality_status": {
-        "researched": 400
+        "researched": 1000
       },
-      "complete_visual_assets": 400,
+      "complete_visual_assets": 1000,
       "domains_covered": 20,
       "domains_missing": [],
-      "schema_valid_count": 400,
+      "schema_valid_count": 1000,
       "search_hits_for_trial_subject": 1
     },
     "concept": {
@@ -159,19 +159,19 @@
     },
     "research": {
       "by_source_ref": {
-        "S02": 211,
+        "S02": 392,
         "S03": 67,
-        "S04": 23,
-        "S06": 20,
-        "S07": 30,
-        "S09": 50
+        "S04": 42,
+        "S06": 60,
+        "S07": 70,
+        "S09": 370
       },
       "enrichment_human_reviewed": 0,
       "fact_status_counts": {
-        "identifier_only_no_definition_in_selected_public_metadata": 22,
-        "source_documented_public_definition": 378
+        "identifier_only_no_definition_in_selected_public_metadata": 41,
+        "source_documented_public_definition": 959
       },
-      "mapping_human_accepted": 400,
+      "mapping_human_accepted": 1000,
       "registered_sources": 12,
       "research_source_references": 12,
       "unresolved_research_source_ids": [],
@@ -179,23 +179,23 @@
     }
   },
   "layers": {
-    "complete_asset": 400,
+    "complete_asset": 1000,
     "legacy_seed": 63,
     "research_atom": 12,
-    "visual_mapping": 400
+    "visual_mapping": 1000
   },
   "limitations": [
-    "Complete assets are 400 schema-valid upgrades of human-accepted visual mappings; enrichment fields are rule-derived and not independently human-reviewed.",
+    "Complete assets are 1,000 schema-valid upgrades of human-accepted visual mappings (400 full-review baseline + 400 external_wave2 + 200 cku_wave3 sampled risk-based acceptance); enrichment fields are rule-derived and not independently human-reviewed.",
     "Mechanism fields remain empty because selected public metadata does not document them.",
-    "Visual-domain assignment for CKU rows is a deterministic retrieval rule, not expert taxonomy review.",
-    "The 10,000 complete visual-asset target remains unmet; release status stays PARTIAL."
+    "Visual-domain assignment for CKU rows is a deterministic retrieval rule, not expert taxonomy review; cku_wave3 rule-approximate domains and 19 placeholder source facts were explicitly accepted as risks.",
+    "The 10,000 complete visual-asset target remains unmet (9,000 short); release status stays PARTIAL."
   ],
   "notice": "Deterministic six-engine trial on the complete Asset v1 layer. PASS means the structural trial checks hold; it does not mean human acceptance of enrichment fields, factual verification, aesthetic quality or completion of the 10,000-asset target.",
   "release_status": "PARTIAL",
   "schema_version": 1,
   "target": {
-    "complete_visual_assets": 400,
-    "remaining_to_10000": 9600,
+    "complete_visual_assets": 1000,
+    "remaining_to_10000": 9000,
     "target_10000": 10000
   }
 }

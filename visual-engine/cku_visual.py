@@ -9,13 +9,15 @@ from pathlib import Path
 import sqlite3
 
 from dimension_registry import load_dimensions
-from external_public_sources import load_assets as load_external_assets
+from external_public_sources import load_all_assets
 
 ROOT = Path(__file__).resolve().parent
 CANDIDATES = ROOT / "data" / "cku-public" / "visual_candidates.jsonl"
 AUTO_CANDIDATES = ROOT / "data" / "cku-public" / "visual_candidates_auto.jsonl"
 EXPANSION_CANDIDATES = ROOT / "data" / "cku-public" / "visual_candidates_expansion.jsonl"
 EXTERNAL_CANDIDATES = ROOT / "data" / "public-external" / "visual_candidates_external.jsonl"
+EXTERNAL_WAVE2_CANDIDATES = ROOT / "data" / "public-external" / "visual_candidates_external_wave2.jsonl"
+CKU_WAVE3_CANDIDATES = ROOT / "data" / "cku-public" / "visual_candidates_expansion_wave3.jsonl"
 EXTERNAL_ASSETS = ROOT / "data" / "public-external" / "assets.jsonl"
 PUBLIC_SOURCE_IDS = {"S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09"}
 ALLOWED_STATUSES = {"creative_candidate", "auto_candidate"}
@@ -68,7 +70,13 @@ def load(path=CANDIDATES):
 
 def load_all():
     items = load(CANDIDATES)
-    for path in (AUTO_CANDIDATES, EXPANSION_CANDIDATES, EXTERNAL_CANDIDATES):
+    for path in (
+        AUTO_CANDIDATES,
+        EXPANSION_CANDIDATES,
+        EXTERNAL_CANDIDATES,
+        EXTERNAL_WAVE2_CANDIDATES,
+        CKU_WAVE3_CANDIDATES,
+    ):
         if path.exists():
             items += load(path)
     ids = [item["mapping_id"] for item in items]
@@ -91,16 +99,26 @@ def _formal_mapping_ids():
 def stats(path=None):
     items = load(path) if path else load_all()
     formal_ids = _formal_mapping_ids() if not path else set()
+    pending_ids = {
+        item["mapping_id"] for item in items
+        if item.get("review_status") == "pending_review" and item["mapping_id"] not in formal_ids
+    }
+    promoted_ids = {item["mapping_id"] for item in items if item["mapping_id"] in formal_ids}
     return {
         "candidates": len(items),
         "curated_candidates": sum(1 for item in items if item["validation_status"] == "creative_candidate"),
         "auto_candidates": sum(1 for item in items if item["validation_status"] == "auto_candidate"),
-        "pending_review": sum(1 for item in items if item.get("review_status") == "pending_review" and item["mapping_id"] not in formal_ids),
+        "pending_review": len(pending_ids),
+        "promoted_mappings": len(promoted_ids) if not path else 0,
         "formal_assets": 0,
         "source_asset_ids": sorted({item["source_asset_id"] for item in items}),
         "source_ids": sorted({source for item in items for source in item["source_ids"]}),
         "dimension_coverage": sorted({tag for item in items for tag in item["dimension_tags"]}),
-        "notice": "All entries are creative/auto candidates; none count as formal visual assets.",
+        "notice": (
+            "All entries are candidate-layer records; none count as formal visual assets. "
+            "pending_review excludes mapping_ids promoted into data/cku-public/visual_assets.jsonl; "
+            "promoted_mappings counts candidate records linked to that mapping layer."
+        ),
     }
 
 
@@ -108,7 +126,7 @@ def validate_db(path, db_path):
     items = load(path) if path else load_all()
     with closing(sqlite3.connect(db_path)) as db:
         existing = {row[0] for row in db.execute("SELECT asset_id FROM cku_assets WHERE public_safe=1")}
-    existing.update(item["asset_id"] for item in load_external_assets(EXTERNAL_ASSETS))
+    existing.update(item["asset_id"] for item in load_all_assets())
     missing = sorted({item["source_asset_id"] for item in items} - existing)
     if missing:
         raise ValueError("visual candidate source assets missing from public DB: " + ", ".join(missing))

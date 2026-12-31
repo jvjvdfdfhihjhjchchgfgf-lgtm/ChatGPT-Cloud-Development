@@ -4,13 +4,14 @@
 
 ## 数据（阻断 V1.0 验收）
 
-- 完整视觉资产 `complete_asset` 层 **400 条**，距 1,000 里程碑差 600 条，距 10,000 目标差 9,600 条。
-- 400 条完整资产由 400 条人工接受视觉映射升级而来；人工接受范围仅为映射批次清单覆盖字段，**升级字段（research/domain/usage/combination 等）为确定性规则派生，`enrichment_review_status="not_human_reviewed"`，人工审核数为 0**。
-- 映射层 400 条、legacy 63 条、研究卡 12 条、CKU 公开知识资产 7,232 条各自独立计数，均不计入 10,000 完整视觉资产目标。
-- 600 条待审自动候选（外部 wave2 400 + 公开 CKU wave3 200）为 `auto_candidate` / `pending_review` / `not_formal_asset=true`，无人工接受记录、未晋升；候选流水线合计 1,000 不等于 1,000 完整资产。
-- 即使 600 条待审候选全部通过，仿生学、地质矿物、植物形态、珠宝金工、世界神话、电影摄影 6 个视觉域仍低于每域 50 条；需要新的许可兼容公开来源，不能用排列、同义词或未审核候选补数。
-- 视觉特征、提示词与色板是设计推演，不是独立科学核验；`mechanism` 全部为空并标注 `not_documented_in_selected_public_metadata`（0 条编造）；22 条完整资产的定义字段仅有标识，无公开定义文本。
-- CKU 300 条的视觉域由确定性规则分配（9 exact_title、63 keyword、228 source_default），是检索辅助，不是专家分类；外部 100 条使用公开元数据 `primary_domain`。
+- 完整视觉资产 `complete_asset` 层 **1,000 条**，1,000 里程碑已达成，距 10,000 目标差 9,000 条。
+- 1,000 条完整资产由 1,000 条人工接受视觉映射升级而来（5 个批次：400 条 full_review + 600 条抽样风险接受）；人工接受范围仅为映射批次清单覆盖字段，**升级字段（research/domain/usage/combination 等）为确定性规则派生，`enrichment_review_status="not_human_reviewed"`，人工审核数为 0**。
+- 抽样风险接受批次：`BATCH-b782f1884794144f`（external_wave2 400 条，抽样并集 41，采样率 0.1025）与 `BATCH-5089a71f248e3190`（cku_wave3 200 条，抽样并集 59，采样率 0.295，含 19 条 S04 占位 source_fact）；CKU wave3 规则近似域与占位事实风险已由用户明确接受，未逐条全量复核。
+- 映射层 1,000 条、legacy 63 条、研究卡 12 条、CKU 公开知识资产 7,232 条各自独立计数，均不计入 10,000 完整视觉资产目标。
+- 待审自动候选 0 条：原 600 条（外部 wave2 400 + 公开 CKU wave3 200）已晋升，原始候选文件保留历史 `pending_review` / `not_formal_asset=true` 标记。
+- 晋升后仍有 6 个视觉域低于每域 50 条：仿生学（9）、地质矿物（27）、植物形态（14）、珠宝金工（9）、世界神话（9）、电影摄影（10）；需要新的许可兼容公开来源，不能用排列、同义词或未审核候选补数。
+- 视觉特征、提示词与色板是设计推演，不是独立科学核验；`mechanism` 全部为空并标注 `not_documented_in_selected_public_metadata`（0 条编造）；41 条完整资产的定义字段仅有标识，无公开定义文本（含 19 条 S04 占位事实）。
+- CKU 500 条的视觉域由确定性规则分配（9 exact_title、71 keyword、420 source_default），是检索辅助，不是专家分类；外部 500 条使用公开元数据 `primary_domain`。
 - Source registry 12 条记录、0 悬空引用；来源可访问或公开许可声明不等于独立事实核查。
 - 私有全量 CKU 数据库含 S01 29,547 条受限记录，只能留在工作区，绝不进入公开仓库。
 
@@ -26,7 +27,7 @@
 
 ## 工程与交付
 
-- SQLite v2 已索引 400 条 `complete_assets` 与 FTS，但无 10k/100k 性能基准；未完成正式迁移版本链。
+- SQLite v2 已索引 1,000 条 `complete_assets` 与 FTS，但无 10k/100k 性能基准；未完成正式迁移版本链。
 - `release_package.py` 生成的包必须保持 `PARTIAL`；旧 `dist/` 记录属于历史构建，当前状态以重新构建的包与本文档为准。
 - 无付费 API、无公网部署、无密钥；任何最终 V1.0 发布需要重新验收，当前 BLOCKED/PARTIAL。
 

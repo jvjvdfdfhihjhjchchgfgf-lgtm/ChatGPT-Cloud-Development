@@ -11,10 +11,10 @@ import json
 from pathlib import Path
 import sqlite3
 
-from cku_visual import load_all, EXTERNAL_ASSETS
+from cku_visual import load_all
 from cku_visual_batch import DEFAULT_BATCHES, promotable_batches
 from cku_visual_review import promotable
-from external_public_sources import load_assets as load_external_assets
+from external_public_sources import load_all_assets
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_DB = ROOT / "build" / "cku-public.sqlite"
@@ -64,7 +64,7 @@ def _public_ids(db_path):
         ids = {row[0] for row in con.execute("SELECT asset_id FROM cku_assets WHERE public_safe=1")}
     finally:
         con.close()
-    ids.update(item["asset_id"] for item in load_external_assets(EXTERNAL_ASSETS))
+    ids.update(item["asset_id"] for item in load_all_assets())
     return ids
 
 
@@ -124,7 +124,8 @@ def promote(db_path=DEFAULT_DB, decisions_path=DEFAULT_DECISIONS, out_path=DEFAU
                      negative_prompt=excluded.negative_prompt, provenance=excluded.provenance,
                      quality_status=excluded.quality_status, review_status=excluded.review_status,
                      reviewer=excluded.reviewer, decision_id=excluded.decision_id,
-                     created_at=excluded.created_at""",
+                     created_at=excluded.created_at
+                    WHERE visual_assets.decision_id <> excluded.decision_id""",
                     (
                         visual_asset_id, candidate["mapping_id"], candidate["source_name_en"],
                         candidate["source_asset_id"], json.dumps(candidate["source_ids"], ensure_ascii=False),
@@ -135,18 +136,19 @@ def promote(db_path=DEFAULT_DB, decisions_path=DEFAULT_DECISIONS, out_path=DEFAU
                         json.dumps({"mapping_id": candidate["mapping_id"],
                                     "visual_feature_origin": candidate["visual_feature_origin"],
                                     "source_fact": candidate["source_fact"],
-                                    "limitations": candidate["limitations"]}, ensure_ascii=False),
+                                    "limitations": "映射字段经人工批次接受；视觉特征为设计推演，不是来源事实；升级为完整资产后的 research/domain/usage 等字段为规则派生，未单独人工审核。"}, ensure_ascii=False),
                         "researched", "human_accepted", decision["reviewer"], decision["decision_id"], 1, now,
                     ),
                 )
-                db.execute(
-                    "DELETE FROM promotion_log WHERE mapping_id=? AND decision_id=? AND action='promoted'",
+                already_logged = db.execute(
+                    "SELECT 1 FROM promotion_log WHERE mapping_id=? AND decision_id=? AND action='promoted'",
                     (candidate["mapping_id"], decision["decision_id"]),
-                )
-                db.execute(
-                    "INSERT INTO promotion_log (mapping_id,decision_id,action,reviewer,created_at) VALUES (?,?,?,?,?)",
-                    (candidate["mapping_id"], decision["decision_id"], "promoted", decision["reviewer"], now),
-                )
+                ).fetchone()
+                if already_logged is None:
+                    db.execute(
+                        "INSERT INTO promotion_log (mapping_id,decision_id,action,reviewer,created_at) VALUES (?,?,?,?,?)",
+                        (candidate["mapping_id"], decision["decision_id"], "promoted", decision["reviewer"], now),
+                    )
                 written += 1
     return {"dry_run": False, "promotable": len(prepared), "rejected": rejected,
             "formal_assets_written": written, "out": str(out_path),

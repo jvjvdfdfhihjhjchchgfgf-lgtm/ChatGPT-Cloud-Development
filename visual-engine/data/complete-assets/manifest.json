@@ -1,55 +1,55 @@
 {
   "all_mappings_upgraded": true,
   "by_domain": {
-    "世界神话": 7,
-    "东方幻想": 10,
+    "世界神话": 9,
+    "东方幻想": 50,
     "仿生学": 9,
-    "哲学意识": 34,
-    "地质矿物": 10,
-    "天体物理": 10,
-    "工业设计": 8,
-    "建筑空间": 10,
+    "哲学意识": 112,
+    "地质矿物": 27,
+    "天体物理": 50,
+    "工业设计": 59,
+    "建筑空间": 50,
     "微观生物": 133,
-    "数学拓扑": 10,
-    "未来科幻": 10,
-    "材料科学": 67,
-    "植物形态": 10,
-    "海洋科学": 11,
-    "珠宝金工": 5,
-    "生成艺术": 12,
+    "数学拓扑": 50,
+    "未来科幻": 50,
+    "材料科学": 68,
+    "植物形态": 14,
+    "海洋科学": 51,
+    "珠宝金工": 9,
+    "生成艺术": 52,
     "电影摄影": 10,
-    "艺术史": 10,
-    "量子物理": 10,
-    "高级时装": 14
+    "艺术史": 93,
+    "量子物理": 50,
+    "高级时装": 54
   },
   "by_domain_method": {
-    "cku_visual_domain_rule": 300,
-    "external_source_domain": 100
+    "cku_visual_domain_rule": 500,
+    "external_source_domain": 500
   },
   "by_domain_rule_kind": {
     "exact_title": 9,
-    "external_assets.primary_domain": 100,
-    "keyword": 63,
-    "source_default": 228
+    "external_assets.primary_domain": 500,
+    "keyword": 71,
+    "source_default": 420
   },
   "by_evidence_level": {
-    "derived": 400
+    "derived": 1000
   },
   "by_quality_status": {
-    "researched": 400
+    "researched": 1000
   },
   "by_review_scope": {
-    "visual_mapping": 400
+    "visual_mapping": 1000
   },
   "by_source_ref": {
-    "S02": 211,
+    "S02": 392,
     "S03": 67,
-    "S04": 23,
-    "S06": 20,
-    "S07": 30,
-    "S09": 50
+    "S04": 42,
+    "S06": 60,
+    "S07": 70,
+    "S09": 370
   },
-  "complete_visual_asset_count": 400,
+  "complete_visual_asset_count": 1000,
   "dataset": "complete-visual-assets-v1",
   "domains_covered": [
     "世界神话",
@@ -74,45 +74,48 @@
     "高级时装"
   ],
   "domains_missing": [],
-  "generated_at": "2026-12-31T08:00:44Z",
+  "generated_at": "2026-12-31T09:04:25Z",
   "limitations": [
-    "These 400 complete assets are upgraded from human-accepted mapping batches; their enrichment fields are rule-derived and not independently human-reviewed.",
+    "These 1000 complete assets are upgraded from human-accepted mapping batches (400 full-review baseline + 400 external_wave2 + 200 cku_wave3 sampled risk-based acceptance); their enrichment fields are rule-derived and not independently human-reviewed.",
     "Visual features are design derivations, not independent scientific verification.",
-    "Visual-domain assignment for CKU rows is a deterministic retrieval rule, not an expert taxonomy decision.",
-    "10,000 target is unmet; 400 complete assets remain PARTIAL and 9,600 short."
+    "Visual-domain assignment for CKU rows is a deterministic retrieval rule, not an expert taxonomy decision; cku_wave3 rule-approximate domains and 19 placeholder S04 source facts were explicitly accepted as risks by the human reviewer.",
+    "10,000 target is unmet; 1,000 complete assets remain PARTIAL and 9,000 short."
   ],
-  "mapping_baseline_id": "MAPBASE-569245aa52b19285",
+  "mapping_baseline_id": "MAPBASE-47b94910be6a7389",
+  "milestone_1000_reached": true,
   "output": {
-    "bytes": 2256314,
+    "bytes": 5599612,
     "path": "data/complete-assets/visual_assets_v1.jsonl",
-    "records": 400,
-    "sha256": "25717d161a85346205433dc463950a731eae03174705ee3b73e20344852942f3"
+    "records": 1000,
+    "sha256": "fe4c4ae27ea6645ad3aaae43a7b0725d9ab98fa99c3ae3226a980352dba81ea1"
   },
   "release_status": "PARTIAL",
-  "remaining_to_10000": 9600,
+  "remaining_to_1000": 0,
+  "remaining_to_10000": 9000,
   "research": {
     "fact_status_counts": {
-      "identifier_only_no_definition_in_selected_public_metadata": 22,
-      "source_documented_public_definition": 378
+      "identifier_only_no_definition_in_selected_public_metadata": 41,
+      "source_documented_public_definition": 959
     },
     "mechanism_status_counts": {
-      "not_documented_in_selected_public_metadata": 400
+      "not_documented_in_selected_public_metadata": 1000
     },
     "notice": "Research facts come from selected public metadata; mechanisms are not documented in those rows, so they remain empty with explicit status.",
     "visual_feature_origin": "design_derivation",
-    "with_creative_translation": 400,
-    "with_limits": 400,
+    "with_creative_translation": 1000,
+    "with_limits": 1000,
     "with_mechanism": 0,
-    "with_visual_atoms": 400
+    "with_visual_atoms": 1000
   },
   "review": {
     "enrichment_human_reviewed": 0,
     "enrichment_review_status": "not_human_reviewed",
-    "mapping_human_accepted": 400,
+    "mapping_human_accepted": 1000,
     "notice": "Mapping-level human acceptance is preserved in review; upgraded enrichment is rule-derived."
   },
-  "schema_valid_count": 400,
+  "schema_valid_count": 1000,
   "schema_version": 1,
-  "source_mapping_count": 400,
+  "source_mapping_count": 1000,
+  "target_1000": 1000,
   "target_10000": 10000
 }

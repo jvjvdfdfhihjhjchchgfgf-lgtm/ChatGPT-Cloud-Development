@@ -11,7 +11,7 @@ import sqlite3
 
 from cku_visual import load_all, EXTERNAL_ASSETS
 from dimension_registry import load_dimensions
-from external_public_sources import load_assets as load_external_assets
+from external_public_sources import load_all_assets
 
 ROOT = Path(__file__).resolve().parent
 REPORT = ROOT / "data" / "cku-public" / "visual_review_report.json"
@@ -30,7 +30,7 @@ def _public_assets(db_path):
     finally:
         con.close()
     result = {row[0]: {"name_en": row[1], "name_zh": row[2], "domain": row[3]} for row in rows}
-    for item in load_external_assets(EXTERNAL_ASSETS):
+    for item in load_all_assets():
         result[item["asset_id"]] = {
             "name_en": item["name_en"], "name_zh": item.get("name_zh", ""),
             "domain": item["primary_domain"],
@@ -92,7 +92,7 @@ def audit(db_path, output=None, formal_db=None):
         "candidates": len(rows),
         "counts": counts,
         "promoted_formal_assets": promoted,
-        "notice": "Pre-review is deterministic and not human approval. Auto candidates remain pending_review; promotion requires a human decision.",
+        "notice": "Pre-review is deterministic and not human approval. Raw candidate files keep historical pending_review markers; promotion is derived from verified human batch decisions recorded in the mapping layer.",
         "records": rows,
     }
     if output:

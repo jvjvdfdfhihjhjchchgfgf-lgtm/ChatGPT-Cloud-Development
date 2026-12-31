@@ -1,5 +1,7 @@
 # 基线审计报告
 
+> 历史记录：本文件是 2026-12-30 的早期基线审计快照，其中“0 正式资产 / 差 10,000”等描述仅代表当时状态。当前（2026-12-31）状态为 **PARTIAL**：完整视觉资产 1,000 / 10,000（尚差 9,000；1,000 里程碑已达成），详见 `docs/ACCEPTANCE_REPORT.md` 与 `docs/SIX_ENGINE_LOOP.md`。
+
 - 审计日期：2026-12-30（环境日期）
 - 审计仓库：`jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development`
 - 分支：`main`

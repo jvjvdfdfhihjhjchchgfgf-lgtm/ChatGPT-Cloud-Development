@@ -1,10 +1,12 @@
-"""Prepare deterministic human-review sample packets for pending candidates.
+"""Prepare deterministic human-review sample packets for expansion waves.
 
-The 600 pending candidates (external wave 2 and public CKU wave 3) are not
-complete assets and count toward nothing. This script selects a deterministic
-10% sample per wave plus every high-risk candidate, and writes review sheets
-for a human reviewer. It never records human acceptance or promotes anything;
-all decision fields stay null and status stays ``pending_human_review``.
+The raw external_wave2 (400) and public CKU wave3 (200) candidate files keep
+their historical pending/non-formal markers. This script selects a deterministic
+10% sample per wave plus every high-risk candidate and writes review sheets.
+It never creates human acceptance or promotes anything by itself; when a
+verified human accept batch covers a wave, the packet reports that resolution
+by reading the authoritative batch record, while per-item decision fields stay
+null because the human decision was batch-level.
 """
 from __future__ import annotations
 
@@ -20,10 +22,11 @@ from candidate_pipeline import (
     WAVES,
     _external_map,
     _planned_domain,
-    load_pending_waves,
+    accepted_batch_for_wave,
+    load_wave_candidates,
 )
 from complete_assets import _taxonomy_domains, _source_map
-from cku_visual_batch import _manifest_hash
+from cku_visual_batch import _manifest_hash, read_batches
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT_DIR = ROOT / "data" / "expansion" / "review_packets"
@@ -47,13 +50,13 @@ HIGH_RISK_RULES = {
 BATCH_NOTICES = {
     "external_wave2": (
         "外部 wave2 的视觉域来自公开元数据 primary_domain；规则派生视觉特征不是独立科学验证。"
-        "全部 400 条仍为 pending_review，无人工接受记录。"
+        "原始候选文件保留 pending_review / not_formal_asset 历史标记；是否接受以人工批次记录为准。"
     ),
     "cku_wave3": (
         "公开 CKU wave3 的视觉域全部由 cku_visual_domain_rule 近似分配（source_default 192 条、keyword 8 条）；"
         "这是检索辅助，不是专家分类；另有 19 条 S04 材料的 source_fact 只是占位说明「无定义正文」，"
-        "均已列为高风险。本次抽样确认仅覆盖 10% 抽样与高风险项；"
-        "若不能接受规则近似域或占位事实，需要全量逐条复核或拒绝。全部 200 条仍为 pending_review，无人工接受记录。"
+        "均已列为高风险。审核策略为 10% 抽样 + 高风险全量；人工批次若接受，需显式接受规则近似域与占位事实风险。"
+        "原始候选文件保留 pending_review / not_formal_asset 历史标记；是否接受以人工批次记录为准。"
     ),
 }
 
@@ -146,16 +149,38 @@ def _escape_cell(value: str, limit: int = 120) -> str:
 
 
 def _markdown(packet: dict) -> str:
+    resolution = packet.get("resolution")
+    if resolution:
+        status_line = (
+            f"- 状态：**{packet['status']}**（human_accepted={packet['human_accepted']}，"
+            f"promoted={'true' if packet['promoted'] else 'false'}；已由真实人工批次接受并晋升，"
+            "清单保留抽样/高风险审核快照）"
+        )
+        resolution_lines = [
+            f"- 人工批次：`{resolution['batch_id']}` · reviewer `{resolution['reviewer']}` "
+            f"({resolution['reviewer_kind']}) · full_review={str(resolution['full_review']).lower()} · "
+            f"实际采样率 {resolution['sample_rate_actual']:.4f} · manifest `{resolution['manifest_hash']}`",
+            f"- 人工确认时间：{resolution['accepted_at']}",
+            f"- 人工确认理由：{resolution['reason']}",
+            "- 审核范围：批次映射字段（visual_mapping）；升级为完整资产后的 research/domain/usage 等字段仍为规则派生，未单独人工审核。",
+        ]
+    else:
+        status_line = (
+            f"- 状态：**{packet['status']}**（human_accepted=0，promoted=false；"
+            "本文件不是人工接受记录）"
+        )
+        resolution_lines = []
     lines = [
         f"# 人工审核抽样清单 · {packet['request_id']}",
         "",
-        f"- 状态：**{packet['status']}**（human_accepted=0，promoted=false；本文件不是人工接受记录）",
+        status_line,
         f"- wave：`{packet['wave']}`",
         f"- 候选批次：{packet['candidate_count']} 条；manifest_hash：`{packet['manifest_hash']}`",
         f"- 审核策略：{packet['review_policy']}",
         f"- 10% 抽样：{packet['sample_count']} 条（rate={packet['sample_rate']:.2f}，确定性 seed `{packet['sample_seed']}`）",
         f"- 高风险：{packet['high_risk_count']} 条；本次需人工查看的并集：**{packet['union_review_count']} 条**",
         f"- 批次说明：{packet['batch_notice']}",
+        *resolution_lines,
         "",
         "## 抽样清单（样本 + 高风险）",
         "",
@@ -182,20 +207,33 @@ def _markdown(packet: dict) -> str:
     for key, description in HIGH_RISK_RULES.items():
         count = sum(1 for item in packet["items"] if key in item["risk_reasons"])
         lines.append(f"- `{key}`（{count} 条）：{description}")
-    lines += [
-        "",
-        "## 如何确认",
-        "",
-        "1. 人工审阅上表；如需查看完整候选字段，读取同名 JSON 中的 `items`（含完整 fact、visual_features、domain_assignment）或原始候选文件。",
-        "2. 确认后由人工明确说明接受/拒绝及理由；若接受整批，创建 human batch 时 `mapping_ids` 为整批 "
-        f"{packet['candidate_count']} 条、`sampled_ids` 为本表 `union_review_ids`（{packet['union_review_count']} 条），"
-        f"实际采样率 {packet['union_review_count'] / packet['candidate_count']:.4f}，"
-        f"并记录 reviewer、reason 与 `manifest_hash` `{packet['manifest_hash']}`。",
-        "3. 本步骤之前不得写入 `reviewer_kind=human` 的接受记录，也不得把这些候选计入 10,000 完整资产目标。",
-        "",
-        "> 审核范围仅限映射层字段（visual_mapping）；升级到完整 Asset v1 后的 research/domain/usage 等字段为规则派生，需另行标注 `not_human_reviewed`。",
-        "",
-    ]
+    if resolution:
+        lines += [
+            "",
+            "## 人工确认结果",
+            "",
+            f"- 该 wave 整批 {packet['candidate_count']} 条映射已由人工批次 `{resolution['batch_id']}` 接受并晋升。",
+            f"- 人工审核覆盖并集 {resolution['sampled_review_count']} 条（实际采样率 {resolution['sample_rate_actual']:.4f}）；"
+            "未逐条全量复核，也不将本清单等同于逐条人工审核记录。",
+            "- 原始候选文件继续保持 `pending_review` / `not_formal_asset=true` 历史标记；正式映射与完整资产保存在独立层。",
+            "- 升级字段（research/domain/usage 等）仍标注 `not_human_reviewed`。",
+            "",
+        ]
+    else:
+        lines += [
+            "",
+            "## 如何确认",
+            "",
+            "1. 人工审阅上表；如需查看完整候选字段，读取同名 JSON 中的 `items`（含完整 fact、visual_features、domain_assignment）或原始候选文件。",
+            "2. 确认后由人工明确说明接受/拒绝及理由；若接受整批，创建 human batch 时 `mapping_ids` 为整批 "
+            f"{packet['candidate_count']} 条、`sampled_ids` 为本表 `union_review_ids`（{packet['union_review_count']} 条），"
+            f"实际采样率 {packet['union_review_count'] / packet['candidate_count']:.4f}，"
+            f"并记录 reviewer、reason 与 `manifest_hash` `{packet['manifest_hash']}`。",
+            "3. 本步骤之前不得写入 `reviewer_kind=human` 的接受记录，也不得把这些候选计入 10,000 完整资产目标。",
+            "",
+            "> 审核范围仅限映射层字段（visual_mapping）；升级到完整 Asset v1 后的 research/domain/usage 等字段为规则派生，需另行标注 `not_human_reviewed`。",
+            "",
+        ]
     return "\n".join(lines)
 
 
@@ -207,11 +245,12 @@ def build_packets(output_dir: Path = OUTPUT_DIR, generated_at: str | None = None
     for wave in WAVES:
         if wave["context_kind"] == "external_assets":
             external_assets.update(_external_map(wave["context_file"]))
-    pending = load_pending_waves()
+    wave_candidates = load_wave_candidates()
+    batches = read_batches()
     packets = []
     for wave in WAVES:
         wave_name = wave["wave"]
-        wave_rows = [row for row in pending if row["wave"] == wave_name]
+        wave_rows = [row for row in wave_candidates if row["wave"] == wave_name]
         mappings = [row["mapping"] for row in wave_rows]
         names = Counter((item.get("source_name_en") or "").strip().casefold() for item in mappings)
         duplicate_names = {name for name, count in names.items() if count > 1}
@@ -237,18 +276,45 @@ def build_packets(output_dir: Path = OUTPUT_DIR, generated_at: str | None = None
         ))
         high_risk_ids = sorted(item["mapping_id"] for item in items if item["high_risk"])
         request_id = "REVIEW-" + wave_name
+        manifest_hash = _manifest_hash(mappings)
+        batch = accepted_batch_for_wave(wave_rows, batches)
+        resolution = None
+        if batch:
+            if set(batch.get("sampled_ids", [])) != set(union_ids):
+                raise ValueError(f"{wave_name} batch sampled_ids do not match packet union_review_ids")
+            if batch.get("manifest_hash") != manifest_hash:
+                raise ValueError(f"{wave_name} batch manifest_hash does not match wave candidates")
+            status = "accepted_and_promoted" if batch.get("promoted") else "human_accepted_not_promoted"
+            resolution = {
+                "status": status,
+                "batch_id": batch["batch_id"],
+                "decision": batch["decision"],
+                "reviewer": batch["reviewer"],
+                "reviewer_kind": batch["reviewer_kind"],
+                "reason": batch["reason"],
+                "mapping_count": len(batch["mapping_ids"]),
+                "sampled_review_count": len(batch["sampled_ids"]),
+                "sample_rate_actual": len(batch["sampled_ids"]) / len(batch["mapping_ids"]),
+                "full_review": batch["full_review"],
+                "manifest_hash": batch["manifest_hash"],
+                "accepted_at": batch["created_at"],
+                "promoted": bool(batch.get("promoted")),
+            }
+        else:
+            status = "pending_human_review"
         packet = {
             "schema_version": 1,
             "dataset": "candidate-review-packet-v1",
             "request_id": request_id,
             "wave": wave_name,
             "generated_at": generated_at,
-            "status": "pending_human_review",
-            "human_accepted": 0,
-            "promoted": False,
+            "status": status,
+            "human_accepted": len(batch["mapping_ids"]) if batch else 0,
+            "promoted": bool(batch and batch.get("promoted")),
+            "resolution": resolution,
             "candidate_count": len(mappings),
             "candidate_file": _relative(Path(wave["candidate_file"])),
-            "manifest_hash": _manifest_hash(mappings),
+            "manifest_hash": manifest_hash,
             "review_policy": REVIEW_POLICY,
             "sample_seed": SAMPLE_SEED,
             "sample_rate": SAMPLE_RATE,
@@ -267,7 +333,7 @@ def build_packets(output_dir: Path = OUTPUT_DIR, generated_at: str | None = None
                 "decision": None,
                 "reason": None,
                 "review_scope": "visual_mapping",
-                "notice": "Template only; fill only through an explicit human review action.",
+                "notice": "Template only; any recorded resolution is derived from a verified human batch record.",
             },
             "items": items,
         }
@@ -277,14 +343,22 @@ def build_packets(output_dir: Path = OUTPUT_DIR, generated_at: str | None = None
 
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
+    all_promoted = all(packet["status"] == "accepted_and_promoted" for packet in packets)
+    any_resolved = any(packet["resolution"] for packet in packets)
+    index_status = "accepted_and_promoted" if all_promoted else (
+        "partially_resolved" if any_resolved else "pending_human_review"
+    )
     index = {
         "schema_version": 1,
         "dataset": "candidate-review-packet-index-v1",
         "generated_at": generated_at,
-        "status": "pending_human_review",
-        "human_accepted": 0,
-        "promoted": False,
-        "notice": "Review sheets only. No human acceptance or promotion is recorded.",
+        "status": index_status,
+        "human_accepted": sum(packet["human_accepted"] for packet in packets),
+        "promoted": all(packet["promoted"] for packet in packets),
+        "notice": (
+            "Review sheets with deterministic samples/high-risk items. Resolution is derived from verified "
+            "human batch records; this generator never creates acceptance or promotion by itself."
+        ),
         "packets": [],
     }
     for packet in packets:
@@ -302,6 +376,9 @@ def build_packets(output_dir: Path = OUTPUT_DIR, generated_at: str | None = None
             "high_risk_count": packet["high_risk_count"],
             "union_review_count": packet["union_review_count"],
             "status": packet["status"],
+            "human_accepted": packet["human_accepted"],
+            "promoted": packet["promoted"],
+            "batch_id": packet["resolution"]["batch_id"] if packet["resolution"] else None,
             "json": _relative(json_path),
             "markdown": _relative(md_path),
         })

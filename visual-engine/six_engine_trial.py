@@ -1,7 +1,7 @@
 """Run a deterministic six-engine trial on the complete Asset v1 layer.
 
 The trial exercises Research -> Asset -> Dimension -> Concept -> Director ->
-Evaluation on the 400 upgraded complete visual assets. It checks structural
+Evaluation on the 1,000 upgraded complete visual assets. It checks structural
 traceability and explicit-unknown preservation only. It is not a human review,
 factual verification, aesthetic judgement or image-quality evaluation.
 """
@@ -81,12 +81,12 @@ def run_trial(created_at: str | None = None) -> dict:
             valid_models = False
 
     checks = {
-        "complete_asset_layer_400": complete.get("complete_visual_assets") == 400,
-        "all_complete_assets_schema_valid": complete.get("schema_valid_count") == 400,
+        "complete_asset_layer_1000": complete.get("complete_visual_assets") == 1000,
+        "all_complete_assets_schema_valid": complete.get("schema_valid_count") == 1000,
         "all_20_visual_domains_covered": not complete.get("domains_missing"),
         "all_source_refs_resolved": not complete.get("unresolved_source_refs"),
         "research_mechanism_not_invented": research["complete_visual_assets"]["research_fields"]["with_mechanism"] == 0,
-        "mapping_human_acceptance_preserved": complete.get("review", {}).get("mapping_human_accepted") == 400,
+        "mapping_human_acceptance_preserved": complete.get("review", {}).get("mapping_human_accepted") == 1000,
         "enrichment_not_claimed_human_reviewed": complete.get("review", {}).get("enrichment_human_reviewed") == 0,
         "complete_asset_search_hits_trial_subject": any(
             hit["asset_id"] == TRIAL_SUBJECT for hit in asset_hits
@@ -169,10 +169,10 @@ def run_trial(created_at: str | None = None) -> dict:
             "aesthetic quality or completion of the 10,000-asset target."
         ),
         "limitations": [
-            "Complete assets are 400 schema-valid upgrades of human-accepted visual mappings; enrichment fields are rule-derived and not independently human-reviewed.",
+            "Complete assets are 1,000 schema-valid upgrades of human-accepted visual mappings (400 full-review baseline + 400 external_wave2 + 200 cku_wave3 sampled risk-based acceptance); enrichment fields are rule-derived and not independently human-reviewed.",
             "Mechanism fields remain empty because selected public metadata does not document them.",
-            "Visual-domain assignment for CKU rows is a deterministic retrieval rule, not expert taxonomy review.",
-            "The 10,000 complete visual-asset target remains unmet; release status stays PARTIAL.",
+            "Visual-domain assignment for CKU rows is a deterministic retrieval rule, not expert taxonomy review; cku_wave3 rule-approximate domains and 19 placeholder source facts were explicitly accepted as risks.",
+            "The 10,000 complete visual-asset target remains unmet (9,000 short); release status stays PARTIAL.",
         ],
     }
 
