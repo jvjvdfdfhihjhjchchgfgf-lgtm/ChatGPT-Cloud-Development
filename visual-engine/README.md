@@ -112,7 +112,7 @@ Actions run `52822572147` passed 278 tests; its downloaded artifact clean-extrac
 python release_package.py --out dist
 ```
 
-This produces source/data ZIPs, SQLite v2, `DATA_MANIFEST.json`, `RELEASE_INFO.json` and `SHA256SUMS.txt`. The package is explicitly `PARTIAL`; it excludes build/cache/venv and refuses secret-like content. `RELEASE_INFO.json` / `DATA_MANIFEST.json` report complete/mapping layer counts, 12 sources and remaining 9,000. The committed `dist/` artifacts are historical builds; rebuild and re-verify before citing hashes. See `docs/RELEASE_NOTES.md`, `docs/TEST_REPORT.md` and `docs/KNOWN_LIMITATIONS.md`.
+This produces source/data ZIPs, SQLite v2, `DATA_MANIFEST.json`, `RELEASE_INFO.json` and `SHA256SUMS.txt`. The package is explicitly `PARTIAL`; it excludes build/cache/venv and refuses secret-like content. `RELEASE_INFO.json` / `DATA_MANIFEST.json` report complete/mapping layer counts, 12 sources and remaining 9,000. The committed `dist/` artifacts were rebuilt at commit `eddb602...` / Actions run `52938458083` and verified (`SHA256SUMS.txt` OK, repo-external clean-extract 339 tests OK); hashes and artifact evidence are recorded in `docs/RELEASE_NOTES.md` and `docs/TEST_REPORT.md`. See also `docs/KNOWN_LIMITATIONS.md`.
 
 ## SQLite v2 index and research queue
 

@@ -32,4 +32,4 @@
 
 详细六引擎闭环与试验记录见 [`docs/SIX_ENGINE_LOOP.md`](SIX_ENGINE_LOOP.md)；数量以 `research_audit.py`、`complete_assets.py audit`、`asset_catalog.py stats` 与 `candidate_pipeline.py` 的输出为准。
 
-验证：本地 339 tests OK；本批次提交推送后核验新的 Actions run/artifact，并按最终 commit/run 重建 `dist/`（PARTIAL，1,000 完整 / 1,000 映射 / 12 Source / 剩余 9,000）。
+验证：本地 339 tests OK；commit `eddb602...` / Actions run `52938458083` success（339 tests），artifact `18317938103` 下载校验与仓库外 clean-extract 通过；`dist/` 已按该 commit/run 重建（PARTIAL，1,000 完整 / 1,000 映射 / 12 Source / 剩余 9,000）。

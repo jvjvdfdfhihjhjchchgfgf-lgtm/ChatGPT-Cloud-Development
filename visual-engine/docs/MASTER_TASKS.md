@@ -112,5 +112,5 @@
 - `candidate_review_packet.py`：清单 `status=accepted_and_promoted`、`human_accepted=600`、`promoted=true`；抽样/高风险并集仍为外部 41、CKU 59。
 - `research/sources.json` 12 条（11 accessible、1 access_failed），研究引用 12/12 可解析。
 - 本地：`python3 -m unittest discover -s tests` → **339 tests OK**；`visual_review_report.json`、`formal_visual_audit.json`、`visual_expansion_plan.json`、`six_engine_trial.json` 已按 1,000 条状态重新生成；`release_package.py` 本地演练验证 PARTIAL/1,000/1,000/12/9,000。
-- 远端 GitHub Actions 与 `dist/` 重建：待本批次提交推送后核验并记录真实 run/artifact，不得引用旧 run 作为当前状态证据。
+- 远端 GitHub Actions：commit `eddb602523744f4324ef01796f4f076baff8b98f` / run `52938458083` success（339 tests + 全部 smoke + package），artifact `18317938103` 下载校验与仓库外 clean-extract（339 tests OK，verify-baseline/audit/pipeline/packets/db/CLI validate 通过）。`dist/` 已按该 commit/run 重建为 PARTIAL（1,000 完整 / 1,000 映射 / 12 Source / 剩余 9,000），哈希见 `docs/RELEASE_NOTES.md` 与 `docs/TEST_REPORT.md`。
 - 下一步：为仿生学、地质矿物、植物形态、珠宝金工、世界神话、电影摄影 6 个缺口领域补充许可兼容公开来源，按真实人工批次审核晋升；升级字段人工审核仍为 0，研究机制仍为 0；10,000 目标保持 BLOCKED/PARTIAL。

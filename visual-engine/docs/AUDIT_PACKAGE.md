@@ -5,7 +5,7 @@
 - 仓库：`https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development`
 - 代码根：`visual-engine/`
 - 完整资产层历史提交：`8f7c56d03d277224bd79cdade4698d4a503eadc2`；抽样清单增量提交：`cbe82b3514760cc84c17f4229c484e243a9d353d`；wave2/wave3 接受与晋升改动将在本批次提交后记录新 commit/CI。
-- 当前 CI：待本批次提交后验证；此前 run `52933993146` 仅对应 400 完整资产与待审清单版本，不代表当前 1,000 条状态。后续 docs/dist 更新提交也会触发 CI。
+- 当前 CI：提交 `eddb602523744f4324ef01796f4f076baff8b98f` 的 Actions run [52938458083](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52938458083) **success**（339 tests + smoke + package），artifact `18317938103` 已下载校验并仓库外 clean-extract（339 tests OK）；`dist/` 已按该 commit/run 重建为 PARTIAL（1,000 完整 / 1,000 映射 / 12 Source / 剩余 9,000），哈希见 `docs/RELEASE_NOTES.md` 与 `docs/TEST_REPORT.md`。此前 run `52933993146` 仅对应 400 完整资产与待审清单版本。
 
 ## 当前核心入口与事实
 
@@ -45,7 +45,7 @@ python3 -m unittest discover -s tests
 python3 release_package.py --out build/dist-verify --include-untracked
 ```
 
-当前结果：本地 **339 tests OK**（2026-12-31 本地运行，工作树）；远端 CI 与 `dist/` 重建待本批次提交后验证。
+当前结果：本地 **339 tests OK**；远端 CI run `52938458083` success（339 tests），artifact `18317938103` 下载校验与仓库外 clean-extract 通过；`dist/` 已按 commit `eddb602...` / run `52938458083` 重建为 PARTIAL（1,000 完整 / 1,000 映射 / 12 Source / 剩余 9,000）。
 
 ## 仍未完成（不得声称通过）
 

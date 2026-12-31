@@ -20,7 +20,12 @@
 - **领域缺口**：晋升后仿生学（9）、地质矿物（27）、植物形态（14）、珠宝金工（9）、世界神话（9）、电影摄影（10）6 个视觉域仍低于每域 50 条，需要新的许可兼容公开来源。
 - **来源**：`research/sources.json` 共 12 条 Source（11 accessible、1 access_failed），0 悬空引用。
 - **本地测试**：`python3 -m unittest discover -s tests` **339 tests OK**（2026-12-31 本地运行）。
-- **CI 与包**：本批次提交推送后核验新的 GitHub Actions run/artifact，并按最终 commit/run 重建 `dist/`（PARTIAL，1,000 完整 / 1,000 映射 / 12 Source / 剩余 9,000）；在重建完成前，`dist/` 中旧包（由 commit `cbe82b3...` / run `52933993146` 构建，400 完整资产）仅为历史构建，不得作为当前状态证据。
+- **CI 与包（已验证）**：提交 `eddb602523744f4324ef01796f4f076baff8b98f` 的 Actions run [52938458083](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52938458083) success（339 tests），artifact `18317938103` 已下载校验 `SHA256SUMS.txt` 全部 OK（CI source ZIP `dd22e98d...39392c`，255 entries；data ZIP `9b050188...82e7c2`，87 entries；SQLite `1c08bb55...3c2f74e`；RELEASE_INFO/DATA_MANIFEST 为 PARTIAL、1,000 完整 / 1,000 映射 / 12 Source / 剩余 9,000）。仓库外 clean-extract 后 339 tests OK，verify-baseline / audit / candidate_pipeline / review packets / database_v2 / visual_cli validate 全部通过。
+- **`dist/` 重建**：由 commit `eddb602...` / run `52938458083` / artifact `18317938103` 重建（PARTIAL，1,000 完整 / 1,000 映射 / 12 Source / 剩余 9,000）：
+  - 源码 `Visual_Engine_Development_PARTIAL-src.zip`：SHA-256 `e5d4d6ec57faac1f03099ac9fcded9b91154bfbe700795786af5e6c17290f7bb`
+  - 数据 `Visual_Asset_Data_PARTIAL.zip`：SHA-256 `d4141f32fd4fc98fc8b5ae7373965941fa502823c6b162ec81deadea924708c9`
+  - SQLite `visual-v2.sqlite`：SHA-256 `13c96c04aae1578013f5a19ac0f9b715036b38225517003045d13de1f36f2449`
+  - `DATA_MANIFEST.json`：`87bf61ef40a3c106455d07976141604619dfd67998a6830f7ecf801ad85aab77`；`RELEASE_INFO.json`：`78817cea7bad62786b0b0608e7e3158e90635542b8ba74a4d1d57c6663f8d333`。
 
 ### 明确不含
 

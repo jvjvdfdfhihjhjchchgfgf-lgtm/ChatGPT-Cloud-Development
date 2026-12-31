@@ -37,6 +37,6 @@
 ## 历史里程碑（摘要）
 
 - 早期完成：20 领域/60 分类 taxonomy、63 条 legacy 种子（非正式资产）、36 维注册表、严格 schema v1、只读迁移预检、Source/质量门、typed 适配器、统一 CLI/本地 UI/SQLite 任务、SQLite v2、预发布包、CKU 公开/私有分流（7,232 条公开知识资产）、400 条映射的自动候选工厂/预审/人工批量晋升事务、400 条完整资产层与六引擎结构试验、600 条候选抽样清单。
-- 历史 Actions 与 artifact 记录见 `docs/TEST_REPORT.md`；历史包为旧构建，不代表当前 1,000 条完整资产层，须以重新构建并标注 PARTIAL 的包为准。
+- Actions 与 artifact 记录：commit `eddb602523744f4324ef01796f4f076baff8b98f` / run `52938458083` success（339 tests），artifact `18317938103` 下载校验并仓库外 clean-extract 通过；`dist/` 已按该 commit/run 重建为 PARTIAL（1,000 完整 / 1,000 映射 / 12 Source / 剩余 9,000）。详见 `docs/TEST_REPORT.md`。
 
 下一步：为 6 个缺口领域补充许可兼容公开来源，按真实人工批次审核后晋升；继续完成升级字段独立复核、语义/创意/评估能力与最终 V1.0 验收前，10,000 目标保持 BLOCKED/PARTIAL。
