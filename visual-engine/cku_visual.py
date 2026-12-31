@@ -77,13 +77,25 @@ def load_all():
     return items
 
 
+def _formal_mapping_ids():
+    path = ROOT / "data" / "cku-public" / "visual_assets.jsonl"
+    if not path.exists():
+        return set()
+    ids = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            ids.add(json.loads(line)["mapping_id"])
+    return ids
+
+
 def stats(path=None):
     items = load(path) if path else load_all()
+    formal_ids = _formal_mapping_ids() if not path else set()
     return {
         "candidates": len(items),
         "curated_candidates": sum(1 for item in items if item["validation_status"] == "creative_candidate"),
         "auto_candidates": sum(1 for item in items if item["validation_status"] == "auto_candidate"),
-        "pending_review": sum(1 for item in items if item.get("review_status") == "pending_review"),
+        "pending_review": sum(1 for item in items if item.get("review_status") == "pending_review" and item["mapping_id"] not in formal_ids),
         "formal_assets": 0,
         "source_asset_ids": sorted({item["source_asset_id"] for item in items}),
         "source_ids": sorted({source for item in items for source in item["source_ids"]}),
