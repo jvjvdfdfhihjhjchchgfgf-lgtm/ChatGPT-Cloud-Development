@@ -109,5 +109,5 @@
 - `candidate_pipeline.py`：600 条待审候选（外部 wave2 400 + 公开 CKU wave3 200），与 400 条已接受映射无重叠；两个 pending 审核请求；流水线 1,000 但仅 400 计入 10,000。
 - `research/sources.json` 12 条（11 accessible、1 access_failed），研究引用 12/12 可解析。
 - 本地：`python3 -m unittest discover -s tests` → **334 tests OK**；本地 CI 等价 smoke 全部通过；`release_package.py --out build/dist-test --include-untracked` 验证 PARTIAL/400/400/12/9600，data 包包含 complete-assets、expansion/pipeline_report、wave2/wave3 候选与 SQLite。
-- 远端 GitHub Actions：workflow 已更新但尚未推送/运行；旧的 run/artifact 记录仅代表历史构建，不能作为当前完整资产层的 CI 证据。
+- 远端 GitHub Actions：commit `8f7c56d...` 的 run `52930191591` 与后续 docs/dist 提交 `fb3ac32...` 的 run `52930775984` 均 `completed/success`（334 tests）；当前完整资产层 CI 证据为 run `52930191591` 及 artifact `18314348484` 的下载/clean-extract 校验，旧版 run 仅代表历史构建。
 - 远端验证：commit `8f7c56d03d277224bd79cdade4698d4a503eadc2` 的 Actions run `52930191591` success（334 tests，全部 smoke/package）；artifact `18314348484` 下载校验 SHA256SUMS/ZIP/clean-extract（仓库外）334 tests 通过；`dist/` 已按该 commit/run 重建并更新哈希（见 `docs/RELEASE_NOTES.md`）。文档/dist 提交触发的后续 run 仅作最终 HEAD 状态确认。
