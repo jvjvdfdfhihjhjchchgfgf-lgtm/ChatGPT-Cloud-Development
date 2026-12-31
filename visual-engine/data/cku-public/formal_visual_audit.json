@@ -1,64 +1,74 @@
 {
   "approx_visual_domains_covered": [
+    "世界神话",
     "仿生学",
+    "哲学意识",
+    "地质矿物",
     "工业设计",
     "微观生物",
     "材料科学",
     "植物形态",
     "珠宝金工",
-    "电影摄影"
+    "电影摄影",
+    "艺术史"
   ],
   "approx_visual_domains_missing": [
     "天体物理",
     "量子物理",
     "数学拓扑",
-    "地质矿物",
     "海洋科学",
     "建筑空间",
     "高级时装",
-    "世界神话",
-    "哲学意识",
     "东方幻想",
-    "艺术史",
     "生成艺术",
     "未来科幻"
   ],
-  "average_prompt_chars": 146.2,
+  "average_prompt_chars": 152.4,
   "by_cku_domain": {
-    "BIO": 42,
-    "CHM": 20,
-    "JWL": 2,
-    "MAT": 4,
-    "MED": 25,
-    "MFG": 5,
-    "OPT": 2
+    "BIO": 87,
+    "CHM": 50,
+    "GIS": 1,
+    "JWL": 4,
+    "MAT": 12,
+    "MED": 70,
+    "MFG": 20,
+    "OPT": 6,
+    "PHI": 10,
+    "PSY": 25,
+    "SOC": 15
   },
   "by_cku_domain_name": {
     "BIO": "生物与生命科学",
     "CHM": "化学与分子科学",
+    "GIS": "GIS",
     "JWL": "珠宝与首饰艺术",
     "MAT": "材料科学与工程",
     "MED": "医学与人体科学",
     "MFG": "制造科学与工业技术",
-    "OPT": "光学与色彩科学"
+    "OPT": "光学与色彩科学",
+    "PHI": "PHI",
+    "PSY": "PSY",
+    "SOC": "SOC"
   },
   "by_quality_status": {
-    "researched": 100
+    "researched": 300
   },
   "by_review_status": {
-    "human_accepted": 100
+    "human_accepted": 300
   },
   "by_reviewer": {
-    "user": 100
+    "user": 300
   },
   "by_source": {
-    "S02": 65,
-    "S03": 27,
-    "S04": 8
+    "S02": 211,
+    "S03": 67,
+    "S04": 23
   },
   "dimension_coverage": [
+    "atmosphere",
     "color",
     "composition",
+    "craft",
     "cultural_semantics",
     "depth_of_field",
     "environment",
@@ -67,21 +77,24 @@
     "internal_structure",
     "light",
     "material",
+    "mood",
     "motion",
     "narrative",
     "optics",
     "physical_constraints",
     "scale",
+    "silhouette",
     "space",
     "surface",
+    "time_state",
     "visual_hierarchy"
   ],
   "duplicate_source_asset_ids": {},
-  "formal_assets_with_36_dimension_tags": 100,
-  "formal_assets_with_sources": 100,
-  "formal_visual_assets": 100,
+  "formal_assets_with_36_dimension_tags": 300,
+  "formal_assets_with_sources": 300,
+  "formal_visual_assets": 300,
   "notice": "Domain bridge is approximate. 100 formal visual assets cover 7 CKU source domains; 20 visual domains are not yet covered. Visual features are design derivations, not independent scientific verification.",
-  "unique_mappings": 100,
-  "unique_prompts": 100,
-  "unique_source_assets": 100
+  "unique_mappings": 300,
+  "unique_prompts": 300,
+  "unique_source_assets": 300
 }

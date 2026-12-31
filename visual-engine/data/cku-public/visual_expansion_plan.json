@@ -17,56 +17,56 @@
         "植物形态",
         "仿生学"
       ],
-      "formal": 42,
-      "pending": 45,
+      "formal": 87,
+      "pending": 0,
       "pipeline": 87
     },
     "CHM": {
       "approx_visual_domains": [
         "材料科学"
       ],
-      "formal": 20,
-      "pending": 30,
+      "formal": 50,
+      "pending": 0,
       "pipeline": 50
     },
     "GIS": {
       "approx_visual_domains": [
         "地质矿物"
       ],
-      "formal": 0,
-      "pending": 1,
+      "formal": 1,
+      "pending": 0,
       "pipeline": 1
     },
     "JWL": {
       "approx_visual_domains": [
         "珠宝金工"
       ],
-      "formal": 2,
-      "pending": 2,
+      "formal": 4,
+      "pending": 0,
       "pipeline": 4
     },
     "MAT": {
       "approx_visual_domains": [
         "材料科学"
       ],
-      "formal": 4,
-      "pending": 8,
+      "formal": 12,
+      "pending": 0,
       "pipeline": 12
     },
     "MED": {
       "approx_visual_domains": [
         "微观生物"
       ],
-      "formal": 25,
-      "pending": 45,
+      "formal": 70,
+      "pending": 0,
       "pipeline": 70
     },
     "MFG": {
       "approx_visual_domains": [
         "工业设计"
       ],
-      "formal": 5,
-      "pending": 15,
+      "formal": 20,
+      "pending": 0,
       "pipeline": 20
     },
     "OPT": {
@@ -74,24 +74,24 @@
         "材料科学",
         "电影摄影"
       ],
-      "formal": 2,
-      "pending": 4,
+      "formal": 6,
+      "pending": 0,
       "pipeline": 6
     },
     "PHI": {
       "approx_visual_domains": [
         "哲学意识"
       ],
-      "formal": 0,
-      "pending": 10,
+      "formal": 10,
+      "pending": 0,
       "pipeline": 10
     },
     "PSY": {
       "approx_visual_domains": [
         "哲学意识"
       ],
-      "formal": 0,
-      "pending": 25,
+      "formal": 25,
+      "pending": 0,
       "pipeline": 25
     },
     "SOC": {
@@ -99,15 +99,15 @@
         "世界神话",
         "艺术史"
       ],
-      "formal": 0,
-      "pending": 15,
+      "formal": 15,
+      "pending": 0,
       "pipeline": 15
     }
   },
   "by_visual_domain": {
     "世界神话": {
-      "formal_approx": 0,
-      "pending_approx": 15,
+      "formal_approx": 15,
+      "pending_approx": 0,
       "pipeline_approx": 15,
       "target_1000": 50,
       "target_10000": 500,
@@ -122,24 +122,24 @@
       "target_300": 15
     },
     "仿生学": {
-      "formal_approx": 42,
-      "pending_approx": 45,
+      "formal_approx": 87,
+      "pending_approx": 0,
       "pipeline_approx": 87,
       "target_1000": 50,
       "target_10000": 500,
       "target_300": 15
     },
     "哲学意识": {
-      "formal_approx": 0,
-      "pending_approx": 35,
+      "formal_approx": 35,
+      "pending_approx": 0,
       "pipeline_approx": 35,
       "target_1000": 50,
       "target_10000": 500,
       "target_300": 15
     },
     "地质矿物": {
-      "formal_approx": 0,
-      "pending_approx": 1,
+      "formal_approx": 1,
+      "pending_approx": 0,
       "pipeline_approx": 1,
       "target_1000": 50,
       "target_10000": 500,
@@ -154,8 +154,8 @@
       "target_300": 15
     },
     "工业设计": {
-      "formal_approx": 5,
-      "pending_approx": 15,
+      "formal_approx": 20,
+      "pending_approx": 0,
       "pipeline_approx": 20,
       "target_1000": 50,
       "target_10000": 500,
@@ -170,8 +170,8 @@
       "target_300": 15
     },
     "微观生物": {
-      "formal_approx": 67,
-      "pending_approx": 90,
+      "formal_approx": 157,
+      "pending_approx": 0,
       "pipeline_approx": 157,
       "target_1000": 50,
       "target_10000": 500,
@@ -194,16 +194,16 @@
       "target_300": 15
     },
     "材料科学": {
-      "formal_approx": 26,
-      "pending_approx": 42,
+      "formal_approx": 68,
+      "pending_approx": 0,
       "pipeline_approx": 68,
       "target_1000": 50,
       "target_10000": 500,
       "target_300": 15
     },
     "植物形态": {
-      "formal_approx": 42,
-      "pending_approx": 45,
+      "formal_approx": 87,
+      "pending_approx": 0,
       "pipeline_approx": 87,
       "target_1000": 50,
       "target_10000": 500,
@@ -218,8 +218,8 @@
       "target_300": 15
     },
     "珠宝金工": {
-      "formal_approx": 2,
-      "pending_approx": 2,
+      "formal_approx": 4,
+      "pending_approx": 0,
       "pipeline_approx": 4,
       "target_1000": 50,
       "target_10000": 500,
@@ -234,16 +234,16 @@
       "target_300": 15
     },
     "电影摄影": {
-      "formal_approx": 2,
-      "pending_approx": 4,
+      "formal_approx": 6,
+      "pending_approx": 0,
       "pipeline_approx": 6,
       "target_1000": 50,
       "target_10000": 500,
       "target_300": 15
     },
     "艺术史": {
-      "formal_approx": 0,
-      "pending_approx": 15,
+      "formal_approx": 15,
+      "pending_approx": 0,
       "pipeline_approx": 15,
       "target_1000": 50,
       "target_10000": 500,
@@ -279,8 +279,8 @@
     "艺术史",
     "材料科学"
   ],
-  "formal_visual_assets": 100,
-  "generated_at": "2026-12-31T02:58:56Z",
+  "formal_visual_assets": 300,
+  "generated_at": "2026-12-31T03:06:57Z",
   "milestone_per_visual_domain": {
     "1000": 50,
     "10000": 500,
@@ -298,7 +298,7 @@
     "未来科幻"
   ],
   "notice": "Approximate bridge from CKU source domains to 20 visual domains. Pending candidates are not formal assets; missing domains need new public, license-compatible sources before any formal promotion.",
-  "pending_candidates": 200,
+  "pending_candidates": 0,
   "pipeline_total": 300,
   "schema_version": 1
 }

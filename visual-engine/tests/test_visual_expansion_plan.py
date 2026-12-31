@@ -7,11 +7,11 @@ from visual_expansion_plan import plan
 class VisualExpansionPlanTests(unittest.TestCase):
     def test_plan_counts_formal_pending_and_pipeline(self):
         result = plan(output=None)
-        self.assertEqual(result["formal_visual_assets"], 100)
-        self.assertEqual(result["pending_candidates"], 200)
+        self.assertEqual(result["formal_visual_assets"], 300)
+        self.assertEqual(result["pending_candidates"], 0)
         self.assertEqual(result["pipeline_total"], 300)
-        self.assertEqual(result["by_cku_domain"]["PSY"]["pending"], 25)
-        self.assertEqual(result["by_cku_domain"]["SOC"]["pending"], 15)
+        self.assertEqual(result["by_cku_domain"]["PSY"]["formal"], 25)
+        self.assertEqual(result["by_cku_domain"]["SOC"]["formal"], 15)
         self.assertGreaterEqual(len(result["missing_visual_domains"]), 9)
 
     def test_keyword_matching_avoids_substring_false_positives(self):
