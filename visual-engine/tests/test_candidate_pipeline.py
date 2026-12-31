@@ -14,16 +14,16 @@ class CandidatePipelineTests(unittest.TestCase):
         cls.report = build_report()
         cls.pending = load_pending_waves()
 
-    def test_pipeline_is_1000_complete_and_zero_pending(self):
+    def test_pipeline_is_1063_complete_and_zero_pending(self):
         report = self.report
         self.assertTrue(report["all_checks_passed"], report["checks"])
         self.assertEqual(report["release_status"], "PARTIAL")
-        self.assertEqual(report["complete_visual_assets"], 1000)
+        self.assertEqual(report["complete_visual_assets"], 1063)
         self.assertEqual(report["pending_candidates"], 0)
-        self.assertEqual(report["pipeline_total"], 1000)
-        self.assertEqual(report["counts_toward_10000"], 1000)
+        self.assertEqual(report["pipeline_total"], 1063)
+        self.assertEqual(report["counts_toward_10000"], 1063)
         self.assertEqual(report["remaining_to_1000_complete"], 0)
-        self.assertEqual(report["remaining_to_10000"], 9000)
+        self.assertEqual(report["remaining_to_10000"], 8937)
         self.assertTrue(report["milestone_1000_reached"])
         self.assertEqual(report["target_1000"], 1000)
         self.assertEqual(report["target_10000"], 10000)
@@ -111,8 +111,8 @@ class CandidatePipelineTests(unittest.TestCase):
     def test_committed_report_matches_checks(self):
         saved = json.loads(OUTPUT.read_text(encoding="utf-8"))
         self.assertTrue(saved["all_checks_passed"])
-        self.assertEqual(saved["pipeline_total"], 1000)
-        self.assertEqual(saved["counts_toward_10000"], 1000)
+        self.assertEqual(saved["pipeline_total"], 1063)
+        self.assertEqual(saved["counts_toward_10000"], 1063)
         self.assertEqual(saved["pending_candidates"], 0)
         self.assertTrue(saved["milestone_1000_reached"])
         self.assertTrue(saved["limitations"])

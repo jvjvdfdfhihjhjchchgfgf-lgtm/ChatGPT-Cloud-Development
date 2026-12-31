@@ -185,6 +185,13 @@ def _batch_summary(batch: dict | None) -> dict:
 
 def build_report() -> dict:
     complete = load_complete_assets(COMPLETE_FILE)
+    try:
+        from legacy_migration import load_migrated
+        legacy_path = ROOT / "data" / "legacy-migration" / "legacy_assets_v1.jsonl"
+        if legacy_path.exists():
+            complete = complete + load_migrated(legacy_path)
+    except (ValueError, OSError):
+        pass
     complete_by_domain = Counter(item["domain"] for item in complete)
     complete_by_id = {item["asset_id"]: item for item in complete}
     formal_mappings = load_mappings(ROOT)
