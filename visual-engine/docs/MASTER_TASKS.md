@@ -29,9 +29,10 @@
 | RES-004 | P2 | 真实来源研究批次 | 每条有可追溯来源和短证据说明；访问失败明确标记；独立去重；不将创意推演标成事实 | IN PROGRESS | `RESEARCH_BATCH_001.md`：5 accessible + 1 HTTP 429 failed，10 records/12 refs。另有 CKU 公开子集 7,232 条知识资产；尚未第二研究者审核 |
 | CKU-001 | P1 | 接入 CKU 知识层 | S01 不得进公开仓库；公开子集可独立重建；知识/视觉资产分账；来源与许可可追溯 | IN PROGRESS | 公开 7,232 条/1,090 关系/12 领域；私有 36,779 条/32 视觉映射留在工作区；cku_import tests 和 CLI 已通过本地验证，Actions 待本批次 |
 | CKU-002 | P1 | 公开视觉候选试点 | 只使用公开来源；视觉特征标记 design_derivation；候选不自动计入正式资产 | DONE | 100 条候选（12 curated + 88 auto）已由用户人工 full_review batch 确认，晋升为 100 条正式视觉资产；`visual_assets.jsonl` |
-| CKU-003 | P1 | 视觉候选审核/晋升门 | 预审不等于批准；human accept/batch 才 promotable；记录 reviewer/reason；不自动晋升 | DONE | `cku_visual_review.py` + `cku_visual_promote.py` + `cku_visual_batch.py`；batch `BATCH-d451ef2162f7791a`，reviewer=user，sample_rate=1.0，100 条晋升；307 tests |
+| CKU-003 | P1 | 视觉候选审核/晋升门 | 预审不等于批准；human accept/batch 才 promotable；记录 reviewer/reason；不自动晋升 | DONE | `cku_visual_review.py` + `cku_visual_promote.py` + `cku_visual_batch.py`；batch `BATCH-d451ef2162f7791a`，reviewer=user，sample_rate=1.0，100 条晋升；312 tests |
+| CKU-004 | P1 | 正式视觉资产接入主系统与审计 | 统一 SQLite/CLI/UI 可检索 100 条正式资产；输出领域/质量审计报告 | IN PROGRESS | `formal_visual_assets.py`、`visual_cli.py visual-assets`、`database_v2.py formal_visual_assets`、`studio.py` 正式资产页；`data/cku-public/formal_visual_audit.json`；20 视觉领域中约 13 个未覆盖，需扩量 |
 | AST-001 | P1 | 重复候选与稳定引用 | 对三组历史同名概念输出可解释候选；定义人工合并/别名/redirect 迁移，不自动删除 | OPEN | baseline 三组同名，ID 不同 |
-| AST-002 | P2 | V1.0 资产规模建设 | 逐批有来源、字段完整、独立价值、去重与质量复核；达到 10,000 合格资产才可通过数据门 | BLOCKED（数据门未达标） | 当前 63 legacy 记录、0 正式合格资产；`research_queue` 仅列 18 个空分类研究目标，不计资产。缺口不能用排列组合补齐 |
+| AST-002 | P2 | V1.0 资产规模建设 | 逐批有来源、字段完整、独立价值、去重与质量复核；达到 10,000 合格资产才可通过数据门 | BLOCKED（数据门未达标） | 当前 63 legacy 记录 + 100 条正式视觉资产（`human_accepted`）；`research_queue` 仅列 18 个空分类研究目标，不计资产。正式视觉资产距 10,000 仍差 9,900，缺口不能用排列组合补齐 |
 
 ## 阶段 3 — 数据库、检索与维度
 
@@ -82,4 +83,5 @@
 - Unified CLI/local UI/task commit `2f614969a79e58c335347f90788d1e9818b5be9c`；Actions run `52822572147` 通过 278 tests；artifact `18271002157` clean-extract，CLI/task/UI smoke 通过。
 - SQLite v2/research queue commit `00600f73811499dfc59b049de38982161ab2fb61`；Actions run `52823875756` 通过 286 tests；artifact `18271865064` clean-extract，多表/短中文 fallback/backup/18 个空分类 queue 验证通过。
 - Release package 最终验证：build commit `557bcfff2feb5fc87533d7104f547ebfe2fb28b6`/run `52825959007` 通过 288 tests/artifact `18271384993`；三个 ZIP 均不含 dist/build/cache，数据包 49 个文件；本地 dist 与 SHA256SUMS 一致。最终交付提交 `921331dda9c0b49116ea7e7abd20fb578b39ed14`/run `52827737478` 也通过 288 tests（artifact `18271343651`）。
-- CKU 接入与人工审核：公开 7,232 条/1,090 关系/12 领域，私有 36,779 条/32 视觉映射；100 条公开视觉候选已由用户人工 full_review batch `BATCH-d451ef2162f7791a` 晋升为 100 条正式视觉资产（`quality_status=researched`、`review_status=human_accepted`）。本地 307 tests；正式视觉资产 100，距离 10,000 仍差 9,900。
+- CKU 接入与人工审核：公开 7,232 条/1,090 关系/12 领域，私有 36,779 条/32 视觉映射；100 条公开视觉候选已由用户人工 full_review batch `BATCH-d451ef2162f7791a` 晋升为 100 条正式视觉资产（`quality_status=researched`、`review_status=human_accepted`）。本地 312 tests；正式视觉资产 100，距离 10,000 仍差 9,900。
+- 正式视觉资产已接入统一 SQLite/CLI/UI，并生成 `data/cku-public/formal_visual_audit.json`：7 个 CKU 来源领域、约 7 个视觉方向覆盖、13 个视觉方向缺失；下一步按 20 领域配额补到 300/1,000 条。

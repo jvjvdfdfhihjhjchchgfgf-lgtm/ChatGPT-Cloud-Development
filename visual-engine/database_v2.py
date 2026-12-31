@@ -53,12 +53,34 @@ def _asset_text(asset, category_name):
     ]).casefold()
 
 
+def _formal_visual_assets(root):
+    path = Path(root) / "data" / "cku-public" / "visual_assets.jsonl"
+    if not path.exists():
+        return []
+    rows = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            rows.append(json.loads(line))
+    return rows
+
+
+def _formal_visual_text(item):
+    return " ".join(str(value) for value in [
+        item.get("visual_asset_id", ""), item.get("mapping_id", ""),
+        item.get("title", ""), item.get("source_asset_id", ""),
+        item.get("definition", ""), item.get("prompt", ""),
+        *item.get("source_ids", []), *item.get("visual_features", []),
+        *item.get("dimension_tags", []),
+    ]).casefold()
+
+
 def build(root=ROOT, path=None):
     root = Path(root)
     path = Path(path or root / "build" / "visual-v2.sqlite")
     assets = load_assets(root / "assets")
     sources = load_sources(root)
     dimensions = load_dimensions(root)
+    formal_visual_assets = _formal_visual_assets(root)
     taxonomy, mapping, categories, domains = _categories(root)
     path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -106,8 +128,18 @@ def build(root=ROOT, path=None):
                 CREATE TABLE IF NOT EXISTS evaluations (
                     evaluation_id TEXT PRIMARY KEY, target_id TEXT NOT NULL, payload TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS formal_visual_assets (
+                    visual_asset_id TEXT PRIMARY KEY, mapping_id TEXT NOT NULL,
+                    title TEXT NOT NULL, source_asset_id TEXT NOT NULL,
+                    source_ids TEXT NOT NULL, source_licenses TEXT NOT NULL,
+                    definition TEXT NOT NULL, visual_features TEXT NOT NULL,
+                    dimension_tags TEXT NOT NULL, prompt TEXT NOT NULL,
+                    negative_prompt TEXT NOT NULL, quality_status TEXT NOT NULL,
+                    review_status TEXT NOT NULL, reviewer TEXT NOT NULL,
+                    decision_id TEXT NOT NULL, payload TEXT NOT NULL, search_text TEXT NOT NULL
+                );
             """)
-            for table in ("messages", "concepts", "director_plans", "evaluations", "asset_sources", "assets", "categories", "domains", "sources", "dimensions"):
+            for table in ("messages", "concepts", "director_plans", "evaluations", "asset_sources", "formal_visual_assets", "assets", "categories", "domains", "sources", "dimensions"):
                 db.execute(f"DELETE FROM {table}")
             for domain_id, name in sorted(domains.items()):
                 db.execute("INSERT INTO domains VALUES (?,?)", (domain_id, name))
@@ -123,6 +155,21 @@ def build(root=ROOT, path=None):
                     (asset["asset_id"], asset["name"], asset["domain"], cid, category["name"],
                      0, status, json.dumps(asset, ensure_ascii=False),
                      _asset_text(asset, category["name"])),
+                )
+            for item in formal_visual_assets:
+                db.execute(
+                    "INSERT INTO formal_visual_assets VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    (item["visual_asset_id"], item["mapping_id"], item["title"],
+                     item["source_asset_id"],
+                     json.dumps(item.get("source_ids", []), ensure_ascii=False),
+                     json.dumps(item.get("source_licenses", []), ensure_ascii=False),
+                     item["definition"],
+                     json.dumps(item.get("visual_features", []), ensure_ascii=False),
+                     json.dumps(item.get("dimension_tags", []), ensure_ascii=False),
+                     item["prompt"], item.get("negative_prompt", ""),
+                     item["quality_status"], item["review_status"], item["reviewer"],
+                     item["decision_id"],
+                     json.dumps(item, ensure_ascii=False), _formal_visual_text(item)),
                 )
             for source in sources:
                 db.execute(
@@ -140,6 +187,8 @@ def build(root=ROOT, path=None):
             db.execute("INSERT OR REPLACE INTO meta VALUES ('schema_version','2')")
             db.execute("INSERT OR REPLACE INTO meta VALUES ('formal_asset_count',?)",
                        (str(sum(1 for asset in assets if "evidence_level" in asset)),))
+            db.execute("INSERT OR REPLACE INTO meta VALUES ('formal_visual_asset_count',?)",
+                       (str(len(formal_visual_assets)),))
             fts_available = False
             try:
                 db.execute("CREATE VIRTUAL TABLE IF NOT EXISTS asset_fts USING fts5(asset_id UNINDEXED, search_text, tokenize='trigram')")
@@ -195,17 +244,30 @@ def search(path, query, domain=None, limit=50, use_fts=True):
     return {"query": query, "domain": domain, "count": len(rows), "items": rows, "matched_by": "fts5_trigram" if fts else "substring_fallback"}
 
 
+def search_formal_visual_assets(path, query, limit=50):
+    if not isinstance(query, str):
+        raise ValueError("query must be a string")
+    if type(limit) is not int or not 1 <= limit <= 500:
+        raise ValueError("limit must be 1..500")
+    with closing(sqlite3.connect(path)) as db:
+        rows = [json.loads(row[0]) for row in db.execute(
+            "SELECT payload FROM formal_visual_assets WHERE instr(search_text, ?) > 0 "
+            "ORDER BY visual_asset_id LIMIT ?", (query.casefold(), limit))]
+    return {"query": query, "count": len(rows), "items": rows, "matched_by": "substring"}
+
+
 def stats(path):
     with closing(sqlite3.connect(path)) as db:
         db.row_factory = sqlite3.Row
         counts = {}
-        for table in ("assets", "sources", "dimensions", "domains", "categories", "concepts", "director_plans", "evaluations", "asset_sources"):
+        for table in ("assets", "sources", "dimensions", "domains", "categories", "concepts", "director_plans", "evaluations", "asset_sources", "formal_visual_assets"):
             counts[table] = db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
         return {
             "counts": counts,
             "schema_version": _meta(db, "schema_version"),
             "fts5_trigram": _meta(db, "fts5_trigram") == "1",
             "formal_asset_count": counts["assets"] if _meta(db, "formal_asset_count") is None else int(_meta(db, "formal_asset_count")),
+            "formal_visual_asset_count": counts["formal_visual_assets"],
             "notice": "SQLite index counts; legacy rows are not formal assets and no approval is inferred.",
         }
 

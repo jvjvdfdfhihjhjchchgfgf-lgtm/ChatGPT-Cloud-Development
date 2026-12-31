@@ -7,6 +7,7 @@ from urllib.parse import urlsplit, parse_qs
 
 from asset_engine import catalog as full_catalog
 from cku_import import search as knowledge_search, stats as knowledge_stats
+from formal_visual_assets import search as formal_search, show as formal_show, stats as formal_stats
 from dimension_engine import decompose_brief, dimensions as dimension_evidence
 from research_audit import audit
 from seed_studio import catalog, compose
@@ -31,6 +32,8 @@ def page(query):
     selected_asset = query.get("asset", [""])[0]
     brief = query.get("brief", [""])[0]
     knowledge_query = query.get("knowledge", [""])[0]
+    formal_query = query.get("formal", [""])[0]
+    formal_id = query.get("formal_asset", [""])[0]
     domains = sorted({a["domain"] for a in seeds.values()})
 
     options = '<option value="">全部领域</option>' + "".join(
@@ -129,6 +132,39 @@ def page(query):
     else:
         knowledge_section = """<section><h2>知识层 · CKU 公开子集</h2><p class="muted">尚未构建公开知识索引。运行 <code>python cku_import.py build-public --dataset data/cku-public --out-sqlite build/cku-public.sqlite</code>。</p></section>"""
 
+    formal_path = ROOT / "data" / "cku-public" / "visual_assets.jsonl"
+    formal_section = ""
+    if formal_path.exists():
+        fs = formal_stats(formal_path)
+        formal_items = ""
+        if formal_query:
+            try:
+                found = formal_search(formal_query, limit=5, path=formal_path)
+                formal_items = "<p><strong>正式资产检索：</strong></p><ul>" + "".join(
+                    f"<li><a href='?formal_asset={_esc(item['visual_asset_id'])}'>{_esc(item['visual_asset_id'])}</a> · "
+                    f"{_esc(item['title'])} <small>{_esc(item['source_asset_id'])} · {_esc(item['review_status'])}</small></li>"
+                    for item in found["items"]) + "</ul>"
+            except ValueError as exc:
+                formal_items = f"<p>正式资产检索失败：{_esc(exc)}</p>"
+        formal_detail = ""
+        if formal_id:
+            try:
+                item = formal_show(formal_id, formal_path)
+                formal_detail = f"""<h3>正式资产详情 · {_esc(item['title'])}</h3>
+<p><code>{_esc(item['visual_asset_id'])}</code> · {_esc(item['quality_status'])} · {_esc(item['review_status'])}</p>
+<p><strong>来源：</strong>{_esc(item['source_asset_id'])} · {_esc('、'.join(item['source_ids']))}</p>
+<p><strong>视觉特征：</strong>{_field_list(item['visual_features'])}</p>
+<p><strong>36 维标签：</strong>{_field_list(item['dimension_tags'])}</p>
+<p><strong>提示词：</strong></p><textarea readonly rows="5">{_esc(item['prompt'])}</textarea>"""
+            except ValueError as exc:
+                formal_detail = f"<p>未找到正式资产：{_esc(exc)}</p>"
+        formal_section = f"""<section><h2>正式视觉资产 · {_esc(fs['formal_visual_assets'])} 条</h2>
+<p class="muted">人工审核批次 BATCH-d451ef2162f7791a · reviewer user · researched / human_accepted</p>
+<form method="get"><input name="formal" value="{_esc(formal_query)}" size="40" placeholder="检索正式视觉资产，例如 Bacteria"><button>检索正式资产</button></form>
+{formal_items}{formal_detail}</section>"""
+    else:
+        formal_section = '<section><h2>正式视觉资产</h2><p class="muted">尚未生成正式视觉资产文件。</p></section>'
+
     status = f"""<section><h2>系统状态</h2>
 <p>资产记录 {_esc(report['assets']['records'])} · 唯一名称 {_esc(report['assets']['unique_normalized_names'])} · 领域 {_esc(report['assets']['domain_count'])}</p>
 <p>Source {_esc(report['source_registry']['registered_sources'])} · research refs {_esc(report['source_registry']['research_source_reference_count'])} · 悬空引用 {_esc(len(report['source_registry']['unresolved_research_source_ids']))}</p>
@@ -140,6 +176,7 @@ def page(query):
 <h1>全域视觉资产工作台</h1><p class="muted">本地确定性工具 · 非独立核验知识库 · 状态 PARTIAL</p>
 <form method="get"><input name="q" value="{_esc(q)}" placeholder="检索名称或视觉特征"><select name="domain">{options}</select><button>检索</button></form>
 {status}
+{formal_section}
 {knowledge_section}
 {detail}
 <section><h2>Brief 词汇拆解</h2><form method="get"><input name="brief" value="{_esc(brief)}" size="50" placeholder="例如：月白色角色，浅景深"><button>拆解</button></form>{brief_result}</section>

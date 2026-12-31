@@ -13,6 +13,12 @@ from asset_engine import catalog, search
 from asset_quality import assess_asset
 from core import build_database, load_assets
 from cku_import import search as knowledge_search, stats as knowledge_stats
+from formal_visual_assets import (
+    audit as formal_visual_audit,
+    search as formal_visual_search,
+    show as formal_visual_show,
+    stats as formal_visual_stats,
+)
 from dimension_engine import decompose_brief
 from dimension_registry import load_dimensions
 from research_audit import audit
@@ -39,6 +45,10 @@ def status_payload(root=ROOT):
         "available": False, "public_assets": 0,
         "notice": "public CKU knowledge index not built",
     }
+    formal_path = root / "data" / "cku-public" / "visual_assets.jsonl"
+    formal_visual = formal_visual_stats(formal_path) if formal_path.exists() else {
+        "formal_visual_assets": 0, "notice": "formal visual assets file not built",
+    }
     return {
         "version": VERSION,
         "release_status": "PARTIAL",
@@ -47,6 +57,7 @@ def status_payload(root=ROOT):
         "formal_asset_quality_gate": result["formal_asset_quality_gate"],
         "dimension_registry": result["dimension_registry"],
         "knowledge": knowledge,
+        "formal_visual_assets": formal_visual,
         "tasks": tasks,
         "notice": "PARTIAL development build. Counts are repository facts; they do not establish factual review, aesthetic quality, or V1.0 completion.",
     }
@@ -171,6 +182,22 @@ def build_parser():
     knowledge_stats_p = knowledge_sub.add_parser("stats")
     knowledge_stats_p.add_argument("--db", type=Path, default=ROOT / "build" / "cku-public.sqlite")
 
+    formal_parser = sub.add_parser("visual-assets", help="human-accepted formal visual assets")
+    formal_sub = formal_parser.add_subparsers(dest="formal_command", required=True)
+    formal_stats_p = formal_sub.add_parser("stats")
+    formal_stats_p.add_argument("--path", type=Path, default=ROOT / "data" / "cku-public" / "visual_assets.jsonl")
+    formal_search_p = formal_sub.add_parser("search")
+    formal_search_p.add_argument("query", nargs="?", default="")
+    formal_search_p.add_argument("--domain")
+    formal_search_p.add_argument("--limit", type=int, default=50)
+    formal_search_p.add_argument("--path", type=Path, default=ROOT / "data" / "cku-public" / "visual_assets.jsonl")
+    formal_show_p = formal_sub.add_parser("show")
+    formal_show_p.add_argument("visual_asset_id")
+    formal_show_p.add_argument("--path", type=Path, default=ROOT / "data" / "cku-public" / "visual_assets.jsonl")
+    formal_audit_p = formal_sub.add_parser("audit")
+    formal_audit_p.add_argument("--path", type=Path, default=ROOT / "data" / "cku-public" / "visual_assets.jsonl")
+    formal_audit_p.add_argument("--output", type=Path)
+
     task_parser = sub.add_parser("task", help="persistent resumable local tasks")
     task_sub = task_parser.add_subparsers(dest="task_command", required=True)
     task_list = task_sub.add_parser("list")
@@ -234,6 +261,15 @@ def main(argv=None):
                 _print(knowledge_search(args.db, args.query, args.limit, not args.include_restricted))
             else:
                 _print(knowledge_stats(args.db))
+        elif args.command == "visual-assets":
+            if args.formal_command == "stats":
+                _print(formal_visual_stats(args.path))
+            elif args.formal_command == "search":
+                _print(formal_visual_search(args.query, args.domain, args.limit, args.path))
+            elif args.formal_command == "show":
+                _print(formal_visual_show(args.visual_asset_id, args.path))
+            else:
+                _print(formal_visual_audit(args.path, args.output))
         elif args.command == "task":
             store = TaskStore(args.db)
             if args.task_command == "list":

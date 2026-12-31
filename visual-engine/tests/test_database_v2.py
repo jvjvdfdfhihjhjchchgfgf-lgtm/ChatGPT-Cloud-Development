@@ -4,7 +4,7 @@ import tempfile
 from pathlib import Path
 import unittest
 
-from database_v2 import backup, build, search, stats
+from database_v2 import backup, build, search, search_formal_visual_assets, stats
 
 
 class DatabaseV2Tests(unittest.TestCase):
@@ -26,10 +26,20 @@ class DatabaseV2Tests(unittest.TestCase):
         self.assertEqual(result["counts"]["dimensions"], 36)
         self.assertEqual(result["counts"]["domains"], 20)
         self.assertEqual(result["formal_asset_count"], 0)
+        self.assertEqual(result["formal_visual_asset_count"], 100)
+        self.assertEqual(result["counts"]["formal_visual_assets"], 100)
         with closing(sqlite3.connect(self.path)) as db:
             tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        for table in ("assets", "sources", "dimensions", "asset_sources", "concepts", "director_plans", "evaluations"):
+        for table in ("assets", "sources", "dimensions", "asset_sources", "concepts", "director_plans", "evaluations", "formal_visual_assets"):
             self.assertIn(table, tables)
+
+    def test_formal_visual_asset_search(self):
+        result = search_formal_visual_assets(self.path, "Bacteria", limit=10)
+        self.assertGreater(result["count"], 0)
+        self.assertTrue(all(item["review_status"] == "human_accepted" for item in result["items"]))
+        self.assertEqual(search_formal_visual_assets(self.path, "不存在的词", limit=10)["count"], 0)
+        with self.assertRaises(ValueError):
+            search_formal_visual_assets(self.path, "x", limit=0)
 
     def test_chinese_search_and_domain_filter(self):
         result = search(self.path, "引力透镜", limit=10)
