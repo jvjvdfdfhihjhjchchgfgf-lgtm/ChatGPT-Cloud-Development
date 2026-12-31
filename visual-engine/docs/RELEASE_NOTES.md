@@ -17,14 +17,14 @@
 - **来源**：`research/sources.json` 共 12 条 Source（11 accessible、1 access_failed），0 悬空引用。
 - **人工抽样清单**：新增 `candidate_review_packet.py` 与 `data/expansion/review_packets/`；外部 wave2 10% 抽样 40 + 高风险 1 = 41（实际采样率 0.1025），公开 CKU wave3 10% 抽样 20 + 高风险 42 = 59（实际采样率 0.295；高风险含 19 条占位 source_fact）；所有决定字段为空、`status=pending_human_review`、`human_accepted=0`、`promoted=false`。CKU wave3 全批视觉域为规则近似，清单已明确提示。
 - **本地测试**：`python3 -m unittest discover -s tests` **339 tests OK**（2026-12-31）。
-- **CI**：commit `fdf644edc59a29f3763e6ff0f8dc1d7aa15c0d65` 的 Actions run [52933227997](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52933227997) `completed/success`，339 tests；artifact `18315274845`（9,273,303 bytes，到期 `2027-01-07T08:41:34Z`），下载校验 SHA256SUMS/ZIP/clean-extract 339 tests 及 packet smoke 全部通过。上一提交 run `52930191591`（334 tests）仍为完整资产层首次验证记录。
-- **当前 PARTIAL 包（由 commit `fdf644e...` / run `52933227997` 构建并提交到 `dist/`）**：
-  - 源码 `Visual_Engine_Development_PARTIAL-src.zip`：SHA-256 `34da10328de512037c76d6d77a51a333bf36a4121360bb95b10f1c611c5d40cf`
-  - 数据 `Visual_Asset_Data_PARTIAL.zip`：SHA-256 `c07c5a52e7f2ae589b4b4a1165870ae5d9f5033e40b731c7184b8602b659f24b`
-  - SQLite `visual-v2.sqlite`：SHA-256 `5e1b9e7d105dce8a4654572876033dbe4fca613d7f51deabe02d12ce05a6e19b`
-  - `DATA_MANIFEST.json`：SHA-256 `49f5b3108f83baf6ab9f5ef102303bda2ec40dd648a570334858923623980d29`；`RELEASE_INFO.json`：SHA-256 `99b7a0cc3e85d6acb86bd56dbb58371f703e0d24a8dc0cc503ca8e8c477f3fec`
-  - 包内 `RELEASE_INFO.json` 明确 `release_status=PARTIAL`、`complete_visual_assets=400`、`complete_assets_schema_valid=400`、`mapping_layer_visual_assets=400`、`registered_sources=12`、`remaining_to_10000=9600`；source 包含抽样清单脚本/测试，data 包含 5 个清单文件。
-  - 注意：CI artifact 内重新构建的 ZIP 哈希为 `393e2dfb...e796a` / `344dbb48...6c3c`，与提交到 `dist/` 的包不同，但计数与校验一致；以 `SHA256SUMS.txt` 为准。
+- **CI**：commit `cbe82b3514760cc84c17f4229c484e243a9d353d` 的 Actions run [52933993146](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52933993146) `completed/success`，339 tests；artifact `18315758756`（9,283,120 bytes，到期 `2027-01-07T08:47:15Z`），下载校验 SHA256SUMS/ZIP/clean-extract 339 tests 及 packet smoke（41/59）全部通过。上一提交 run `52933227997`（339 tests）为补充 placeholder 高风险前的清单版本；run `52930191591`（334 tests）为完整资产层首次验证记录。
+- **当前 PARTIAL 包（由 commit `cbe82b3...` / run `52933993146` 构建并提交到 `dist/`）**：
+  - 源码 `Visual_Engine_Development_PARTIAL-src.zip`：SHA-256 `64e2737f4500ee5ae761a490eac516b33eb481bcf6dd8e0c766ec9717aef59b2`
+  - 数据 `Visual_Asset_Data_PARTIAL.zip`：SHA-256 `0b4266a6220231980c518d6a472505117e5bd9344eb41a4d15a9f027a1a0fcc4`
+  - SQLite `visual-v2.sqlite`：SHA-256 `3dd683568af61a64da8b20a5391f2eaf5a969f8417a82e720b519a9a88a86783`
+  - `DATA_MANIFEST.json`：SHA-256 `4c7de1cdf9b97ceed1bf223f8cbca316e3e66f06ff0a46ca56b37f2b245ded5d`；`RELEASE_INFO.json`：SHA-256 `bb99000f1cd177954cfa7c6f88e2c99cedbad5687ba7c0b346a0edae07e069b0`
+  - 包内 `RELEASE_INFO.json` 明确 `release_status=PARTIAL`、`complete_visual_assets=400`、`complete_assets_schema_valid=400`、`mapping_layer_visual_assets=400`、`registered_sources=12`、`remaining_to_10000=9600`；source 包含抽样清单脚本/测试，data 包含 5 个清单文件（external 41 / CKU 59，CKU 高风险含 19 条 placeholder source_fact）。
+  - 注意：CI artifact 内重新构建的 ZIP 哈希为 `579f4aa3...f1ee` / `ba5e939c...27f7`，与提交到 `dist/` 的包不同，但计数与校验一致；以 `SHA256SUMS.txt` 为准。
 
 ### 明确不含
 

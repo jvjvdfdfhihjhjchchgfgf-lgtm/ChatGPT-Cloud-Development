@@ -4,8 +4,8 @@
 
 - 仓库：`https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development`
 - 代码根：`visual-engine/`
-- 完整资产层提交：`8f7c56d03d277224bd79cdade4698d4a503eadc2`；抽样清单增量提交：`fdf644edc59a29f3763e6ff0f8dc1d7aa15c0d65`（均已推送 `main`）。
-- 当前 CI：commit `fdf644e...` 的 Visual engine run [52933227997](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52933227997) `completed/success`（339 tests），artifact `18315274845`（到期 `2027-01-07T08:41:34Z`）；下载校验、clean-extract 339 tests 与 packet smoke 通过。上一 run 52930191591（334 tests）是完整资产层首次远端验证；后续 docs/dist 更新提交也会触发 CI。
+- 完整资产层提交：`8f7c56d03d277224bd79cdade4698d4a503eadc2`；抽样清单增量提交：`cbe82b3514760cc84c17f4229c484e243a9d353d`（均已推送 `main`）。
+- 当前 CI：commit `cbe82b3...` 的 Visual engine run [52933993146](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52933993146) `completed/success`（339 tests），artifact `18315758756`（到期 `2027-01-07T08:47:15Z`）；下载校验、clean-extract 339 tests 与 packet smoke（41/59）通过。上一 run 52933227997（339 tests）针对未含 placeholder 高风险的清单；run 52930191591（334 tests）是完整资产层首次远端验证；后续 docs/dist 更新提交也会触发 CI。
 
 ## 当前核心入口与事实
 
@@ -45,7 +45,7 @@ python3 -m unittest discover -s tests
 python3 release_package.py --out build/dist-verify --include-untracked
 ```
 
-当前结果：本地 **339 tests OK**，远端 CI run `52933227997` **339 tests success**，下载 artifact clean-extract 通过；`dist/` 已按 commit `fdf644e...` / run `52933227997` 重新构建并保持 PARTIAL 标注（哈希见 `docs/RELEASE_NOTES.md` 与 `dist/SHA256SUMS.txt`）。
+当前结果：本地 **339 tests OK**，远端 CI run `52933993146` **339 tests success**，下载 artifact clean-extract 通过；`dist/` 已按 commit `cbe82b3...` / run `52933993146` 重新构建并保持 PARTIAL 标注（哈希见 `docs/RELEASE_NOTES.md` 与 `dist/SHA256SUMS.txt`）。
 
 ## 仍未完成（不得声称通过）
 

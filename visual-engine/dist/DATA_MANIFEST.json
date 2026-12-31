@@ -1,5 +1,5 @@
 {
-  "commit": "fdf644edc59a29f3763e6ff0f8dc1d7aa15c0d65",
+  "commit": "cbe82b3514760cc84c17f4229c484e243a9d353d",
   "counts": {
     "complete_assets_schema_valid": 400,
     "complete_visual_assets": 400,
@@ -10,20 +10,20 @@
     "target_10000": 10000
   },
   "database": {
-    "bytes": 7929856,
+    "bytes": 7979008,
     "path": "visual-v2.sqlite",
-    "sha256": "5e1b9e7d105dce8a4654572876033dbe4fca613d7f51deabe02d12ce05a6e19b"
+    "sha256": "3dd683568af61a64da8b20a5391f2eaf5a969f8417a82e720b519a9a88a86783"
   },
   "files": [
     {
-      "bytes": 32952,
+      "bytes": 33834,
       "path": "visual-engine/AGENT_HANDOFF.md",
-      "sha256": "e5d38a40258e8bc345ae3492ea97da750ae3a8b638d01269abd104c1744a31c5"
+      "sha256": "3b63b1cb662bc985310c19a09fea0ed3674f876dea77f26b743b4a7362709624"
     },
     {
-      "bytes": 14692,
+      "bytes": 14735,
       "path": "visual-engine/README.md",
-      "sha256": "932e67c45ce0c2b224e7ac44868aa1234f06fbbd80a5f7c86d2f2011ae7b715d"
+      "sha256": "05dc3d380dc31d901c74b51e19620be7d61cef0228ed94c5ba2807b896a3b7b7"
     },
     {
       "bytes": 305,
@@ -156,29 +156,29 @@
       "sha256": "9528e48206121478a6d7d43e408e287f37da547588534944164a3f4deefa8a38"
     },
     {
-      "bytes": 49738,
+      "bytes": 68061,
       "path": "visual-engine/data/expansion/review_packets/REVIEW-cku_wave3.json",
-      "sha256": "d2d6e71c1f2c509caf47c9d2c044ed9209aef57d50c874d0293415c0df63f446"
+      "sha256": "3251574e95509ad49b33cfc84bd23d2fc0bc250aac18c6e7fe5b487b6d7911ed"
     },
     {
-      "bytes": 12719,
+      "bytes": 16933,
       "path": "visual-engine/data/expansion/review_packets/REVIEW-cku_wave3.md",
-      "sha256": "b6b3ef298acac29ae6cf6a5239155ab4d40721bd104143d6d3375c13d330fa0f"
+      "sha256": "89cc6512e2d6abb2dc81f73eff37283176bf09db4384dcff5a9626a8f1e2670b"
     },
     {
-      "bytes": 55672,
+      "bytes": 55802,
       "path": "visual-engine/data/expansion/review_packets/REVIEW-external_wave2.json",
-      "sha256": "7fd55dd9f77d66f5d877007d672be738be796d020b4d51ed138c899a5685ffb4"
+      "sha256": "fe0ba0d96c32b162b4961624cb2dcfee9bfdb62525ca08a6d9a0a829260c3e15"
     },
     {
-      "bytes": 14118,
+      "bytes": 14255,
       "path": "visual-engine/data/expansion/review_packets/REVIEW-external_wave2.md",
-      "sha256": "c8c01eebad7f9e565ac9fbc644dd1dd2e435899bf36b93499ccf7c5d2f0b3d76"
+      "sha256": "021599bed453af3b33b741b449930aff2125b64f1435aaa8f2261d3f70b6495d"
     },
     {
       "bytes": 1250,
       "path": "visual-engine/data/expansion/review_packets/index.json",
-      "sha256": "576bd32b37dd695812e7f5c9728a1e2da941e196c370a7aa648ec0dc708c7370"
+      "sha256": "424d585c84db5b9b057850fda4496531b5baa8ac679f26ff2315243dfef28f97"
     },
     {
       "bytes": 86279,
@@ -203,7 +203,7 @@
     {
       "bytes": 6156,
       "path": "visual-engine/docs/ACCEPTANCE_REPORT.md",
-      "sha256": "888e0ad49cead655a8fba94d4008e5cb9e833ead24b846a69c006ea1ab67cec1"
+      "sha256": "1b63e0e372e8ce4c0d32fec8b26175d61434df857e593ef7a61412cfb4ed2467"
     },
     {
       "bytes": 3556,
@@ -216,9 +216,9 @@
       "sha256": "54efc27fa64c1caf05c4a459827239dc22b6b6caea89e88ca4dbf55896527441"
     },
     {
-      "bytes": 7409,
+      "bytes": 7710,
       "path": "visual-engine/docs/AUDIT_PACKAGE.md",
-      "sha256": "cb6250fc3607e4766ae9f283216a3d29b2dcc24a5f05cb061b7c6c3c5ee9654f"
+      "sha256": "713086e08c1b6f600906f136927788995b9befcf6ec1881dd8a2ebc35c35bd9a"
     },
     {
       "bytes": 10387,
@@ -236,9 +236,9 @@
       "sha256": "d1d856dc17cfe7961d8538dee43908adab125c7590d2781eb323874f4d668e14"
     },
     {
-      "bytes": 6187,
+      "bytes": 6483,
       "path": "visual-engine/docs/CKU_EXPANSION.md",
-      "sha256": "3bc0bb90366dc2d31ab2e462589ae7334c77262b74cae64c351fc98a3d9d1919"
+      "sha256": "d0fdf10252877af6eed247d8eb110f57394387aa702814bbe5fbf458d4edf9f3"
     },
     {
       "bytes": 4029,
@@ -306,9 +306,9 @@
       "sha256": "65234c28a3168e669f37bc3c8d8237275453f3d3aee0728b5186fdb3dbd872dd"
     },
     {
-      "bytes": 22448,
+      "bytes": 22999,
       "path": "visual-engine/docs/MASTER_TASKS.md",
-      "sha256": "4f798f479e725d2cd2cdd8a8d119729ac8c2e3ffe95b9fe0aacf1cc983332123"
+      "sha256": "15c2dd55356745a4cc636a4c784fda3c6dfdc85197410949f3dabf3f1b5594ec"
     },
     {
       "bytes": 114702,
@@ -321,9 +321,9 @@
       "sha256": "56df85405c52247bf5b82e4344ac44bc008c50d0a0716e439a6448ec6a5fab30"
     },
     {
-      "bytes": 4892,
+      "bytes": 5083,
       "path": "visual-engine/docs/PROJECT_OVERVIEW.md",
-      "sha256": "a39c09d537cf6b7927f8fe4e689e062a68fce677a81614658384fcfaafd051c2"
+      "sha256": "779eb3e585c5e47e68e4cebb4edc42c3e2ed288a8c54398cfedb5373f8580476"
     },
     {
       "bytes": 2371,
@@ -331,9 +331,9 @@
       "sha256": "10d7f40d901080c22959e787171a4a9489303e9177cc8666d260667316c3df90"
     },
     {
-      "bytes": 7251,
+      "bytes": 7863,
       "path": "visual-engine/docs/RELEASE_NOTES.md",
-      "sha256": "f7472bc964f378192372005cd715e1a6616c30e65014d26e74f35a9321306adf"
+      "sha256": "ab123890bb81c179ce7d7506f519a90744eade2e9a4d68e9305028dfc56e54fc"
     },
     {
       "bytes": 3516,
@@ -366,9 +366,9 @@
       "sha256": "065dac0f1b291fc0185f8dee7af692b84a767c279f529e49256f680e5f671f02"
     },
     {
-      "bytes": 8674,
+      "bytes": 8720,
       "path": "visual-engine/docs/SIX_ENGINE_LOOP.md",
-      "sha256": "b2f7f3cb2ac4a0ef99811c58e8d9b4fc55af45e7032b37a2d4d1a6384c5c0d35"
+      "sha256": "4ab978fb395070045d831ffce62a450db27ebe6e19e56bfe01354c2ec490ed63"
     },
     {
       "bytes": 300,
@@ -376,9 +376,9 @@
       "sha256": "840ebd8010cc3bad5e63f81cca1e5eb7dcca4157016e46ed20d0489f8141c80b"
     },
     {
-      "bytes": 19798,
+      "bytes": 20942,
       "path": "visual-engine/docs/TEST_REPORT.md",
-      "sha256": "169cda6b4eaacdd7c847b5281b042dc9f2ca1fddd69c8396a009be7bb60eea69"
+      "sha256": "855eed9251247c040119b6742d63983adef29b090a995949dac9cfd672ea2baa"
     },
     {
       "bytes": 2732,
@@ -441,7 +441,7 @@
       "sha256": "503def3ba6cf4794fd2d38d230e168b683c94f02919c02da9dad53523ba4ce9d"
     }
   ],
-  "generated_at": "2026-12-31T08:42:54Z",
+  "generated_at": "2026-12-31T08:48:28Z",
   "limitations": [
     "63 legacy records are not formal complete visual assets.",
     "400 complete Asset v1 records are schema-valid upgrades from human-accepted mappings; enrichment is rule-derived and not independently human-reviewed.",
