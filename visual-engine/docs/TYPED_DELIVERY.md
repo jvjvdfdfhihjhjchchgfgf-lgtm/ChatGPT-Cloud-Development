@@ -28,7 +28,7 @@ The adapter is intentionally separate from model-specific prompt parameters. It 
 
 ## Complete asset layer (2026-12-31)
 
-`--layer complete_asset` runs the same deterministic adapter over the 1,000 strict Asset v1 records instead of the legacy catalog:
+`--layer complete_asset` runs the same deterministic adapter over the 1,063 strict Asset v1 records instead of the legacy catalog:
 
 ```bash
 python3 typed_delivery.py examples/creative-delivery-complete.json --layer complete_asset --created-at 2026-12-31T09:00:00Z
@@ -37,4 +37,4 @@ python3 typed_delivery.py examples/creative-delivery-complete.json --layer compl
 - The brief subject must exist in the chosen layer (`VA-CVA-001` for the complete-layer example).
 - Provenance records `asset_layer`, `evidence_level`, `mapping_review_status` and `enrichment_review_status`; enrichment is marked `not_human_reviewed`.
 - `six_engine_trial.py` uses this path on `VA-CVA-001` and validates three strict Concept/DirectorPlan/EvaluationResult records. Its 1.0 evaluation scores are deterministic text/structure checks only; 29/36 dimensions remain explicit unknowns and mechanism remains empty.
-- This is a structural/traceability trial, not human acceptance, factual verification, aesthetic judgement or image-quality evaluation. The complete layer is 1,000 / 10,000 (PARTIAL; 9,000 remaining).
+- This is a structural/traceability trial, not human acceptance, factual verification, aesthetic judgement or image-quality evaluation. The complete layer is 1,063 / 10,000 (PARTIAL; 8,937 remaining).

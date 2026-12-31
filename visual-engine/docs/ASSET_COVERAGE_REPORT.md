@@ -3,7 +3,7 @@
 - 统计时间：2026-12-31（环境日期）
 - 重算命令：`cd visual-engine && python3 complete_assets.py audit && python3 research_audit.py && python3 candidate_pipeline.py`
 - 机器可读结果：`data/complete-assets/manifest.json`、`data/complete-assets/visual_assets_v1.jsonl`、`data/expansion/pipeline_report.json`
-- 状态：**PARTIAL**。完整视觉资产 1,000 / 10,000，尚差 9,000；1,000 里程碑已达成（尚差 0）。
+- 状态：**PARTIAL**。完整视觉资产 1,063 / 10,000，尚差 8,937；1,000 里程碑已达成（1,000 映射升级 + 63 legacy 迁移）。
 
 ## 分层计数（不能混算）
 
@@ -16,7 +16,7 @@
 | CKU 公开知识资产 | 7,232 | 否 | 知识层，1,090 关系，12 CKU 领域，S01 为 0 |
 | 待审自动候选 | 0 | 否 | 原 600 条 wave2/wave3 已晋升；原始候选文件保留历史 `pending_review` 标记 |
 
-- 候选流水线合计 1,000（1,000 完整 + 0 待审），`counts_toward_10000=1000`；1,000 完整资产里程碑已达成，但 10,000 目标尚差 9,000。
+- 候选流水线合计 1,063（1,063 完整 + 0 待审），`counts_toward_10000=1063`；1,000 完整资产里程碑已达成，但 10,000 目标尚差 8,937。
 - 人工接受批次共 5 个映射批次、1,000 条：三个 full_review 批次共 400 条（`BATCH-d451ef2162f7791a` 100、`BATCH-ae1a145e0812bd2b` 200、`BATCH-134af71b2e420565` 100），以及两个抽样风险接受批次 `BATCH-b782f1884794144f`（external_wave2 400，抽样并集 41，实际采样率 0.1025）和 `BATCH-5089a71f248e3190`（cku_wave3 200，抽样并集 59，实际采样率 0.295）。无拒绝项。
 
 ## 完整视觉资产质量与来源

@@ -39,7 +39,12 @@ class TypedDeliveryTests(unittest.TestCase):
         criteria = result["items"][0]["evaluation_result"]["criteria"]
         self.assertEqual(set(criteria), {
             "subject_present", "traceable_asset_ids", "source_link_coverage",
-            "unknown_dimensions_preserved", "prompt_present",
+            "unknown_dimensions_preserved", "prompt_present", "cross_domain_composition",
+            "negative_constraints_present", "visual_signature_present", "originality_notes_present",
+            "dimension_configuration_complete", "provenance_covers_all_assets",
+            "source_refs_resolvable", "aspect_ratio_present", "style_constraints_present",
+            "visual_hierarchy_present", "prompt_length_sufficient", "brief_goal_present",
+            "roles_complete", "target_market_recorded", "cross_domain_logic_explained",
         })
         self.assertNotIn("aesthetic", json.dumps(result["items"][0]["evaluation_result"], ensure_ascii=False).casefold())
 
@@ -64,3 +69,22 @@ class TypedDeliveryTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DirectorTierTests(unittest.TestCase):
+    def test_short_and_high_plans_plus_variable_table(self):
+        result = deliver(brief(), created_at=CREATED)
+        item = result["items"][0]
+        self.assertIn("director_plan_short", item)
+        self.assertIn("director_plan_high", item)
+        self.assertIn("variable_table", item)
+        self.assertEqual(item["variable_table"]["aspect_ratio"], item["director_plan"]["output_format"])
+        self.assertEqual(len(item["evaluation_result"]["criteria"]), 20)
+        DirectorPlan.from_dict(item["director_plan_short"])
+        DirectorPlan.from_dict(item["director_plan_high"])
+
+    def test_all_tiers_keep_unspecified_fields_honest(self):
+        result = deliver(brief(), created_at=CREATED)
+        for key in ("director_plan", "director_plan_short", "director_plan_high"):
+            plan = result["items"][0][key]
+            self.assertIn("未指定", plan["camera"] + plan["perspective"])

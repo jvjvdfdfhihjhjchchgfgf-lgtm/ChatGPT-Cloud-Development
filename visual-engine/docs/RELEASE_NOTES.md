@@ -62,3 +62,11 @@
 - 数据 `Visual_Asset_Data_PARTIAL.zip`：SHA-256 `d9dbb8e07252343cc21f13626a98e1ab4bc85a02313880900b07f06d223347a9`
 - SQLite `visual-v2.sqlite`：SHA-256 `4861c6aac18c8f5b883ef004afbc9b44d51459a396af48cd224ef25fb0715e92`
 - 包构建 commit `eb86facbb9e41c81a01cdb51ff1baa361d8555af`；包内 `RELEASE_INFO.json` 和 `DATA_MANIFEST.json` 记录完整清单；CI run `52857930271` 通过 307 tests。GitHub Actions artifact `18283649138` 是限时副本（到期 `2027-01-06T23:00:36Z`）。
+
+### M1–M4 功能补强（不新增视觉资产）
+
+- **存储与安全**：schema 迁移历史、完整性/外键检查、备份恢复（损坏拒绝）、SQL 注入/XSS/URL 协议/payload 上限回归。
+- **迁移与队列**：63 条 legacy 种子幂等迁移（完整资产 1,000 → 1,063，规则派生候选态）；研究记录断点导入；同名概念可评审别名清单。
+- **引擎**：维度兼容/冲突可执行规则；概念机制说明与变体差异轴；导演完整/短版/高阶三档与变量表；评估 20 项确定性结构检查并拒绝图像评估。
+- **产品化**：CLI export/import；合成 10k/100k 基准；文档按 1,063/8,937 刷新。
+- 状态保持 PARTIAL：10,000 数据门未达成（尚差 8,937），6 个领域低于每域 50；不得称为最终 V1.0。

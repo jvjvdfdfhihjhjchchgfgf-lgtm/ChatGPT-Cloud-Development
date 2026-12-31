@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "method": "deterministic_explicit_rules",
+  "compatibility": [
+    {
+      "dimensions": [
+        "light",
+        "shadow"
+      ],
+      "value_pairs": [
+        [
+          "hard_shadow"
+        ],
+        [
+          "soft_shadow"
+        ]
+      ],
+      "reason": "同一画面可共存硬软阴影层次"
+    },
+    {
+      "dimensions": [
+        "color",
+        "spectrum"
+      ],
+      "value_pairs": [
+        [
+          "monochrome"
+        ],
+        [
+          "gradient"
+        ]
+      ],
+      "reason": "单色与光谱渐变可叠加"
+    },
+    {
+      "dimensions": [
+        "space",
+        "scale"
+      ],
+      "value_pairs": [
+        [
+          "wide_shot"
+        ],
+        [
+          "close_up"
+        ]
+      ],
+      "reason": "广角与特写可在同一叙事分层"
+    }
+  ],
+  "conflicts": [
+    {
+      "dimensions": [
+        "light",
+        "shadow"
+      ],
+      "value_pairs": [
+        [
+          "hard_shadow"
+        ],
+        [
+          "shadowless"
+        ]
+      ],
+      "reason": "硬阴影与无阴影光照互斥"
+    },
+    {
+      "dimensions": [
+        "motion",
+        "time_state"
+      ],
+      "value_pairs": [
+        [
+          "frozen"
+        ],
+        [
+          "long_exposure"
+        ]
+      ],
+      "reason": "凝固与长曝光时间处理互斥"
+    },
+    {
+      "dimensions": [
+        "viewpoint",
+        "lens"
+      ],
+      "value_pairs": [
+        [
+          "aerial"
+        ],
+        [
+          "macro"
+        ]
+      ],
+      "reason": "航拍与微距视点不可同时成立"
+    },
+    {
+      "dimensions": [
+        "craft",
+        "material"
+      ],
+      "value_pairs": [
+        [
+          "handmade"
+        ],
+        [
+          "industrial"
+        ]
+      ],
+      "reason": "手作与工业材质工艺冲突"
+    }
+  ],
+  "notice": "规则是显式声明的确定性约束，不是语义理解；未列出的组合既不兼容也不冲突，需人工判断。"
+}

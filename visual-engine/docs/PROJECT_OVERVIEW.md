@@ -4,11 +4,11 @@
 
 ## 当前真实状态（2026-12-31）
 
-**PARTIAL / 预发布开发版。** 10,000 条完整视觉资产目标未达成；当前完整视觉资产 **1,000 条**，尚差 **9,000 条**；1,000 完整资产里程碑已达成。
+**PARTIAL / 预发布开发版。** 10,000 条完整视觉资产目标未达成；当前完整视觉资产 **1,063 条**，尚差 **8,937 条**；1,000 完整资产里程碑已达成（1,000 映射升级 + 63 legacy 迁移）。
 
 ### 已完成并验证
 
-- **完整视觉资产层 v1**：1,000 条由人工接受视觉映射升级的严格 `Asset` 记录（`data/complete-assets/visual_assets_v1.jsonl`），schema 校验 1,000/1,000；`evidence_level="derived"`、`quality_status="researched"`；覆盖 20/20 视觉域。
+- **完整视觉资产层 v1**：1,063 条严格 `Asset` 记录（1,000 条映射升级 + 63 条 legacy 迁移；`data/complete-assets/visual_assets_v1.jsonl` 与 `data/legacy-migration/legacy_assets_v1.jsonl`），schema 校验 1,063/1,063；映射升级条目 `evidence_level="derived"`、`quality_status="researched"`，legacy 迁移条目为规则派生候选态；覆盖 20/20 视觉域。
 - **映射基线冻结**：`data/complete-assets/mapping_baseline.json`（ID `MAPBASE-47b94910be6a7389`，version 2，取代 `MAPBASE-569245aa52b19285`）以 SHA-256 冻结 1,000 条映射、6 个候选文件、5 个批次、两个外部资产文件、知识层与来源输入；`verify-baseline` 可检出漂移。
 - **映射层**：1,000 条人工接受视觉映射（`data/cku-public/visual_assets.jsonl`），5 个人工批次共 1,000 条：3 个 full_review 批次 400 条（`BATCH-d451ef2162f7791a` 100、`BATCH-ae1a145e0812bd2b` 200、`BATCH-134af71b2e420565` 100），以及 2 个抽样风险接受批次（`BATCH-b782f1884794144f` external_wave2 400 条/41 抽样/0.1025；`BATCH-5089a71f248e3190` cku_wave3 200 条/59 抽样/0.295）；映射层单独计数，不等于完整资产层。用户明确接受 CKU wave3 规则近似域与 19 条 S04 占位 source_fact 风险，无拒绝项。
 - **审核边界**：完整资产 `review` 只声明映射层人工接受；升级字段（research/domain/usage/combination 等）明确 `enrichment_review_status="not_human_reviewed"`。映射层人工接受 1,000，升级字段人工审核 0。
@@ -21,13 +21,13 @@
 
 ### 尚未完成
 
-- 10,000 完整视觉资产：尚差 9,000 条；1,000 里程碑已达成。
+- 10,000 完整视觉资产：尚差 8,937 条；1,000 里程碑已达成（63 条 legacy 迁移为规则派生候选态）。
 - 6 个仍低于每域 50 条的视觉域：仿生学（9）、地质矿物（27）、植物形态（14）、珠宝金工（9）、世界神话（9）、电影摄影（10）；需要新的许可兼容公开来源并再次人工审核晋升。
 - 完整视觉资产升级字段（research/domain/usage 等）的独立人工复核；当前全部为规则派生、人工审核 0 条。
 - 全链路 36 维语义解析、完整可执行冲突规则；当前仍是词汇匹配与显式 unknown。
 - 完整概念创意机制、五变体实质差异门、商业导演高阶模板。
 - 完整评估引擎、真实图像生成/评估、模型适配器；当前评估仅五项确定性结构规则。
-- 多进程任务、完整导入导出、浏览器端 E2E 与大规模性能基准。
+- 浏览器端 E2E 与真实场景性能基准（合成基准已覆盖 10k/100k）；CLI 导入导出已提供只读导出与仅暂存导入。
 - 最终 V1.0 验收与发布授权；任何包必须保持 PARTIAL。
 
 详细六引擎闭环与试验记录见 [`docs/SIX_ENGINE_LOOP.md`](SIX_ENGINE_LOOP.md)；数量以 `research_audit.py`、`complete_assets.py audit`、`asset_catalog.py stats` 与 `candidate_pipeline.py` 的输出为准。

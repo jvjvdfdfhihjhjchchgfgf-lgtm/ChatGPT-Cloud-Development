@@ -18,7 +18,7 @@ python3 database_v2.py --output build/visual-v2.sqlite --backup build/visual-v2-
 - `sources`：12 条 Source registry 记录（11 accessible、1 access_failed）。
 - `dimensions`：36 条维度。
 - `formal_visual_assets`：映射层 1,000 条人工接受视觉映射（5 个人工批次：400 条 full_review + 600 条抽样风险接受；不等于完整资产）。
-- `complete_assets`：完整视觉资产 1,000 条严格 `Asset` v1；**唯一计入 10,000 目标的表**。
+- `complete_assets`：完整视觉资产 1,063 条严格 `Asset` v1（1,000 映射升级 + 63 legacy 迁移）；**唯一计入 10,000 目标的表**。
 - `complete_fts`：`complete_assets` 的 FTS5 trigram 检索索引（不可用时降级）。
 - `asset_sources`、`messages`、`concepts`、`director_plans`、`evaluations`：关系/内容表已建立；当前没有正式 concept/evaluation 数据。
 - `asset_fts`：legacy `assets` 的 FTS5 trigram；不可用时元数据标记 `fts5_trigram=0`。

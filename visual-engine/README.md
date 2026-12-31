@@ -8,12 +8,13 @@ Round 1: 资产规范与 SQLite 底座。仅使用 Python 3 标准库。
 
 ## 当前状态（2026-12-31）：PARTIAL
 
-**完整视觉资产 1,000 / 10,000，尚差 9,000 条；1,000 里程碑已达成。** 发布状态保持 `PARTIAL`，不得称为最终 V1.0。以下数量以 `python3 visual_cli.py status`、`python3 complete_assets.py audit`、`python3 candidate_pipeline.py` 为准。
+**完整视觉资产 1,063 / 10,000，尚差 8,937 条；1,000 里程碑已达成（含 63 条 legacy 迁移）。** 发布状态保持 `PARTIAL`，不得称为最终 V1.0。以下数量以 `python3 visual_cli.py status`、`python3 complete_assets.py audit`、`python3 candidate_pipeline.py` 为准。
 
 | 层 | 数量 | 计入 10,000？ | 说明 |
 |---|---:|---|---|
-| 完整视觉资产 `complete_asset` | 1,000 | 是 | 严格 `Asset` v1，schema 1,000/1,000，20/20 视觉域；`data/complete-assets/visual_assets_v1.jsonl` |
+| 完整视觉资产 `complete_asset` | 1,063 | 是 | 1,000 条映射升级 + 63 条 legacy 迁移，严格 `Asset` v1，schema 1,063/1,063，20/20 视觉域 |
 | 映射层 `visual_mapping` | 1,000 | 否 | 5 个人工审核批次共 1,000 条（400 full_review + 600 抽样风险接受）；`data/cku-public/visual_assets.jsonl` |
+| legacy 迁移层 `legacy_migrated` | 63 | 否 | `data/legacy-migration/legacy_assets_v1.jsonl`，规则派生、`quality_status=candidate`、未人工审核 |
 | legacy 种子 `legacy_seed` | 63 | 否 | `is_formal=0`，未迁移 |
 | 研究卡 `research_atom` | 12 | 否 | 来源研究记录 |
 | CKU 公开知识资产 | 7,232 | 否 | 知识层，0 条 S01 |
@@ -22,8 +23,8 @@ Round 1: 资产规范与 SQLite 底座。仅使用 Python 3 标准库。
 - **人工审核边界**：1,000 条完整资产仅声明映射层字段有人工接受记录（`review_scope="visual_mapping"`，5 个批次 manifest 校验通过）；升级字段（research/domain/usage/combination 等）为规则派生，`enrichment_review_status="not_human_reviewed"`，人工审核 0 条。新增两批为抽样风险接受：`BATCH-b782f1884794144f`（external_wave2 400 条，抽样并集 41，采样率 0.1025）与 `BATCH-5089a71f248e3190`（cku_wave3 200 条，抽样并集 59，采样率 0.295）；用户明确接受 CKU wave3 规则近似域与 19 条占位 source_fact 风险，无拒绝项。
 - **Research 字段**：1,000 条均有 `fact`（959 条公开定义 + 41 条仅有标识无定义）；`mechanism` 全部留空并标注 `not_documented_in_selected_public_metadata`（0 条编造）；视觉特征全部标注 `design_derivation`。
 - **Research 来源**：`research/sources.json` 共 12 条 Source（11 accessible、1 access_failed），0 悬空引用。
-- **六引擎闭环**：`six_engine_trial.py` 在 1,000 条完整资产上跑通 Research → Asset → Dimension → Concept → Director → Evaluation 结构试验，全部检查通过（`data/complete-assets/six_engine_trial.json`）；这是结构/可追溯性检查，不是人工、事实或审美验收。
-- **扩量流水线**：`candidate_pipeline.py` 报告 1,000 条完整资产、0 条待审候选；原 wave2/wave3 两个审核请求均为 `accepted_and_promoted`（`data/expansion/review_packets/` 保留抽样清单与人工批次解析）。晋升后仍有仿生学（9）、地质矿物（27）、植物形态（14）、珠宝金工（9）、世界神话（9）、电影摄影（10）6 个视觉域低于每域 50 条，需要新的许可兼容公开来源；10,000 目标尚差 9,000 条。
+- **六引擎闭环**：`six_engine_trial.py` 在 1,063 条完整资产上跑通 Research → Asset → Dimension → Concept → Director → Evaluation 结构试验，全部检查通过（`data/complete-assets/six_engine_trial.json`）；维度兼容/冲突规则可执行、概念机制有解释、导演方案有完整/短版/高阶三档与变量表、评估为 20 项确定性结构检查（拒绝图像评估）；这是结构/可追溯性检查，不是人工、事实或审美验收。
+- **扩量流水线**：`candidate_pipeline.py` 报告 1,063 条完整资产（1,000 映射升级 + 63 legacy 迁移）、0 条待审候选；原 wave2/wave3 两个审核请求均为 `accepted_and_promoted`。晋升后仍有仿生学（9）、地质矿物（27）、植物形态（14）、珠宝金工（9）、世界神话（9）、电影摄影（10）6 个视觉域低于每域 50 条，需要新的许可兼容公开来源；10,000 目标尚差 8,937 条。
 - 详细说明见 [`docs/SIX_ENGINE_LOOP.md`](docs/SIX_ENGINE_LOOP.md)、[`docs/ACCEPTANCE_REPORT.md`](docs/ACCEPTANCE_REPORT.md)、[`docs/ASSET_COVERAGE_REPORT.md`](docs/ASSET_COVERAGE_REPORT.md)、[`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md)。
 
 ## Round 4: catalog and director sketches
@@ -173,6 +174,6 @@ python visual_cli.py show VA-CVA-001 --layer complete_asset
 ```
 
 - `complete_assets.py` freezes mapping inputs by SHA-256 (`data/complete-assets/mapping_baseline.json`, ID `MAPBASE-47b94910be6a7389`, version 2 superseding `MAPBASE-569245aa52b19285`), upgrades 1,000 human-accepted mappings into strict `Asset` v1 records, and audits the result. `domain_schema.Asset` remains the single core model with optional validated `research`/`review` objects.
-- `asset_catalog.py` exposes four separate layers: `complete_asset` (1,000), `legacy_seed` (63), `research_atom` (12), `visual_mapping` (1,000). Only `complete_asset` counts toward 10,000.
+- `asset_catalog.py` exposes four separate layers: `complete_asset` (1,063), `legacy_seed` (63), `research_atom` (12), `visual_mapping` (1,000). Only `complete_asset` counts toward 10,000.
 - `six_engine_trial.py` runs the closed loop on `VA-CVA-001` (`Biomineralization`) with 3 concepts; 10 structural checks pass, 29/36 dimensions stay explicitly unknown, mechanism stays empty. Score 1.0 means deterministic text/structure checks only.
 - `candidate_pipeline.py` reports 1,000 raw candidate records (600 wave2/wave3 plus the original 400) all promoted, 0 pending; both review requests resolve to `accepted_and_promoted` from verified human batches. `candidate_review_packet.py` keeps deterministic 10% sample + high-risk review sheets and resolution metadata in `data/expansion/review_packets/` (external union 41, CKU union 59; human_accepted 400/200). Details: [`docs/SIX_ENGINE_LOOP.md`](docs/SIX_ENGINE_LOOP.md), [`docs/CKU_EXPANSION.md`](docs/CKU_EXPANSION.md).

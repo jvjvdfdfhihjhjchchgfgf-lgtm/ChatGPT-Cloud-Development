@@ -32,50 +32,139 @@ def _profile_data(profile):
     return aspect, composition, lighting
 
 
-def _evaluate_concept(concept, plan, prompt, source_links, dimension_config, created_at):
+def _criterion(score, rationale, issues, evidence, suggestions):
+    return EvaluationCriterion(score=score, rationale=rationale, issues=issues, evidence=evidence,
+                              suggestions=suggestions, method="deterministic_rule", confidence=1.0)
+
+
+def _evaluate_concept(concept, plan, prompt, source_links, dimension_config, created_at, brief_goal="", roles=None):
     ids_present = all(asset_id in {entry.get("asset_id") for entry in concept.provenance.get("assets", [])}
                       for asset_id in concept.asset_ids)
+    ids = concept.asset_ids
+    domains = {entry.get("domain") for entry in concept.provenance.get("assets", [])}
+    provenance_assets = concept.provenance.get("assets", [])
+    source_refs = [ref for entry in provenance_assets for ref in entry.get("source_refs", [])]
+    dimension_values_all_none = all(value.get("inferred_value") is None for value in dimension_config.values())
     results = {
-        "subject_present": EvaluationCriterion(
-            score=1.0 if plan.subject in prompt else 0.0,
-            rationale="Checks whether the selected subject name appears in the prompt text.",
-            issues=[] if plan.subject in prompt else ["subject_name_missing"],
-            evidence=[plan.subject] if plan.subject in prompt else [],
-            suggestions=[] if plan.subject in prompt else ["Include the selected subject label explicitly."],
-            method="deterministic_rule", confidence=1.0,
-        ),
-        "traceable_asset_ids": EvaluationCriterion(
-            score=1.0 if ids_present else 0.0,
-            rationale="Checks that each selected asset ID is retained in concept provenance.",
-            issues=[] if ids_present else ["asset_provenance_incomplete"],
-            evidence=list(concept.asset_ids),
-            suggestions=[] if ids_present else ["Restore missing asset provenance."],
-            method="deterministic_rule", confidence=1.0,
-        ),
-        "source_link_coverage": EvaluationCriterion(
-            score=1.0 if not concept.provenance.get("unlinked_assets") else 0.0,
-            rationale="Checks whether current research links cover every selected asset.",
-            issues=[] if not concept.provenance.get("unlinked_assets") else ["research_card_link_missing"],
-            evidence=[link.get("id", link.get("name", "source-card")) for link in source_links],
-            suggestions=[] if not concept.provenance.get("unlinked_assets") else ["Keep the item as a candidate and add source/research links where available."],
-            method="deterministic_rule", confidence=1.0,
-        ),
-        "unknown_dimensions_preserved": EvaluationCriterion(
-            score=1.0 if all(value.get("inferred_value") is None for value in dimension_config.values()) else 0.0,
-            rationale="Checks that lexical brief decomposition does not fill unmatched dimension values.",
-            issues=[] if all(value.get("inferred_value") is None for value in dimension_config.values()) else ["dimension_value_was_inferred"],
-            evidence=[dimension_id for dimension_id, value in dimension_config.items() if value.get("status") == "matched"],
-            suggestions=[] if all(value.get("inferred_value") is None for value in dimension_config.values()) else ["Preserve unmatched dimensions as unknown until explicitly resolved."],
-            method="deterministic_rule", confidence=1.0,
-        ),
-        "prompt_present": EvaluationCriterion(
-            score=1.0 if bool(prompt.strip()) else 0.0,
-            rationale="Checks only that the generated text is non-empty.",
-            issues=[] if prompt.strip() else ["empty_prompt"],
-            evidence=[f"characters:{len(prompt)}"] if prompt.strip() else [],
-            suggestions=[] if prompt.strip() else ["Provide a non-empty output prompt."],
-            method="deterministic_rule", confidence=1.0,
-        ),
+        "subject_present": _criterion(
+            1.0 if plan.subject in prompt else 0.0,
+            "Checks whether the selected subject name appears in the prompt text.",
+            [] if plan.subject in prompt else ["subject_name_missing"],
+            [plan.subject] if plan.subject in prompt else [],
+            [] if plan.subject in prompt else ["Include the selected subject label explicitly."]),
+        "traceable_asset_ids": _criterion(
+            1.0 if ids_present else 0.0,
+            "Checks that each selected asset ID is retained in concept provenance.",
+            [] if ids_present else ["asset_provenance_incomplete"],
+            list(ids), [] if ids_present else ["Restore missing asset provenance."]),
+        "source_link_coverage": _criterion(
+            1.0 if not concept.provenance.get("unlinked_assets") else 0.0,
+            "Checks whether current research links cover every selected asset.",
+            [] if not concept.provenance.get("unlinked_assets") else ["research_card_link_missing"],
+            [link.get("id", link.get("name", "source-card")) for link in source_links],
+            [] if not concept.provenance.get("unlinked_assets") else ["Keep the item as a candidate and add source/research links where available."]),
+        "unknown_dimensions_preserved": _criterion(
+            1.0 if dimension_values_all_none else 0.0,
+            "Checks that lexical brief decomposition does not fill unmatched dimension values.",
+            [] if dimension_values_all_none else ["dimension_value_was_inferred"],
+            [dimension_id for dimension_id, value in dimension_config.items() if value.get("status") == "matched"],
+            [] if dimension_values_all_none else ["Preserve unmatched dimensions as unknown until explicitly resolved."]),
+        "prompt_present": _criterion(
+            1.0 if bool(prompt.strip()) else 0.0,
+            "Checks only that the generated text is non-empty.",
+            [] if prompt.strip() else ["empty_prompt"],
+            [f"characters:{len(prompt)}"] if prompt.strip() else [],
+            [] if prompt.strip() else ["Provide a non-empty output prompt."]),
+        "cross_domain_composition": _criterion(
+            1.0 if len(domains) >= 2 else 0.0,
+            "Checks that the concept combines assets from at least two distinct domains.",
+            [] if len(domains) >= 2 else ["single_domain_concept"],
+            sorted(domains),
+            [] if len(domains) >= 2 else ["Select a secondary asset from a different domain."]),
+        "negative_constraints_present": _criterion(
+            1.0 if plan.negative_constraints else 0.0,
+            "Checks that the director plan declares explicit negative constraints.",
+            [] if plan.negative_constraints else ["missing_negative_constraints"],
+            list(plan.negative_constraints),
+            [] if plan.negative_constraints else ["Declare what must be avoided in the output."]),
+        "visual_signature_present": _criterion(
+            1.0 if bool(concept.visual_signature.strip()) else 0.0,
+            "Checks that the concept records an explicit visual signature.",
+            [] if concept.visual_signature.strip() else ["missing_visual_signature"],
+            [concept.visual_signature[:60]],
+            [] if concept.visual_signature.strip() else ["Record the combined visual signature of the selected assets."]),
+        "originality_notes_present": _criterion(
+            1.0 if bool(concept.originality_notes.strip()) else 0.0,
+            "Checks that originality limits are stated instead of silently claiming originality.",
+            [] if concept.originality_notes.strip() else ["missing_originality_notes"],
+            [concept.originality_notes[:60]],
+            [] if concept.originality_notes.strip() else ["State originality limits explicitly."]),
+        "dimension_configuration_complete": _criterion(
+            1.0 if len(dimension_config) == 36 else 0.0,
+            "Checks that all 36 dimensions are present with explicit status.",
+            [] if len(dimension_config) == 36 else ["dimension_configuration_incomplete"],
+            [f"dimensions:{len(dimension_config)}"],
+            [] if len(dimension_config) == 36 else ["Ensure the 36-dimension configuration is complete."]),
+        "provenance_covers_all_assets": _criterion(
+            1.0 if ids_present else 0.0,
+            "Checks that provenance covers every asset referenced by the concept.",
+            [] if ids_present else ["provenance_missing_assets"],
+            list(ids),
+            [] if ids_present else ["Add provenance entries for all selected assets."]),
+        "source_refs_resolvable": _criterion(
+            1.0 if not source_refs or all(isinstance(ref, str) and ref for ref in source_refs) else 0.0,
+            "Checks that declared source references are non-empty string IDs (registry resolution is reported by research_audit).",
+            [] if not source_refs or all(isinstance(ref, str) and ref for ref in source_refs) else ["invalid_source_ref"],
+            sorted(set(source_refs)),
+            [] if not source_refs or all(isinstance(ref, str) and ref for ref in source_refs) else ["Fix malformed source references."]),
+        "aspect_ratio_present": _criterion(
+            1.0 if plan.output_format and plan.output_format != "未指定" else 0.0,
+            "Checks that the director plan declares an output format/aspect ratio.",
+            [] if plan.output_format and plan.output_format != "未指定" else ["missing_aspect_ratio"],
+            [plan.output_format],
+            [] if plan.output_format and plan.output_format != "未指定" else ["Declare the output aspect ratio."]),
+        "style_constraints_present": _criterion(
+            1.0 if plan.style_constraints else 0.0,
+            "Checks that the director plan declares style constraints.",
+            [] if plan.style_constraints else ["missing_style_constraints"],
+            list(plan.style_constraints),
+            [] if plan.style_constraints else ["Declare style constraints."]),
+        "visual_hierarchy_present": _criterion(
+            1.0 if bool(plan.visual_hierarchy.strip()) else 0.0,
+            "Checks that the director plan declares a visual hierarchy.",
+            [] if plan.visual_hierarchy.strip() else ["missing_visual_hierarchy"],
+            [plan.visual_hierarchy[:60]],
+            [] if plan.visual_hierarchy.strip() else ["Declare the visual hierarchy."]),
+        "prompt_length_sufficient": _criterion(
+            1.0 if len(prompt) >= 80 else 0.0,
+            "Checks that the output prompt carries enough structural detail.",
+            [] if len(prompt) >= 80 else ["prompt_too_short"],
+            [f"characters:{len(prompt)}"],
+            [] if len(prompt) >= 80 else ["Expand the prompt with explicit constraints."]),
+        "brief_goal_present": _criterion(
+            1.0 if bool(brief_goal.strip()) else 0.0,
+            "Checks that the user goal is carried into the concept core idea.",
+            [] if brief_goal.strip() else ["missing_brief_goal"],
+            [brief_goal[:60]],
+            [] if brief_goal.strip() else ["Carry the user goal into the concept."]),
+        "roles_complete": _criterion(
+            1.0 if len(roles) >= 2 and "subject" in roles else 0.0,
+            "Checks that a subject role and at least one supporting role were assigned.",
+            [] if len(roles) >= 2 and "subject" in roles else ["incomplete_roles"],
+            sorted(roles),
+            [] if len(roles) >= 2 and "subject" in roles else ["Ensure a supporting role is assigned."]),
+        "target_market_recorded": _criterion(
+            1.0 if bool(concept.target_market.strip()) else 0.0,
+            "Checks that the target market is recorded.",
+            [] if concept.target_market.strip() else ["missing_target_market"],
+            [concept.target_market[:60]],
+            [] if concept.target_market.strip() else ["Record the target market."]),
+        "cross_domain_logic_explained": _criterion(
+            1.0 if bool(concept.cross_domain_logic.strip()) else 0.0,
+            "Checks that the cross-domain logic is explained in the concept.",
+            [] if concept.cross_domain_logic.strip() else ["missing_cross_domain_logic"],
+            [concept.cross_domain_logic[:60]],
+            [] if concept.cross_domain_logic.strip() else ["Explain how the domains combine."]),
     }
     overall = sum(item.score for item in results.values()) / len(results)
     return EvaluationResult(
@@ -156,13 +245,14 @@ def deliver(brief, created_at=None, records=None, layer=None):
         roles = template["roles"]
         material_asset = assets.get(roles.get("material"), assets.get(roles.get("structure")))
         evidence = dimension_configuration
+        material_text = "；".join(material_asset["visual_features"][:3]) if material_asset else "未指定：当前角色组合未提供材料资产。"
         plan = DirectorPlan(
             subject=assets[roles["subject"]]["name"],
             composition=composition,
             camera="未指定：当前 profile 只提供构图说明，不包含镜头焦段。",
             perspective="未指定：需要用户选择视点。",
             lighting=lighting,
-            material=("；".join(material_asset["visual_features"][:3]) if material_asset else "未指定：当前角色组合未提供材料资产。"),
+            material=material_text,
             color=("；".join(evidence["color"]["evidence_terms"]) if evidence["color"]["evidence_terms"] else "未指定：brief 没有命中色彩线索。"),
             atmosphere=("；".join(evidence["atmosphere"]["evidence_terms"]) if evidence["atmosphere"]["evidence_terms"] else "未指定：brief 没有命中气氛线索。"),
             scale=("；".join(evidence["scale"]["evidence_terms"]) if evidence["scale"]["evidence_terms"] else "未指定：brief 没有命中尺度线索。"),
@@ -173,10 +263,42 @@ def deliver(brief, created_at=None, records=None, layer=None):
             negative_constraints=["避免无意义文字", "避免水印", "避免无关联元素堆叠"],
             generation_model_adaptation={"mode": "generic_natural_language", "model_specific_parameters": "未指定"},
         )
-        evaluation = _evaluate_concept(concept, plan, template["prompt"], source_links, dimension_configuration, created_at)
+        plan_short = DirectorPlan(
+            subject=plan.subject,
+            composition=composition.split("；")[0],
+            camera=plan.camera,
+            perspective=plan.perspective,
+            lighting=lighting.split("；")[0],
+            material=material_text.split("；")[0],
+            color=("；".join(evidence["color"]["evidence_terms"][:1]) if evidence["color"]["evidence_terms"] else plan.color),
+            atmosphere=plan.atmosphere,
+            scale=plan.scale,
+            motion=plan.motion,
+            visual_hierarchy="主体优先。",
+            style_constraints=plan.style_constraints[:1],
+            output_format=aspect,
+            negative_constraints=plan.negative_constraints[:1],
+            generation_model_adaptation=plan.generation_model_adaptation,
+        )
+        variable_table = {
+            "aspect_ratio": aspect,
+            "camera": "未指定：需用户选择焦段/机位",
+            "lighting_intensity": "未指定",
+            "color_temperature": "未指定",
+            "motion_intensity": "未指定",
+            "composition_density": "未指定",
+            "subject_scale": "未指定",
+            "narrative_depth": "未指定",
+            "negative_constraints": list(plan.negative_constraints),
+        }
+        evaluation = _evaluate_concept(concept, plan, template["prompt"], source_links, dimension_configuration,
+                                      created_at, brief_goal=legacy_brief["goal"], roles=roles)
         outputs.append({
             "concept": concept.to_dict(),
             "director_plan": plan.to_dict(),
+            "director_plan_short": plan_short.to_dict(),
+            "director_plan_high": plan.to_dict(),
+            "variable_table": variable_table,
             "evaluation_result": evaluation.to_dict(),
         })
     result = {
@@ -184,6 +306,8 @@ def deliver(brief, created_at=None, records=None, layer=None):
         "target_market": target_market,
         "items": outputs,
         "notice": "Typed deterministic adapter. Scores are structural rule checks only; no aesthetic, factuality, originality or image-quality evaluation was performed.",
+        "image_evaluation_refused": True,
+        "image_evaluation_reason": "No real image or visual model is available; image-quality evaluation is refused, not imputed.",
     }
     if layer:
         result["asset_layer"] = layer

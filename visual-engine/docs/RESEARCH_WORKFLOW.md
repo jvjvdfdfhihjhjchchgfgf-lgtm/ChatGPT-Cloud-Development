@@ -44,7 +44,7 @@ python3 research_audit.py
 ## 当前真实状态（2026-12-31）
 
 - **Source registry**：12 条记录，11 accessible、1 access_failed；研究卡/notes 12 个可解析 source refs、无悬空 ID。
-- **完整视觉资产层**：1,000 条严格 `Asset` v1（`data/complete-assets/visual_assets_v1.jsonl`），`evidence_level="derived"`、`quality_status="researched"`；`research_audit.py` 报告 0 unresolved source refs、0 unknown dimension tags、0 unknown domains。
+- **完整视觉资产层**：1,063 条严格 `Asset` v1（1,000 映射升级 + 63 legacy 迁移），`evidence_level="derived"`、`quality_status="researched"`（legacy 迁移为候选态）；`research_audit.py` 报告 0 unresolved source refs、0 unknown dimension tags、0 unknown domains。
 - **来源引用分布**：S02 392、S03 67、S04 42、S06 60、S07 70、S09 370。
 - **Research 字段**：`fact` 1,000/1,000（959 条 `source_documented_public_definition`、41 条 `identifier_only_no_definition_in_selected_public_metadata`，其中含 19 条 S04 占位事实）；`mechanism` 0/1,000，全部留空并标注 `mechanism_status="not_documented_in_selected_public_metadata"`，不从设计规则编造；`visual_atoms` / `creative_translation` / `limits` 1,000/1,000；`visual_feature_origin="design_derivation"`。
 - **审核边界**：`review` 只声明映射层人工接受（`review_scope="visual_mapping"`、1,000 条、5 个批次 manifest 校验通过：3 个 human full_review 批次 400 条 + 2 个抽样风险接受批次 600 条）；升级字段 `enrichment_review_status="not_human_reviewed"`，人工审核 0 条。`evidence_level="derived"` 与 `quality_status="researched"` 是规则派生等级，不是独立事实核验。

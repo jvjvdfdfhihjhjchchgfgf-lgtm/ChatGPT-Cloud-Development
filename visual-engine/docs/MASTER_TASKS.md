@@ -15,16 +15,16 @@
 | ID | 优先级 | 目标 / 前置 | 验收标准与测试 | 状态 | 证据 |
 |---|---|---|---|---|---|
 | CORE-001 | P0 | 统一 Asset/Source/Dimension/Concept/DirectorPlan/Evaluation/Task schema | JSON Schema 或等价 Python 校验器；错误含字段路径；版本字段、兼容策略与迁移测试 | DONE | `domain_schema.py` 提供 strict schema v1 和 8 个模型类型（EvaluationCriterion/EvaluationResult 为评估子模型）；`test_domain_schema.py` 验证字段/类型/版本与旧 seed 不隐式升级。与旧模块全面接线及实际迁移由 CORE-003 跟踪 |
-| CORE-002 | P0 | 导入和数据库完整性 | 事务、外键、唯一 ID、非破坏更新、备份/恢复和失败回滚集成测试 | OPEN | SQLite 目前为简化单表实现 |
-| SEC-001 | P0 | 安全威胁与依赖审查 | 增加 SECURITY 文档；对路径穿越、过大输入、URL 请求边界、HTML/XSS、SQL/命令注入设置回归测试 | OPEN | 现有本地 handler/导出需要进一步审查 |
-| CORE-003 | P1 | 迁移与向后兼容 | 从现有 63 条旧数据加载和迁移，不丢 ID/来源声明，迁移可重跑 | IN PROGRESS | 只读预检完成；逐条报告安全映射/缺失字段/来源 note/重复组。尚未执行任何迁移，完整映射、数据库往返与幂等测试仍待实现 |
+| CORE-002 | P0 | 导入和数据库完整性 | 事务、外键、唯一 ID、非破坏更新、备份/恢复和失败回滚集成测试 | DONE | `database_v2.py`：schema 迁移历史（`schema_history`）、`--integrity` 完整性/外键检查、`--restore` 备份恢复（损坏备份拒绝）、`_connect` busy_timeout；`tests/test_security.py`、`tests/test_database_v2.py` |
+| SEC-001 | P0 | 安全威胁与依赖审查 | 增加 SECURITY 文档；对路径穿越、过大输入、URL 请求边界、HTML/XSS、SQL/命令注入设置回归测试 | DONE | SQL 注入参数化、UI HTML 转义、Source URL 协议白名单、任务 payload 上限、损坏库检测回归（`tests/test_security.py`） |
+| CORE-003 | P1 | 迁移与向后兼容 | 从现有 63 条旧数据加载和迁移，不丢 ID/来源声明，迁移可重跑 | DONE | `legacy_migration.py` 幂等迁移 63 条 legacy 种子为严格 `Asset` v1（保 ID/来源声明/特征），规则派生、`quality_status=candidate`、未人工审核；`tests/test_legacy_migration.py` 5 tests |
 
 ## 阶段 2 — 研究与资产质量
 
 | ID | 优先级 | 目标 / 前置 | 验收标准与测试 | 状态 | 证据 |
 |---|---|---|---|---|---|
 | RES-001 | P1 | 来源/证据对象和审核状态 | 声明来源、访问状态、引用片段位置、审核者声明与独立核验状态分离；禁止无证据晋升 | IN PROGRESS | `source_registry.py` + `research/sources.json` 建立 formal Source registry。当前 **12 条记录**（11 accessible、1 HTTP 429 failed：SRC-MET），研究 refs 12/12 可解析；完整资产 layer 来源引用 S02/S03/S04/S06/S07/S09 全部可解析。claim-level locators、独立研究者复核和 authenticated review 仍缺 |
-| RES-002 | P1 | 离线可用的研究队列与增量导入 | 任务 ID、幂等、失败重试/隔离、检查点与 resume；模拟进程中断测试 | OPEN | 现有 batch delivery 不等于研究断点恢复 |
+| RES-002 | P1 | 离线可用的研究队列与增量导入 | 任务 ID、幂等、失败重试/隔离、检查点与 resume；模拟进程中断测试 | DONE | `research_importer.py` 断点/幂等/隔离导入研究记录到持久队列；`alias_migration.py` 生成 3 组同名概念可评审别名清单（禁自动合并/删除）；`tests/test_research_importer.py` 5 tests |
 | RES-003 | P1 | 资产质量门 | 必需字段、状态、来源证据与重复报告；正式库只收人工/规则门槛允许记录 | IN PROGRESS | `asset_quality.py` 做 strict schema/Source refs/声明状态一致性，不自动 promotion；legacy 63 条仍 0 条过 formal schema；完整资产层 1,000 条通过 strict `Asset` v1（`complete_assets.py audit`，`evidence_level=derived`/`quality_status=researched`，非独立事实核验） |
 | RES-004 | P2 | 真实来源研究批次 | 每条有可追溯来源和短证据说明；访问失败明确标记；独立去重；不将创意推演标成事实 | IN PROGRESS | `RESEARCH_BATCH_001.md`：5 accessible + 1 HTTP 429 failed，10 records/12 refs。另有 CKU 公开子集 7,232 条知识资产；尚未第二研究者审核 |
 | CKU-001 | P1 | 接入 CKU 知识层 | S01 不得进公开仓库；公开子集可独立重建；知识/视觉资产分账；来源与许可可追溯 | IN PROGRESS | 公开 7,232 条/1,090 关系/12 领域；私有 36,779 条/32 视觉映射留在工作区；cku_import tests 和 CLI 已通过本地验证，Actions 待本批次 |
@@ -53,7 +53,7 @@
 |---|---|---|---|---|---|
 | DB-001 | P1 | SQLite 多表/索引/迁移 | 资产、来源、领域、维度、关系、概念、评估、任务和 schema version；外键和事务测试 | IN PROGRESS | `database_v2.py` 多表/索引/来源/维度/关系/内容空表已建，旧资产明确 is_formal=0；正式概念/评估写入与完整迁移未做；Actions run 52823875756 通过 |
 | DB-002 | P2 | 可说明的中文检索 | 精确、别名、字段/标签/领域组合筛选；明确 lexical/FTS 算法，缺 FTS 能力时降级 | IN PROGRESS | SQLite v2 FTS5 trigram + 短查询 substring fallback，返回 matched_by；仍非语义检索，组合标签筛选未完整接入；run 52823875756 通过 |
-| DB-003 | P2 | 规模基准 | 生成明确标注的合成 benchmark fixtures，不算研究资产；记录 10k/100k 查询和导入时延 | OPEN | 当前未记录 10k/100k benchmark，不能声称规模性能达标 |
+| DB-003 | P2 | 规模基准 | 生成明确标注的合成 benchmark fixtures，不算研究资产；记录 10k/100k 查询和导入时延 | DONE（合成） | `performance_benchmark.py` 合成 10k/100k 导入与查询时延（明确标注 synthetic，不算研究资产、不声称真实场景时延） |
 | DIM-001 | P1 | 维度对象和扩展/冲突规则 | schema 包含定义、值、权重、兼容/冲突；支持种子、确定性、冲突原因；物理例外需显式标注 | IN PROGRESS | 36 维 typed registry + cues 已由 Actions run 52817604350 验证；权重未校准，兼容/冲突字段是说明性文本，不是完整执行规则 |
 | DIM-002 | P2 | 用户 brief 结构化拆解 | 规则能力与未知/缺失项分开，未知不得臆造；同输入+种子可复现 | IN PROGRESS | `dimension_engine.decompose_brief()` 对 36 维输出 literal cue 与 unknown、无 inferred value；run 52817604350 通过，仍是词汇规则而非语义解析 |
 
@@ -62,17 +62,17 @@
 | ID | 优先级 | 目标 / 前置 | 验收标准与测试 | 状态 | 证据 |
 |---|---|---|---|---|---|
 | CON-001 | P1 | 有解释的跨域概念机制 | 记录资产 ID、推理机制、支持/推演边界、变化维度和风险；差异不止改名/颜色 | IN PROGRESS | `typed_delivery.py` 输出严格 Concept、资产/研究 provenance、36 维 unknown 和限制；仍为关键词角色轮换，变体差异与创造力机制未验收 |
-| CON-002 | P2 | 五个实质差异变体 | 至少在视觉机制/构图/材质/空间/叙事中多项不同；变体去重测试 | OPEN | 当前 typed demo 3 个候选仅角色/资产变化；五变体差异门未实现 |
-| DIR-001 | P1 | 结构化导演方案与提示词 | camera/light/material/composition/aspect/negative constraints 结构字段；完整、短版、高阶版和变量表 | IN PROGRESS | typed DirectorPlan 有结构字段和明确未指定值；完整/短版/高阶版、镜头视角和变量表仍未完成 |
+| CON-002 | P2 | 五个实质差异变体 | 至少在视觉机制/构图/材质/空间/叙事中多项不同；变体去重测试 | DONE（结构） | `concept_search.generate` 每个变体带 `variation_axis`（composition/material/space/narrative 轮换）与 `mechanism`（解释、支持边界、风险）；差异轴结构化，原创性/版权清洁仍未证明 |
+| DIR-001 | P1 | 结构化导演方案与提示词 | camera/light/material/composition/aspect/negative constraints 结构字段；完整、短版、高阶版和变量表 | DONE | typed 输出 `director_plan` / `director_plan_short` / `director_plan_high` 三档 + `variable_table`；未指定字段仍明确标注；`tests/test_typed_delivery.py` |
 | DIR-002 | P2 | 通用语言模型适配器 | 不硬编码未经确认的模型参数；适配与核心导演逻辑分离 | IN PROGRESS | 当前只输出 generic_natural_language 标记；没有外部模型调用，也没有编造厂商参数 |
-| EVA-001 | P1 | 可解释的文本/结构质量评分 | 明确规则、分数、证据、置信度和建议；禁止随机评分 | IN PROGRESS | typed adapter 输出五项 deterministic criteria（subject/provenance/source coverage/unknown preservation/prompt presence）；不是完整 18 项评估 |
-| EVA-002 | P2 | 视觉评估边界 | 无真实图像和视觉模型时必须拒绝声称评图；文本/图像评估分离 | IN PROGRESS | typed target_type 明确为 prompt_text_and_structure；没有实际图像或视觉模型评估 |
+| EVA-001 | P1 | 可解释的文本/结构质量评分 | 明确规则、分数、证据、置信度和建议；禁止随机评分 | DONE（20 项结构） | typed adapter 输出 20 项 deterministic criteria（规则/分数/证据/建议/置信度），明确拒绝图像评估；不是审美/事实/图像评估 |
+| EVA-002 | P2 | 视觉评估边界 | 无真实图像和视觉模型时必须拒绝声称评图；文本/图像评估分离 | DONE | typed 结果含 `image_evaluation_refused=true` 与拒绝理由；target_type 仍为 prompt_text_and_structure |
 
 ## 阶段 5 — 产品化与可靠交付
 
 | ID | 优先级 | 目标 / 前置 | 验收标准与测试 | 状态 | 证据 |
 |---|---|---|---|---|---|
-| CLI-001 | P2 | 统一 CLI | init/status/search/show/import/export/validate/report/doctor 等有真实功能、帮助、退出码、JSON 和中文测试 | IN PROGRESS | `visual_cli.py` 的 init/status/report/search/show/validate/doctor/dimensions/dimension-brief/concept/director/task 已由 run 52822572147 验证；import/export/批量导出未完成 |
+| CLI-001 | P2 | 统一 CLI | init/status/search/show/import/export/validate/report/doctor 等有真实功能、帮助、退出码、JSON 和中文测试 | IN PROGRESS | `visual_cli.py` 的 init/status/search/show/validate/doctor/dimensions/concept/director/task 已验证；新增 `export`（分层 JSONL+manifest）与 `import`（仅校验暂存、不晋升）；批量概念导出仍待完成 |
 | UI-001 | P2 | 本地真实操作 UI | 搜索、详情、来源、维度、概念、导演、评估、任务、导入导出实际调用引擎；手机/桌面测试 | IN PROGRESS | `studio.py` 状态/全域搜索/详情/brief/组合已由 run 52822572147 验证；无导入导出、导演编辑或浏览器 E2E |
 | TASK-001 | P2 | 可恢复批量任务 | persisted state、检查点、幂等、取消和进程重启恢复；并发冲突回归测试 | IN PROGRESS | `task_store.py` SQLite checkpoint/results/cancel/idempotent 由 run 52822572147 验证；只注册只读 audit handler，多进程并发/OS kill 未测 |
 | DOC-001 | P3 | 文档与示例 | 文档每条命令在干净环境运行；端到端示例由系统实际产出 | IN PROGRESS | 新增安装/用户/架构/开发者/限制/安全/发布说明，预发布命令已验证；30 个真实案例/完整手册未完成 |
@@ -103,10 +103,10 @@
 
 ## 当前批次完成证据（2026-12-31，1,000 条阶段）
 
-- 完整视觉资产 **1,000 / 10,000（PARTIAL，尚差 9,000；1,000 里程碑已达成）**；`complete_asset=1,000`、`visual_mapping=1,000`、`legacy_seed=63`、`research_atom=12`、CKU 公开知识 7,232、待审候选 0 分账。
+- 完整视觉资产 **1,063 / 10,000（PARTIAL，尚差 8,937；1,000 里程碑已达成 = 1,000 映射升级 + 63 legacy 迁移）**；`complete_asset=1,063`、`visual_mapping=1,000`、`legacy_seed=63`、`research_atom=12`、CKU 公开知识 7,232、待审候选 0 分账。
 - 真实人工批次：`BATCH-d451ef2162f7791a` 100、`BATCH-ae1a145e0812bd2b` 200、`BATCH-134af71b2e420565` 100（full_review）；`BATCH-b782f1884794144f` external_wave2 400（抽样并集 41，采样率 0.1025，manifest `470bb124...b6df6b`）；`BATCH-5089a71f248e3190` cku_wave3 200（抽样并集 59，采样率 0.295，manifest `ef85845a...e8d2ca`）；全部 reviewer=user、reviewer_kind=human，无拒绝项。用户明确接受 CKU wave3 规则近似域与 19 条 S04 占位 source_fact 风险。
 - `complete_assets.py verify-baseline`：`MAPBASE-47b94910be6a7389`（version 2，取代 `MAPBASE-569245aa52b19285`）冻结 1,000 映射/1,000 候选/6 个候选文件/500 外部资产（2 文件）/12 Source/5 批次，0 漂移。
-- `complete_assets.py audit`：schema 1,000/1,000，20/20 视觉域，0 unresolved source refs，0 unknown dimension tags，机制 0，映射层人工接受 1,000，升级字段人工审核 0；fact 959 公开定义 + 41 仅有标识（含 19 条 S04 占位事实）；来源 S02 392、S03 67、S04 42、S06 60、S07 70、S09 370；规则域 9 exact_title、71 keyword、420 source_default；6 个领域 <50。
+- `complete_assets.py audit`：schema 1,063/1,063，20/20 视觉域，0 unresolved source refs，0 unknown dimension tags，机制 0，映射层人工接受 1,000 + legacy 迁移 63，升级字段人工审核 0；来源 S02 392、S03 67、S04 42、S06 60、S07 70、S09 370；规则域 9 exact_title、71 keyword、420 source_default；6 个领域 <50。
 - `six_engine_trial.py`：在 1,000 条完整资产上 13 项结构检查全部通过，3 个严格 typed 记录；29/36 维 unknown；状态 PARTIAL。
 - `candidate_pipeline.py`：1,000 条原始候选全部晋升、0 条待审；两个审核请求解析为 `accepted_and_promoted`；`all_checks_passed=true`；原始 wave2/wave3 文件保留历史 `pending_review` / `not_formal_asset=true` 标记。
 - `candidate_review_packet.py`：清单 `status=accepted_and_promoted`、`human_accepted=600`、`promoted=true`；抽样/高风险并集仍为外部 41、CKU 59。
@@ -114,3 +114,12 @@
 - 本地：`python3 -m unittest discover -s tests` → **339 tests OK**；`visual_review_report.json`、`formal_visual_audit.json`、`visual_expansion_plan.json`、`six_engine_trial.json` 已按 1,000 条状态重新生成；`release_package.py` 本地演练验证 PARTIAL/1,000/1,000/12/9,000。
 - 远端 GitHub Actions：commit `eddb602523744f4324ef01796f4f076baff8b98f` / run `52938458083` success（339 tests + 全部 smoke + package），artifact `18317938103` 下载校验与仓库外 clean-extract（339 tests OK，verify-baseline/audit/pipeline/packets/db/CLI validate 通过）。`dist/` 已按该 commit/run 重建为 PARTIAL（1,000 完整 / 1,000 映射 / 12 Source / 剩余 9,000），哈希见 `docs/RELEASE_NOTES.md` 与 `docs/TEST_REPORT.md`。
 - 下一步：为仿生学、地质矿物、植物形态、珠宝金工、世界神话、电影摄影 6 个缺口领域补充许可兼容公开来源，按真实人工批次审核晋升；升级字段人工审核仍为 0，研究机制仍为 0；10,000 目标保持 BLOCKED/PARTIAL。
+
+## M1–M4 完成证据（2026-12-31，工作树）
+
+- **M1 地基**：SQLite v2 schema 迁移历史 + 完整性/外键检查 + 备份恢复（损坏库拒绝恢复）；任务队列多进程并发、OS 强杀断点恢复、损坏库检测；安全回归（SQL 注入参数化、UI HTML 转义、Source URL 协议白名单、payload 上限）。
+- **M2 迁移与队列**：`legacy_migration.py` 幂等迁移 63 条 legacy 种子（保 ID/特征/来源声明，规则派生、`quality_status=candidate`、未人工审核），完整资产 1,000 → 1,063；`research_importer.py` 断点/幂等研究记录导入；`alias_migration.py` 3 组同名概念可评审别名清单（禁自动合并/删除）。
+- **M3 引擎深化**：维度兼容/冲突规则可执行（`research/dimension-rules.json` + `dimension_engine.check_conflicts`），权重校准方法文档化；概念变体带机制说明与差异轴；导演方案完整/短版/高阶三档 + 变量表；评估 20 项确定性结构检查并明确拒绝图像评估。
+- **M4 产品化**：CLI `export`/`import`（只读导出 + 仅暂存导入）；合成 10k/100k 性能基准（`performance_benchmark.py`，明确 synthetic）；文档/工作流按 1,063/8,937 与新模块刷新。
+- 本地全量：`python3 -m unittest discover -s tests` → **371 tests OK**。
+- 状态保持 PARTIAL：10,000 数据门未达成（尚差 8,937）；6 个领域仍低于每域 50；升级字段人工审核 0；机制 0；无语义理解/真实图像生成/浏览器 E2E。

@@ -2,7 +2,7 @@
 
 ## 最新增量：wave2/wave3 人工接受、晋升与 1,000 完整资产（2026-12-31）
 
-- 状态：**PARTIAL**；完整视觉资产 **1,000 / 10,000**（尚差 9,000；1,000 里程碑已达成）；映射层 1,000、legacy 63、research_atom 12、CKU 公开知识 7,232、待审候选 0 分账统计。
+- 状态：**PARTIAL**；完整视觉资产 **1,063 / 10,000**（尚差 8,937；1,000 里程碑已达成 = 1,000 映射升级 + 63 legacy 迁移）；映射层 1,000、research_atom 12、CKU 公开知识 7,232、待审候选 0 分账统计。
 - 真实人工批次：`BATCH-d451ef2162f7791a` 100、`BATCH-ae1a145e0812bd2b` 200、`BATCH-134af71b2e420565` 100（full_review）；`BATCH-b782f1884794144f` external_wave2 400（抽样并集 41，采样率 0.1025）、`BATCH-5089a71f248e3190` cku_wave3 200（抽样并集 59，采样率 0.295）。用户明确接受 CKU wave3 规则近似域与 19 条 S04 占位 source_fact 风险；无拒绝项。
 - 本地命令：`cd visual-engine && python3 -m unittest discover -s tests` → **339 tests OK**（0 fail / 0 skip，2026-12-31 本地运行）。
 - 关键测试更新：`test_complete_assets.py`（1,000 条 schema round-trip、基线 v2 冻结 1,000 映射/6 候选/2 外部资产/5 批次、6 个缺口领域、manifest/审计与 1,000 条临时根重建）；`test_candidate_pipeline.py`（1,000 完整、0 待审、600 条原始 wave 候选保留历史标记但已晋升、两个审核请求 accepted_and_promoted 与批次 ID/manifest）；`test_candidate_review_packet.py`（清单解析为 accepted_and_promoted、human_accepted 400/200、promoted=true、逐项决定仍 null、抽样 40/20、高风险并集 41/59）；`test_cku_visual.py`、`test_formal_visual_assets.py`、`test_visual_expansion_plan.py`、`test_database_v2.py`、`test_release_package.py`、`test_six_engine_trial.py`、`test_visual_cli.py` 全部更新为 1,000 条分层计数。
@@ -109,3 +109,11 @@
 ## 覆盖范围和限制
 
 本测试集覆盖仓库现存各模块的一些单元行为与 CI demo。测试数量不等于业务验收通过。未验证 10,000 条数据质量、专家事实审核、真实中断恢复、干净目录完整安装/UI 端到端、百万级检索性能、模型适配、视觉成品美学评估或完整 V1.0 流程。没有报告覆盖率百分比或未运行测试为通过。
+
+## M1–M4 增量（2026-12-31，工作树）
+
+- **M1**：`tests/test_security.py`（SQL 注入参数化、UI HTML 转义、Source URL 协议白名单、payload 上限、损坏库检测、恢复拒绝损坏备份）；任务可靠性（多进程并发不损坏、OS 强杀后断点恢复每项恰好一次）。
+- **M2**：`tests/test_legacy_migration.py`（63 条迁移过严格 Asset v1、幂等、保 ID/特征、规则派生标注、不修改源 JSON）；`tests/test_research_importer.py`（导入幂等、变更重导、队列条目语义）；别名清单（保留 ID、决策为空、禁自动合并/删除）。
+- **M3**：维度规则（声明冲突/兼容检出、未声明组合不推断、brief 标记未评估维度）；概念机制（变体差异轴、机制说明）；导演三档 + 变量表；评估 20 项结构检查 + 拒绝图像评估。
+- **M4**：`tests/test_export_import.py`（导出 1,063 条 JSONL+manifest、导入仅暂存、坏记录报告）；`performance_benchmark.py` 合成 10k/100k 导入/查询时延（synthetic）。
+- 本地全量：**371 tests OK**。远端 CI 与 `dist/` 重建待本批次提交推送后核验。

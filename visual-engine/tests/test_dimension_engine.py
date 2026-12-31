@@ -43,3 +43,32 @@ class DimensionTests(unittest.TestCase):
             decompose_brief("")
         with self.assertRaises(ValueError):
             dimensions({"visual_features": "not a list"})
+
+
+class DimensionRulesTests(unittest.TestCase):
+    def test_declared_conflict_is_detected(self):
+        from dimension_engine import check_conflicts
+        result = check_conflicts(["hard_shadow"], ["shadowless"])
+        self.assertEqual(len(result["conflicts"]), 1)
+        self.assertEqual(result["conflicts"][0]["dimensions"], ["light", "shadow"])
+        self.assertEqual(result["compatible"], [])
+
+    def test_declared_compatibility_is_detected(self):
+        from dimension_engine import check_conflicts
+        result = check_conflicts(["hard_shadow"], ["soft_shadow"])
+        self.assertEqual(len(result["compatible"]), 1)
+        self.assertEqual(result["conflicts"], [])
+
+    def test_undeclared_combinations_are_not_inferred(self):
+        from dimension_engine import check_conflicts
+        result = check_conflicts(["monochrome"], ["long_exposure"])
+        self.assertEqual(result["conflicts"], [])
+        self.assertEqual(result["compatible"], [])
+        self.assertEqual(result["undeclared_combinations"], "neither_compatible_nor_conflict")
+
+    def test_brief_marks_unevaluated_unknowns(self):
+        result = decompose_brief("月白色角色，旋转光束，浅景深，广角镜头")
+        self.assertEqual(result["dimensions"]["material"]["evaluated"], False)
+        self.assertEqual(result["dimensions"]["color"]["evaluated"], True)
+        self.assertEqual(result["dimensions"]["material"]["inferred_value"], None)
+        self.assertIn("weights_calibrated", result)

@@ -6,7 +6,7 @@
 
 - `Asset`：稳定 `asset_id`、规范名/别名/语言、领域/子域/类型、定义和视觉描述、视觉特征、物理/审美属性、维度标签、应用场景、组合/冲突规则、关联资产、来源 ID、证据等级、置信度、质量状态、时间戳、schema 版本。v1 新增两个**可选**的校验子对象：
   - `research`：`fact`、`fact_status`、`mechanism`、`mechanism_status`、`visual_atoms`、`creative_translation`、`limits`、`visual_feature_origin`、`domain_assignment`、`sources` 等；用于把 Research Engine 字段附加到 `Asset`，不创建平行资产模型。`visual_feature_origin` 默认 `design_derivation`，表示视觉特征是设计推演，不是独立科学核验。
-  - `review`：`review_scope`、`mapping_review_status`、`reviewer_kind`、`batch_ids`、`manifest_hashes`、`reviewed_fields`、`enrichment_review_status`、`notes`、`reviewed_at`。当前 1,000 条完整资产只记录 `review_scope="visual_mapping"` 的映射层人工接受（5 个批次：400 条 full_review + 600 条抽样风险接受），`enrichment_review_status="not_human_reviewed"`，不得解读为完整资产或升级字段已人工审核。
+  - `review`：`review_scope`、`mapping_review_status`、`reviewer_kind`、`batch_ids`、`manifest_hashes`、`reviewed_fields`、`enrichment_review_status`、`notes`、`reviewed_at`。当前 1,063 条完整资产中：1,000 条记录 `review_scope="visual_mapping"` 的映射层人工接受（5 个批次：400 full_review + 600 抽样风险接受），63 条记录 `review_scope="legacy_seed_migration"` 的系统规则迁移；两者 `enrichment_review_status="not_human_reviewed"`，不得解读为升级字段已人工审核。
 - `Source`：来源 ID、标题、机构/作者、类型、URL 或可复核标识、出版/访问时间、相关声明、许可提示、来源状态。
 - `Dimension`：维度 ID、名称/定义、选项、关联资产、兼容/冲突规则、权重、组合限制、应用与可选 lexical cues。`lexical_cues` 仅用于可解释的文本子串匹配。
 - `Concept`：核心命题、叙事、资产 IDs、维度配置、跨域逻辑、视觉签名、原创性说明、目标市场、提示词、评估与 provenance。
@@ -32,4 +32,4 @@ normalized_json_object = asset.to_dict()
 - 当前旧 seeds 由 `core.py` 等遗留接口读取；此版本不更改旧数据或调用者。
 - 旧记录不满足 formal Asset 的定义、证据等级、质量状态、来源 refs 和时间戳等要求时，`Asset.from_dict()` 会报告 missing/unknown fields，而不是补虚构事实或自动批准。
 - 未来迁移必须是显式、幂等、可审计的操作：保留原始 payload、稳定 ID、字段映射/损失报告和来源引用；未知旧字段进入审核报告，不直接丢弃。先将可映射记录导入 candidate，不代表它们成为 researched/verified/approved。
-- 当前状态（2026-12-31）：63 条 legacy 种子仍未迁移，保持 `is_formal=0`；`complete_assets.py` 从 1,000 条人工接受视觉映射升级生成 1,000 条严格 `Asset` v1 完整记录（`data/complete-assets/visual_assets_v1.jsonl`，schema 1,000/1,000），`evidence_level="derived"`、`quality_status="researched"`，覆盖 20/20 视觉域；映射层人工接受来自 5 个批次（400 full_review + 600 抽样风险接受）。完整资产层是当前唯一计入 10,000 目标的层，尚差 9,000 条，状态保持 PARTIAL；6 个视觉域仍低于每域 50 条。旧 legacy 的迁移仍由 `docs/MASTER_TASKS.md` 的 CORE-003 跟踪。
+- 当前状态（2026-12-31）：63 条 legacy 种子已由 `legacy_migration.py` 幂等迁移为严格 `Asset` v1（`data/legacy-migration/legacy_assets_v1.jsonl`，规则派生、`quality_status=candidate`、未人工审核）；`complete_assets.py` 从 1,000 条人工接受视觉映射升级生成 1,000 条（`data/complete-assets/visual_assets_v1.jsonl`，`evidence_level="derived"`、`quality_status="researched"`）。完整资产层共 1,063 条严格 `Asset` v1（schema 1,063/1,063），覆盖 20/20 视觉域；映射层人工接受来自 5 个批次（400 full_review + 600 抽样风险接受）。完整资产层是当前唯一计入 10,000 目标的层，尚差 8,937 条，状态保持 PARTIAL；6 个视觉域仍低于每域 50 条。

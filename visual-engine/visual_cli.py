@@ -4,6 +4,7 @@ Commands report only real local data. The CLI does not deploy, fetch pages, call
 paid models, or turn candidate/legacy data into approved assets.
 """
 import argparse
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
@@ -171,6 +172,73 @@ def run_audit_task(task_id, db_path):
     return store.run(task_id, lambda asset_id, _index: assess_asset(index[asset_id], sources))
 
 
+def export_payload(layer, out_dir):
+    from asset_catalog import LAYERS, engine_records
+    from complete_assets import load_complete_assets
+    if layer not in LAYERS:
+        raise ValueError("unknown asset layer: " + str(layer))
+    if layer == "complete_asset":
+        records = load_complete_assets() + _legacy_complete_records()
+    else:
+        records = engine_records(layer)
+    target = Path(out_dir)
+    target.mkdir(parents=True, exist_ok=True)
+    jsonl = target / "assets.jsonl"
+    jsonl.write_text(
+        "\n".join(json.dumps(item, ensure_ascii=False, sort_keys=True) for item in records) + "\n",
+        encoding="utf-8",
+    )
+    manifest = target / "export_manifest.json"
+    manifest.write_text(json.dumps({
+        "schema_version": 1,
+        "mode": "read_only_export",
+        "layer": layer,
+        "records": len(records),
+        "exported_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        "notice": "Export is a read-only snapshot; importing it back never promotes records to formal assets.",
+    }, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return {"layer": layer, "records": len(records), "jsonl": str(jsonl), "manifest": str(manifest)}
+
+
+def _legacy_complete_records():
+    path = ROOT / "data" / "legacy-migration" / "legacy_assets_v1.jsonl"
+    if not path.exists():
+        return []
+    from legacy_migration import load_migrated
+    try:
+        return load_migrated(path)
+    except (ValueError, OSError):
+        return []
+
+
+def import_payload(in_path, staging_dir):
+    """Validate an exported JSONL into a staging area; nothing is promoted."""
+    source = Path(in_path)
+    if not source.exists():
+        raise ValueError(f"import source missing: {source}")
+    records = [json.loads(line) for line in source.read_text(encoding="utf-8").splitlines() if line.strip()]
+    valid, invalid = 0, []
+    from domain_schema import Asset
+    for index, item in enumerate(records, 1):
+        try:
+            Asset.from_dict(item)
+            valid += 1
+        except Exception as exc:
+            invalid.append({"line": index, "error": str(exc)})
+    target = Path(staging_dir)
+    target.mkdir(parents=True, exist_ok=True)
+    staged = target / "staged_import.jsonl"
+    staged.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
+    return {
+        "mode": "staging_only_no_promotion",
+        "validated": valid,
+        "invalid": len(invalid),
+        "errors": invalid[:20],
+        "staged": str(staged),
+        "notice": "Import validates records into a staging file only; no record becomes a formal asset.",
+    }
+
+
 def build_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -179,6 +247,14 @@ def build_parser():
     sub.add_parser("report", help="alias for status")
     sub.add_parser("init", help="initialize local SQLite from JSON assets")
     sub.add_parser("doctor", help="check local structural prerequisites")
+
+    export_parser = sub.add_parser("export", help="export one catalog layer to JSONL + manifest")
+    export_parser.add_argument("--layer", choices=("complete_asset", "legacy_seed", "research_atom", "visual_mapping"), default="complete_asset")
+    export_parser.add_argument("--out", type=Path, required=True)
+
+    import_parser = sub.add_parser("import", help="validate an exported JSONL into a staging area (no promotion)")
+    import_parser.add_argument("path", type=Path)
+    import_parser.add_argument("--staging", type=Path, required=True)
 
     search_parser = sub.add_parser("search", help="catalog search")
     search_parser.add_argument("--query", default="")
@@ -266,6 +342,10 @@ def main(argv=None):
             _print(status_payload())
         elif args.command == "init":
             _print(init_payload())
+        elif args.command == "export":
+            _print(export_payload(args.layer, args.out))
+        elif args.command == "import":
+            _print(import_payload(args.path, args.staging))
         elif args.command == "doctor":
             result = doctor_payload()
             _print(result)

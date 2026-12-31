@@ -22,7 +22,7 @@ jobs:
           python -m unittest discover -s tests -v > build/test-report.txt 2>&1 || { cat build/test-report.txt; exit 1; }
           cat build/test-report.txt
           python build.py
-          python -m compileall -q core.py build.py director.py compiler.py role_composer.py review.py conflicts.py constrained_composer.py deep_research.py repair.py research_bridge.py export_bundle.py brief_cli.py research_audit.py domain_schema.py migration_preflight.py source_registry.py asset_quality.py dimension_registry.py dimension_engine.py typed_delivery.py task_store.py visual_cli.py studio.py database_v2.py research_queue.py cku_import.py cku_visual.py cku_visual_factory.py cku_visual_review.py cku_visual_promote.py cku_visual_batch.py cku_visual_expand.py complete_assets.py asset_catalog.py six_engine_trial.py candidate_pipeline.py candidate_review_packet.py tests
+          python -m compileall -q core.py build.py director.py compiler.py role_composer.py review.py conflicts.py constrained_composer.py deep_research.py repair.py research_bridge.py export_bundle.py brief_cli.py research_audit.py domain_schema.py migration_preflight.py source_registry.py asset_quality.py dimension_registry.py dimension_engine.py typed_delivery.py task_store.py visual_cli.py studio.py database_v2.py research_queue.py cku_import.py cku_visual.py cku_visual_factory.py cku_visual_review.py cku_visual_promote.py cku_visual_batch.py cku_visual_expand.py complete_assets.py asset_catalog.py six_engine_trial.py candidate_pipeline.py candidate_review_packet.py legacy_migration.py research_importer.py alias_migration.py performance_benchmark.py dimension_engine.py tests
           python role_composer.py --role subject=D01_1 --role material=D12_2 > build/role-demo.json
           python conflicts.py --tags '{"lighting":["hard_shadow","shadowless"]}' > build/conflict-demo.json
           python constrained_composer.py --role subject=D01_1 --role material=D12_2 --tags '{"subject":{"lighting":["hard_shadow"]},"material":{"lighting":["shadowless"]}}' > build/constraint-demo.json
@@ -102,6 +102,14 @@ jobs:
           python candidate_pipeline.py > build/candidate-pipeline.json
           python candidate_review_packet.py --output-dir build/review-packets --generated-at 2026-12-31T00:00:00Z > build/candidate-review-packets.json
           python research_audit.py > build/research-audit.json
+          python visual_cli.py export --layer complete_asset --out build/cli-export > build/cli-export.json
+          python visual_cli.py import build/cli-export/assets.jsonl --staging build/cli-import > build/cli-import.json
+          python alias_migration.py audit > build/alias-audit.json
+          python research_importer.py import > build/research-import.json
+          python performance_benchmark.py --output build/performance-benchmark.json > /dev/null
+          python -m unittest discover -s tests -p 'test_security.py' -v > build/security-tests.txt
+          python -m unittest discover -s tests -p 'test_legacy_migration.py' -v > build/legacy-migration-tests.txt
+          python -m unittest discover -s tests -p 'test_research_importer.py' -v > build/research-importer-tests.txt
           python -m json.tool build/complete-audit.json > /dev/null
           python -m json.tool build/asset-catalog-stats.json > /dev/null
           python -m json.tool build/cli-validate.json > /dev/null

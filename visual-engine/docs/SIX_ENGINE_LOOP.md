@@ -1,20 +1,20 @@
 # 六引擎闭环与完整资产层 v1
 
-状态：**PARTIAL（2026-12-31）**。目标 10,000 条完整视觉资产，当前 **1,000 条**，尚差 **9,000 条**。1,000 完整资产里程碑已达成；不得发布或标记 RELEASE COMPLETE。
+状态：**PARTIAL（2026-12-31）**。目标 10,000 条完整视觉资产，当前 **1,063 条**（1,000 映射升级 + 63 legacy 迁移），尚差 **8,937 条**。1,000 完整资产里程碑已达成；不得发布或标记 RELEASE COMPLETE。
 
 ## 1. 分层计数（互不混算）
 
 | 层 | 数量 | 是否计入 10,000 完整视觉资产 | 说明 |
 |---|---:|---|---|
-| `complete_asset` | 1,000 | 是 | 由 1,000 条人工接受视觉映射升级而来的严格 `Asset` v1 记录，全部通过 schema 校验 |
+| `complete_asset` | 1,063 | 是 | 1,000 条人工接受映射升级 + 63 条 legacy 迁移的严格 `Asset` v1 记录，全部通过 schema 校验 |
 | `visual_mapping` | 1,000 | 否 | `data/cku-public/visual_assets.jsonl`，人工接受范围仅限映射批次清单字段 |
 | `legacy_seed` | 63 | 否 | 旧版种子，仍为 `is_formal=0` |
 | `research_atom` | 12 | 否 | 来源研究卡/视觉原子 |
 | CKU 公开知识资产 | 7,232 | 否 | 知识层，不是视觉资产 |
 | 待审候选（wave2 + wave3） | 0 | 否 | 原 600 条已由真实人工批次接受并晋升；原始候选文件保留历史 `pending_review` 标记 |
 
-- 候选流水线合计：1,000 完整 + 0 待审 = 1,000 条；**计入 10,000 目标的为 1,000 条**。
-- 1,000 完整资产里程碑已达成（尚差 0）；10,000 目标尚差 9,000 条。
+- 候选流水线合计：1,063 完整 + 0 待审 = 1,063 条；**计入 10,000 目标的为 1,063 条**（legacy 迁移计入但为规则派生候选态）。
+- 1,000 完整资产里程碑已达成（尚差 0）；10,000 目标尚差 8,937 条。
 - 已记录的人工接受批次共 5 个、1,000 条映射：三个 full_review 批次 `BATCH-d451ef2162f7791a`（100）、`BATCH-ae1a145e0812bd2b`（200）、`BATCH-134af71b2e420565`（100）；两个抽样风险接受批次 `BATCH-b782f1884794144f`（external_wave2 400，抽样并集 41，采样率 0.1025）与 `BATCH-5089a71f248e3190`（cku_wave3 200，抽样并集 59，采样率 0.295）。reviewer 均为 `user`，`reviewer_kind=human`。用户明确接受 CKU wave3 的规则近似域与 19 条 S04 占位 source_fact 风险，无拒绝项。
 
 ## 2. 映射基线冻结
@@ -44,10 +44,10 @@
 |---|---|---|
 | Research | `research_audit.py`、`Asset.research` | 统计来源引用、事实状态、机制留空与审核范围；1,000 条来源引用全部可解析 |
 | Asset | `complete_assets.py`、`asset_catalog.py`、`database_v2.py` | 1,000 条 schema 校验、统一只读目录、SQLite `complete_assets` 表与 FTS |
-| Dimension | `dimension_engine.py`、`dimension_registry.py` | 36 维词汇拆解与资产特征证据；未命中维度保持显式 unknown，不填推断值 |
-| Concept | `concept_search.py`、`creative_delivery.py` | 支持 `layer="complete_asset"`，按关键词与角色从完整资产层检索并保留 provenance |
-| Director | `director.py`、`typed_delivery.py` | 从完整资产层生成严格 `DirectorPlan`，保留未指定字段 |
-| Evaluation | `typed_delivery.py` | 五项确定性文本/结构检查，输出严格 `EvaluationResult`；不是审美、事实或图像质量评估 |
+| Dimension | `dimension_engine.py`、`dimension_registry.py` | 36 维词汇拆解、资产特征证据与显式兼容/冲突规则（`check_conflicts`）；未命中维度保持显式 unknown，不填推断值 |
+| Concept | `concept_search.py`、`creative_delivery.py` | 支持 `layer="complete_asset"`，按关键词与角色检索并保留 provenance；每个变体带机制说明、支持边界与差异轴 |
+| Director | `director.py`、`typed_delivery.py` | 从完整资产层生成严格 `DirectorPlan`（完整/短版/高阶三档 + 变量表），保留未指定字段 |
+| Evaluation | `typed_delivery.py` | 20 项确定性文本/结构检查，输出严格 `EvaluationResult`；明确拒绝图像评估；不是审美、事实或图像质量评估 |
 
 统一只读目录 `asset_catalog.py` 提供 4 层适配：`complete_asset`、`legacy_seed`、`research_atom`、`visual_mapping`；`visual_cli.py`、`studio.py`、`database_v2.py`、`release_package.py` 均报告分层计数。`complete_asset` 是唯一计入 10,000 目标的层。
 
@@ -58,7 +58,7 @@
 - 试验主体：`VA-CVA-001`（Biomineralization，仿生学）；brief：`暗场透射光，冷色玻璃质感，微观结构居中，浅景深`；目标：`以生物矿化结构为主体、星云光色为对照的高端科普展览主视觉`；profile `concept`，关键词 `星云`，生成 3 个候选。
 - 36 维拆解命中 7 个维度，29 个明确 unknown，所有 `inferred_value` 为 null。
 - 3 个候选均通过严格 `Concept` / `DirectorPlan` / `EvaluationResult` 校验，均为跨域组合，研究链接完整，五项结构检查均为 1.0（仅结构规则）。
-- 试验检查全部通过：1,000 完整资产、schema 1,000/1,000、20 领域覆盖、来源引用可解析、机制未编造（0 条）、映射层人工接受 1,000 保留、升级字段人工审核 0、多域概念、研究链接完整、状态保持 PARTIAL（共 13 项结构检查）。
+- 试验检查全部通过：1,063 完整资产、schema 1,063/1,063、20 领域覆盖、来源引用可解析、机制未编造（0 条）、映射层人工接受 1,000 保留、legacy 迁移 63 条、升级字段人工审核 0、多域概念、研究链接完整、状态保持 PARTIAL（共 13 项结构检查）。评估为 20 项确定性结构检查，明确拒绝图像评估。
 - **试验通过不代表人工验收通过，也不代表事实、审美、原创性或图像质量评估通过。**
 
 ## 6. 扩量结果（已接受并晋升）

@@ -22,7 +22,7 @@ python3 visual_cli.py search --query Biomineralization --layer complete_asset --
 python3 visual_cli.py show VA-CVA-001 --layer complete_asset
 ```
 
-默认搜索仍面向 legacy 目录以保持兼容；`--layer complete_asset` 查 1,000 条完整资产，`--layer visual_mapping` 查 1,000 条人工接受映射（不是完整资产）。也可打开本地页面并点击“完整视觉资产 v1”或映射层卡片查看详情。搜索结果中的研究状态/来源卡片不等于人工批准；完整资产的升级字段标注 `not_human_reviewed`。
+默认搜索仍面向 legacy 目录以保持兼容；`--layer complete_asset` 查 1,063 条完整资产，`--layer visual_mapping` 查 1,000 条人工接受映射（不是完整资产）。`export`/`import` 提供只读导出与仅暂存导入。也可打开本地页面并点击“完整视觉资产 v1”或映射层卡片查看详情。搜索结果中的研究状态/来源卡片不等于人工批准；完整资产的升级字段标注 `not_human_reviewed`。
 
 ## 3. 拆解创作需求
 
