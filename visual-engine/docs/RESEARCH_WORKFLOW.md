@@ -1,6 +1,6 @@
 # Source registry 与资产证据一致性门
 
-本批次增加 `research/sources.json`、`source_registry.py` 和 `asset_quality.py`。当前 6 条来源记录中 5 条页面返回 HTTP 200 并读到相关段落，Met 页面 1 条返回 HTTP 429、声明留空并标记访问失败。这些模块只验证本地 JSON 的 schema、引用完整性和调用者声明状态，不认证来源真伪或审核者身份。
+`research/sources.json`、`source_registry.py` 和 `asset_quality.py` 构成来源与证据一致性门。当前 registry 共 **12 条 Source 记录**：11 条 `accessible`（早期页面研究 5 条 + 6 条公开知识/外部元数据来源 S02/S03/S04/S06/S07/S09），1 条 `access_failed`（Met 页面 HTTP 429，声明留空）。这些模块只验证本地 JSON 的 schema、引用完整性和调用者声明状态，不认证来源真伪或审核者身份。
 
 ## Source registry 格式
 
@@ -41,6 +41,12 @@ python3 research_audit.py
 - `verified` / `approved` Asset 状态没有可信 reviewer-attestation 对象时会被标出为调用者声明，不能由此门自动放行。
 - 任何检查都不会改写 Asset；输出仅包含 `ready_for_curator_review` 建议，不含自动批准或 promotion。
 
-## 当前真实状态
+## 当前真实状态（2026-12-31）
 
-当前 Source registry 有 6 条记录（5 accessible、1 access_failed）；研究卡/notes 共 10 条记录、12 个可解析 source refs、无悬空 ID。现有 63 条旧资产仍没有 formal `source_refs`，因此 0 条通过 strict Asset schema、0 条进入 curator review、0 条被 promotion。研究卡来源关联不等于资产迁移或批准。
+- **Source registry**：12 条记录，11 accessible、1 access_failed；研究卡/notes 12 个可解析 source refs、无悬空 ID。
+- **完整视觉资产层**：400 条严格 `Asset` v1（`data/complete-assets/visual_assets_v1.jsonl`），`evidence_level="derived"`、`quality_status="researched"`；`research_audit.py` 报告 0 unresolved source refs、0 unknown dimension tags、0 unknown domains。
+- **来源引用分布**：S02 211、S03 67、S04 23、S06 20、S07 30、S09 50。
+- **Research 字段**：`fact` 400/400（378 条 `source_documented_public_definition`、22 条 `identifier_only_no_definition_in_selected_public_metadata`）；`mechanism` 0/400，全部留空并标注 `mechanism_status="not_documented_in_selected_public_metadata"`，不从设计规则编造；`visual_atoms` / `creative_translation` / `limits` 400/400；`visual_feature_origin="design_derivation"`。
+- **审核边界**：`review` 只声明映射层人工接受（`review_scope="visual_mapping"`、400 条、3 个 human full_review 批次 manifest 校验通过）；升级字段 `enrichment_review_status="not_human_reviewed"`，人工审核 0 条。`evidence_level="derived"` 与 `quality_status="researched"` 是规则派生等级，不是独立事实核验。
+- **legacy 63 条**：仍没有 formal `source_refs`、0 条通过 strict Asset v1 schema、0 条进入 curator review、0 条被 promotion。研究卡来源关联不等于资产迁移或批准。
+- **待审候选 600 条**（外部 wave2 400 + 公开 CKU wave3 200）全部为 `pending_review` / `not_formal_asset=true`，未计入 10,000 目标，无人工接受记录。详见 [`docs/SIX_ENGINE_LOOP.md`](SIX_ENGINE_LOOP.md) 与 [`docs/CKU_EXPANSION.md`](CKU_EXPANSION.md)。

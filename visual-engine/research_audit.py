@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 
 from asset_quality import audit_assets
+from complete_assets import audit as complete_asset_audit
 from dimension_registry import load_dimensions
 from source_registry import audit_references, load_research_reference_records, load_sources
 
@@ -169,8 +170,9 @@ def audit(root=ROOT):
             "ready_for_curator_review_records": quality["ready_for_curator_review_records"],
             "promotion_count": quality["promotion_count"],
             "finding_counts": quality["finding_counts"],
-            "notice": "Deterministic consistency checks only; no source claims or caller-supplied statuses are independently verified.",
+            "notice": "Legacy-seed migration gate only; complete Asset v1 records are counted separately under complete_visual_assets.",
         },
+        "complete_visual_assets": complete_asset_audit(root),
         "limitations": [
             "Counts describe repository records; they do not prove factual correctness or independent review.",
             "Name normalization detects only normalized-name collisions; it does not merge or delete records.",

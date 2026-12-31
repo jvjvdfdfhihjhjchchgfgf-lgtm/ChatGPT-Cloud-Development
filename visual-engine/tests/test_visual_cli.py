@@ -23,7 +23,7 @@ class VisualCliTests(unittest.TestCase):
         result = status_payload()
         self.assertEqual(result["release_status"], "PARTIAL")
         self.assertEqual(result["assets"]["records"], 63)
-        self.assertEqual(result["source_registry"]["registered_sources"], 6)
+        self.assertEqual(result["source_registry"]["registered_sources"], 12)
         self.assertEqual(result["dimension_registry"]["dimension_count"], 36)
         self.assertEqual(result["formal_asset_quality_gate"]["promotion_count"], 0)
 
@@ -35,12 +35,28 @@ class VisualCliTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             show_payload("missing")
 
-    def test_validate_require_formal_fails_on_legacy_data(self):
+    def test_validate_require_formal_checks_complete_asset_layer(self):
         report = validate_payload()
         self.assertTrue(report["valid"])
         self.assertEqual(report["formal_asset_quality_gate"]["schema_valid_records"], 0)
-        with self.assertRaisesRegex(ValueError, "no formal Asset"):
-            validate_payload(require_formal=True)
+        complete = report["complete_visual_assets"]
+        self.assertEqual(complete["complete_visual_assets"], 400)
+        self.assertEqual(complete["schema_valid_count"], 400)
+        self.assertEqual(complete["release_status"], "PARTIAL")
+        strict = validate_payload(require_formal=True)
+        self.assertTrue(strict["valid"])
+        self.assertEqual(strict["complete_visual_assets"]["schema_valid_count"], 400)
+
+    def test_layer_search_and_show(self):
+        result = search_payload("Biomineralization", limit=5, layer="complete_asset")
+        self.assertEqual(result["count"], 1)
+        first = result["items"][0]
+        self.assertEqual(first["asset_layer"], "complete_asset")
+        shown = show_payload(first["asset_id"], layer="complete_asset")
+        self.assertEqual(shown["catalog_id"], first["catalog_id"])
+        self.assertEqual(shown["payload"]["review"]["review_scope"], "visual_mapping")
+        with self.assertRaises(ValueError):
+            search_payload("", layer="unknown-layer")
 
     def test_doctor_and_help_commands(self):
         result = doctor_payload()

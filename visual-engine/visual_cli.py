@@ -9,8 +9,10 @@ import os
 from pathlib import Path
 import sys
 
+from asset_catalog import LAYERS, load_catalog, search as catalog_search, stats as catalog_stats
 from asset_engine import catalog, search
 from asset_quality import assess_asset
+from complete_assets import audit as complete_assets_audit, show_complete
 from core import build_database, load_assets
 from cku_import import search as knowledge_search, stats as knowledge_stats
 from formal_visual_assets import (
@@ -49,6 +51,7 @@ def status_payload(root=ROOT):
     formal_visual = formal_visual_stats(formal_path) if formal_path.exists() else {
         "formal_visual_assets": 0, "notice": "formal visual assets file not built",
     }
+    complete = result.get("complete_visual_assets") or complete_assets_audit(root)
     return {
         "version": VERSION,
         "release_status": "PARTIAL",
@@ -58,19 +61,44 @@ def status_payload(root=ROOT):
         "dimension_registry": result["dimension_registry"],
         "knowledge": knowledge,
         "formal_visual_assets": formal_visual,
+        "complete_visual_assets": complete,
+        "catalog": catalog_stats(),
+        "target": {
+            "complete_visual_assets": complete.get("complete_visual_assets", 0),
+            "target_10000": 10000,
+            "remaining_to_10000": complete.get("remaining_to_10000", 10000),
+            "release_status": "PARTIAL",
+        },
         "tasks": tasks,
-        "notice": "PARTIAL development build. Counts are repository facts; they do not establish factual review, aesthetic quality, or V1.0 completion.",
+        "notice": "PARTIAL development build. Complete visual assets (complete_asset layer) are the only layer counted toward 10,000; counts are repository facts and do not establish factual review, aesthetic quality, or V1.0 completion.",
     }
 
 
-def search_payload(query="", domain=None, limit=50):
+def search_payload(query="", domain=None, limit=50, layer=None):
     if type(limit) is not int or not 1 <= limit <= 500:
         raise ValueError("limit must be 1..500")
+    if layer:
+        if layer not in LAYERS:
+            raise ValueError("unknown asset layer: " + layer)
+        return catalog_search(query or "", layer=layer, domain=domain, limit=limit)
     rows = search(query=query, domain=domain)
     return {"query": query, "domain": domain, "count": len(rows), "items": rows[:limit]}
 
 
-def show_payload(asset_id):
+def show_payload(asset_id, layer=None):
+    if layer:
+        if layer not in LAYERS:
+            raise ValueError("unknown asset layer: " + layer)
+        for row in load_catalog({layer}):
+            if row["asset_id"] == asset_id:
+                return row
+        if layer == "complete_asset":
+            try:
+                return {"catalog_id": f"asset:{asset_id}", "asset_layer": "complete_asset",
+                        "asset_id": asset_id, "payload": show_complete(asset_id)}
+            except ValueError:
+                pass
+        raise ValueError("unknown asset_id")
     rows = catalog()
     for item in rows:
         if item.get("asset_id") == asset_id:
@@ -81,8 +109,12 @@ def show_payload(asset_id):
 def validate_payload(root=ROOT, require_formal=False):
     report = audit(root)
     formal = report["formal_asset_quality_gate"]
-    if require_formal and formal["schema_valid_records"] == 0:
-        raise ValueError("no formal Asset v1 records are valid; legacy data remains candidate/unmigrated")
+    complete = report.get("complete_visual_assets") or complete_assets_audit(root)
+    if require_formal:
+        if complete.get("complete_visual_assets", 0) == 0:
+            raise ValueError("no formal complete Asset v1 records are valid")
+        if complete.get("schema_valid_count") != complete.get("complete_visual_assets"):
+            raise ValueError("complete Asset v1 layer contains schema-invalid records")
     return {
         "valid": True,
         "schema_version": 1,
@@ -90,8 +122,9 @@ def validate_payload(root=ROOT, require_formal=False):
         "taxonomy": report["taxonomy"],
         "source_registry": report["source_registry"],
         "formal_asset_quality_gate": formal,
+        "complete_visual_assets": complete,
         "dimension_registry": report["dimension_registry"],
-        "notice": "Structural/reference validation only. No factual, reviewer-identity, originality or aesthetic validation.",
+        "notice": "Structural/reference validation only. No factual, reviewer-identity, originality or aesthetic validation. Complete Asset v1 records are schema-validated separately from legacy mappings.",
     }
 
 
@@ -151,9 +184,11 @@ def build_parser():
     search_parser.add_argument("--query", default="")
     search_parser.add_argument("--domain")
     search_parser.add_argument("--limit", type=int, default=50)
+    search_parser.add_argument("--layer", choices=LAYERS)
 
     show_parser = sub.add_parser("show", help="show one enriched catalog record")
     show_parser.add_argument("asset_id")
+    show_parser.add_argument("--layer", choices=LAYERS)
 
     validate_parser = sub.add_parser("validate", help="structural and reference validation")
     validate_parser.add_argument("--require-formal", action="store_true")
@@ -236,9 +271,9 @@ def main(argv=None):
             _print(result)
             return 0 if result["ok"] else 1
         elif args.command == "search":
-            _print(search_payload(args.query, args.domain, args.limit))
+            _print(search_payload(args.query, args.domain, args.limit, args.layer))
         elif args.command == "show":
-            _print(show_payload(args.asset_id))
+            _print(show_payload(args.asset_id, args.layer))
         elif args.command == "validate":
             _print(validate_payload(require_formal=args.require_formal))
         elif args.command == "dimensions":

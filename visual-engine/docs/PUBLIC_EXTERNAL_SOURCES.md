@@ -12,23 +12,30 @@
 
 S08 保留给 Project Gutenberg，但本批网络不稳定未使用。
 
-## 当前新增数据
+## 正式映射层（已人工审核）
 
 - 外部公开资产元数据：`data/public-external/assets.jsonl`，100 条
 - 外部视觉候选：`data/public-external/visual_candidates_external.jsonl`，100 条（`CVE-001`–`CVE-100`）
 - 人工审核批次：`BATCH-134af71b2e420565`（reviewer=user，human full_review，sample_rate=1.0）
-- 晋升状态：100 条外部候选已晋升为正式视觉资产
-- 预审：400 候选、388 `auto_pre_review`、12 curated、0 needs_fix
-- 候选流水线：400 条（全部正式）；20 个视觉方向均已近似覆盖
+- 晋升状态：100 条外部候选已晋升为映射层人工接受视觉映射；随后升级为完整视觉资产 v1 的 100 条（`VA-CVE-001`–`VA-CVE-100`），完整资产升级字段为规则派生且未单独人工审核。
+
+## 待人工审核候选（wave2，未晋升）
+
+- 外部公开资产元数据：`data/public-external/assets_wave2.jsonl`，400 条
+- 外部视觉候选：`data/public-external/visual_candidates_external_wave2.jsonl`，400 条（`CVE-101`–`CVE-500`）
+- 方向分布：东方幻想、哲学意识、天体物理、建筑空间、数学拓扑、未来科幻、海洋科学、生成艺术、量子物理、高级时装，各 40 条
+- 状态：全部 `auto_candidate` / `pending_review` / `not_formal_asset=true`；未人工审核、未晋升、不计入 10,000 完整视觉资产目标
+- 审核请求：`REVIEW-external_wave2`（`data/expansion/pipeline_report.json`），`status=pending_human_review`、`human_accepted=0`
 
 ## 命令
 
 ```bash
 python3 external_public_sources.py
 python3 external_visual_factory.py
+python3 candidate_pipeline.py
 python3 cku_visual.py validate
 python3 cku_visual_review.py audit
 python3 visual_expansion_plan.py
 ```
 
-本批外部候选已完成人工 full_review 并晋升；后续新增候选仍需人工 batch 审核后才能晋升，AI 预审不等于人工批准。
+后续新增候选仍必须经过真实人工 batch 审核后才能晋升；AI 预审不等于人工批准，完整资产层升级也不等于升级字段已人工审核。

@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import sqlite3
 
+from complete_assets import load_complete_assets
 from core import load_assets
 from dimension_registry import load_dimensions
 from source_registry import load_sources
@@ -64,6 +65,26 @@ def _formal_visual_assets(root):
     return rows
 
 
+def _complete_assets(root):
+    path = Path(root) / "data" / "complete-assets" / "visual_assets_v1.jsonl"
+    if not path.exists():
+        return []
+    return load_complete_assets(path)
+
+
+def _complete_text(item):
+    research = item.get("research") or {}
+    aesthetic = item.get("aesthetic_properties") or {}
+    return " ".join(str(value) for value in [
+        item.get("asset_id", ""), item.get("canonical_name", ""), item.get("domain", ""),
+        item.get("subdomain", "") or "", item.get("definition", ""),
+        item.get("visual_description", ""), *item.get("visual_features", []),
+        *item.get("dimension_tags", []), *item.get("usage_scenarios", []),
+        *item.get("source_refs", []), research.get("fact", ""),
+        research.get("creative_translation", ""), aesthetic.get("prompt", ""),
+    ]).casefold()
+
+
 def _formal_visual_text(item):
     return " ".join(str(value) for value in [
         item.get("visual_asset_id", ""), item.get("mapping_id", ""),
@@ -81,6 +102,7 @@ def build(root=ROOT, path=None):
     sources = load_sources(root)
     dimensions = load_dimensions(root)
     formal_visual_assets = _formal_visual_assets(root)
+    complete_assets = _complete_assets(root)
     taxonomy, mapping, categories, domains = _categories(root)
     path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -138,8 +160,14 @@ def build(root=ROOT, path=None):
                     review_status TEXT NOT NULL, reviewer TEXT NOT NULL,
                     decision_id TEXT NOT NULL, payload TEXT NOT NULL, search_text TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS complete_assets (
+                    asset_id TEXT PRIMARY KEY, canonical_name TEXT NOT NULL,
+                    domain TEXT NOT NULL, quality_status TEXT NOT NULL,
+                    evidence_level TEXT NOT NULL, review_scope TEXT NOT NULL,
+                    payload TEXT NOT NULL, search_text TEXT NOT NULL
+                );
             """)
-            for table in ("messages", "concepts", "director_plans", "evaluations", "asset_sources", "formal_visual_assets", "assets", "categories", "domains", "sources", "dimensions"):
+            for table in ("messages", "concepts", "director_plans", "evaluations", "asset_sources", "formal_visual_assets", "complete_assets", "assets", "categories", "domains", "sources", "dimensions"):
                 db.execute(f"DELETE FROM {table}")
             for domain_id, name in sorted(domains.items()):
                 db.execute("INSERT INTO domains VALUES (?,?)", (domain_id, name))
@@ -171,6 +199,14 @@ def build(root=ROOT, path=None):
                      item["decision_id"],
                      json.dumps(item, ensure_ascii=False), _formal_visual_text(item)),
                 )
+            for item in complete_assets:
+                db.execute(
+                    "INSERT INTO complete_assets VALUES (?,?,?,?,?,?,?,?)",
+                    (item["asset_id"], item["canonical_name"], item["domain"],
+                     item["quality_status"], item["evidence_level"],
+                     (item.get("review") or {}).get("review_scope", ""),
+                     json.dumps(item, ensure_ascii=False), _complete_text(item)),
+                )
             for source in sources:
                 db.execute(
                     "INSERT INTO sources VALUES (?,?,?,?,?,?)",
@@ -189,6 +225,8 @@ def build(root=ROOT, path=None):
                        (str(sum(1 for asset in assets if "evidence_level" in asset)),))
             db.execute("INSERT OR REPLACE INTO meta VALUES ('formal_visual_asset_count',?)",
                        (str(len(formal_visual_assets)),))
+            db.execute("INSERT OR REPLACE INTO meta VALUES ('complete_visual_asset_count',?)",
+                       (str(len(complete_assets)),))
             fts_available = False
             try:
                 db.execute("CREATE VIRTUAL TABLE IF NOT EXISTS asset_fts USING fts5(asset_id UNINDEXED, search_text, tokenize='trigram')")
@@ -199,6 +237,16 @@ def build(root=ROOT, path=None):
             except sqlite3.OperationalError:
                 pass
             db.execute("INSERT OR REPLACE INTO meta VALUES ('fts5_trigram',?)", ("1" if fts_available else "0",))
+            complete_fts = False
+            try:
+                db.execute("CREATE VIRTUAL TABLE IF NOT EXISTS complete_fts USING fts5(asset_id UNINDEXED, search_text, tokenize='trigram')")
+                db.execute("DELETE FROM complete_fts")
+                db.executemany("INSERT INTO complete_fts VALUES (?,?)",
+                               [(item["asset_id"], _complete_text(item)) for item in complete_assets])
+                complete_fts = True
+            except sqlite3.OperationalError:
+                pass
+            db.execute("INSERT OR REPLACE INTO meta VALUES ('complete_fts5_trigram',?)", ("1" if complete_fts else "0",))
     return path
 
 
@@ -256,19 +304,63 @@ def search_formal_visual_assets(path, query, limit=50):
     return {"query": query, "count": len(rows), "items": rows, "matched_by": "substring"}
 
 
+def search_complete_assets(path, query, domain=None, limit=50, use_fts=True):
+    if not isinstance(query, str):
+        raise ValueError("query must be a string")
+    if type(limit) is not int or not 1 <= limit <= 500:
+        raise ValueError("limit must be 1..500")
+    with closing(sqlite3.connect(path)) as db:
+        db.row_factory = sqlite3.Row
+        fts = use_fts and _meta(db, "complete_fts5_trigram") == "1" and len(query.strip()) >= 3
+        rows = []
+        matched_by = "substring_fallback"
+        if fts:
+            match = '"' + query.replace('"', '""') + '"'
+            sql = ("SELECT c.payload FROM complete_fts f JOIN complete_assets c ON c.asset_id=f.asset_id "
+                   "WHERE complete_fts MATCH ?")
+            params = [match]
+            if domain:
+                sql += " AND c.domain=?"
+                params.append(domain)
+            sql += " ORDER BY c.asset_id LIMIT ?"
+            params.append(limit)
+            try:
+                rows = [json.loads(row[0]) for row in db.execute(sql, params).fetchall()]
+                matched_by = "fts5_trigram"
+            except sqlite3.OperationalError:
+                rows = []
+                fts = False
+        if not fts:
+            sql = "SELECT payload FROM complete_assets WHERE instr(search_text, ?) > 0"
+            params = [query.casefold()]
+            if domain:
+                sql += " AND domain=?"
+                params.append(domain)
+            sql += " ORDER BY asset_id LIMIT ?"
+            params.append(limit)
+            rows = [json.loads(row[0]) for row in db.execute(sql, params).fetchall()]
+    return {"query": query, "domain": domain, "count": len(rows), "items": rows, "matched_by": matched_by}
+
+
 def stats(path):
     with closing(sqlite3.connect(path)) as db:
         db.row_factory = sqlite3.Row
         counts = {}
-        for table in ("assets", "sources", "dimensions", "domains", "categories", "concepts", "director_plans", "evaluations", "asset_sources", "formal_visual_assets"):
+        for table in ("assets", "sources", "dimensions", "domains", "categories", "concepts", "director_plans", "evaluations", "asset_sources", "formal_visual_assets", "complete_assets"):
             counts[table] = db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
         return {
             "counts": counts,
             "schema_version": _meta(db, "schema_version"),
             "fts5_trigram": _meta(db, "fts5_trigram") == "1",
+            "complete_fts5_trigram": _meta(db, "complete_fts5_trigram") == "1",
             "formal_asset_count": counts["assets"] if _meta(db, "formal_asset_count") is None else int(_meta(db, "formal_asset_count")),
             "formal_visual_asset_count": counts["formal_visual_assets"],
-            "notice": "SQLite index counts; legacy rows are not formal assets and no approval is inferred.",
+            "mapping_layer_visual_asset_count": counts["formal_visual_assets"],
+            "complete_visual_asset_count": counts["complete_assets"],
+            "target_10000": 10000,
+            "remaining_to_10000": 10000 - counts["complete_assets"],
+            "release_status": "PARTIAL",
+            "notice": "SQLite index counts. Legacy rows are not formal assets; only complete_assets count toward the 10,000 target, and mapping-layer rows remain separate.",
         }
 
 
@@ -287,6 +379,8 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "build" / "visual-v2.sqlite")
     parser.add_argument("--search")
     parser.add_argument("--domain")
+    parser.add_argument("--complete-search")
+    parser.add_argument("--complete-domain")
     parser.add_argument("--limit", type=int, default=50)
     parser.add_argument("--stats", action="store_true")
     parser.add_argument("--backup", type=Path)
@@ -296,6 +390,8 @@ def main():
             built = build(args.root, args.output)
         if args.search is not None:
             result = search(args.output, args.search, args.domain, args.limit)
+        elif args.complete_search is not None:
+            result = search_complete_assets(args.output, args.complete_search, args.complete_domain, args.limit)
         elif args.stats:
             result = stats(args.output)
         elif args.backup:

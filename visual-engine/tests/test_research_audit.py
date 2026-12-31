@@ -78,7 +78,7 @@ class ResearchAuditTests(unittest.TestCase):
     def test_live_research_source_ids_resolve_without_asset_promotion(self):
         result = audit()
         registry = result["source_registry"]
-        self.assertEqual(registry["registered_sources"], 6)
+        self.assertEqual(registry["registered_sources"], 12)
         self.assertEqual(registry["research_records"], 10)
         self.assertEqual(registry["research_source_reference_count"], 12)
         self.assertEqual(registry["unresolved_research_source_ids"], [])

@@ -51,7 +51,7 @@ class SourceRegistryTests(unittest.TestCase):
     def test_repository_research_claim_links_resolve(self):
         sources = load_sources()
         report = audit_references(load_research_reference_records(), sources)
-        self.assertEqual(len(sources), 6)
+        self.assertEqual(len(sources), 12)
         self.assertEqual(report["asset_records"], 10)
         self.assertEqual(report["source_reference_count"], 12)
         self.assertEqual(report["unresolved_source_ids"], [])

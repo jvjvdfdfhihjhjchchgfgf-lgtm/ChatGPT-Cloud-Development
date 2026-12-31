@@ -1,0 +1,118 @@
+{
+  "all_mappings_upgraded": true,
+  "by_domain": {
+    "世界神话": 7,
+    "东方幻想": 10,
+    "仿生学": 9,
+    "哲学意识": 34,
+    "地质矿物": 10,
+    "天体物理": 10,
+    "工业设计": 8,
+    "建筑空间": 10,
+    "微观生物": 133,
+    "数学拓扑": 10,
+    "未来科幻": 10,
+    "材料科学": 67,
+    "植物形态": 10,
+    "海洋科学": 11,
+    "珠宝金工": 5,
+    "生成艺术": 12,
+    "电影摄影": 10,
+    "艺术史": 10,
+    "量子物理": 10,
+    "高级时装": 14
+  },
+  "by_domain_method": {
+    "cku_visual_domain_rule": 300,
+    "external_source_domain": 100
+  },
+  "by_domain_rule_kind": {
+    "exact_title": 9,
+    "external_assets.primary_domain": 100,
+    "keyword": 63,
+    "source_default": 228
+  },
+  "by_evidence_level": {
+    "derived": 400
+  },
+  "by_quality_status": {
+    "researched": 400
+  },
+  "by_review_scope": {
+    "visual_mapping": 400
+  },
+  "by_source_ref": {
+    "S02": 211,
+    "S03": 67,
+    "S04": 23,
+    "S06": 20,
+    "S07": 30,
+    "S09": 50
+  },
+  "complete_visual_asset_count": 400,
+  "dataset": "complete-visual-assets-v1",
+  "domains_covered": [
+    "世界神话",
+    "东方幻想",
+    "仿生学",
+    "哲学意识",
+    "地质矿物",
+    "天体物理",
+    "工业设计",
+    "建筑空间",
+    "微观生物",
+    "数学拓扑",
+    "未来科幻",
+    "材料科学",
+    "植物形态",
+    "海洋科学",
+    "珠宝金工",
+    "生成艺术",
+    "电影摄影",
+    "艺术史",
+    "量子物理",
+    "高级时装"
+  ],
+  "domains_missing": [],
+  "generated_at": "2026-12-31T08:00:44Z",
+  "limitations": [
+    "These 400 complete assets are upgraded from human-accepted mapping batches; their enrichment fields are rule-derived and not independently human-reviewed.",
+    "Visual features are design derivations, not independent scientific verification.",
+    "Visual-domain assignment for CKU rows is a deterministic retrieval rule, not an expert taxonomy decision.",
+    "10,000 target is unmet; 400 complete assets remain PARTIAL and 9,600 short."
+  ],
+  "mapping_baseline_id": "MAPBASE-569245aa52b19285",
+  "output": {
+    "bytes": 2256314,
+    "path": "data/complete-assets/visual_assets_v1.jsonl",
+    "records": 400,
+    "sha256": "25717d161a85346205433dc463950a731eae03174705ee3b73e20344852942f3"
+  },
+  "release_status": "PARTIAL",
+  "remaining_to_10000": 9600,
+  "research": {
+    "fact_status_counts": {
+      "identifier_only_no_definition_in_selected_public_metadata": 22,
+      "source_documented_public_definition": 378
+    },
+    "mechanism_status_counts": {
+      "not_documented_in_selected_public_metadata": 400
+    },
+    "notice": "Research facts come from selected public metadata; mechanisms are not documented in those rows, so they remain empty with explicit status.",
+    "visual_feature_origin": "design_derivation",
+    "with_creative_translation": 400,
+    "with_limits": 400,
+    "with_mechanism": 0,
+    "with_visual_atoms": 400
+  },
+  "review": {
+    "enrichment_human_reviewed": 0,
+    "enrichment_review_status": "not_human_reviewed",
+    "mapping_human_accepted": 400,
+    "notice": "Mapping-level human acceptance is preserved in review; upgraded enrichment is rule-derived."
+  },
+  "schema_valid_count": 400,
+  "schema_version": 1,
+  "source_mapping_count": 400,
+  "target_10000": 10000
+}

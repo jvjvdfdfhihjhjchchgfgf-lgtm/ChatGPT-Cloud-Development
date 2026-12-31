@@ -1,12 +1,13 @@
 """Deterministic cross-domain candidate search over the unified asset catalog."""
 from asset_engine import search, compile_concept
 
-def generate(subject, profile="poster", keywords=(), count=3):
+def generate(subject, profile="poster", keywords=(), count=3, records=None, layer=None):
     if type(count) is not int or not 1 <= count <= 20:
         raise ValueError("count must be 1..20")
     if not isinstance(keywords, (list, tuple)) or any(not isinstance(k,str) or not k.strip() for k in keywords):
         raise ValueError("invalid keywords")
-    records = search()
+    if records is None:
+        records = search(layer=layer) if layer else search()
     index = {a["asset_id"]: a for a in records}
     if subject not in index:
         raise ValueError("unknown subject")

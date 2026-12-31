@@ -1,11 +1,36 @@
 # 测试报告
 
+## 当前工作树（2026-12-31，完整资产层与六引擎闭环）
+
+- 状态：**PARTIAL**；完整视觉资产 **400 / 10,000**（尚差 9,600）；映射层 400、legacy 63、research_atom 12、CKU 公开知识 7,232 分账统计。
+- 基线 HEAD：`9d89cf83`（本地工作树相对该提交有未提交改动）；Python 本地 3.14.10；workflow 配置 Python 3.12。
+- 本地命令：`cd visual-engine && python3 -m unittest discover -s tests` → **334 tests OK**（0 fail / 0 skip，2026-12-31 本地运行）。
+- 新增/更新测试覆盖：
+  - `tests/test_complete_assets.py`（8）：基线冻结与漂移拒绝、400 条 schema round-trip、分层计数与 PARTIAL/9,600、来源引用与视觉域覆盖、映射层人工接受 vs 升级字段未审核、机制留空、领域规则、统一目录分层与 catalog 只读适配。
+  - `tests/test_six_engine_trial.py`（3）：六引擎试验结构检查、3 个严格 typed 记录与 unknown 保持、研究链接/评估边界、保存的试验报告一致性。
+  - `tests/test_candidate_pipeline.py`（5）：600 条待审候选与 400 完整资产无重叠、流水线 1,000 但仅 400 计入目标、两个 pending 审核请求不声称人工接受、manifest 哈希、领域规划与 6 个缺口领域。
+  - 更新 `test_visual_cli.py`、`test_studio.py`、`test_release_package.py`、`test_database_v2.py`、`test_research_audit.py`、`test_source_registry.py`：12 Sources、400 完整资产分层、`--layer` / `--complete-search`、完整资产区块与打包计数。
+- 本地 CI 等价检查（2026-12-31 本地工作树，全部通过）：
+  - `python3 -m unittest discover -s tests` → 334 tests OK；`python3 build.py`；`python3 -m compileall -q ...`（workflow 列表含新脚本与 tests）。
+  - Research/brief/dimension/typed/UI demos 与 JSON 解析；`source_registry.py --strict`、`asset_quality.py`、`research_audit.py`、`migration_preflight.py`。
+  - CLI/task smoke：`status`、`dimensions`、`search`、`task create/run/results`、`studio.py --help`。
+  - SQLite v2：`--build` + `--stats` 断言 `assets=63, sources=12, dimensions=36, complete_assets=400, formal_asset_count=0, complete_visual_asset_count=400, mapping_layer_visual_asset_count=400, PARTIAL`；`--complete-search Biomineralization` 首条 `VA-CVA-001`；backup 与 research queue 生成成功。
+  - 完整资产层 smoke：`complete_assets.py verify-baseline` / `audit`、`asset_catalog.py stats`（`by_layer` 4 层）、`visual_cli.py validate --require-formal`、`six_engine_trial.py`（`all_checks_passed=true`）、`candidate_pipeline.py`（400 完整 + 600 待审 = 1,000 流水线，仅 400 计入目标，PARTIAL）。
+  - CKU 公开知识 smoke：公开 7,232 条/S01=0；`cku_visual` 校验 400 候选/400 关联；promotion dry-run/run/export 400；review audit 400 promoted。
+  - Creative delivery：legacy 与 complete 层（`examples/creative-delivery-complete.json`，subject `VA-CVA-001`）typed delivery 均通过。
+  - 本地打包演练：`python3 release_package.py --out build/dist-test --include-untracked` 成功；`RELEASE_INFO.json` / `DATA_MANIFEST.json` 为 `PARTIAL`、`complete_visual_assets=400`、`mapping_layer_visual_assets=400`、`registered_sources=12`、`remaining_to_10000=9600`；source/data ZIP 均无 build/cache/dist/private/S01；data 包含 `data/complete-assets/*`、`data/expansion/pipeline_report.json`、wave2/wave3 待审候选与 `visual-v2.sqlite`。提交后需按 git tracked 文件重新构建 `dist/` 并以新哈希为准。
+- 本地演练修正：`visual_cli.py status > build/cli-status.json` 原先只在新 smoke 步骤生成，已在 CLI smoke 步骤补上；complete 层 typed delivery 需要 `examples/creative-delivery-complete.json`（subject `VA-CVA-001`），已加入示例并更新 workflow。
+- **GitHub Actions**：`.github/workflows/visual-engine.yml` 已按完整资产层、六引擎试验与候选流水线更新断言，但截至本文档更新时**尚未推送/运行**；不得把本地 334 tests 写成远端 CI 通过。历史 run 记录保留在下方，均为旧版构建证据。
+- 关键口径：`six_engine_trial` 评估 1.0 仅表示五项确定性文本/结构规则通过；29/36 维保持显式 unknown；机制 0 条；升级字段人工审核 0 条；候选流水线 1,000 不等于 1,000 条完整资产。
+
+## 历史测试记录（截至 2026-12-30）
+
 - 日期：2026-12-30（环境日期）
 - 审计基线 SHA：`7fb98e93f7715600f59330bd1ef2ba89a3cce1de`
 - Python：本地 Python 3.14.10；CI workflow 配置 Python 3.12。
 - 测试命令：`cd visual-engine && python3 -m unittest discover -s tests -q`
 
-## 本地结果
+### 本地结果
 
 | 运行 | 用途 | 测试数 | 通过 | 失败 | 跳过 |
 |---|---|---:|---:|---:|---:|

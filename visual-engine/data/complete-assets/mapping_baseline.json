@@ -1,0 +1,100 @@
+{
+  "baseline_id": "MAPBASE-569245aa52b19285",
+  "batches": [
+    {
+      "batch_id": "BATCH-134af71b2e420565",
+      "full_review": true,
+      "manifest_hash": "e7c69e8dc5b19a4b6136d50e77b21138060ad8e5040c8a4593d29ce7441321c7",
+      "mapping_count": 100,
+      "reviewer": "user",
+      "reviewer_kind": "human",
+      "sample_rate": 1.0
+    },
+    {
+      "batch_id": "BATCH-ae1a145e0812bd2b",
+      "full_review": true,
+      "manifest_hash": "776ae66481b010a6fbe4dd9eaa3c0377cb1f712aad0b92e7cd4d4497a57c78d8",
+      "mapping_count": 200,
+      "reviewer": "user",
+      "reviewer_kind": "human",
+      "sample_rate": 1.0
+    },
+    {
+      "batch_id": "BATCH-d451ef2162f7791a",
+      "full_review": true,
+      "manifest_hash": "c764168113860a3d575e6b1a4c12c89cff7805b47829c3767574b815b282af70",
+      "mapping_count": 100,
+      "reviewer": "user",
+      "reviewer_kind": "human",
+      "sample_rate": 1.0
+    }
+  ],
+  "counts": {
+    "batches": 3,
+    "candidates": 400,
+    "external_assets": 100,
+    "mappings": 400,
+    "sources": 12
+  },
+  "description": "Frozen input layer for upgrading human-accepted visual mappings into complete Asset v1 records; wave2 candidates are intentionally excluded.",
+  "expected_mapping_count": 400,
+  "files": {
+    "batches": {
+      "bytes": 10185,
+      "path": "data/cku-public/visual_batch_decisions.jsonl",
+      "sha256": "b1e9ad7764e02d1d7b84c7f295cc1f3736e4479ecc473645c635c8734d34f8c2"
+    },
+    "candidates_0": {
+      "bytes": 18584,
+      "path": "data/cku-public/visual_candidates.jsonl",
+      "sha256": "2e929eadaf3245b567a10d0bb21166941a37cd4aac4b25fbf75c3465ff1df5f4"
+    },
+    "candidates_1": {
+      "bytes": 189934,
+      "path": "data/cku-public/visual_candidates_auto.jsonl",
+      "sha256": "d2d13ce98f9e85fd08c99539b2f69cd0a8186693abc13f0e4ca341a234a50007"
+    },
+    "candidates_2": {
+      "bytes": 415312,
+      "path": "data/cku-public/visual_candidates_expansion.jsonl",
+      "sha256": "c4bd97ac216f5af1d1344cc2f1345e674292c2f9688c49a40ba0f00545a3a696"
+    },
+    "candidates_3": {
+      "bytes": 210499,
+      "path": "data/public-external/visual_candidates_external.jsonl",
+      "sha256": "961a985dc88bbfb38839d57528d98d7c87bad0098f754dfbd60e3576f2e489e9"
+    },
+    "dimensions": {
+      "bytes": 21748,
+      "path": "research/dimensions.json",
+      "sha256": "a622da529fc56dd55e5d01cf8622fe79edff10c33264018c67bfce87151c8424"
+    },
+    "external_assets": {
+      "bytes": 86279,
+      "path": "data/public-external/assets.jsonl",
+      "sha256": "f7bebd9601c44f6b57dacf7093f09593ecbe39f7c92bd851eece3d2e08b1b351"
+    },
+    "knowledge": {
+      "bytes": 1300799,
+      "path": "data/cku-public/knowledge_assets.public.jsonl.gz",
+      "sha256": "12a22f805416f21b7dabc22ba52580e5b7c8bda6ce86589b9ad57d5ed744bb35"
+    },
+    "mapping": {
+      "bytes": 718514,
+      "path": "data/cku-public/visual_assets.jsonl",
+      "sha256": "24d7d0ac4bf0b0ee900016fad39348f3c2dcd960170d1e87071ad60b15375680"
+    },
+    "sources": {
+      "bytes": 8202,
+      "path": "research/sources.json",
+      "sha256": "d8765e09b4ff25730e3a1333165dd3aa6bba9a11c9ca3e9efc39d39638b2b3eb"
+    },
+    "taxonomy": {
+      "bytes": 6673,
+      "path": "research/taxonomy.json",
+      "sha256": "503def3ba6cf4794fd2d38d230e168b683c94f02919c02da9dad53523ba4ce9d"
+    }
+  },
+  "notice": "Hashes freeze the mapping layer; changing any input requires an explicit baseline refresh.",
+  "schema_version": 1
+}

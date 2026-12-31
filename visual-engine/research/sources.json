@@ -80,5 +80,89 @@
     "license_or_usage_note": "Direct request returned HTTP 429; no claim was extracted from this attempted access.",
     "verification_status": "access_failed",
     "schema_version": 1
+  },
+  {
+    "source_id": "S02",
+    "title": "NCBI MeSH（Medical Subject Headings）",
+    "author_or_organization": "NCBI MeSH",
+    "source_type": "public_knowledge_dataset",
+    "source_url_or_identifier": "https://www.nlm.nih.gov/mesh/",
+    "accessed_at": "2026-12-27T00:00:00Z",
+    "verification_status": "accessible",
+    "relevant_claims": [
+      "用于 CKU 公开知识子集及由该子集定义派生的视觉映射资产的来源事实。"
+    ],
+    "license_or_usage_note": "NLM MeSH 为美国国立卫生研究院（NIH）公开数据，公共领域（public domain）；NLM 要求使用时注明来源与版本。 许可说明：https://www.nlm.nih.gov/web_policies.html；署名要求：Courtesy of the U.S. National Library of Medicine",
+    "schema_version": 1
+  },
+  {
+    "source_id": "S03",
+    "title": "Gene Ontology（GO）",
+    "author_or_organization": "Gene Ontology",
+    "source_type": "public_knowledge_dataset",
+    "source_url_or_identifier": "https://geneontology.org/",
+    "accessed_at": "2026-12-27T00:00:00Z",
+    "verification_status": "accessible",
+    "relevant_claims": [
+      "用于 CKU 公开知识子集及由该子集定义派生的视觉映射资产的来源事实。"
+    ],
+    "license_or_usage_note": "Creative Commons Attribution 4.0 Unported (CC BY 4.0)，© Gene Ontology Consortium。 许可说明：https://geneontology.org/docs/go-citation-policy/；署名要求：Copyright (c) The Gene Ontology Consortium. Attribution required.",
+    "schema_version": 1
+  },
+  {
+    "source_id": "S04",
+    "title": "PubChem",
+    "author_or_organization": "PubChem",
+    "source_type": "public_knowledge_dataset",
+    "source_url_or_identifier": "https://pubchem.ncbi.nlm.nih.gov/",
+    "accessed_at": "2026-12-27T00:00:00Z",
+    "verification_status": "accessible",
+    "relevant_claims": [
+      "用于 CKU 公开知识子集及由该子集定义派生的视觉映射资产的来源事实。"
+    ],
+    "license_or_usage_note": "PubChem 为 NIH 公开数据，公共领域（public domain）。 许可说明：https://pubchem.ncbi.nlm.nih.gov/docs/terms-of-use；署名要求：建议注明数据来自 PubChem / NIH",
+    "schema_version": 1
+  },
+  {
+    "source_id": "S06",
+    "title": "NASA Images API",
+    "author_or_organization": "NASA",
+    "source_type": "public_open_metadata_api",
+    "source_url_or_identifier": "https://images.nasa.gov/",
+    "accessed_at": "2026-12-31T03:29:59Z",
+    "verification_status": "accessible",
+    "relevant_claims": [
+      "NASA Images API public metadata (titles/descriptions); no source images bundled."
+    ],
+    "license_or_usage_note": "public_domain; NASA content is generally not copyrighted; third-party material may carry restrictions.; license: https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "schema_version": 1
+  },
+  {
+    "source_id": "S07",
+    "title": "Cleveland Museum of Art Open Access",
+    "author_or_organization": "The Cleveland Museum of Art",
+    "source_type": "public_open_metadata_api",
+    "source_url_or_identifier": "https://openaccess-api.clevelandart.org/",
+    "accessed_at": "2026-12-31T03:29:59Z",
+    "verification_status": "accessible",
+    "relevant_claims": [
+      "Cleveland Museum of Art Open Access CC0 metadata used as source facts; no images bundled."
+    ],
+    "license_or_usage_note": "CC0; CC0 metadata and images; attribution recorded in asset provenance.; license: https://www.clevelandart.org/open-access",
+    "schema_version": 1
+  },
+  {
+    "source_id": "S09",
+    "title": "OpenAlex",
+    "author_or_organization": "OpenAlex",
+    "source_type": "public_open_metadata_api",
+    "source_url_or_identifier": "https://openalex.org/",
+    "accessed_at": "2026-12-31T03:29:59Z",
+    "verification_status": "accessible",
+    "relevant_claims": [
+      "OpenAlex CC0 scholarly metadata/abstracts used as source facts; no full texts bundled."
+    ],
+    "license_or_usage_note": "CC0; CC0 metadata; abstracts are used as short knowledge anchors.; license: https://openalex.org/about",
+    "schema_version": 1
   }
 ]

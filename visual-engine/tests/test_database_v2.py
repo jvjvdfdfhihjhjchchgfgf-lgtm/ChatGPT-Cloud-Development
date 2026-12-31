@@ -22,7 +22,7 @@ class DatabaseV2Tests(unittest.TestCase):
         result = stats(self.path)
         self.assertEqual(result["schema_version"], "2")
         self.assertEqual(result["counts"]["assets"], 63)
-        self.assertEqual(result["counts"]["sources"], 6)
+        self.assertEqual(result["counts"]["sources"], 12)
         self.assertEqual(result["counts"]["dimensions"], 36)
         self.assertEqual(result["counts"]["domains"], 20)
         self.assertEqual(result["formal_asset_count"], 0)

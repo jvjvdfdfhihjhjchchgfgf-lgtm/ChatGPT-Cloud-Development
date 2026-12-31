@@ -15,6 +15,7 @@ import sys
 import zipfile
 
 from database_v2 import build as build_database
+from formal_visual_assets import stats as formal_visual_stats
 from research_audit import audit
 
 ROOT = Path(__file__).resolve().parent
@@ -141,6 +142,11 @@ def create_release(root=ROOT, out_dir=None, commit=None, ci_run=None, artifact_i
     build_database(root, db_path)
     _write_zip(source_zip, source_files)
     data_entries = list(data_files) + [(db_path, Path("visual-v2.sqlite"))]
+    report = audit(root)
+    complete = report.get("complete_visual_assets") or {}
+    complete_count = complete.get("complete_visual_assets", 0)
+    mapping_path = root / "data" / "cku-public" / "visual_assets.jsonl"
+    mapping_count = formal_visual_stats(mapping_path).get("formal_visual_assets", 0) if mapping_path.exists() else 0
     data_manifest = {
         "schema_version": 1,
         "release_status": "PARTIAL",
@@ -148,10 +154,20 @@ def create_release(root=ROOT, out_dir=None, commit=None, ci_run=None, artifact_i
         "generated_at": generated_at,
         "files": _manifest(data_files, Path(root.name)),
         "database": {"path": "visual-v2.sqlite", "sha256": _sha256(db_path), "bytes": db_path.stat().st_size},
+        "counts": {
+            "legacy_asset_records": report["assets"]["records"],
+            "mapping_layer_visual_assets": mapping_count,
+            "complete_visual_assets": complete_count,
+            "complete_assets_schema_valid": complete.get("schema_valid_count", 0),
+            "registered_sources": report["source_registry"]["registered_sources"],
+            "target_10000": 10000,
+            "remaining_to_10000": 10000 - complete_count,
+        },
         "limitations": [
-            "63 legacy records are not 10,000 qualified formal assets.",
-            "formal asset count is zero; no research approval is implied.",
-            "SQLite v2 marks legacy rows with is_formal=0.",
+            "63 legacy records are not formal complete visual assets.",
+            f"{complete_count} complete Asset v1 records are schema-valid upgrades from human-accepted mappings; enrichment is rule-derived and not independently human-reviewed.",
+            f"10,000 target is unmet: {10000 - complete_count} complete visual assets remain; release remains PARTIAL.",
+            "SQLite v2 marks legacy rows with is_formal=0 and stores mapping-layer rows separately from complete_assets.",
         ],
     }
     manifest_path = out / "DATA_MANIFEST.json"
@@ -159,7 +175,6 @@ def create_release(root=ROOT, out_dir=None, commit=None, ci_run=None, artifact_i
     data_entries.append((manifest_path, Path("DATA_MANIFEST.json")))
     _write_zip(data_zip, data_entries)
 
-    report = audit(root)
     info = {
         "product": "全域视觉资产研究与生成引擎",
         "release_status": "PARTIAL",
@@ -171,9 +186,14 @@ def create_release(root=ROOT, out_dir=None, commit=None, ci_run=None, artifact_i
         "counts": {
             "legacy_asset_records": report["assets"]["records"],
             "formal_schema_valid_records": report["formal_asset_quality_gate"]["schema_valid_records"],
+            "mapping_layer_visual_assets": mapping_count,
+            "complete_visual_assets": complete_count,
+            "complete_assets_schema_valid": complete.get("schema_valid_count", 0),
             "registered_sources": report["source_registry"]["registered_sources"],
             "research_source_references": report["source_registry"]["research_source_reference_count"],
             "dimensions": report["dimension_registry"]["dimension_count"],
+            "target_10000": 10000,
+            "remaining_to_10000": 10000 - complete_count,
         },
         "data_package": data_zip.name,
         "source_package": source_zip.name,

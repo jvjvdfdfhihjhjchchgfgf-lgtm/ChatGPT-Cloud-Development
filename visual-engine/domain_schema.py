@@ -137,6 +137,66 @@ class Source(StrictModel):
         _schema(self.schema_version, "Source.schema_version")
 
 
+RESEARCH_TEXT_FIELDS = (
+    "fact", "fact_status", "mechanism", "mechanism_status", "creative_translation",
+    "structural_rule", "limits", "visual_feature_origin", "source_asset_id",
+    "source_url", "source_attribution",
+)
+RESEARCH_FIELDS = set(RESEARCH_TEXT_FIELDS) | {"visual_atoms", "source_licenses", "domain_assignment"}
+REVIEW_TEXT_FIELDS = (
+    "review_scope", "mapping_review_status", "reviewer", "reviewer_kind", "decision_id",
+    "batch_id", "manifest_hash", "enrichment_review_status", "notice",
+)
+REVIEW_FIELDS = set(REVIEW_TEXT_FIELDS) | {
+    "full_review", "sample_rate", "reviewed_fields", "enrichment_fields", "accepted_at",
+}
+
+
+def _optional_str(value: Any, path: str) -> None:
+    if not isinstance(value, str):
+        raise ModelError(f"{path}: expected string")
+
+
+def _text_list(value: Any, path: str) -> None:
+    if not isinstance(value, list) or any(not isinstance(item, str) for item in value):
+        raise ModelError(f"{path}: expected a list of strings")
+
+
+def _research(value: Any) -> None:
+    _mapping(value, "Asset.research")
+    unknown = set(value) - RESEARCH_FIELDS
+    if unknown:
+        raise ModelError(f"Asset.research: unknown fields: {', '.join(sorted(unknown))}")
+    for key in RESEARCH_TEXT_FIELDS:
+        if key in value:
+            _optional_str(value[key], f"Asset.research.{key}")
+    if "visual_atoms" in value:
+        _strings(value["visual_atoms"], "Asset.research.visual_atoms")
+    if "source_licenses" in value:
+        _text_list(value["source_licenses"], "Asset.research.source_licenses")
+    if "domain_assignment" in value:
+        _mapping(value["domain_assignment"], "Asset.research.domain_assignment")
+
+
+def _review(value: Any) -> None:
+    _mapping(value, "Asset.review")
+    unknown = set(value) - REVIEW_FIELDS
+    if unknown:
+        raise ModelError(f"Asset.review: unknown fields: {', '.join(sorted(unknown))}")
+    for key in REVIEW_TEXT_FIELDS:
+        if key in value:
+            _optional_str(value[key], f"Asset.review.{key}")
+    if "accepted_at" in value:
+        _timestamp(value["accepted_at"], "Asset.review.accepted_at")
+    if "full_review" in value and type(value["full_review"]) is not bool:
+        raise ModelError("Asset.review.full_review: expected boolean")
+    if "sample_rate" in value:
+        _score(value["sample_rate"], "Asset.review.sample_rate")
+    for key in ("reviewed_fields", "enrichment_fields"):
+        if key in value:
+            _text_list(value[key], f"Asset.review.{key}")
+
+
 @dataclass
 class Asset(StrictModel):
     asset_id: str
@@ -162,6 +222,8 @@ class Asset(StrictModel):
     subdomain: str | None = None
     physical_properties: dict = field(default_factory=dict)
     aesthetic_properties: dict = field(default_factory=dict)
+    research: dict = field(default_factory=dict)
+    review: dict = field(default_factory=dict)
     schema_version: int = SCHEMA_VERSION
 
     def __post_init__(self):
@@ -172,6 +234,8 @@ class Asset(StrictModel):
         _text(self.subdomain, "Asset.subdomain", optional=True)
         _mapping(self.physical_properties, "Asset.physical_properties")
         _mapping(self.aesthetic_properties, "Asset.aesthetic_properties")
+        _research(self.research)
+        _review(self.review)
         if self.evidence_level not in EVIDENCE_LEVELS:
             raise ModelError("Asset.evidence_level: unsupported level")
         _score(self.confidence, "Asset.confidence")

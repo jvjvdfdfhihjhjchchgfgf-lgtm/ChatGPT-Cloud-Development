@@ -21,6 +21,12 @@ def catalog(root=ROOT):
     return sorted(result, key=lambda a: a["asset_id"])
 
 
+def layer_catalog(layer="complete_asset"):
+    """Return engine-shaped records from the unified catalog layer."""
+    from asset_catalog import engine_records
+    return engine_records(layer)
+
+
 def lookup(records, query="", domain=None, sourced=False):
     """Substring search over searchable fields; source notes are not proof of review."""
     q = query.casefold().strip()

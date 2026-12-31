@@ -22,7 +22,7 @@ jobs:
           python -m unittest discover -s tests -v > build/test-report.txt 2>&1 || { cat build/test-report.txt; exit 1; }
           cat build/test-report.txt
           python build.py
-          python -m compileall -q core.py build.py director.py compiler.py role_composer.py review.py conflicts.py constrained_composer.py deep_research.py repair.py research_bridge.py export_bundle.py brief_cli.py research_audit.py domain_schema.py migration_preflight.py source_registry.py asset_quality.py dimension_registry.py dimension_engine.py typed_delivery.py task_store.py visual_cli.py studio.py database_v2.py research_queue.py cku_import.py cku_visual.py cku_visual_factory.py cku_visual_review.py cku_visual_promote.py cku_visual_batch.py tests
+          python -m compileall -q core.py build.py director.py compiler.py role_composer.py review.py conflicts.py constrained_composer.py deep_research.py repair.py research_bridge.py export_bundle.py brief_cli.py research_audit.py domain_schema.py migration_preflight.py source_registry.py asset_quality.py dimension_registry.py dimension_engine.py typed_delivery.py task_store.py visual_cli.py studio.py database_v2.py research_queue.py cku_import.py cku_visual.py cku_visual_factory.py cku_visual_review.py cku_visual_promote.py cku_visual_batch.py cku_visual_expand.py complete_assets.py asset_catalog.py six_engine_trial.py candidate_pipeline.py tests
           python role_composer.py --role subject=D01_1 --role material=D12_2 > build/role-demo.json
           python conflicts.py --tags '{"lighting":["hard_shadow","shadowless"]}' > build/conflict-demo.json
           python constrained_composer.py --role subject=D01_1 --role material=D12_2 --tags '{"subject":{"lighting":["hard_shadow"]},"material":{"lighting":["shadowless"]}}' > build/constraint-demo.json
@@ -76,15 +76,39 @@ jobs:
         run: |
           python database_v2.py --build --output build/visual-v2.sqlite > build/db-v2-build.json
           python database_v2.py --output build/visual-v2.sqlite --search 引力透镜 --limit 5 > build/db-v2-search.json
+          python database_v2.py --output build/visual-v2.sqlite --complete-search Biomineralization --limit 5 > build/db-v2-complete-search.json
           python database_v2.py --output build/visual-v2.sqlite --stats > build/db-v2-stats.json
           python database_v2.py --output build/visual-v2.sqlite --backup build/visual-v2-backup.sqlite > build/db-v2-backup.json
           python research_queue.py --output build/research-queue.json > build/research-queue-output.json
           python -m json.tool build/db-v2-build.json > /dev/null
           python -m json.tool build/db-v2-search.json > /dev/null
+          python -m json.tool build/db-v2-complete-search.json > /dev/null
           python -m json.tool build/db-v2-stats.json > /dev/null
           python -m json.tool build/db-v2-backup.json > /dev/null
           python -m json.tool build/research-queue.json > /dev/null
-          python -c "import json; s=json.load(open('build/db-v2-stats.json')); assert s['counts']['assets']==63 and s['counts']['sources']==6 and s['counts']['dimensions']==36; assert s['formal_asset_count']==0"
+          python -c "import json; s=json.load(open('build/db-v2-stats.json')); assert s['counts']['assets']==63 and s['counts']['sources']==12 and s['counts']['dimensions']==36 and s['counts']['complete_assets']==400; assert s['formal_asset_count']==0 and s['complete_visual_asset_count']==400 and s['mapping_layer_visual_asset_count']==400 and s['release_status']=='PARTIAL'; r=json.load(open('build/db-v2-complete-search.json')); assert r['count']>=1 and r['items'][0]['asset_id']=='VA-CVA-001'"
+      - name: Complete asset layer and six-engine trial smoke
+        working-directory: visual-engine
+        run: |
+          python complete_assets.py verify-baseline > build/complete-baseline-verify.json
+          python complete_assets.py audit > build/complete-audit.json
+          python asset_catalog.py stats > build/asset-catalog-stats.json
+          python asset_catalog.py search Biomineralization --layer complete_asset --limit 5 > build/asset-catalog-search.json
+          python visual_cli.py status > build/cli-status.json
+          python visual_cli.py validate --require-formal > build/cli-validate.json
+          python visual_cli.py search --query Biomineralization --layer complete_asset --limit 5 > build/cli-complete-search.json
+          python visual_cli.py show VA-CVA-001 --layer complete_asset > build/cli-complete-show.json
+          python six_engine_trial.py > build/six-engine-trial-stdout.json
+          python candidate_pipeline.py > build/candidate-pipeline.json
+          python research_audit.py > build/research-audit.json
+          python -m json.tool build/complete-audit.json > /dev/null
+          python -m json.tool build/asset-catalog-stats.json > /dev/null
+          python -m json.tool build/cli-validate.json > /dev/null
+          python -m json.tool build/cli-complete-search.json > /dev/null
+          python -m json.tool build/cli-complete-show.json > /dev/null
+          python -m json.tool build/six-engine-trial-stdout.json > /dev/null
+          python -m json.tool build/candidate-pipeline.json > /dev/null
+          python -c "import json; a=json.load(open('build/complete-audit.json')); assert a['complete_visual_assets']==400 and a['schema_valid_count']==400 and a['domains_missing']==[] and a['unresolved_source_refs']==[] and a['release_status']=='PARTIAL' and a['remaining_to_10000']==9600; c=json.load(open('build/asset-catalog-stats.json')); assert c['by_layer']=={'complete_asset':400,'legacy_seed':63,'research_atom':12,'visual_mapping':400}; t=json.load(open('build/six-engine-trial-stdout.json')); assert t['all_checks_passed'] and t['engines']['research']['enrichment_human_reviewed']==0 and t['engines']['research']['with_mechanism']==0; s=json.load(open('build/cli-status.json')); assert s['target']['complete_visual_assets']==400 and s['target']['remaining_to_10000']==9600 and s['release_status']=='PARTIAL'; p=json.load(open('build/candidate-pipeline.json')); assert p['all_checks_passed'] and p['complete_visual_assets']==400 and p['pending_candidates']==600 and p['pipeline_total']==1000 and p['counts_toward_10000']==400 and p['release_status']=='PARTIAL'"
       - name: CKU public knowledge smoke
         working-directory: visual-engine
         run: |
@@ -125,8 +149,10 @@ jobs:
         run: |
           python creative_delivery.py examples/creative-delivery.json --output build/delivery
           python typed_delivery.py examples/creative-delivery.json --created-at 2026-12-30T19:00:00Z > build/typed-delivery.json
+          python typed_delivery.py examples/creative-delivery-complete.json --created-at 2026-12-31T09:00:00Z --layer complete_asset > build/typed-delivery-complete.json
           python -m json.tool build/delivery/concepts.json > /dev/null
           python -m json.tool build/typed-delivery.json > /dev/null
+          python -m json.tool build/typed-delivery-complete.json > /dev/null
           python -m json.tool research/enrichment.json > /dev/null
       - name: Package
         run: |
@@ -135,7 +161,7 @@ jobs:
           cp dist/Visual_Engine_Development_PARTIAL-src.zip dist/visual-engine-development.zip
           cp visual-engine/build/test-report.txt dist/
           python -c "import zipfile; z=zipfile.ZipFile('dist/visual-engine-development.zip'); names=z.namelist(); assert 'visual-engine/README.md' in names and 'visual-engine/visual-engine/README.md' not in names, 'unexpected source package layout'; assert not any('/build/' in n or '/__pycache__/' in n or '/dist/' in n for n in names), 'generated files leaked into source package'"
-          python -c "import json; i=json.load(open('dist/RELEASE_INFO.json')); assert i['release_status']=='PARTIAL' and i['counts']['legacy_asset_records']==63 and i['counts']['formal_schema_valid_records']==0"
+          python -c "import json; i=json.load(open('dist/RELEASE_INFO.json')); assert i['release_status']=='PARTIAL' and i['counts']['legacy_asset_records']==63 and i['counts']['formal_schema_valid_records']==0 and i['counts']['registered_sources']==12 and i['counts']['mapping_layer_visual_assets']==400 and i['counts']['complete_visual_assets']==400 and i['counts']['complete_assets_schema_valid']==400 and i['counts']['remaining_to_10000']==9600; m=json.load(open('dist/DATA_MANIFEST.json')); assert m['release_status']=='PARTIAL' and m['counts']['complete_visual_assets']==400"
           python -m json.tool dist/DATA_MANIFEST.json > /dev/null
       - uses: actions/upload-artifact@v4
         with:

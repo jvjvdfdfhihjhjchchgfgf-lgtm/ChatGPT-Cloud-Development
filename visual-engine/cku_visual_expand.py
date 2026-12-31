@@ -124,9 +124,10 @@ def _features(row):
     return features[:5], list(dict.fromkeys(tags))
 
 
-def _existing_source_ids():
+def _existing_source_ids(extra_paths=()):
     existing = set()
-    for path in EXISTING:
+    for path in (*EXISTING, *extra_paths):
+        path = Path(path)
         if not path.exists():
             continue
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -135,10 +136,10 @@ def _existing_source_ids():
     return existing
 
 
-def _select(db_path, quotas):
+def _select(db_path, quotas, extra_paths=()):
     con = sqlite3.connect(db_path)
     con.row_factory = sqlite3.Row
-    existing = _existing_source_ids()
+    existing = _existing_source_ids(extra_paths)
     selected, seen_names = [], set()
     for domain, quota in quotas.items():
         rows = con.execute(
@@ -178,13 +179,14 @@ def _select(db_path, quotas):
     return selected
 
 
-def build(db_path=PUBLIC_DB, output=OUTPUT, quotas=None):
+def build(db_path=PUBLIC_DB, output=OUTPUT, quotas=None, start_id=START_ID, extra_paths=(),
+          created_at=CREATED_AT):
     quotas = dict(quotas or QUOTAS)
-    selected = _select(db_path, quotas)
+    selected = _select(db_path, quotas, extra_paths)
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
     lines = []
-    for number, (row, features, tags) in enumerate(selected, START_ID):
+    for number, (row, features, tags) in enumerate(selected, start_id):
         domain = row["primary_domain"]
         palette = PALETTES.get(domain, ["#101418", "#2C3E50", "#7C9CFF", "#E6B45A", "#F4F1E8"])
         fact = (row["definition_en"] or "").strip()[:280]
@@ -212,7 +214,7 @@ def build(db_path=PUBLIC_DB, output=OUTPUT, quotas=None):
             "review_status": "pending_review",
             "not_formal_asset": True,
             "limitations": "自动候选：由公开定义关键词和规则生成；视觉特征为设计推演，不是来源事实；未人工审核，不计正式视觉资产。",
-            "created_at": CREATED_AT,
+            "created_at": created_at,
         }
         lines.append(json.dumps(mapping, ensure_ascii=False))
     output.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -223,9 +225,24 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, default=PUBLIC_DB)
     parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--start-id", type=int, default=START_ID)
+    parser.add_argument("--created-at", default=CREATED_AT)
+    parser.add_argument("--extra", type=Path, action="append", default=[],
+                        help="additional candidate files whose source assets must be excluded")
+    parser.add_argument("--quota", action="append", default=[],
+                        help="override quota as DOMAIN=COUNT; may be repeated")
     args = parser.parse_args(argv)
     try:
-        result = build(args.db, args.output)
+        quotas = dict(QUOTAS)
+        if args.quota:
+            quotas = {}
+            for item in args.quota:
+                code, sep, count = item.partition("=")
+                if not sep or not code or not count.isdigit() or int(count) <= 0:
+                    raise ValueError(f"invalid quota: {item}")
+                quotas[code] = int(count)
+        result = build(args.db, args.output, quotas=quotas, start_id=args.start_id,
+                       extra_paths=tuple(args.extra), created_at=args.created_at)
     except (ValueError, OSError, sqlite3.Error) as exc:
         parser.error(str(exc))
     print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))

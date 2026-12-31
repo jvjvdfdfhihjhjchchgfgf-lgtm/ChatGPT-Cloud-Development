@@ -1,0 +1,321 @@
+{
+  "all_checks_passed": true,
+  "by_domain": {
+    "世界神话": {
+      "complete_assets": 7,
+      "complete_deficit_to_50": 43,
+      "pending_candidates_approx": 2,
+      "pipeline_approx": 9,
+      "pipeline_deficit_to_50": 41,
+      "target_1000_per_domain": 50
+    },
+    "东方幻想": {
+      "complete_assets": 10,
+      "complete_deficit_to_50": 40,
+      "pending_candidates_approx": 40,
+      "pipeline_approx": 50,
+      "pipeline_deficit_to_50": 0,
+      "target_1000_per_domain": 50
+    },
+    "仿生学": {
+      "complete_assets": 9,
+      "complete_deficit_to_50": 41,
+      "pending_candidates_approx": 0,
+      "pipeline_approx": 9,
+      "pipeline_deficit_to_50": 41,
+      "target_1000_per_domain": 50
+    },
+    "哲学意识": {
+      "complete_assets": 34,
+      "complete_deficit_to_50": 16,
+      "pending_candidates_approx": 78,
+      "pipeline_approx": 112,
+      "pipeline_deficit_to_50": 0,
+      "target_1000_per_domain": 50
+    },
+    "地质矿物": {
+      "complete_assets": 10,
+      "complete_deficit_to_50": 40,
+      "pending_candidates_approx": 17,
+      "pipeline_approx": 27,
+      "pipeline_deficit_to_50": 23,
+      "target_1000_per_domain": 50
+    },
+    "天体物理": {
+      "complete_assets": 10,
+      "complete_deficit_to_50": 40,
+      "pending_candidates_approx": 40,
+      "pipeline_approx": 50,
+      "pipeline_deficit_to_50": 0,
+      "target_1000_per_domain": 50
+    },
+    "工业设计": {
+      "complete_assets": 8,
+      "complete_deficit_to_50": 42,
+      "pending_candidates_approx": 51,
+      "pipeline_approx": 59,
+      "pipeline_deficit_to_50": 0,
+      "target_1000_per_domain": 50
+    },
+    "建筑空间": {
+      "complete_assets": 10,
+      "complete_deficit_to_50": 40,
+      "pending_candidates_approx": 40,
+      "pipeline_approx": 50,
+      "pipeline_deficit_to_50": 0,
+      "target_1000_per_domain": 50
+    },
+    "微观生物": {
+      "complete_assets": 133,
+      "complete_deficit_to_50": 0,
+      "pending_candidates_approx": 0,
+      "pipeline_approx": 133,
+      "pipeline_deficit_to_50": 0,
+      "target_1000_per_domain": 50
+    },
+    "数学拓扑": {
+      "complete_assets": 10,
+      "complete_deficit_to_50": 40,
+      "pending_candidates_approx": 40,
+      "pipeline_approx": 50,
+      "pipeline_deficit_to_50": 0,
+      "target_1000_per_domain": 50
+    },
+    "未来科幻": {
+      "complete_assets": 10,
+      "complete_deficit_to_50": 40,
+      "pending_candidates_approx": 40,
+      "pipeline_approx": 50,
+      "pipeline_deficit_to_50": 0,
+      "target_1000_per_domain": 50
+    },
+    "材料科学": {
+      "complete_assets": 67,
+      "complete_deficit_to_50": 0,
+      "pending_candidates_approx": 1,
+      "pipeline_approx": 68,
+      "pipeline_deficit_to_50": 0,
+      "target_1000_per_domain": 50
+    },
+    "植物形态": {
+      "complete_assets": 10,
+      "complete_deficit_to_50": 40,
+      "pending_candidates_approx": 4,
+      "pipeline_approx": 14,
+      "pipeline_deficit_to_50": 36,
+      "target_1000_per_domain": 50
+    },
+    "海洋科学": {
+      "complete_assets": 11,
+      "complete_deficit_to_50": 39,
+      "pending_candidates_approx": 40,
+      "pipeline_approx": 51,
+      "pipeline_deficit_to_50": 0,
+      "target_1000_per_domain": 50
+    },
+    "珠宝金工": {
+      "complete_assets": 5,
+      "complete_deficit_to_50": 45,
+      "pending_candidates_approx": 4,
+      "pipeline_approx": 9,
+      "pipeline_deficit_to_50": 41,
+      "target_1000_per_domain": 50
+    },
+    "生成艺术": {
+      "complete_assets": 12,
+      "complete_deficit_to_50": 38,
+      "pending_candidates_approx": 40,
+      "pipeline_approx": 52,
+      "pipeline_deficit_to_50": 0,
+      "target_1000_per_domain": 50
+    },
+    "电影摄影": {
+      "complete_assets": 10,
+      "complete_deficit_to_50": 40,
+      "pending_candidates_approx": 0,
+      "pipeline_approx": 10,
+      "pipeline_deficit_to_50": 40,
+      "target_1000_per_domain": 50
+    },
+    "艺术史": {
+      "complete_assets": 10,
+      "complete_deficit_to_50": 40,
+      "pending_candidates_approx": 83,
+      "pipeline_approx": 93,
+      "pipeline_deficit_to_50": 0,
+      "target_1000_per_domain": 50
+    },
+    "量子物理": {
+      "complete_assets": 10,
+      "complete_deficit_to_50": 40,
+      "pending_candidates_approx": 40,
+      "pipeline_approx": 50,
+      "pipeline_deficit_to_50": 0,
+      "target_1000_per_domain": 50
+    },
+    "高级时装": {
+      "complete_assets": 14,
+      "complete_deficit_to_50": 36,
+      "pending_candidates_approx": 40,
+      "pipeline_approx": 54,
+      "pipeline_deficit_to_50": 0,
+      "target_1000_per_domain": 50
+    }
+  },
+  "by_pending_domain_rule_kind": {
+    "external_assets.primary_domain": 400,
+    "keyword": 8,
+    "source_default": 192
+  },
+  "by_planned_domain_pending": {
+    "世界神话": 2,
+    "东方幻想": 40,
+    "哲学意识": 78,
+    "地质矿物": 17,
+    "天体物理": 40,
+    "工业设计": 51,
+    "建筑空间": 40,
+    "数学拓扑": 40,
+    "未来科幻": 40,
+    "材料科学": 1,
+    "植物形态": 4,
+    "海洋科学": 40,
+    "珠宝金工": 4,
+    "生成艺术": 40,
+    "艺术史": 83,
+    "量子物理": 40,
+    "高级时装": 40
+  },
+  "by_wave": {
+    "cku_wave3": {
+      "by_domain_assignment_method": {
+        "cku_visual_domain_rule": 200
+      },
+      "by_domain_rule_kind": {
+        "keyword": 8,
+        "source_default": 192
+      },
+      "by_planned_domain": {
+        "世界神话": 2,
+        "哲学意识": 38,
+        "地质矿物": 17,
+        "工业设计": 51,
+        "材料科学": 1,
+        "植物形态": 4,
+        "珠宝金工": 4,
+        "艺术史": 83
+      },
+      "candidates": 200,
+      "review_status": "pending_human_review"
+    },
+    "external_wave2": {
+      "by_domain_assignment_method": {
+        "external_source_domain": 400
+      },
+      "by_domain_rule_kind": {
+        "external_assets.primary_domain": 400
+      },
+      "by_planned_domain": {
+        "东方幻想": 40,
+        "哲学意识": 40,
+        "天体物理": 40,
+        "建筑空间": 40,
+        "数学拓扑": 40,
+        "未来科幻": 40,
+        "海洋科学": 40,
+        "生成艺术": 40,
+        "量子物理": 40,
+        "高级时装": 40
+      },
+      "candidates": 400,
+      "review_status": "pending_human_review"
+    }
+  },
+  "checks": {
+    "complete_assets_400": true,
+    "no_human_acceptance_claimed_for_pending": true,
+    "pending_all_non_formal": true,
+    "pending_all_pending_review": true,
+    "pending_candidates_600": true,
+    "pending_overlap_accepted_mappings_zero": true,
+    "pipeline_1000_not_counted_as_complete": true,
+    "release_status_partial": true
+  },
+  "complete_visual_assets": 400,
+  "counts_toward_10000": 400,
+  "dataset": "expansion-pipeline-v1",
+  "domains_below_50_after_pending": [
+    "仿生学",
+    "地质矿物",
+    "植物形态",
+    "珠宝金工",
+    "世界神话",
+    "电影摄影"
+  ],
+  "domains_below_50_complete": [
+    "天体物理",
+    "量子物理",
+    "数学拓扑",
+    "仿生学",
+    "地质矿物",
+    "海洋科学",
+    "植物形态",
+    "建筑空间",
+    "工业设计",
+    "高级时装",
+    "珠宝金工",
+    "世界神话",
+    "哲学意识",
+    "东方幻想",
+    "电影摄影",
+    "艺术史",
+    "生成艺术",
+    "未来科幻"
+  ],
+  "generated_at": "2026-12-31T08:15:27Z",
+  "limitations": [
+    "Pending wave 2 and wave 3 candidates are deterministic auto candidates with design-derived visual features.",
+    "Planned visual domains for pending CKU wave 3 use the same deterministic retrieval rules as complete assets and are approximate.",
+    "No human acceptance exists for the 600 pending candidates; review requests are pending.",
+    "1,000 complete assets is still unreached (600 short); 10,000 target remains unmet (9,600 short)."
+  ],
+  "notice": "Only the 400 complete Asset v1 records count toward the 10,000 target. The 600 pending candidates form a 1,000-item candidate pipeline but are not complete assets; human review decisions are required before any promotion.",
+  "pending_candidates": 600,
+  "pipeline_total": 1000,
+  "release_status": "PARTIAL",
+  "remaining_to_10000": 9600,
+  "remaining_to_1000_complete": 600,
+  "review_requests": [
+    {
+      "candidate_count": 400,
+      "candidate_file": "data/public-external/visual_candidates_external_wave2.jsonl",
+      "first_mapping_id": "CVE-101",
+      "human_accepted": 0,
+      "last_mapping_id": "CVE-500",
+      "manifest_hash": "470bb124230435726f04adb5585d85e88f95247a0e4d54bcffdd786884b6df6b",
+      "notice": "Review request only. No human acceptance is recorded; promotion to complete Asset v1 requires explicit human decisions and a verified batch manifest.",
+      "promoted": false,
+      "request_id": "REVIEW-external_wave2",
+      "review_policy": "10% batch sampling plus full review of high-risk items",
+      "status": "pending_human_review",
+      "wave": "external_wave2"
+    },
+    {
+      "candidate_count": 200,
+      "candidate_file": "data/cku-public/visual_candidates_expansion_wave3.jsonl",
+      "first_mapping_id": "CVA-301",
+      "human_accepted": 0,
+      "last_mapping_id": "CVA-500",
+      "manifest_hash": "ef85845a6406fcc2cc77198833d31351b0125a9987d495e9f593076eefe8d2ca",
+      "notice": "Review request only. No human acceptance is recorded; promotion to complete Asset v1 requires explicit human decisions and a verified batch manifest.",
+      "promoted": false,
+      "request_id": "REVIEW-cku_wave3",
+      "review_policy": "10% batch sampling plus full review of high-risk items",
+      "status": "pending_human_review",
+      "wave": "cku_wave3"
+    }
+  ],
+  "schema_version": 1,
+  "target_1000": 1000,
+  "target_10000": 10000
+}

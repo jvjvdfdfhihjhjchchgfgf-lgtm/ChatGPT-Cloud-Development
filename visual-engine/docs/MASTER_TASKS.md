@@ -23,18 +23,28 @@
 
 | ID | 优先级 | 目标 / 前置 | 验收标准与测试 | 状态 | 证据 |
 |---|---|---|---|---|---|
-| RES-001 | P1 | 来源/证据对象和审核状态 | 声明来源、访问状态、引用片段位置、审核者声明与独立核验状态分离；禁止无证据晋升 | IN PROGRESS | `source_registry.py` + `research/sources.json` 建立 formal Source registry；CI run 52814114214 passed。当前 6 条记录（5 accessible、1 HTTP 429 failed），研究 refs 12/12 可解析；claim-level locators、独立研究者复核和 authenticated review 仍缺 |
+| RES-001 | P1 | 来源/证据对象和审核状态 | 声明来源、访问状态、引用片段位置、审核者声明与独立核验状态分离；禁止无证据晋升 | IN PROGRESS | `source_registry.py` + `research/sources.json` 建立 formal Source registry。当前 **12 条记录**（11 accessible、1 HTTP 429 failed：SRC-MET），研究 refs 12/12 可解析；完整资产 layer 来源引用 S02/S03/S04/S06/S07/S09 全部可解析。claim-level locators、独立研究者复核和 authenticated review 仍缺 |
 | RES-002 | P1 | 离线可用的研究队列与增量导入 | 任务 ID、幂等、失败重试/隔离、检查点与 resume；模拟进程中断测试 | OPEN | 现有 batch delivery 不等于研究断点恢复 |
-| RES-003 | P1 | 资产质量门 | 必需字段、状态、来源证据与重复报告；正式库只收人工/规则门槛允许记录 | IN PROGRESS | `asset_quality.py` 只做 strict schema/Source refs/声明状态一致性，不自动 promotion；Actions run 52814114214 通过，当前 0 条 legacy Asset 可过 formal schema，0 promotion |
+| RES-003 | P1 | 资产质量门 | 必需字段、状态、来源证据与重复报告；正式库只收人工/规则门槛允许记录 | IN PROGRESS | `asset_quality.py` 做 strict schema/Source refs/声明状态一致性，不自动 promotion；legacy 63 条仍 0 条过 formal schema；完整资产层 400 条通过 strict `Asset` v1（`complete_assets.py audit`，`evidence_level=derived`/`quality_status=researched`，非独立事实核验） |
 | RES-004 | P2 | 真实来源研究批次 | 每条有可追溯来源和短证据说明；访问失败明确标记；独立去重；不将创意推演标成事实 | IN PROGRESS | `RESEARCH_BATCH_001.md`：5 accessible + 1 HTTP 429 failed，10 records/12 refs。另有 CKU 公开子集 7,232 条知识资产；尚未第二研究者审核 |
 | CKU-001 | P1 | 接入 CKU 知识层 | S01 不得进公开仓库；公开子集可独立重建；知识/视觉资产分账；来源与许可可追溯 | IN PROGRESS | 公开 7,232 条/1,090 关系/12 领域；私有 36,779 条/32 视觉映射留在工作区；cku_import tests 和 CLI 已通过本地验证，Actions 待本批次 |
 | CKU-002 | P1 | 公开视觉候选试点 | 只使用公开来源；视觉特征标记 design_derivation；候选不自动计入正式资产 | DONE | 首批 100 条（12 curated + 88 auto）由 batch `BATCH-d451ef2162f7791a` 晋升；第二批 200 条（CVA-101–CVA-300）由 batch `BATCH-ae1a145e0812bd2b` 晋升；共 300 条正式视觉资产；`visual_assets.jsonl` |
-| CKU-003 | P1 | 视觉候选审核/晋升门 | 预审不等于批准；human accept/batch 才 promotable；记录 reviewer/reason；不自动晋升 | DONE | `cku_visual_review.py` + `cku_visual_promote.py` + `cku_visual_batch.py`；两批 human full_review batch，reviewer=user，sample_rate=1.0，共 300 条晋升；316 tests |
-| CKU-004 | P1 | 正式视觉资产接入主系统与审计 | 统一 SQLite/CLI/UI 可检索正式资产；输出领域/质量审计报告 | IN PROGRESS | `formal_visual_assets.py`、`visual_cli.py visual-assets`、`database_v2.py formal_visual_assets`、`studio.py` 正式资产页；`data/cku-public/formal_visual_audit.json`；400 条正式资产，20 个视觉方向均已近似覆盖 |
+| CKU-003 | P1 | 视觉候选审核/晋升门 | 预审不等于批准；human accept/batch 才 promotable；记录 reviewer/reason；不自动晋升 | DONE | `cku_visual_review.py` + `cku_visual_promote.py` + `cku_visual_batch.py`；三批 human full_review batch（`BATCH-d451ef2162f7791a` 100、`BATCH-ae1a145e0812bd2b` 200、`BATCH-134af71b2e420565` 100），reviewer=user，sample_rate=1.0，共 400 条映射晋升；manifest 哈希在完整资产构建时逐批重验；本地 334 tests |
+| CKU-004 | P1 | 正式视觉资产接入主系统与审计 | 统一 SQLite/CLI/UI 可检索正式资产；输出领域/质量审计报告 | IN PROGRESS | 映射层 400 条经 `formal_visual_assets.py`、`visual_cli.py visual-assets`、`database_v2.py formal_visual_assets`、`studio.py` 映射区展示；完整资产层 400 条经 `complete_assets.py`、`asset_catalog.py`、`database_v2.py complete_assets`、`visual_cli.py --layer complete_asset`、`studio.py 完整视觉资产 v1` 接入；20/20 视觉域，仍以 400/10,000 PARTIAL 计 |
 | CKU-005 | P1 | 第二批公开视觉候选扩量（100 → 300 正式） | 从公开 CKU 生成 200 条新候选，人工 full_review 后晋升，不自动晋升 | DONE | `cku_visual_expand.py` + `visual_candidates_expansion.jsonl`（200 条，CVA-101–CVA-300）；batch `BATCH-ae1a145e0812bd2b`，full_review=true，sample_rate=1.0，200 条晋升；正式视觉资产 300 条 |
 | CKU-006 | P1 | 缺失视觉方向外部公开来源接入 | 为 9 个缺失方向接入公开、许可兼容元数据；人工 full_review 后晋升 | DONE | `external_public_sources.py` + `external_visual_factory.py`；NASA S06 / Cleveland S07 / OpenAlex S09；`data/public-external/assets.jsonl` 100 条；`visual_candidates_external.jsonl` 100 条（CVE-001–CVE-100）；batch `BATCH-134af71b2e420565`，full_review=true，sample_rate=1.0，100 条晋升；正式视觉资产 400 条；20 方向近似覆盖 |
 | AST-001 | P1 | 重复候选与稳定引用 | 对三组历史同名概念输出可解释候选；定义人工合并/别名/redirect 迁移，不自动删除 | OPEN | baseline 三组同名，ID 不同 |
-| AST-002 | P2 | V1.0 资产规模建设 | 逐批有来源、字段完整、独立价值、去重与质量复核；达到 10,000 合格资产才可通过数据门 | BLOCKED（数据门未达标） | 当前 63 legacy 记录 + 400 条正式视觉资产（`human_accepted`）；`research_queue` 仅列 18 个空分类研究目标，不计资产。正式视觉资产距 10,000 仍差 9,600，缺口不能用排列组合补齐 |
+| AST-002 | P2 | V1.0 资产规模建设 | 逐批有来源、字段完整、独立价值、去重与质量复核；达到 10,000 合格资产才可通过数据门 | BLOCKED（数据门未达标） | 完整视觉资产 **400**（严格 `Asset` v1，`complete_asset` 层，唯一计入 10,000 的层），尚差 **9,600**；1,000 里程碑尚差 600。另有映射层 400、legacy 63、research_atom 12、CKU 公开知识 7,232、待审候选 600（均不计目标）；`research_queue` 仅列 18 个空分类研究目标，不计资产。缺口不能用排列组合补齐 |
+
+## 阶段 2.5 — 完整资产层与六引擎闭环（2026-12-31）
+
+| ID | 优先级 | 目标 / 前置 | 验收标准与测试 | 状态 | 证据 |
+|---|---|---|---|---|---|
+| CMP-001 | P0 | 映射基线冻结与完整 Asset v1 升级 | 自由冻结 400 条映射输入 SHA-256；升级字段可追溯；不修改原映射；schema 400/400；升级字段不冒充人工审核 | DONE | `complete_assets.py baseline/build/verify-baseline/audit`；`data/complete-assets/mapping_baseline.json`（`MAPBASE-569245aa52b19285`）、`visual_assets_v1.jsonl`（400）、`manifest.json`；`test_complete_assets.py` 8 tests |
+| CMP-002 | P0 | 六引擎闭环结构试验 | Research→Asset→Dimension→Concept→Director→Evaluation 在完整层跑通；严格 typed 记录；unknown 保持；机制不编造；状态 PARTIAL | DONE（结构试验） | `six_engine_trial.py` + `data/complete-assets/six_engine_trial.json`；13 项结构检查通过，3 个严格 Concept/DirectorPlan/EvaluationResult，29/36 unknown，机制 0；`test_six_engine_trial.py` 3 tests；不是人工/事实/审美验收 |
+| CMP-003 | P1 | 统一目录与按层入口 | 四层目录只读适配；CLI/UI/SQLite/打包按层报告；complete 层可检索/验证 | DONE | `asset_catalog.py` 四层适配；`visual_cli.py --layer`/`validate --require-formal`；`database_v2.py complete_assets` + FTS；`studio.py` 完整资产区块；`release_package.py` 分层计数；`typed_delivery.py --layer complete_asset` |
+| EXP-001 | P1 | 1,000 扩量候选准备（不晋升） | 600 条待审候选结构/来源校验；与 400 条已接受无重叠；生成 pending 审核请求；不得声称人工接受 | DONE（仅候选准备） | `candidate_pipeline.py` + `data/expansion/pipeline_report.json`；外部 wave2 400（`CVE-101`–`CVE-500`）+ 公开 CKU wave3 200（`CVA-301`–`CVA-500`）；流水线 1,000 但仅 400 计入目标；`REVIEW-external_wave2`/`REVIEW-cku_wave3` 均 `pending_human_review`、`human_accepted=0`；`test_candidate_pipeline.py` 5 tests |
+| EXP-002 | P1 | 600 条待审候选人工审核与晋升 | 真实人工按 10% 抽样 + 高风险全量审核，记录 reviewer/reason/sample_rate/manifest_hash；通过后以版本化基线刷新扩量 | BLOCKED（待人工审核） | 尚无人工决定；不得用 AI 预审或自动候选替代；即使全部通过仍有 6 个领域 <50（仿生学、地质矿物、植物形态、珠宝金工、世界神话、电影摄影） |
 
 ## 阶段 3 — 数据库、检索与维度
 
@@ -89,3 +99,14 @@
 - 正式视觉资产已接入统一 SQLite/CLI/UI，并生成 `data/cku-public/formal_visual_audit.json`：400 条正式资产，20 个视觉方向均已近似覆盖；下一步按 20 领域配额补到 1,000 条。
 - 第二批扩量：`visual_candidates_expansion.jsonl` 200 条新候选（CVA-101–CVA-300）已全部人工 full_review 并晋升。
 - 外部公开来源：`external_public_sources.py` 抓取 100 条公开元数据（NASA S06 / Cleveland S07 / OpenAlex S09），`external_visual_factory.py` 生成 100 条外部候选（CVE-001–CVE-100）；batch `BATCH-134af71b2e420565` 已晋升；`visual_expansion_plan.json` 显示正式 400 条、待审核 0 条、流水线 400 条，20 个视觉方向均已近似覆盖；详见 `docs/PUBLIC_EXTERNAL_SOURCES.md`。
+
+## 当前批次完成证据（2026-12-31，工作树）
+
+- 完整视觉资产 **400 / 10,000（PARTIAL，尚差 9,600）**；`complete_asset=400`、`visual_mapping=400`、`legacy_seed=63`、`research_atom=12`、CKU 公开知识 7,232、待审候选 600 分账。
+- `complete_assets.py verify-baseline`：`MAPBASE-569245aa52b19285` 冻结 400 映射/400 候选/100 外部资产/12 Source/3 批次，0 漂移。
+- `complete_assets.py audit`：schema 400/400，20/20 视觉域，0 unresolved source refs，0 unknown dimension tags，机制 0，映射层人工接受 400，升级字段人工审核 0。
+- `six_engine_trial.py`：13 项结构检查全部通过，3 个严格 typed 记录；29/36 维 unknown；状态 PARTIAL。
+- `candidate_pipeline.py`：600 条待审候选（外部 wave2 400 + 公开 CKU wave3 200），与 400 条已接受映射无重叠；两个 pending 审核请求；流水线 1,000 但仅 400 计入 10,000。
+- `research/sources.json` 12 条（11 accessible、1 access_failed），研究引用 12/12 可解析。
+- 本地：`python3 -m unittest discover -s tests` → **334 tests OK**；本地 CI 等价 smoke 全部通过；`release_package.py --out build/dist-test --include-untracked` 验证 PARTIAL/400/400/12/9600，data 包包含 complete-assets、expansion/pipeline_report、wave2/wave3 候选与 SQLite。
+- 远端 GitHub Actions：workflow 已更新但尚未推送/运行；旧的 run/artifact 记录仅代表历史构建，不能作为当前完整资产层的 CI 证据。

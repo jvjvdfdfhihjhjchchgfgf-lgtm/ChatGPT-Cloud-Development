@@ -7,6 +7,7 @@ from urllib.parse import urlsplit, parse_qs
 
 from asset_engine import catalog as full_catalog
 from cku_import import search as knowledge_search, stats as knowledge_stats
+from complete_assets import audit as complete_audit, load_complete_assets
 from formal_visual_assets import search as formal_search, show as formal_show, stats as formal_stats
 from dimension_engine import decompose_brief, dimensions as dimension_evidence
 from research_audit import audit
@@ -34,6 +35,8 @@ def page(query):
     knowledge_query = query.get("knowledge", [""])[0]
     formal_query = query.get("formal", [""])[0]
     formal_id = query.get("formal_asset", [""])[0]
+    complete_query = query.get("complete", [""])[0]
+    complete_id = query.get("complete_asset", [""])[0]
     domains = sorted({a["domain"] for a in seeds.values()})
 
     options = '<option value="">全部领域</option>' + "".join(
@@ -132,6 +135,51 @@ def page(query):
     else:
         knowledge_section = """<section><h2>知识层 · CKU 公开子集</h2><p class="muted">尚未构建公开知识索引。运行 <code>python cku_import.py build-public --dataset data/cku-public --out-sqlite build/cku-public.sqlite</code>。</p></section>"""
 
+    complete_path = ROOT / "data" / "complete-assets" / "visual_assets_v1.jsonl"
+    complete_section = ""
+    if complete_path.exists():
+        complete_rows = load_complete_assets(complete_path)
+        complete_report = complete_audit()
+        complete_items = ""
+        if complete_query:
+            q_lower = complete_query.casefold()
+            found = [
+                item for item in complete_rows
+                if q_lower in " ".join([
+                    item["asset_id"], item["canonical_name"], item["domain"],
+                    item.get("subdomain") or "", item["definition"],
+                    *item["visual_features"], *item["source_refs"],
+                ]).casefold()
+            ][:5]
+            complete_items = "<p><strong>完整资产检索：</strong></p><ul>" + "".join(
+                f"<li><a href='?complete_asset={_esc(item['asset_id'])}'>{_esc(item['asset_id'])}</a> · "
+                f"{_esc(item['canonical_name'])} <small>{_esc(item['domain'])} · {_esc(item['evidence_level'])}</small></li>"
+                for item in found) + "</ul>"
+        complete_detail = ""
+        if complete_id:
+            item = next((row for row in complete_rows if row["asset_id"] == complete_id), None)
+            if item is None:
+                complete_detail = f"<p>未找到完整资产：{_esc(complete_id)}</p>"
+            else:
+                research = item.get("research") or {}
+                review = item.get("review") or {}
+                aesthetic = item.get("aesthetic_properties") or {}
+                complete_detail = f"""<h3>完整资产详情 · {_esc(item['canonical_name'])}</h3>
+<p><code>{_esc(item['asset_id'])}</code> · {_esc(item['domain'])} · {_esc(item['evidence_level'])} / {_esc(item['quality_status'])}</p>
+<p><strong>来源：</strong>{_esc('、'.join(item['source_refs']))} · {_esc(research.get('source_attribution', ''))}</p>
+<p><strong>来源定义：</strong>{_esc(item['definition'])}</p>
+<p><strong>视觉特征（设计推演）：</strong>{_field_list(item['visual_features'])}</p>
+<p><strong>36 维标签：</strong>{_field_list(item['dimension_tags'])}</p>
+<p><strong>提示词：</strong></p><textarea readonly rows="5">{_esc(aesthetic.get('prompt', ''))}</textarea>
+<p><strong>审核范围：</strong>{_esc(review.get('review_scope', ''))} · 映射层 {_esc(review.get('mapping_review_status', ''))} · 升级字段 {_esc(review.get('enrichment_review_status', ''))}</p>
+<p class="muted">{_esc(review.get('notice', ''))}</p>"""
+        complete_section = f"""<section><h2>完整视觉资产 v1 · {_esc(complete_report['complete_visual_assets'])} 条</h2>
+<p class="muted">PARTIAL · 目标 10,000 · 尚差 {_esc(complete_report['remaining_to_10000'])} · 20/20 领域均有覆盖（CKU 视觉域为规则分配辅助，见 manifest）。升级字段为规则派生，未单独经过人工审核。</p>
+<form method="get"><input name="complete" value="{_esc(complete_query)}" size="40" placeholder="检索完整视觉资产，例如 Biomineralization"><button>检索完整资产</button></form>
+{complete_items}{complete_detail}</section>"""
+    else:
+        complete_section = '<section><h2>完整视觉资产 v1</h2><p class="muted">尚未生成完整资产层。运行 <code>python complete_assets.py build</code>。</p></section>'
+
     formal_path = ROOT / "data" / "cku-public" / "visual_assets.jsonl"
     formal_section = ""
     if formal_path.exists():
@@ -140,35 +188,35 @@ def page(query):
         if formal_query:
             try:
                 found = formal_search(formal_query, limit=5, path=formal_path)
-                formal_items = "<p><strong>正式资产检索：</strong></p><ul>" + "".join(
+                formal_items = "<p><strong>映射层检索：</strong></p><ul>" + "".join(
                     f"<li><a href='?formal_asset={_esc(item['visual_asset_id'])}'>{_esc(item['visual_asset_id'])}</a> · "
                     f"{_esc(item['title'])} <small>{_esc(item['source_asset_id'])} · {_esc(item['review_status'])}</small></li>"
                     for item in found["items"]) + "</ul>"
             except ValueError as exc:
-                formal_items = f"<p>正式资产检索失败：{_esc(exc)}</p>"
+                formal_items = f"<p>映射层检索失败：{_esc(exc)}</p>"
         formal_detail = ""
         if formal_id:
             try:
                 item = formal_show(formal_id, formal_path)
-                formal_detail = f"""<h3>正式资产详情 · {_esc(item['title'])}</h3>
+                formal_detail = f"""<h3>映射层详情 · {_esc(item['title'])}</h3>
 <p><code>{_esc(item['visual_asset_id'])}</code> · {_esc(item['quality_status'])} · {_esc(item['review_status'])}</p>
 <p><strong>来源：</strong>{_esc(item['source_asset_id'])} · {_esc('、'.join(item['source_ids']))}</p>
 <p><strong>视觉特征：</strong>{_field_list(item['visual_features'])}</p>
 <p><strong>36 维标签：</strong>{_field_list(item['dimension_tags'])}</p>
 <p><strong>提示词：</strong></p><textarea readonly rows="5">{_esc(item['prompt'])}</textarea>"""
             except ValueError as exc:
-                formal_detail = f"<p>未找到正式资产：{_esc(exc)}</p>"
-        formal_section = f"""<section><h2>正式视觉资产 · {_esc(fs['formal_visual_assets'])} 条</h2>
-<p class="muted">人工审核批次 BATCH-d451ef2162f7791a · reviewer user · researched / human_accepted</p>
-<form method="get"><input name="formal" value="{_esc(formal_query)}" size="40" placeholder="检索正式视觉资产，例如 Bacteria"><button>检索正式资产</button></form>
+                formal_detail = f"<p>未找到映射层记录：{_esc(exc)}</p>"
+        formal_section = f"""<section><h2>映射层 · 人工接受视觉映射 · {_esc(fs['formal_visual_assets'])} 条</h2>
+<p class="muted">人工接受范围仅为映射批次清单覆盖字段；该层不是完整 Asset 记录，也不计入 10,000 完整视觉资产目标。</p>
+<form method="get"><input name="formal" value="{_esc(formal_query)}" size="40" placeholder="检索视觉映射，例如 Bacteria"><button>检索映射层</button></form>
 {formal_items}{formal_detail}</section>"""
     else:
-        formal_section = '<section><h2>正式视觉资产</h2><p class="muted">尚未生成正式视觉资产文件。</p></section>'
+        formal_section = '<section><h2>映射层 · 人工接受视觉映射</h2><p class="muted">尚未生成视觉映射文件。</p></section>'
 
     status = f"""<section><h2>系统状态</h2>
 <p>资产记录 {_esc(report['assets']['records'])} · 唯一名称 {_esc(report['assets']['unique_normalized_names'])} · 领域 {_esc(report['assets']['domain_count'])}</p>
 <p>Source {_esc(report['source_registry']['registered_sources'])} · research refs {_esc(report['source_registry']['research_source_reference_count'])} · 悬空引用 {_esc(len(report['source_registry']['unresolved_research_source_ids']))}</p>
-<p>36 维 {_esc(report['dimension_registry']['dimension_count'])} · formal schema-valid {_esc(report['formal_asset_quality_gate']['schema_valid_records'])} · promotion {_esc(report['formal_asset_quality_gate']['promotion_count'])}</p>
+<p>36 维 {_esc(report['dimension_registry']['dimension_count'])} · 完整视觉资产 {_esc((report.get('complete_visual_assets') or {}).get('complete_visual_assets', 0))} / 10,000 · 映射层 {_esc(formal_stats(formal_path)['formal_visual_assets'] if formal_path.exists() else 0)} · legacy 迁移 promotion {_esc(report['formal_asset_quality_gate']['promotion_count'])}</p>
 <p>任务 {_esc(tasks['total'])} · 任务结果 {_esc(tasks['result_rows'])} · 研究卡来源状态仅代表本地声明。</p></section>"""
 
     return f"""<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>视觉资产工作台</title>
@@ -176,6 +224,7 @@ def page(query):
 <h1>全域视觉资产工作台</h1><p class="muted">本地确定性工具 · 非独立核验知识库 · 状态 PARTIAL</p>
 <form method="get"><input name="q" value="{_esc(q)}" placeholder="检索名称或视觉特征"><select name="domain">{options}</select><button>检索</button></form>
 {status}
+{complete_section}
 {formal_section}
 {knowledge_section}
 {detail}

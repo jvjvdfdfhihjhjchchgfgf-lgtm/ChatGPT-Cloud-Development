@@ -6,8 +6,13 @@ from compiler import PROFILES
 
 ROLES = ("subject", "structure", "material", "space", "lighting")
 
-def search(query="", domain=None, source_type=None, records=None):
-    records = catalog() if records is None else records
+def search(query="", domain=None, source_type=None, records=None, layer=None):
+    if records is None:
+        if layer:
+            from asset_catalog import engine_records
+            records = engine_records(layer)
+        else:
+            records = catalog()
     terms = query.casefold().split()
     return [a for a in records if
             (not domain or a["domain"] == domain) and
@@ -36,9 +41,13 @@ def compile_concept(roles, profile="poster", records=None):
             continue
         a = index[roles[role]]
         sections[role] = f"{role}｜{a['name']}：{'；'.join(a['visual_features'])}"
-        provenance.append({"role": role, "asset_id": a["asset_id"], "domain": a["domain"],
-                           "source_type": a["source_type"], "source_notes": a["source_notes"],
-                           "status": a.get("research_status", "not_independently_verified")})
+        entry = {"role": role, "asset_id": a["asset_id"], "domain": a["domain"],
+                 "source_type": a["source_type"], "source_notes": a["source_notes"],
+                 "status": a.get("research_status", "not_independently_verified")}
+        for key in ("asset_layer", "evidence_level", "source_refs", "research", "review"):
+            if key in a:
+                entry[key] = a[key]
+        provenance.append(entry)
     prompt = ("商业视觉概念｜" + aspect + "\n" + "\n".join(sections.values()) +
               "\n镜头：" + camera + "。\n光影：" + light +
               "。\n导演约束：主体优先，统一空间尺度、光源方向和材质响应；"

@@ -16,6 +16,15 @@ from dimension_engine import decompose_brief
 from domain_schema import Concept, DirectorPlan, EvaluationCriterion, EvaluationResult
 
 
+def _records_for(records, layer):
+    if records is not None:
+        return records
+    if layer:
+        from asset_catalog import engine_records
+        return engine_records(layer)
+    return catalog()
+
+
 def _profile_data(profile):
     if profile not in PROFILES:
         raise ValueError("unsupported profile")
@@ -45,7 +54,7 @@ def _evaluate_concept(concept, plan, prompt, source_links, dimension_config, cre
         ),
         "source_link_coverage": EvaluationCriterion(
             score=1.0 if not concept.provenance.get("unlinked_assets") else 0.0,
-            rationale="Checks whether current research enrichment cards link every selected legacy asset.",
+            rationale="Checks whether current research links cover every selected asset.",
             issues=[] if not concept.provenance.get("unlinked_assets") else ["research_card_link_missing"],
             evidence=[link.get("id", link.get("name", "source-card")) for link in source_links],
             suggestions=[] if not concept.provenance.get("unlinked_assets") else ["Keep the item as a candidate and add source/research links where available."],
@@ -81,7 +90,7 @@ def _evaluate_concept(concept, plan, prompt, source_links, dimension_config, cre
     )
 
 
-def deliver(brief, created_at=None):
+def deliver(brief, created_at=None, records=None, layer=None):
     if not isinstance(brief, dict):
         raise ValueError("brief must be an object")
     target_market = brief.get("target_market", "未指定")
@@ -89,8 +98,8 @@ def deliver(brief, created_at=None):
     if "target_market" in brief and (not isinstance(target_market, str) or not target_market.strip()):
         raise ValueError("target_market must be a non-empty string when supplied")
 
-    raw = legacy_deliver(legacy_brief)
-    assets = {item["asset_id"]: item for item in catalog()}
+    raw = legacy_deliver(legacy_brief, records=records, layer=layer)
+    assets = {item["asset_id"]: item for item in _records_for(records, layer)}
     dimension_result = decompose_brief(legacy_brief["goal"])
     created_at = created_at or datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     outputs = []
@@ -106,13 +115,23 @@ def deliver(brief, created_at=None):
         concept_id = f"CON-{digest}"
         source_links = template["research_links"]
         dimension_configuration = dimension_result["dimensions"]
-        provenance = {
-            "assets": [{
+        provenance_assets = []
+        for asset in selected:
+            entry = {
                 "asset_id": asset["asset_id"],
                 "domain": asset["domain"],
                 "source_type": asset["source_type"],
                 "research_status": asset.get("research_status", "not_independently_verified"),
-            } for asset in selected],
+            }
+            for key in ("asset_layer", "evidence_level"):
+                if key in asset:
+                    entry[key] = asset[key]
+            if isinstance(asset.get("review"), dict) and asset["review"]:
+                entry["mapping_review_status"] = asset["review"].get("mapping_review_status")
+                entry["enrichment_review_status"] = asset["review"].get("enrichment_review_status")
+            provenance_assets.append(entry)
+        provenance = {
+            "assets": provenance_assets,
             "research_links": source_links,
             "unlinked_assets": template["unlinked_assets"],
             "generation_method": "deterministic_keyword_candidate_and_role_compilation",
@@ -160,21 +179,27 @@ def deliver(brief, created_at=None):
             "director_plan": plan.to_dict(),
             "evaluation_result": evaluation.to_dict(),
         })
-    return {
+    result = {
         "brief": legacy_brief,
         "target_market": target_market,
         "items": outputs,
         "notice": "Typed deterministic adapter. Scores are structural rule checks only; no aesthetic, factuality, originality or image-quality evaluation was performed.",
     }
+    if layer:
+        result["asset_layer"] = layer
+    return result
 
 
 def main():
+    from asset_catalog import LAYERS
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("brief", type=Path)
     parser.add_argument("--created-at", help="ISO-8601 timestamp for reproducible evaluation records")
+    parser.add_argument("--layer", choices=LAYERS, help="asset layer to draw from (default: legacy catalog)")
     args = parser.parse_args()
     try:
-        result = deliver(json.loads(args.brief.read_text(encoding="utf-8")), created_at=args.created_at)
+        result = deliver(json.loads(args.brief.read_text(encoding="utf-8")),
+                         created_at=args.created_at, layer=args.layer)
     except (OSError, json.JSONDecodeError, ValueError, KeyError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, ensure_ascii=False, indent=2))

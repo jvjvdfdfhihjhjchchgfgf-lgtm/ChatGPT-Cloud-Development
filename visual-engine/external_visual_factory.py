@@ -124,12 +124,12 @@ def _features(asset):
     return features[:5], tags[:5]
 
 
-def build(assets_path=ASSETS, output=OUTPUT):
+def build(assets_path=ASSETS, output=OUTPUT, start_id=START_ID):
     assets = load_assets(assets_path)
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
     lines = []
-    for number, asset in enumerate(assets, START_ID):
+    for number, asset in enumerate(assets, start_id):
         domain = asset["primary_domain"]
         config = DOMAIN_CONFIG[domain]
         features, tags = _features(asset)
@@ -168,9 +168,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--assets", type=Path, default=ASSETS)
     parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--start-id", type=int, default=START_ID)
     args = parser.parse_args(argv)
     try:
-        result = build(args.assets, args.output)
+        result = build(args.assets, args.output, args.start_id)
     except (ValueError, OSError, KeyError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))

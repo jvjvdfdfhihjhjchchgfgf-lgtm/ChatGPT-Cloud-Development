@@ -16,6 +16,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "data" / "public-external" / "assets.jsonl"
+OUTPUT_WAVE2 = ROOT / "data" / "public-external" / "assets_wave2.jsonl"
 UA = "visual-engine-research/1.0 (public metadata; local research)"
 TARGET_PER_DOMAIN = 10
 RETRIES = 4
@@ -53,10 +54,10 @@ SOURCES = {
 }
 
 DOMAIN_PLAN = {
-    "天体物理": {"source": "S06", "queries": ["nebula", "galaxy", "supernova"]},
-    "海洋科学": {"source": "S06", "queries": ["ocean", "earth ocean", "ocean currents"]},
-    "建筑空间": {"source": "S07", "queries": ["architecture"], "params": {"department": "Drawings"}},
-    "高级时装": {"source": "S07", "queries": ["fashion"], "params": {"department": "Textiles"}},
+    "天体物理": {"source": "S06", "queries": ["nebula", "galaxy", "supernova", "black hole", "star cluster", "milky way"]},
+    "海洋科学": {"source": "S09", "queries": ["oceanography", "marine science", "ocean"]},
+    "建筑空间": {"source": "S09", "queries": ["architecture", "architectural design", "urban space"]},
+    "高级时装": {"source": "S09", "queries": ["fashion design", "costume", "textile design"]},
     "东方幻想": {"source": "S07", "queries": ["Chinese art", "Japanese art"]},
     "哲学意识": {"source": "S09", "queries": ["philosophy of mind"]},
     "未来科幻": {"source": "S09", "queries": ["science fiction"]},
@@ -118,7 +119,7 @@ def _nasa(domain, queries, target):
     seen = set()
     for query in queries:
         url = "https://images-api.nasa.gov/search?" + urllib.parse.urlencode(
-            {"q": query, "media_type": "image", "page_size": 40}
+            {"q": query, "media_type": "image", "page_size": 100}
         )
         data = _get_json(url)
         for row in data.get("collection", {}).get("items", []):
@@ -144,7 +145,7 @@ def _nasa(domain, queries, target):
 def _cleveland(domain, queries, target, params=None):
     items, seen = [], set()
     for query in queries:
-        query_params = {"q": query, "cc0": "1", "limit": 30, **(params or {})}
+        query_params = {"q": query, "cc0": "1", "limit": 100, **(params or {})}
         url = "https://openaccess-api.clevelandart.org/api/artworks/?" + urllib.parse.urlencode(query_params)
         data = _get_json(url)
         for row in data.get("data", []):
@@ -207,7 +208,7 @@ def _openalex(domain, queries, target):
     items, seen = [], set()
     for query in queries:
         url = "https://api.openalex.org/works?" + urllib.parse.urlencode(
-            {"search": query, "per-page": 50, "filter": "has_abstract:true"}
+            {"search": query, "per-page": 100, "filter": "has_abstract:true"}
         )
         data = _get_json(url)
         for row in data.get("results", []):
@@ -277,14 +278,68 @@ def load_assets(path=OUTPUT):
     return rows
 
 
+def load_all_assets(paths=(OUTPUT, OUTPUT_WAVE2)):
+    rows, seen = [], set()
+    for path in paths:
+        for item in load_assets(path):
+            if item["asset_id"] in seen:
+                continue
+            seen.add(item["asset_id"])
+            rows.append(item)
+    return rows
+
+
+def fetch_wave2(output=OUTPUT_WAVE2, target_per_domain=50, existing_path=OUTPUT):
+    existing = load_assets(existing_path)
+    existing_by_domain = {}
+    for item in existing:
+        existing_by_domain.setdefault(item["primary_domain"], []).append(item)
+    rows = []
+    for domain, config in DOMAIN_PLAN.items():
+        need = target_per_domain - len(existing_by_domain.get(domain, []))
+        if need <= 0:
+            continue
+        adapter = ADAPTERS[config["source"]]
+        fetch_target = target_per_domain + 20
+        if config["source"] == "S07":
+            items = adapter(domain, config["queries"], fetch_target, config.get("params"))
+        else:
+            items = adapter(domain, config["queries"], fetch_target)
+        existing_ids = {item["asset_id"] for item in existing_by_domain.get(domain, [])}
+        existing_names = {item["name_en"].strip().lower() for item in existing_by_domain.get(domain, [])}
+        picked = []
+        for item in items:
+            name = item["name_en"].strip().lower()
+            if item["asset_id"] in existing_ids or name in existing_names:
+                continue
+            existing_ids.add(item["asset_id"])
+            existing_names.add(name)
+            picked.append(item)
+            if len(picked) >= need:
+                break
+        if len(picked) < need:
+            raise ValueError(f"{domain}: only found {len(picked)} new records; need {need}")
+        rows.extend(picked)
+        time.sleep(1)
+    output = Path(output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text("\n".join(json.dumps(item, ensure_ascii=False, sort_keys=True) for item in rows) + "\n", encoding="utf-8")
+    return {"assets": len(rows), "output": str(output), "target_per_domain": target_per_domain}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--output", type=Path, default=None)
     parser.add_argument("--target", type=int, default=TARGET_PER_DOMAIN)
     parser.add_argument("--domains", nargs="*")
+    parser.add_argument("--wave2", action="store_true")
     args = parser.parse_args(argv)
     try:
-        result = fetch_all(args.output, args.target, set(args.domains) if args.domains else None)
+        output = args.output or (OUTPUT_WAVE2 if args.wave2 else OUTPUT)
+        if args.wave2:
+            result = fetch_wave2(output, args.target)
+        else:
+            result = fetch_all(output, args.target, set(args.domains) if args.domains else None)
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))

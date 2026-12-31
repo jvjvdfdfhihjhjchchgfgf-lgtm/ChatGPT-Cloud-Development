@@ -1,0 +1,201 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "all_20_visual_domains_covered": true,
+    "all_complete_assets_schema_valid": true,
+    "all_source_refs_resolved": true,
+    "complete_asset_layer_400": true,
+    "complete_asset_search_hits_trial_subject": true,
+    "dimension_unknowns_preserved": true,
+    "enrichment_not_claimed_human_reviewed": true,
+    "mapping_human_acceptance_preserved": true,
+    "multi_domain_concepts": true,
+    "research_links_complete": true,
+    "research_mechanism_not_invented": true,
+    "status_stays_partial": true,
+    "typed_models_valid": true
+  },
+  "created_at": "2026-12-31T08:15:25Z",
+  "dataset": "six-engine-trial-complete-assets-v1",
+  "engines": {
+    "asset": {
+      "by_domain": {
+        "世界神话": 7,
+        "东方幻想": 10,
+        "仿生学": 9,
+        "哲学意识": 34,
+        "地质矿物": 10,
+        "天体物理": 10,
+        "工业设计": 8,
+        "建筑空间": 10,
+        "微观生物": 133,
+        "数学拓扑": 10,
+        "未来科幻": 10,
+        "材料科学": 67,
+        "植物形态": 10,
+        "海洋科学": 11,
+        "珠宝金工": 5,
+        "生成艺术": 12,
+        "电影摄影": 10,
+        "艺术史": 10,
+        "量子物理": 10,
+        "高级时装": 14
+      },
+      "by_domain_rule_kind": {
+        "exact_title": 9,
+        "external_assets.primary_domain": 100,
+        "keyword": 63,
+        "source_default": 228
+      },
+      "by_evidence_level": {
+        "derived": 400
+      },
+      "by_quality_status": {
+        "researched": 400
+      },
+      "complete_visual_assets": 400,
+      "domains_covered": 20,
+      "domains_missing": [],
+      "schema_valid_count": 400,
+      "search_hits_for_trial_subject": 1
+    },
+    "concept": {
+      "asset_ids": [
+        [
+          "VA-CVA-001",
+          "VA-CVE-001"
+        ],
+        [
+          "VA-CVA-001",
+          "VA-CVE-002"
+        ],
+        [
+          "VA-CVA-001",
+          "VA-CVE-003"
+        ]
+      ],
+      "asset_layer": "complete_asset",
+      "brief": {
+        "count": 3,
+        "goal": "以生物矿化结构为主体、星云光色为对照的高端科普展览主视觉",
+        "keywords": [
+          "星云"
+        ],
+        "profile": "concept",
+        "subject": "VA-CVA-001"
+      },
+      "concept_count": 3,
+      "concept_ids": [
+        "CON-5e80e573ab3af53e",
+        "CON-95f41a96784652f8",
+        "CON-1d9d395b56bd14ca"
+      ]
+    },
+    "dimension": {
+      "brief": "暗场透射光，冷色玻璃质感，微观结构居中，浅景深",
+      "matched_dimension_ids": [
+        "surface",
+        "material",
+        "color",
+        "light",
+        "scale",
+        "composition",
+        "depth_of_field"
+      ],
+      "subject_asset_id": "VA-CVA-001",
+      "subject_feature_hits": {
+        "atmosphere": [
+          "分子结构与颗粒层次"
+        ],
+        "form": [
+          "螺旋/层状壳体",
+          "杆状轮廓与排列"
+        ],
+        "geometry": [
+          "螺旋/层状壳体"
+        ],
+        "internal_structure": [
+          "骨架与孔隙结构"
+        ],
+        "surface": [
+          "分子结构与颗粒层次"
+        ]
+      },
+      "unknown_dimension_count": 29,
+      "unknowns_preserved": true
+    },
+    "director": {
+      "camera": [
+        "未指定：当前 profile 只提供构图说明，不包含镜头焦段。",
+        "未指定：当前 profile 只提供构图说明，不包含镜头焦段。",
+        "未指定：当前 profile 只提供构图说明，不包含镜头焦段。"
+      ],
+      "output_formats": [
+        "16:9",
+        "16:9",
+        "16:9"
+      ],
+      "plan_count": 3,
+      "subjects": [
+        "Biomineralization",
+        "Biomineralization",
+        "Biomineralization"
+      ]
+    },
+    "evaluation": {
+      "evaluation_count": 3,
+      "evaluation_ids": [
+        "EV-CON-5e80e573ab3af53e",
+        "EV-CON-95f41a96784652f8",
+        "EV-CON-1d9d395b56bd14ca"
+      ],
+      "method": "deterministic_rule",
+      "notice": "Scores check prompt text and structural traceability only; not aesthetic, factual, originality or image-quality evaluation.",
+      "overall_scores": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "research": {
+      "by_source_ref": {
+        "S02": 211,
+        "S03": 67,
+        "S04": 23,
+        "S06": 20,
+        "S07": 30,
+        "S09": 50
+      },
+      "enrichment_human_reviewed": 0,
+      "fact_status_counts": {
+        "identifier_only_no_definition_in_selected_public_metadata": 22,
+        "source_documented_public_definition": 378
+      },
+      "mapping_human_accepted": 400,
+      "registered_sources": 12,
+      "research_source_references": 12,
+      "unresolved_research_source_ids": [],
+      "with_mechanism": 0
+    }
+  },
+  "layers": {
+    "complete_asset": 400,
+    "legacy_seed": 63,
+    "research_atom": 12,
+    "visual_mapping": 400
+  },
+  "limitations": [
+    "Complete assets are 400 schema-valid upgrades of human-accepted visual mappings; enrichment fields are rule-derived and not independently human-reviewed.",
+    "Mechanism fields remain empty because selected public metadata does not document them.",
+    "Visual-domain assignment for CKU rows is a deterministic retrieval rule, not expert taxonomy review.",
+    "The 10,000 complete visual-asset target remains unmet; release status stays PARTIAL."
+  ],
+  "notice": "Deterministic six-engine trial on the complete Asset v1 layer. PASS means the structural trial checks hold; it does not mean human acceptance of enrichment fields, factual verification, aesthetic quality or completion of the 10,000-asset target.",
+  "release_status": "PARTIAL",
+  "schema_version": 1,
+  "target": {
+    "complete_visual_assets": 400,
+    "remaining_to_10000": 9600,
+    "target_10000": 10000
+  }
+}
