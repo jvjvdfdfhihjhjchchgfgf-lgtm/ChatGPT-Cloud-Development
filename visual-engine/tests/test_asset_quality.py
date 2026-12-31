@@ -24,7 +24,7 @@ def asset(**changes):
 def source(status="accessible", source_id="SRC-1"):
     return {
         "source_id": source_id, "title": "Test source", "source_type": "fixture",
-        "source_url_or_identifier": "fixture:source", "accessed_at": NOW,
+        "source_url_or_identifier": "https://fixture.example/source", "accessed_at": NOW,
         "verification_status": status, "relevant_claims": ["claim"], "schema_version": 1,
     }
 

@@ -53,11 +53,31 @@ class TaskStore:
                 """)
                 db.execute("INSERT OR REPLACE INTO task_meta VALUES ('schema_version', '1')")
 
+    MAX_PAYLOAD_BYTES = 1_000_000
+
     def _connect(self):
-        db = sqlite3.connect(self.path)
+        db = sqlite3.connect(self.path, timeout=30.0)
         db.row_factory = sqlite3.Row
+        db.execute("PRAGMA busy_timeout=30000")
         db.execute("PRAGMA foreign_keys=ON")
         return db
+
+    @classmethod
+    def integrity_check(cls, path):
+        """Read-only SQLite checks; a corrupted queue is never silently repaired."""
+        path = Path(path)
+        if not path.exists():
+            raise ValueError(f"task database missing: {path}")
+        try:
+            with closing(sqlite3.connect(path)) as db:
+                rows = db.execute("PRAGMA integrity_check").fetchall()
+                fk_rows = db.execute("PRAGMA foreign_key_check").fetchall()
+        except sqlite3.DatabaseError as exc:
+            return {"ok": False, "error": f"corrupted task database: {exc}",
+                    "notice": "Restore from a backup or delete the queue; do not run tasks on a broken store."}
+        ok = len(rows) == 1 and rows[0][0] == "ok" and not fk_rows
+        return {"ok": ok, "integrity_check": [list(row) for row in rows],
+                "foreign_key_violations": [list(row) for row in fk_rows]}
 
     @staticmethod
     def _validate(task):
@@ -90,6 +110,12 @@ class TaskStore:
             raise ValueError("task_type must be a non-empty string")
         if not isinstance(payload, dict):
             raise ValueError("payload must be an object")
+        try:
+            size = len(json.dumps(payload, ensure_ascii=False))
+        except (TypeError, ValueError) as exc:
+            raise ValueError("payload must be JSON-serializable") from exc
+        if size > self.MAX_PAYLOAD_BYTES:
+            raise ValueError(f"payload exceeds {self.MAX_PAYLOAD_BYTES} bytes")
         now = _now()
         task_id = "TASK-" + uuid.uuid4().hex
         task = {
@@ -237,6 +263,8 @@ class TaskStore:
                 result = handler(items[index], index)
                 self._save_item(task_id, index, len(items), result)
             except Exception as exc:
+                # A broken store (including sqlite3.DatabaseError) fails the task
+                # loudly at the current checkpoint; it never continues silently.
                 self._fail(task_id, index, f"{type(exc).__name__}: {exc}")
                 raise
         return self._complete(task_id)

@@ -7,6 +7,7 @@ quality fields explicitly before constructing a formal Asset.
 from dataclasses import MISSING, asdict, dataclass, field, fields
 from datetime import date, datetime
 import math
+import re
 from typing import Any, ClassVar
 
 SCHEMA_VERSION = 1
@@ -122,6 +123,7 @@ class Source(StrictModel):
     def __post_init__(self):
         for name in ("source_id", "title", "source_type", "source_url_or_identifier"):
             _text(getattr(self, name), f"Source.{name}")
+        _url_or_identifier(self.source_url_or_identifier, "Source.source_url_or_identifier")
         _timestamp(self.accessed_at, "Source.accessed_at")
         _text(self.author_or_organization, "Source.author_or_organization", optional=True)
         _text(self.license_or_usage_note, "Source.license_or_usage_note", optional=True)
@@ -150,6 +152,20 @@ REVIEW_TEXT_FIELDS = (
 REVIEW_FIELDS = set(REVIEW_TEXT_FIELDS) | {
     "full_review", "sample_rate", "reviewed_fields", "enrichment_fields", "accepted_at",
 }
+
+
+def _url_or_identifier(value: str, path: str) -> None:
+    """Reject non-http(s) URL schemes; bare identifiers without schemes stay allowed."""
+    if "://" in value:
+        scheme = value.split("://", 1)[0].casefold()
+        if scheme not in ("http", "https"):
+            raise ModelError(f"{path}: URL scheme must be http or https, got {scheme!r}")
+    elif re.fullmatch(r"[a-zA-Z][a-zA-Z0-9+.-]*:.*", value) and ":" in value:
+        scheme = value.split(":", 1)[0].casefold()
+        if scheme not in ("http", "https"):
+            raise ModelError(f"{path}: URL scheme must be http or https, got {scheme!r}")
+    elif any(ch.isspace() for ch in value):
+        raise ModelError(f"{path}: identifier must not contain whitespace")
 
 
 def _optional_str(value: Any, path: str) -> None:

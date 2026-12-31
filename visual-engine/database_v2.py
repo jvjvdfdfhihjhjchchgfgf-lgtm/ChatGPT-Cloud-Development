@@ -4,9 +4,11 @@ This is a local index, not a formal migration: legacy assets are marked
 `is_formal=0` and their original JSON remains the source of truth.
 """
 from contextlib import closing
+from datetime import datetime, timezone
 import argparse
 import json
 from pathlib import Path
+import shutil
 import sqlite3
 
 from complete_assets import load_complete_assets
@@ -15,6 +17,10 @@ from dimension_registry import load_dimensions
 from source_registry import load_sources
 
 ROOT = Path(__file__).resolve().parent
+
+
+def _now():
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
 def _read(root, relative, default=None):
@@ -95,6 +101,66 @@ def _formal_visual_text(item):
     ]).casefold()
 
 
+SCHEMA_VERSION = 2
+SCHEMA_MIGRATIONS = ("v1_single_table", "v2_multitable_index")
+
+
+def _connect(path):
+    db = sqlite3.connect(path, timeout=30.0)
+    db.execute("PRAGMA busy_timeout=30000")
+    db.execute("PRAGMA foreign_keys=ON")
+    return db
+
+
+def integrity_check(path):
+    """Run SQLite integrity and foreign-key checks; no repair is attempted."""
+    path = Path(path)
+    if not path.exists():
+        raise ValueError(f"database missing: {path}")
+    try:
+        with closing(_connect(path)) as db:
+            rows = db.execute("PRAGMA integrity_check").fetchall()
+            fk_rows = db.execute("PRAGMA foreign_key_check").fetchall()
+    except sqlite3.DatabaseError as exc:
+        return {"ok": False, "error": f"corrupted database: {exc}",
+                "integrity_check": [], "foreign_key_violations": [],
+                "notice": "Restore from a backup or rebuild; a broken database is never silently repaired."}
+    ok = len(rows) == 1 and rows[0][0] == "ok" and not fk_rows
+    return {
+        "ok": ok,
+        "integrity_check": [list(row) for row in rows],
+        "foreign_key_violations": [list(row) for row in fk_rows],
+        "notice": "Read-only SQLite checks; a failing database must be restored from a backup, not silently repaired.",
+    }
+
+
+def restore(path, backup):
+    """Replace a database with a verified backup copy."""
+    path, backup = Path(path), Path(backup)
+    if not backup.exists():
+        raise ValueError(f"backup missing: {backup}")
+    check = integrity_check(backup)
+    if not check["ok"]:
+        raise ValueError("backup failed integrity_check; refusing restore")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    target = path.with_suffix(path.suffix + ".pre-restore")
+    if target.exists():
+        target.unlink()
+    shutil.copy2(backup, target)
+    try:
+        check = integrity_check(target)
+        if not check["ok"]:
+            raise ValueError("restored copy failed integrity_check")
+        if path.exists():
+            path.unlink()
+        shutil.move(str(target), str(path))
+    except Exception:
+        if target.exists() and target != path:
+            target.unlink()
+        raise
+    return {"restored_from": str(backup), "integrity_check": check}
+
+
 def build(root=ROOT, path=None):
     root = Path(root)
     path = Path(path or root / "build" / "visual-v2.sqlite")
@@ -106,7 +172,7 @@ def build(root=ROOT, path=None):
     taxonomy, mapping, categories, domains = _categories(root)
     path.parent.mkdir(parents=True, exist_ok=True)
 
-    with closing(sqlite3.connect(path)) as db:
+    with closing(_connect(path)) as db:
         db.execute("PRAGMA foreign_keys=ON")
         with db:
             db.executescript("""
@@ -220,7 +286,14 @@ def build(root=ROOT, path=None):
                     (dimension.dimension_id, dimension.name, dimension.weight,
                      json.dumps(dimension.to_dict(), ensure_ascii=False)),
                 )
-            db.execute("INSERT OR REPLACE INTO meta VALUES ('schema_version','2')")
+            db.execute("CREATE TABLE IF NOT EXISTS schema_history (version INTEGER NOT NULL, migration TEXT NOT NULL, applied_at TEXT NOT NULL)")
+            for version, migration in enumerate(SCHEMA_MIGRATIONS, 1):
+                db.execute(
+                    "INSERT OR REPLACE INTO schema_history (version, migration, applied_at) VALUES (?,?,?)",
+                    (version, migration, _now()),
+                )
+            db.execute("INSERT OR REPLACE INTO meta VALUES ('schema_version',?)",
+                       (str(SCHEMA_VERSION),))
             db.execute("INSERT OR REPLACE INTO meta VALUES ('formal_asset_count',?)",
                        (str(sum(1 for asset in assets if "evidence_level" in asset)),))
             db.execute("INSERT OR REPLACE INTO meta VALUES ('formal_visual_asset_count',?)",
@@ -260,7 +333,7 @@ def search(path, query, domain=None, limit=50, use_fts=True):
         raise ValueError("query must be a string")
     if type(limit) is not int or not 1 <= limit <= 500:
         raise ValueError("limit must be 1..500")
-    with closing(sqlite3.connect(path)) as db:
+    with closing(_connect(path)) as db:
         db.row_factory = sqlite3.Row
         # The trigram tokenizer cannot match 1–2 character queries; fall back so
         # short Chinese terms such as 珐琅 remain searchable.
@@ -297,7 +370,7 @@ def search_formal_visual_assets(path, query, limit=50):
         raise ValueError("query must be a string")
     if type(limit) is not int or not 1 <= limit <= 500:
         raise ValueError("limit must be 1..500")
-    with closing(sqlite3.connect(path)) as db:
+    with closing(_connect(path)) as db:
         rows = [json.loads(row[0]) for row in db.execute(
             "SELECT payload FROM formal_visual_assets WHERE instr(search_text, ?) > 0 "
             "ORDER BY visual_asset_id LIMIT ?", (query.casefold(), limit))]
@@ -309,7 +382,7 @@ def search_complete_assets(path, query, domain=None, limit=50, use_fts=True):
         raise ValueError("query must be a string")
     if type(limit) is not int or not 1 <= limit <= 500:
         raise ValueError("limit must be 1..500")
-    with closing(sqlite3.connect(path)) as db:
+    with closing(_connect(path)) as db:
         db.row_factory = sqlite3.Row
         fts = use_fts and _meta(db, "complete_fts5_trigram") == "1" and len(query.strip()) >= 3
         rows = []
@@ -343,7 +416,7 @@ def search_complete_assets(path, query, domain=None, limit=50, use_fts=True):
 
 
 def stats(path):
-    with closing(sqlite3.connect(path)) as db:
+    with closing(_connect(path)) as db:
         db.row_factory = sqlite3.Row
         counts = {}
         for table in ("assets", "sources", "dimensions", "domains", "categories", "concepts", "director_plans", "evaluations", "asset_sources", "formal_visual_assets", "complete_assets"):
@@ -367,7 +440,7 @@ def stats(path):
 def backup(path, target):
     path, target = Path(path), Path(target)
     target.parent.mkdir(parents=True, exist_ok=True)
-    with closing(sqlite3.connect(path)) as source, closing(sqlite3.connect(target)) as dest:
+    with closing(_connect(path)) as source, closing(_connect(target)) as dest:
         source.backup(dest)
     return target
 
@@ -384,6 +457,8 @@ def main():
     parser.add_argument("--limit", type=int, default=50)
     parser.add_argument("--stats", action="store_true")
     parser.add_argument("--backup", type=Path)
+    parser.add_argument("--restore", type=Path, help="restore the database from a verified backup")
+    parser.add_argument("--integrity", action="store_true", help="run SQLite integrity and foreign-key checks")
     args = parser.parse_args()
     try:
         if args.build:
@@ -394,12 +469,16 @@ def main():
             result = search_complete_assets(args.output, args.complete_search, args.complete_domain, args.limit)
         elif args.stats:
             result = stats(args.output)
+        elif args.integrity:
+            result = integrity_check(args.output)
+        elif args.restore is not None:
+            result = restore(args.output, args.restore)
         elif args.backup:
             result = {"backup": str(backup(args.output, args.backup))}
         elif args.build:
             result = {"built": str(built), "stats": stats(args.output)}
         else:
-            result = {"output": str(args.output), "usage": "use --build, --search, --stats or --backup"}
+            result = {"output": str(args.output), "usage": "use --build, --search, --stats, --backup, --restore or --integrity"}
     except (ValueError, OSError, sqlite3.Error) as exc:
         parser.error(str(exc))
     print(json.dumps(result, ensure_ascii=False, indent=2))

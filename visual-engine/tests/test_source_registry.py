@@ -14,7 +14,7 @@ NOW = "2026-12-30T12:00:00Z"
 def source(source_id="SRC-1", status="accessible"):
     return {
         "source_id": source_id, "title": "Test source", "source_type": "test_fixture",
-        "source_url_or_identifier": "fixture:source-1", "accessed_at": NOW,
+        "source_url_or_identifier": "https://fixture.example/source-1", "accessed_at": NOW,
         "verification_status": status, "relevant_claims": ["test claim"], "schema_version": 1,
     }
 

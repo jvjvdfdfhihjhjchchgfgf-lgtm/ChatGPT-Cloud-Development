@@ -92,3 +92,74 @@ class TaskStoreTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TaskStoreReliabilityTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.path = Path(self.tmp.name) / "tasks.sqlite"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_integrity_check_passes_on_healthy_store(self):
+        store = TaskStore(self.path)
+        store.create("audit", {"items": ["A"]})
+        result = TaskStore.integrity_check(self.path)
+        self.assertTrue(result["ok"])
+
+    def test_resume_after_os_kill_processes_each_item_once(self):
+        import subprocess
+        import sys
+        import time
+        store = TaskStore(self.path)
+        task = store.create("slow", {"items": [f"item-{i}" for i in range(30)]})
+
+        worker = f'''
+import os, sys, time
+sys.path.insert(0, os.getcwd())
+from task_store import TaskStore
+store = TaskStore({str(self.path)!r})
+def handler(item, index):
+    time.sleep(0.05)
+    return {{"item": item}}
+store.run({task["task_id"]!r}, handler)
+'''
+        proc = subprocess.Popen([sys.executable, "-c", worker],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.addCleanup(proc.kill)
+        time.sleep(0.6)
+        proc.kill()
+        proc.wait()
+        killed = store.load(task["task_id"])
+        self.assertIn(killed["status"], {"running", "failed"})
+        result = store.run(task["task_id"], lambda item, index: {"item": item})
+        self.assertEqual(result["status"], "completed")
+        keys = [row["item_key"] for row in store.results(task["task_id"])]
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertEqual(len(keys), 30)
+
+    def test_concurrent_runs_do_not_corrupt_store(self):
+        import subprocess
+        import sys
+        from asset_engine import catalog
+        from visual_cli import create_audit_task
+        store = TaskStore(self.path)
+        task = create_audit_task([item["asset_id"] for item in catalog()[:20]], self.path)
+        procs = [
+            subprocess.Popen(
+                [sys.executable, "-m", "visual_cli", "task", "run", task["task_id"], "--db", str(self.path)],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+            for _ in range(2)
+        ]
+        for proc in procs:
+            self.addCleanup(proc.kill)
+        for proc in procs:
+            proc.wait(timeout=60)
+        check = TaskStore.integrity_check(self.path)
+        self.assertTrue(check["ok"])
+        task = store.load(task["task_id"])
+        self.assertIn(task["status"], {"completed", "failed", "running"})
+        keys = [row["item_key"] for row in store.results(task["task_id"])]
+        self.assertEqual(len(keys), len(set(keys)))
