@@ -70,7 +70,7 @@
 - `cku_wave3`：200 条公开 CKU 候选（`CVA-301`–`CVA-500`，`data/cku-public/visual_candidates_expansion_wave3.jsonl`），全部来自公开子集，按剩余配额侧重工业设计、艺术史、哲学意识、地质矿物等方向；
 - 600 条全部为 `auto_candidate` / `pending_review` / `not_formal_asset=true`，与已接受 400 条无重叠，来源链接可在公开元数据中解析；
 - 生成两个待人工审核请求（`REVIEW-external_wave2`、`REVIEW-cku_wave3`），记录 manifest hash 与默认审核策略（10% 抽样 + 高风险全量），`status=pending_human_review`、`human_accepted=0`、`promoted=false`。目前没有为这 600 条创建任何人工接受批次。
-- `candidate_review_packet.py` 已生成待人工确认的确定性抽样清单（`data/expansion/review_packets/`）：外部 wave2 40 抽样 + 1 高风险 = 41 条；公开 CKU wave3 20 抽样 + 24 高风险 = 42 条。清单所有决定字段为空，仍为非接受状态。
+- `candidate_review_packet.py` 已生成待人工确认的确定性抽样清单（`data/expansion/review_packets/`）：外部 wave2 40 抽样 + 1 高风险 = 41 条；公开 CKU wave3 20 抽样 + 42 高风险 = 59 条（42 高风险含 19 条占位 source_fact）。清单所有决定字段为空，仍为非接受状态。
 - 即使把 600 条待审候选全部计入流水线，仍有 6 个视觉域低于每域 50 条：仿生学、地质矿物、植物形态、珠宝金工、世界神话、电影摄影；1,000 完整资产与 10,000 完整资产目标都未达到。下一步必须先完成人工审查并补充公开来源，不能用候选数或模板排列充数。
 
 ## 7. 命令

@@ -57,6 +57,7 @@
 ## 高风险规则
 
 - `sparse_source_fact`（1 条）：source_fact 去空白后少于 40 字符，事实锚点过短
+- `placeholder_source_fact`（0 条）：source_fact 是占位说明（记录无定义/摘要/描述正文），不是真实事实锚点
 - `few_visual_features`（0 条）：visual_features 少于 3 个，视觉推演特征不足
 - `few_dimension_tags`（0 条）：dimension_tags 少于 2 个
 - `duplicate_source_name`（0 条）：同 wave 内 source_name_en 规范化后重复

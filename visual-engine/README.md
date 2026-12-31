@@ -23,7 +23,7 @@ Round 1: 资产规范与 SQLite 底座。仅使用 Python 3 标准库。
 - **Research 字段**：400 条均有 `fact`（378 条公开定义 + 22 条仅有标识无定义）；`mechanism` 全部留空并标注 `not_documented_in_selected_public_metadata`（0 条编造）；视觉特征全部标注 `design_derivation`。
 - **Research 来源**：`research/sources.json` 共 12 条 Source（11 accessible、1 access_failed），0 悬空引用。
 - **六引擎闭环**：`six_engine_trial.py` 在 400 条完整资产上跑通 Research → Asset → Dimension → Concept → Director → Evaluation 结构试验，全部检查通过（`data/complete-assets/six_engine_trial.json`）；这是结构/可追溯性检查，不是人工、事实或审美验收。
-- **扩量流水线**：`candidate_pipeline.py` 盘点 600 条待人工审核候选并生成两个 `pending_human_review` 审核请求（`human_accepted=0`、`promoted=false`）；`candidate_review_packet.py` 生成确定性人工抽样清单（外部 wave2：40 抽样 + 1 高风险 = 41 条；公开 CKU wave3：20 抽样 + 24 高风险 = 42 条；`data/expansion/review_packets/`），仍无人工接受、未晋升。流水线合计 1,000 条，但只有 400 条计入 10,000 目标。即使 600 条全部通过，仍有仿生学、地质矿物、植物形态、珠宝金工、世界神话、电影摄影 6 个视觉域低于每域 50 条。
+- **扩量流水线**：`candidate_pipeline.py` 盘点 600 条待人工审核候选并生成两个 `pending_human_review` 审核请求（`human_accepted=0`、`promoted=false`）；`candidate_review_packet.py` 生成确定性人工抽样清单（外部 wave2：40 抽样 + 1 高风险 = 41 条；公开 CKU wave3：20 抽样 + 42 高风险 = 59 条（高风险含 19 条占位 source_fact）；`data/expansion/review_packets/`），仍无人工接受、未晋升。流水线合计 1,000 条，但只有 400 条计入 10,000 目标。即使 600 条全部通过，仍有仿生学、地质矿物、植物形态、珠宝金工、世界神话、电影摄影 6 个视觉域低于每域 50 条。
 - 详细说明见 [`docs/SIX_ENGINE_LOOP.md`](docs/SIX_ENGINE_LOOP.md)、[`docs/ACCEPTANCE_REPORT.md`](docs/ACCEPTANCE_REPORT.md)、[`docs/ASSET_COVERAGE_REPORT.md`](docs/ASSET_COVERAGE_REPORT.md)、[`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md)。
 
 ## Round 4: catalog and director sketches

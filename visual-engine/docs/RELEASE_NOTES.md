@@ -15,7 +15,7 @@
 - **六引擎闭环试验**：`six_engine_trial.py` 在 `VA-CVA-001` 上跑通 Research → Asset → Dimension → Concept → Director → Evaluation，生成 3 个严格 `Concept` / `DirectorPlan` / `EvaluationResult`，13 项结构检查全部通过（`data/complete-assets/six_engine_trial.json`）。评估 1.0 仅为五项确定性文本/结构规则，29/36 维度保持显式 unknown；不是人工、事实、审美或图像验收。
 - **扩量准备**：`candidate_pipeline.py` 盘点 600 条待审自动候选（外部 wave2 `CVE-101`–`CVE-500` 400 条 + 公开 CKU wave3 `CVA-301`–`CVA-500` 200 条），生成 `data/expansion/pipeline_report.json` 与两个 `pending_human_review` 审核请求（`human_accepted=0`、`promoted=false`）；候选不计入 10,000 目标。
 - **来源**：`research/sources.json` 共 12 条 Source（11 accessible、1 access_failed），0 悬空引用。
-- **人工抽样清单**：新增 `candidate_review_packet.py` 与 `data/expansion/review_packets/`；外部 wave2 10% 抽样 40 + 高风险 1 = 41（实际采样率 0.1025），公开 CKU wave3 10% 抽样 20 + 高风险 24 = 42（实际采样率 0.21）；所有决定字段为空、`status=pending_human_review`、`human_accepted=0`、`promoted=false`。CKU wave3 全批视觉域为规则近似，清单已明确提示。
+- **人工抽样清单**：新增 `candidate_review_packet.py` 与 `data/expansion/review_packets/`；外部 wave2 10% 抽样 40 + 高风险 1 = 41（实际采样率 0.1025），公开 CKU wave3 10% 抽样 20 + 高风险 42 = 59（实际采样率 0.295；高风险含 19 条占位 source_fact）；所有决定字段为空、`status=pending_human_review`、`human_accepted=0`、`promoted=false`。CKU wave3 全批视觉域为规则近似，清单已明确提示。
 - **本地测试**：`python3 -m unittest discover -s tests` **339 tests OK**（2026-12-31）。
 - **CI**：commit `fdf644edc59a29f3763e6ff0f8dc1d7aa15c0d65` 的 Actions run [52933227997](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52933227997) `completed/success`，339 tests；artifact `18315274845`（9,273,303 bytes，到期 `2027-01-07T08:41:34Z`），下载校验 SHA256SUMS/ZIP/clean-extract 339 tests 及 packet smoke 全部通过。上一提交 run `52930191591`（334 tests）仍为完整资产层首次验证记录。
 - **当前 PARTIAL 包（由 commit `fdf644e...` / run `52933227997` 构建并提交到 `dist/`）**：

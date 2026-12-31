@@ -11,7 +11,7 @@
     "reviewer": null,
     "reviewer_kind": null
   },
-  "generated_at": "2026-12-31T08:38:41Z",
+  "generated_at": "2026-12-31T08:45:33Z",
   "high_risk_count": 1,
   "high_risk_ids": [
     "CVE-106"
@@ -22,6 +22,7 @@
     "few_dimension_tags": "dimension_tags 少于 2 个",
     "few_visual_features": "visual_features 少于 3 个，视觉推演特征不足",
     "heuristic_keyword_domain": "视觉域由标题关键词规则分配，容易误配（如 Power Plants → 植物形态）",
+    "placeholder_source_fact": "source_fact 是占位说明（记录无定义/摘要/描述正文），不是真实事实锚点",
     "source_not_accessible_or_missing": "source_ids 含缺失或非 accessible 的 Source",
     "sparse_source_fact": "source_fact 去空白后少于 40 字符，事实锚点过短"
   },

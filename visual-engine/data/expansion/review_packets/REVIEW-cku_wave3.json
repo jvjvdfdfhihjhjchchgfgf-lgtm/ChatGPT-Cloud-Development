@@ -1,5 +1,5 @@
 {
-  "batch_notice": "公开 CKU wave3 的视觉域全部由 cku_visual_domain_rule 近似分配（source_default 192 条、keyword 8 条）；这是检索辅助，不是专家分类。本次抽样确认仅覆盖 10% 抽样与高风险项；若不能接受规则近似域，需要全量逐条复核或拒绝。全部 200 条仍为 pending_review，无人工接受记录。",
+  "batch_notice": "公开 CKU wave3 的视觉域全部由 cku_visual_domain_rule 近似分配（source_default 192 条、keyword 8 条）；这是检索辅助，不是专家分类；另有 19 条 S04 材料的 source_fact 只是占位说明「无定义正文」，均已列为高风险。本次抽样确认仅覆盖 10% 抽样与高风险项；若不能接受规则近似域或占位事实，需要全量逐条复核或拒绝。全部 200 条仍为 pending_review，无人工接受记录。",
   "candidate_count": 200,
   "candidate_file": "data/cku-public/visual_candidates_expansion_wave3.jsonl",
   "dataset": "candidate-review-packet-v1",
@@ -11,8 +11,8 @@
     "reviewer": null,
     "reviewer_kind": null
   },
-  "generated_at": "2026-12-31T08:38:41Z",
-  "high_risk_count": 24,
+  "generated_at": "2026-12-31T08:45:33Z",
+  "high_risk_count": 42,
   "high_risk_ids": [
     "CVA-313",
     "CVA-379",
@@ -22,6 +22,24 @@
     "CVA-433",
     "CVA-434",
     "CVA-441",
+    "CVA-442",
+    "CVA-443",
+    "CVA-444",
+    "CVA-445",
+    "CVA-446",
+    "CVA-447",
+    "CVA-448",
+    "CVA-449",
+    "CVA-450",
+    "CVA-451",
+    "CVA-452",
+    "CVA-453",
+    "CVA-454",
+    "CVA-455",
+    "CVA-456",
+    "CVA-457",
+    "CVA-458",
+    "CVA-459",
     "CVA-460",
     "CVA-484",
     "CVA-487",
@@ -39,12 +57,13 @@
     "CVA-499",
     "CVA-500"
   ],
-  "high_risk_in_sample": 2,
+  "high_risk_in_sample": 3,
   "high_risk_rules": {
     "duplicate_source_name": "同 wave 内 source_name_en 规范化后重复",
     "few_dimension_tags": "dimension_tags 少于 2 个",
     "few_visual_features": "visual_features 少于 3 个，视觉推演特征不足",
     "heuristic_keyword_domain": "视觉域由标题关键词规则分配，容易误配（如 Power Plants → 植物形态）",
+    "placeholder_source_fact": "source_fact 是占位说明（记录无定义/摘要/描述正文），不是真实事实锚点",
     "source_not_accessible_or_missing": "source_ids 含缺失或非 accessible 的 Source",
     "sparse_source_fact": "source_fact 去空白后少于 40 字符，事实锚点过短"
   },
@@ -134,13 +153,15 @@
         "rule": "source_default:MAT",
         "source_domain_code": "MAT"
       },
-      "high_risk": false,
+      "high_risk": true,
       "mapping_id": "CVA-450",
       "not_formal_asset": true,
       "planned_domain": "地质矿物",
       "reason": null,
       "review_status": "pending_review",
-      "risk_reasons": [],
+      "risk_reasons": [
+        "placeholder_source_fact"
+      ],
       "sample_included": true,
       "source_asset_id": "CKU-MAT-001837",
       "source_fact": "Public CKU record identifies this material/compound; no definition text is present in this row.",
@@ -1033,6 +1054,7 @@
       "reason": null,
       "review_status": "pending_review",
       "risk_reasons": [
+        "placeholder_source_fact",
         "heuristic_keyword_domain"
       ],
       "sample_included": false,
@@ -1050,6 +1072,652 @@
         "材料截面",
         "层叠结构",
         "表面反射"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "surface",
+        "space",
+        "light"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:MAT",
+        "source_domain_code": "MAT"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-442",
+      "not_formal_asset": true,
+      "planned_domain": "地质矿物",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "placeholder_source_fact"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-MAT-001829",
+      "source_fact": "Public CKU record identifies this material/compound; no definition text is present in this row.",
+      "source_ids": [
+        "S04"
+      ],
+      "source_license": [
+        "S04:public_domain"
+      ],
+      "source_name_en": "kaolinite",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "材料截面",
+        "层叠结构",
+        "表面反射"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "surface",
+        "space",
+        "light"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:MAT",
+        "source_domain_code": "MAT"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-443",
+      "not_formal_asset": true,
+      "planned_domain": "地质矿物",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "placeholder_source_fact"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-MAT-001830",
+      "source_fact": "Public CKU record identifies this material/compound; no definition text is present in this row.",
+      "source_ids": [
+        "S04"
+      ],
+      "source_license": [
+        "S04:public_domain"
+      ],
+      "source_name_en": "lead",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "材料截面",
+        "层叠结构",
+        "表面反射"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "surface",
+        "space",
+        "light"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:MAT",
+        "source_domain_code": "MAT"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-444",
+      "not_formal_asset": true,
+      "planned_domain": "地质矿物",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "placeholder_source_fact"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-MAT-001831",
+      "source_fact": "Public CKU record identifies this material/compound; no definition text is present in this row.",
+      "source_ids": [
+        "S04"
+      ],
+      "source_license": [
+        "S04:public_domain"
+      ],
+      "source_name_en": "lithium carbonate",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "材料截面",
+        "层叠结构",
+        "表面反射"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "surface",
+        "space",
+        "light"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:MAT",
+        "source_domain_code": "MAT"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-445",
+      "not_formal_asset": true,
+      "planned_domain": "地质矿物",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "placeholder_source_fact"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-MAT-001832",
+      "source_fact": "Public CKU record identifies this material/compound; no definition text is present in this row.",
+      "source_ids": [
+        "S04"
+      ],
+      "source_license": [
+        "S04:public_domain"
+      ],
+      "source_name_en": "mica",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "材料截面",
+        "层叠结构",
+        "表面反射"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "surface",
+        "space",
+        "light"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:MAT",
+        "source_domain_code": "MAT"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-446",
+      "not_formal_asset": true,
+      "planned_domain": "地质矿物",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "placeholder_source_fact"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-MAT-001833",
+      "source_fact": "Public CKU record identifies this material/compound; no definition text is present in this row.",
+      "source_ids": [
+        "S04"
+      ],
+      "source_license": [
+        "S04:public_domain"
+      ],
+      "source_name_en": "molybdenum",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "材料截面",
+        "层叠结构",
+        "表面反射"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "surface",
+        "space",
+        "light"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:MAT",
+        "source_domain_code": "MAT"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-447",
+      "not_formal_asset": true,
+      "planned_domain": "地质矿物",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "placeholder_source_fact"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-MAT-001834",
+      "source_fact": "Public CKU record identifies this material/compound; no definition text is present in this row.",
+      "source_ids": [
+        "S04"
+      ],
+      "source_license": [
+        "S04:public_domain"
+      ],
+      "source_name_en": "nickel",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "材料截面",
+        "层叠结构",
+        "表面反射"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "surface",
+        "space",
+        "light"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:MAT",
+        "source_domain_code": "MAT"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-448",
+      "not_formal_asset": true,
+      "planned_domain": "地质矿物",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "placeholder_source_fact"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-MAT-001835",
+      "source_fact": "Public CKU record identifies this material/compound; no definition text is present in this row.",
+      "source_ids": [
+        "S04"
+      ],
+      "source_license": [
+        "S04:public_domain"
+      ],
+      "source_name_en": "rhodium",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "材料截面",
+        "层叠结构",
+        "表面反射"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "surface",
+        "space",
+        "light"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:MAT",
+        "source_domain_code": "MAT"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-449",
+      "not_formal_asset": true,
+      "planned_domain": "地质矿物",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "placeholder_source_fact"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-MAT-001836",
+      "source_fact": "Public CKU record identifies this material/compound; no definition text is present in this row.",
+      "source_ids": [
+        "S04"
+      ],
+      "source_license": [
+        "S04:public_domain"
+      ],
+      "source_name_en": "silicon",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "材料截面",
+        "层叠结构",
+        "表面反射"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "surface",
+        "space",
+        "light"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:MAT",
+        "source_domain_code": "MAT"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-451",
+      "not_formal_asset": true,
+      "planned_domain": "地质矿物",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "placeholder_source_fact"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-MAT-001838",
+      "source_fact": "Public CKU record identifies this material/compound; no definition text is present in this row.",
+      "source_ids": [
+        "S04"
+      ],
+      "source_license": [
+        "S04:public_domain"
+      ],
+      "source_name_en": "talc",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "材料截面",
+        "层叠结构",
+        "表面反射"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "surface",
+        "space",
+        "light"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:MAT",
+        "source_domain_code": "MAT"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-452",
+      "not_formal_asset": true,
+      "planned_domain": "地质矿物",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "placeholder_source_fact"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-MAT-001839",
+      "source_fact": "Public CKU record identifies this material/compound; no definition text is present in this row.",
+      "source_ids": [
+        "S04"
+      ],
+      "source_license": [
+        "S04:public_domain"
+      ],
+      "source_name_en": "tin",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "材料截面",
+        "层叠结构",
+        "表面反射"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "surface",
+        "space",
+        "light"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:MAT",
+        "source_domain_code": "MAT"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-453",
+      "not_formal_asset": true,
+      "planned_domain": "地质矿物",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "placeholder_source_fact"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-MAT-001840",
+      "source_fact": "Public CKU record identifies this material/compound; no definition text is present in this row.",
+      "source_ids": [
+        "S04"
+      ],
+      "source_license": [
+        "S04:public_domain"
+      ],
+      "source_name_en": "titanium",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "材料截面",
+        "层叠结构",
+        "表面反射"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "surface",
+        "space",
+        "light"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:MAT",
+        "source_domain_code": "MAT"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-454",
+      "not_formal_asset": true,
+      "planned_domain": "地质矿物",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "placeholder_source_fact"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-MAT-001841",
+      "source_fact": "Public CKU record identifies this material/compound; no definition text is present in this row.",
+      "source_ids": [
+        "S04"
+      ],
+      "source_license": [
+        "S04:public_domain"
+      ],
+      "source_name_en": "zinc",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "材料截面",
+        "层叠结构",
+        "表面反射"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "surface",
+        "space",
+        "light"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:MAT",
+        "source_domain_code": "MAT"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-455",
+      "not_formal_asset": true,
+      "planned_domain": "地质矿物",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "placeholder_source_fact"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-MAT-001842",
+      "source_fact": "Public CKU record identifies this material/compound; no definition text is present in this row.",
+      "source_ids": [
+        "S04"
+      ],
+      "source_license": [
+        "S04:public_domain"
+      ],
+      "source_name_en": "zinc oxide",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "材料截面",
+        "层叠结构",
+        "表面反射"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "light",
+        "surface",
+        "material"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:JWL",
+        "source_domain_code": "JWL"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-456",
+      "not_formal_asset": true,
+      "planned_domain": "珠宝金工",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "placeholder_source_fact"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-JWL-000112",
+      "source_fact": "Public CKU record identifies this material/compound; no definition text is present in this row.",
+      "source_ids": [
+        "S04"
+      ],
+      "source_license": [
+        "S04:public_domain"
+      ],
+      "source_name_en": "pyrite",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "切面高光",
+        "镶嵌边界",
+        "金属反射"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "light",
+        "surface",
+        "material"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:JWL",
+        "source_domain_code": "JWL"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-457",
+      "not_formal_asset": true,
+      "planned_domain": "珠宝金工",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "placeholder_source_fact"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-JWL-000113",
+      "source_fact": "Public CKU record identifies this material/compound; no definition text is present in this row.",
+      "source_ids": [
+        "S04"
+      ],
+      "source_license": [
+        "S04:public_domain"
+      ],
+      "source_name_en": "spinel",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "切面高光",
+        "镶嵌边界",
+        "金属反射"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "light",
+        "surface",
+        "material"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:JWL",
+        "source_domain_code": "JWL"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-458",
+      "not_formal_asset": true,
+      "planned_domain": "珠宝金工",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "placeholder_source_fact"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-JWL-000114",
+      "source_fact": "Public CKU record identifies this material/compound; no definition text is present in this row.",
+      "source_ids": [
+        "S04"
+      ],
+      "source_license": [
+        "S04:public_domain"
+      ],
+      "source_name_en": "topaz",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "切面高光",
+        "镶嵌边界",
+        "金属反射"
+      ]
+    },
+    {
+      "decision": null,
+      "dimension_tags": [
+        "light",
+        "surface",
+        "material"
+      ],
+      "domain_assignment": {
+        "method": "cku_visual_domain_rule",
+        "rule": "source_default:JWL",
+        "source_domain_code": "JWL"
+      },
+      "high_risk": true,
+      "mapping_id": "CVA-459",
+      "not_formal_asset": true,
+      "planned_domain": "珠宝金工",
+      "reason": null,
+      "review_status": "pending_review",
+      "risk_reasons": [
+        "placeholder_source_fact"
+      ],
+      "sample_included": false,
+      "source_asset_id": "CKU-JWL-000115",
+      "source_fact": "Public CKU record identifies this material/compound; no definition text is present in this row.",
+      "source_ids": [
+        "S04"
+      ],
+      "source_license": [
+        "S04:public_domain"
+      ],
+      "source_name_en": "tourmaline",
+      "validation_status": "auto_candidate",
+      "visual_features": [
+        "切面高光",
+        "镶嵌边界",
+        "金属反射"
       ]
     },
     {
@@ -1628,7 +2296,7 @@
   "sample_seed": "sample-v1",
   "schema_version": 1,
   "status": "pending_human_review",
-  "union_review_count": 42,
+  "union_review_count": 59,
   "union_review_ids": [
     "CVA-384",
     "CVA-491",
@@ -1657,6 +2325,23 @@
     "CVA-399",
     "CVA-433",
     "CVA-441",
+    "CVA-442",
+    "CVA-443",
+    "CVA-444",
+    "CVA-445",
+    "CVA-446",
+    "CVA-447",
+    "CVA-448",
+    "CVA-449",
+    "CVA-451",
+    "CVA-452",
+    "CVA-453",
+    "CVA-454",
+    "CVA-455",
+    "CVA-456",
+    "CVA-457",
+    "CVA-458",
+    "CVA-459",
     "CVA-460",
     "CVA-484",
     "CVA-487",

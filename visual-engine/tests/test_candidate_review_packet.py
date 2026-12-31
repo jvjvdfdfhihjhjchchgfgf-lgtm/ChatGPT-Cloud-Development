@@ -75,11 +75,14 @@ class CandidateReviewPacketTests(unittest.TestCase):
         cku = self.packets["REVIEW-cku_wave3"]
         self.assertEqual(external["high_risk_ids"], ["CVE-106"])
         self.assertEqual(external["union_review_count"], 41)
-        self.assertEqual(cku["high_risk_count"], 24)
-        self.assertEqual(cku["union_review_count"], 42)
+        self.assertEqual(cku["high_risk_count"], 42)
+        self.assertEqual(cku["union_review_count"], 59)
         self.assertIn("few_visual_features", {reason for item in cku["items"] for reason in item["risk_reasons"]})
         self.assertIn("heuristic_keyword_domain", {reason for item in cku["items"] for reason in item["risk_reasons"]})
         self.assertIn("sparse_source_fact", {reason for item in cku["items"] for reason in item["risk_reasons"]})
+        self.assertIn("placeholder_source_fact", {reason for item in cku["items"] for reason in item["risk_reasons"]})
+        self.assertIn("CVA-450", cku["high_risk_ids"])
+        self.assertIn("CVA-442", cku["high_risk_ids"])
         for packet in (external, cku):
             for item in packet["items"]:
                 self.assertTrue(item["sample_included"] or item["high_risk"])
@@ -114,7 +117,7 @@ class CandidateReviewPacketTests(unittest.TestCase):
         cku_md = (Path(self.tmp.name) / "REVIEW-cku_wave3.md").read_text(encoding="utf-8")
         for mapping_id in ("CVE-440", "CVE-106"):
             self.assertIn(mapping_id, external_md)
-        for mapping_id in ("CVA-384", "CVA-394", "CVA-434"):
+        for mapping_id in ("CVA-384", "CVA-394", "CVA-434", "CVA-450", "CVA-442"):
             self.assertIn(mapping_id, cku_md)
         self.assertIn("pending_human_review", external_md)
         self.assertIn("pending_human_review", cku_md)

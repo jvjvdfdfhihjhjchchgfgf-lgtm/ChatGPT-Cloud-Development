@@ -63,11 +63,11 @@
 | 审核请求 | 候选数 | 10% 抽样 | 高风险（全量） | 需人工查看并集 | manifest_hash |
 |---|---:|---:|---:|---:|---|
 | `REVIEW-external_wave2` | 400 | 40 | 1（`CVE-106` sparse fact） | **41**（实际采样率 0.1025） | `470bb124...b6df6b` |
-| `REVIEW-cku_wave3` | 200 | 20 | 24（15 few visual features、8 keyword domain、1 sparse fact；`CVA-491`/`CVA-434` 同时入样） | **42**（实际采样率 0.21） | `ef85845a...e8d2ca` |
+| `REVIEW-cku_wave3` | 200 | 20 | 42（15 few visual features、8 keyword domain、1 sparse fact、19 placeholder source_fact；`CVA-441` 同时命中 keyword+placeholder） | **59**（实际采样率 0.295；`CVA-491`/`CVA-434`/`CVA-450` 同时入样） | `ef85845a...e8d2ca` |
 
-- 高风险规则：`source_fact` 去空白后 <40 字符；`visual_features` <3；`dimension_tags` <2；同 wave 名称重复；Source 缺失或非 accessible；视觉域由标题关键词规则分配（`heuristic_keyword_domain`）。
+- 高风险规则：`source_fact` 去空白后 <40 字符；`source_fact` 是占位说明（无定义/摘要正文，`placeholder_source_fact`）；`visual_features` <3；`dimension_tags` <2；同 wave 名称重复；Source 缺失或非 accessible；视觉域由标题关键词规则分配（`heuristic_keyword_domain`）。公开 CKU wave3 的 19 条 S04 材料（`CVA-441`–`CVA-459`）source_fact 均为占位说明，全部列为高风险。
 - 清单输出：`data/expansion/review_packets/index.json`、`REVIEW-external_wave2.md/.json`、`REVIEW-cku_wave3.md/.json`。所有 `decision`/`reason` 为空，`status=pending_human_review`、`human_accepted=0`、`promoted=false`；清单本身不是人工接受记录。
-- 若人工确认接受整批，创建 human batch 时 `mapping_ids` 为整批（400 或 200），`sampled_ids` 为清单的 `union_review_ids`（41 或 42），实际采样率分别为 0.1025 与 0.21，并记录 reviewer、reason 与 manifest hash。CKU wave3 的视觉域全部为规则近似（source_default 192 + keyword 8），若人工不接受这种近似域抽样风险，则需全量复核或拒绝。
+- 若人工确认接受整批，创建 human batch 时 `mapping_ids` 为整批（400 或 200），`sampled_ids` 为清单的 `union_review_ids`（41 或 59），实际采样率分别为 0.1025 与 0.295，并记录 reviewer、reason 与 manifest hash。CKU wave3 的视觉域全部为规则近似（source_default 192 + keyword 8），若人工不接受这种近似域抽样风险，则需全量复核或拒绝。
 
 ## 里程碑
 

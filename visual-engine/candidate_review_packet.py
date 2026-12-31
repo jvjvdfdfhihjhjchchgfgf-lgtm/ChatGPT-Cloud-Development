@@ -30,8 +30,14 @@ OUTPUT_DIR = ROOT / "data" / "expansion" / "review_packets"
 SAMPLE_RATE = 0.10
 SAMPLE_SEED = "sample-v1"
 REVIEW_POLICY = "10% batch sampling plus full review of high-risk items"
+PLACEHOLDER_FACT_MARKERS = (
+    "no definition text is present in this row",
+    "no abstract available",
+    "no description available",
+)
 HIGH_RISK_RULES = {
     "sparse_source_fact": "source_fact 去空白后少于 40 字符，事实锚点过短",
+    "placeholder_source_fact": "source_fact 是占位说明（记录无定义/摘要/描述正文），不是真实事实锚点",
     "few_visual_features": "visual_features 少于 3 个，视觉推演特征不足",
     "few_dimension_tags": "dimension_tags 少于 2 个",
     "duplicate_source_name": "同 wave 内 source_name_en 规范化后重复",
@@ -45,8 +51,9 @@ BATCH_NOTICES = {
     ),
     "cku_wave3": (
         "公开 CKU wave3 的视觉域全部由 cku_visual_domain_rule 近似分配（source_default 192 条、keyword 8 条）；"
-        "这是检索辅助，不是专家分类。本次抽样确认仅覆盖 10% 抽样与高风险项；"
-        "若不能接受规则近似域，需要全量逐条复核或拒绝。全部 200 条仍为 pending_review，无人工接受记录。"
+        "这是检索辅助，不是专家分类；另有 19 条 S04 材料的 source_fact 只是占位说明「无定义正文」，"
+        "均已列为高风险。本次抽样确认仅覆盖 10% 抽样与高风险项；"
+        "若不能接受规则近似域或占位事实，需要全量逐条复核或拒绝。全部 200 条仍为 pending_review，无人工接受记录。"
     ),
 }
 
@@ -89,6 +96,8 @@ def _item_record(row: dict, external: dict | None, taxonomy: list[str], registry
     reasons = []
     if len(fact) < 40:
         reasons.append("sparse_source_fact")
+    if any(marker in fact.casefold() for marker in PLACEHOLDER_FACT_MARKERS):
+        reasons.append("placeholder_source_fact")
     if len(features) < 3:
         reasons.append("few_visual_features")
     if len(tags) < 2:

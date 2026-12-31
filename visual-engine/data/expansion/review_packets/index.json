@@ -1,6 +1,6 @@
 {
   "dataset": "candidate-review-packet-index-v1",
-  "generated_at": "2026-12-31T08:38:41Z",
+  "generated_at": "2026-12-31T08:45:33Z",
   "human_accepted": 0,
   "notice": "Review sheets only. No human acceptance or promotion is recorded.",
   "packets": [
@@ -18,14 +18,14 @@
     },
     {
       "candidate_count": 200,
-      "high_risk_count": 24,
+      "high_risk_count": 42,
       "json": "data/expansion/review_packets/REVIEW-cku_wave3.json",
       "manifest_hash": "ef85845a6406fcc2cc77198833d31351b0125a9987d495e9f593076eefe8d2ca",
       "markdown": "data/expansion/review_packets/REVIEW-cku_wave3.md",
       "request_id": "REVIEW-cku_wave3",
       "sample_count": 20,
       "status": "pending_human_review",
-      "union_review_count": 42,
+      "union_review_count": 59,
       "wave": "cku_wave3"
     }
   ],
