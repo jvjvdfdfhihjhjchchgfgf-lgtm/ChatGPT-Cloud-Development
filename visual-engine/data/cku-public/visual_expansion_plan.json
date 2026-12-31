@@ -1,15 +1,5 @@
 {
-  "blocked_needs_public_sources": [
-    "天体物理",
-    "量子物理",
-    "数学拓扑",
-    "海洋科学",
-    "建筑空间",
-    "高级时装",
-    "东方幻想",
-    "生成艺术",
-    "未来科幻"
-  ],
+  "blocked_needs_public_sources": [],
   "by_cku_domain": {
     "BIO": {
       "approx_visual_domains": [
@@ -94,6 +84,24 @@
       "pending": 0,
       "pipeline": 25
     },
+    "S06": {
+      "approx_visual_domains": [],
+      "formal": 0,
+      "pending": 20,
+      "pipeline": 20
+    },
+    "S07": {
+      "approx_visual_domains": [],
+      "formal": 0,
+      "pending": 30,
+      "pipeline": 30
+    },
+    "S09": {
+      "approx_visual_domains": [],
+      "formal": 0,
+      "pending": 50,
+      "pipeline": 50
+    },
     "SOC": {
       "approx_visual_domains": [
         "世界神话",
@@ -102,6 +110,48 @@
       "formal": 15,
       "pending": 0,
       "pipeline": 15
+    }
+  },
+  "by_external_visual_domain": {
+    "东方幻想": {
+      "formal": 0,
+      "pending": 10
+    },
+    "哲学意识": {
+      "formal": 0,
+      "pending": 10
+    },
+    "天体物理": {
+      "formal": 0,
+      "pending": 10
+    },
+    "建筑空间": {
+      "formal": 0,
+      "pending": 10
+    },
+    "数学拓扑": {
+      "formal": 0,
+      "pending": 10
+    },
+    "未来科幻": {
+      "formal": 0,
+      "pending": 10
+    },
+    "海洋科学": {
+      "formal": 0,
+      "pending": 10
+    },
+    "生成艺术": {
+      "formal": 0,
+      "pending": 10
+    },
+    "量子物理": {
+      "formal": 0,
+      "pending": 10
+    },
+    "高级时装": {
+      "formal": 0,
+      "pending": 10
     }
   },
   "by_visual_domain": {
@@ -115,8 +165,8 @@
     },
     "东方幻想": {
       "formal_approx": 0,
-      "pending_approx": 0,
-      "pipeline_approx": 0,
+      "pending_approx": 10,
+      "pipeline_approx": 10,
       "target_1000": 50,
       "target_10000": 500,
       "target_300": 15
@@ -131,8 +181,8 @@
     },
     "哲学意识": {
       "formal_approx": 35,
-      "pending_approx": 0,
-      "pipeline_approx": 35,
+      "pending_approx": 10,
+      "pipeline_approx": 45,
       "target_1000": 50,
       "target_10000": 500,
       "target_300": 15
@@ -147,8 +197,8 @@
     },
     "天体物理": {
       "formal_approx": 0,
-      "pending_approx": 0,
-      "pipeline_approx": 0,
+      "pending_approx": 10,
+      "pipeline_approx": 10,
       "target_1000": 50,
       "target_10000": 500,
       "target_300": 15
@@ -163,8 +213,8 @@
     },
     "建筑空间": {
       "formal_approx": 0,
-      "pending_approx": 0,
-      "pipeline_approx": 0,
+      "pending_approx": 10,
+      "pipeline_approx": 10,
       "target_1000": 50,
       "target_10000": 500,
       "target_300": 15
@@ -179,16 +229,16 @@
     },
     "数学拓扑": {
       "formal_approx": 0,
-      "pending_approx": 0,
-      "pipeline_approx": 0,
+      "pending_approx": 10,
+      "pipeline_approx": 10,
       "target_1000": 50,
       "target_10000": 500,
       "target_300": 15
     },
     "未来科幻": {
       "formal_approx": 0,
-      "pending_approx": 0,
-      "pipeline_approx": 0,
+      "pending_approx": 10,
+      "pipeline_approx": 10,
       "target_1000": 50,
       "target_10000": 500,
       "target_300": 15
@@ -211,8 +261,8 @@
     },
     "海洋科学": {
       "formal_approx": 0,
-      "pending_approx": 0,
-      "pipeline_approx": 0,
+      "pending_approx": 10,
+      "pipeline_approx": 10,
       "target_1000": 50,
       "target_10000": 500,
       "target_300": 15
@@ -227,8 +277,8 @@
     },
     "生成艺术": {
       "formal_approx": 0,
-      "pending_approx": 0,
-      "pipeline_approx": 0,
+      "pending_approx": 10,
+      "pipeline_approx": 10,
       "target_1000": 50,
       "target_10000": 500,
       "target_300": 15
@@ -251,54 +301,53 @@
     },
     "量子物理": {
       "formal_approx": 0,
-      "pending_approx": 0,
-      "pipeline_approx": 0,
+      "pending_approx": 10,
+      "pipeline_approx": 10,
       "target_1000": 50,
       "target_10000": 500,
       "target_300": 15
     },
     "高级时装": {
       "formal_approx": 0,
-      "pending_approx": 0,
-      "pipeline_approx": 0,
+      "pending_approx": 10,
+      "pipeline_approx": 10,
       "target_1000": 50,
       "target_10000": 500,
       "target_300": 15
     }
   },
   "covered_visual_domains": [
+    "天体物理",
+    "量子物理",
+    "数学拓扑",
     "微观生物",
     "仿生学",
     "地质矿物",
+    "海洋科学",
     "植物形态",
+    "建筑空间",
     "工业设计",
+    "高级时装",
     "珠宝金工",
     "世界神话",
     "哲学意识",
+    "东方幻想",
     "电影摄影",
     "艺术史",
-    "材料科学"
+    "生成艺术",
+    "材料科学",
+    "未来科幻"
   ],
   "formal_visual_assets": 300,
-  "generated_at": "2026-12-31T03:06:57Z",
+  "generated_at": "2026-12-31T03:35:01Z",
   "milestone_per_visual_domain": {
     "1000": 50,
     "10000": 500,
     "300": 15
   },
-  "missing_visual_domains": [
-    "天体物理",
-    "量子物理",
-    "数学拓扑",
-    "海洋科学",
-    "建筑空间",
-    "高级时装",
-    "东方幻想",
-    "生成艺术",
-    "未来科幻"
-  ],
+  "missing_visual_domains": [],
   "notice": "Approximate bridge from CKU source domains to 20 visual domains. Pending candidates are not formal assets; missing domains need new public, license-compatible sources before any formal promotion.",
-  "pending_candidates": 0,
-  "pipeline_total": 300,
+  "pending_candidates": 100,
+  "pipeline_total": 400,
   "schema_version": 1
 }

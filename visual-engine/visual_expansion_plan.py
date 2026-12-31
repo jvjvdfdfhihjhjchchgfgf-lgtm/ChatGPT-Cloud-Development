@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 from cku_visual import load_all
+from external_public_sources import load_assets as load_external_assets
 from formal_visual_assets import load as load_formal
 
 ROOT = Path(__file__).resolve().parent
@@ -63,16 +64,28 @@ def plan(formal_path=None, output=DEFAULT_OUT):
         entry["pipeline"] = entry["formal"] + entry["pending"]
         entry["approx_visual_domains"] = CKU_TO_VISUAL.get(code, [])
 
+    external_domains = {item["asset_id"]: item["primary_domain"] for item in load_external_assets()}
+    direct_formal = {}
+    direct_pending = {}
+    for item in formal:
+        domain = external_domains.get(item["source_asset_id"])
+        if domain:
+            direct_formal[domain] = direct_formal.get(domain, 0) + 1
+    for item in candidates:
+        domain = external_domains.get(item["source_asset_id"])
+        if domain:
+            direct_pending[domain] = direct_pending.get(domain, 0) + 1
+
     visual = {}
     for name in visual_domains:
         formal_approx = sum(
             by_cku.get(code, {}).get("formal", 0)
             for code, names in CKU_TO_VISUAL.items() if name in names
-        )
+        ) + direct_formal.get(name, 0)
         pending_approx = sum(
             by_cku.get(code, {}).get("pending", 0)
             for code, names in CKU_TO_VISUAL.items() if name in names
-        )
+        ) + direct_pending.get(name, 0)
         visual[name] = {
             "formal_approx": formal_approx,
             "pending_approx": pending_approx,
@@ -91,6 +104,10 @@ def plan(formal_path=None, output=DEFAULT_OUT):
         "pipeline_total": len(formal) + len(candidates),
         "milestone_per_visual_domain": MILESTONE_PER_DOMAIN,
         "by_cku_domain": dict(sorted(by_cku.items())),
+        "by_external_visual_domain": {
+            name: {"formal": direct_formal.get(name, 0), "pending": direct_pending.get(name, 0)}
+            for name in sorted(set(direct_formal) | set(direct_pending))
+        },
         "by_visual_domain": visual,
         "covered_visual_domains": covered,
         "missing_visual_domains": missing,

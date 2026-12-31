@@ -11,9 +11,10 @@ import json
 from pathlib import Path
 import sqlite3
 
-from cku_visual import load_all
+from cku_visual import load_all, EXTERNAL_ASSETS
 from cku_visual_batch import DEFAULT_BATCHES, promotable_batches
 from cku_visual_review import promotable
+from external_public_sources import load_assets as load_external_assets
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_DB = ROOT / "build" / "cku-public.sqlite"
@@ -60,9 +61,11 @@ def _now():
 def _public_ids(db_path):
     con = sqlite3.connect(db_path)
     try:
-        return {row[0] for row in con.execute("SELECT asset_id FROM cku_assets WHERE public_safe=1")}
+        ids = {row[0] for row in con.execute("SELECT asset_id FROM cku_assets WHERE public_safe=1")}
     finally:
         con.close()
+    ids.update(item["asset_id"] for item in load_external_assets(EXTERNAL_ASSETS))
+    return ids
 
 
 def promote(db_path=DEFAULT_DB, decisions_path=DEFAULT_DECISIONS, out_path=DEFAULT_OUT,

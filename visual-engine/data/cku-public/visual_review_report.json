@@ -1,13 +1,13 @@
 {
-  "candidates": 300,
+  "candidates": 400,
   "counts": {
     "auto_pending": 0,
-    "auto_pre_review": 288,
+    "auto_pre_review": 388,
     "curated": 12,
     "needs_fix": 0,
     "ready_for_human_review": 0
   },
-  "generated_at": "2026-12-31T03:05:59Z",
+  "generated_at": "2026-12-31T03:35:01Z",
   "notice": "Pre-review is deterministic and not human approval. Auto candidates remain pending_review; promotion requires a human decision.",
   "promoted_formal_assets": 300,
   "records": [
@@ -5409,6 +5409,1806 @@
       "review_status": "pending_review",
       "source_asset_id": "CKU-GIS-000260",
       "source_name_en": "Seychelles",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-001",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S06-4FE9B9275F",
+      "source_name_en": "Weighing in on the Dumbbell Nebula",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-002",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S06-263960025F",
+      "source_name_en": "Ant Nebula",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-003",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S06-35DD576AC5",
+      "source_name_en": "Planetary Nebula",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-004",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S06-E249270FAE",
+      "source_name_en": "Trifid Nebula",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-005",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S06-8EC180CB56",
+      "source_name_en": "Planetary Nebula NGC 7293 also Known as the Helix Nebula",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-006",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S06-0671D69A21",
+      "source_name_en": "N44C nebula",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-007",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S06-4681C0B5B5",
+      "source_name_en": "NGC 7293, the Helix Nebula",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-008",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S06-3DBCEE3312",
+      "source_name_en": "The Twin Jet Nebula",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-009",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S06-986EF018A2",
+      "source_name_en": "Doradus Nebula",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-010",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S06-E51C965F3F",
+      "source_name_en": "Ghost Head Nebula",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-011",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S06-DADDF756B9",
+      "source_name_en": "White Smoker Ocean Vents",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-012",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S06-7920EE373C",
+      "source_name_en": "NASA Simulation Shows Ocean Turbulence in the North Atlantic",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-013",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S06-32A270DB99",
+      "source_name_en": "Mangoro River on Madagascar's east coast leads to the Indian Ocean",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-014",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S06-D7B1D029CE",
+      "source_name_en": "An Ocean Runs Through It",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-015",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S06-2AE053948E",
+      "source_name_en": "Equatorial Wave Line, Pacific Ocean",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-016",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S06-E5F95D6467",
+      "source_name_en": "Eddies in the Southern Ocean",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-017",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S06-CEAF63A133",
+      "source_name_en": "The Moon illuminates a cloud-covered Pacific Ocean",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-018",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S06-A4EF64187A",
+      "source_name_en": "The Moon's glint beams off the Pacific Ocean",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-019",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S06-7B3C543FAE",
+      "source_name_en": "Phytoplankton bloom in the North Atlantic Ocean",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-020",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S06-A1F6DF04B7",
+      "source_name_en": "Internal Waves, Western Indian Ocean",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-021",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-C21268E5C6",
+      "source_name_en": "Architecture",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-022",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-76B27C2A0B",
+      "source_name_en": "Outer Staircase of a Gothic Ruin",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-023",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-58F6A0DF87",
+      "source_name_en": "Interior of a Cathedral",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-024",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-D936ED1415",
+      "source_name_en": "François Tronchin",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-025",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-758A501EBC",
+      "source_name_en": "Fantastic Harbor Scene with Architecture and Figures",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-026",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-E5FCCC9490",
+      "source_name_en": "Capriccio: A Palace with a Courtyard by the Lagoon",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-027",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-1EBF989660",
+      "source_name_en": "Design for a Chalice (recto) Architectural Plan (verso)",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-028",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-887A35C6B3",
+      "source_name_en": "View near Orleans",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-029",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-9A31512060",
+      "source_name_en": "Notre-Dame de Paris",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-030",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-9959FBD111",
+      "source_name_en": "Roman Ruins, Villa Pamfili",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-031",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-59F2C34026",
+      "source_name_en": "Kerchief (tensifa)",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-032",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-C56B433F38",
+      "source_name_en": "Headkerchief (tensifa)",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-033",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-224029BCE0",
+      "source_name_en": "Six-Color Chasuble Front with Animal Pattern",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-034",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-E1D0530648",
+      "source_name_en": "Wall Covering, \"The Pheasants\" from the \"Vatican Verdures\" Series",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-035",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-9195D589C8",
+      "source_name_en": "Wall Covering with Classical Figure",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-036",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-F284A4684E",
+      "source_name_en": "Man's Morning Coat",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-037",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-177B8DE1BA",
+      "source_name_en": "Silk fragment with scrolling vines, grape leaves, grapes, and birds",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-038",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-F7E9ABB105",
+      "source_name_en": "Silk with Dogs and Arabic Script in Swaying Bands",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-039",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-13F7B91085",
+      "source_name_en": "Chasuble",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-040",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-B5B4690C79",
+      "source_name_en": "Silk with Dogs and Arabic Script in Swaying Bands",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-041",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-D99577E839",
+      "source_name_en": "Cloudy Mountains",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-042",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-5A8AF9DB88",
+      "source_name_en": "Raft Cup",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-043",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-0098FBF89E",
+      "source_name_en": "Three Horses and Four Grooms",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-044",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-FB02B02C76",
+      "source_name_en": "River and Mountains on a Clear Autumn Day",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-045",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-362A9E4A2F",
+      "source_name_en": "Paintings after Ancient Masters",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-046",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-8AA42343AC",
+      "source_name_en": "Dragon",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-047",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-2705895E8E",
+      "source_name_en": "Paintings after Ancient Masters: Volume 2",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-048",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-0A099A2776",
+      "source_name_en": "Paintings after Ancient Masters: Laozi Riding an Ox",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-049",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-BCBA5C4FD1",
+      "source_name_en": "Mt. Qingbian",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-050",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S07-95ED2DC852",
+      "source_name_en": "Garden for Solitary Enjoyment",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-051",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-D862DC7C51",
+      "source_name_en": "Empiricism and the philosophy of mind",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-052",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-570DCE6C9B",
+      "source_name_en": "Philosophy of Mind",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-053",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-4A035894FC",
+      "source_name_en": "Hellenistic Philosophy of Mind",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-054",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-D74B7449B9",
+      "source_name_en": "Intentionality: An Essay in the Philosophy of Mind",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-055",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-46909AB477",
+      "source_name_en": "An Introduction to the Philosophy of Mind",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-056",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-FB7F95270B",
+      "source_name_en": "The Philosophy of Mind: An Introduction",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-057",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-F135DE7786",
+      "source_name_en": "Phenomenology and Philosophy of Mind",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-058",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-BD83B09F68",
+      "source_name_en": "Philosophy of Mind",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-059",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-B4063FEE74",
+      "source_name_en": "Philosophy of Mind",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-060",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-D4812A46F7",
+      "source_name_en": "Computationalism in the Philosophy of Mind",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-061",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-5BECA8844C",
+      "source_name_en": "Science Fiction",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-062",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-F1FB2F31A4",
+      "source_name_en": "The History of Science Fiction",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-063",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-FBC72F69A2",
+      "source_name_en": "Critical Theory and Science Fiction",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-064",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-6A2745CCAE",
+      "source_name_en": "Postcolonialism and Science Fiction",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-065",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-9B39119329",
+      "source_name_en": "Colonialism and the Emergence of Science Fiction",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-066",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-14CFB7D023",
+      "source_name_en": "Science Fact and Science Fiction",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-067",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-234147CA13",
+      "source_name_en": "Science Fiction in the Twentieth Century",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-068",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-941DFA76DA",
+      "source_name_en": "The Cambridge Companion to Science Fiction",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-069",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-F2411C2139",
+      "source_name_en": "Race in American Science Fiction",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-070",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-D33F45370A",
+      "source_name_en": "Science Fiction",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-071",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-2B9C1F9871",
+      "source_name_en": "Coherent States in Quantum Physics",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-072",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-0BDBCE42BA",
+      "source_name_en": "Quantum Physics",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-073",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-DF9E61FF53",
+      "source_name_en": "Experiment and the foundations of quantum physics",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-074",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-0372A20124",
+      "source_name_en": "Quantum Physics in One Dimension",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-075",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-9BF15F8C9C",
+      "source_name_en": "Quantum physics meets biology",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-076",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-DFCD462A41",
+      "source_name_en": "Quantum physics in space",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-077",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-6FE54A8EB3",
+      "source_name_en": "The Quantum Physics of Atomic Frequency Standards",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-078",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-12701A7F4C",
+      "source_name_en": "The Quantum Physics of Photosynthesis",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-079",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-7125F882A3",
+      "source_name_en": "Quantum physics ≠ quantum physics. A survey of researchers’ associations",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-080",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-E2EC0EA479",
+      "source_name_en": "Quantum Physics and Theology: An Unexpected Kinship",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-081",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-C2781FBBB0",
+      "source_name_en": "Topology of interpenetration",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-082",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-0A4B45CEC5",
+      "source_name_en": "Geometry, Topology and Physics",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-083",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-7BBED7E1D6",
+      "source_name_en": "Topologies of Power",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-084",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-AADFA3E423",
+      "source_name_en": "Topology and data",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-085",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-3833404F60",
+      "source_name_en": "On neutrosophic topology",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-086",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-2920DF0A05",
+      "source_name_en": "Infinitesimal computations in topology",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-087",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-0BDBE7A28D",
+      "source_name_en": "Geometry and Topology for Mesh Generation",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-088",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-72DA4DA105",
+      "source_name_en": "Towards a post-mathematical topology",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-089",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-AE7F741C5B",
+      "source_name_en": "Elementary concepts of topology",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-090",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-F326064C1F",
+      "source_name_en": "Heidegger's Topology: Being, Place, World",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-091",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-7CA2D24F53",
+      "source_name_en": "What is generative art?",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-092",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-51BC10FA60",
+      "source_name_en": "Generative Art Theory",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-093",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-1C4F45536C",
+      "source_name_en": "A framework for understanding generative art",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-094",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-DA09E1B8F6",
+      "source_name_en": "Emergence and Generative Art",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-095",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-4C9394243B",
+      "source_name_en": "Generative Art",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-096",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-6E8D0E39FE",
+      "source_name_en": "Biases in Generative Art: A Causal Look from the Lens of Art History",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-097",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-F4C2187213",
+      "source_name_en": "Generative art for all",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-098",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-57739E5292",
+      "source_name_en": "Generative Art",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-099",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-A5D3936634",
+      "source_name_en": "Artificial Intelligence and Problems in Generative Art Theory",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVE-100",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "EXT-S09-8BB47ABF91",
+      "source_name_en": "A Theory of Generative Art",
       "validation_status": "auto_candidate"
     }
   ],

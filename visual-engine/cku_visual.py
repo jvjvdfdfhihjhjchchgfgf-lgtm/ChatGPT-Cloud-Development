@@ -9,11 +9,15 @@ from pathlib import Path
 import sqlite3
 
 from dimension_registry import load_dimensions
+from external_public_sources import load_assets as load_external_assets
 
 ROOT = Path(__file__).resolve().parent
 CANDIDATES = ROOT / "data" / "cku-public" / "visual_candidates.jsonl"
 AUTO_CANDIDATES = ROOT / "data" / "cku-public" / "visual_candidates_auto.jsonl"
 EXPANSION_CANDIDATES = ROOT / "data" / "cku-public" / "visual_candidates_expansion.jsonl"
+EXTERNAL_CANDIDATES = ROOT / "data" / "public-external" / "visual_candidates_external.jsonl"
+EXTERNAL_ASSETS = ROOT / "data" / "public-external" / "assets.jsonl"
+PUBLIC_SOURCE_IDS = {"S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09"}
 ALLOWED_STATUSES = {"creative_candidate", "auto_candidate"}
 REQUIRED = (
     "mapping_id", "source_asset_id", "source_name_en", "source_ids", "source_license",
@@ -49,7 +53,7 @@ def load(path=CANDIDATES):
                 raise ValueError(f"auto candidate {item['mapping_id']} must be pending_review")
             if item["visual_feature_origin"] != "design_derivation":
                 raise ValueError(f"visual candidate {item['mapping_id']} must declare design derivation")
-            if not item["source_ids"] or any(source not in {"S02", "S03", "S04", "S05"} for source in item["source_ids"]):
+            if not item["source_ids"] or any(source not in PUBLIC_SOURCE_IDS for source in item["source_ids"]):
                 raise ValueError(f"visual candidate {item['mapping_id']} has non-public source")
             if not item["visual_features"] or not item["prompt"]:
                 raise ValueError(f"visual candidate {item['mapping_id']} lacks visual content")
@@ -64,7 +68,7 @@ def load(path=CANDIDATES):
 
 def load_all():
     items = load(CANDIDATES)
-    for path in (AUTO_CANDIDATES, EXPANSION_CANDIDATES):
+    for path in (AUTO_CANDIDATES, EXPANSION_CANDIDATES, EXTERNAL_CANDIDATES):
         if path.exists():
             items += load(path)
     ids = [item["mapping_id"] for item in items]
@@ -92,6 +96,7 @@ def validate_db(path, db_path):
     items = load(path) if path else load_all()
     with closing(sqlite3.connect(db_path)) as db:
         existing = {row[0] for row in db.execute("SELECT asset_id FROM cku_assets WHERE public_safe=1")}
+    existing.update(item["asset_id"] for item in load_external_assets(EXTERNAL_ASSETS))
     missing = sorted({item["source_asset_id"] for item in items} - existing)
     if missing:
         raise ValueError("visual candidate source assets missing from public DB: " + ", ".join(missing))

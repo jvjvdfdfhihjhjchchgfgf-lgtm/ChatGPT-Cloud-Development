@@ -9,13 +9,14 @@ import json
 from pathlib import Path
 import sqlite3
 
-from cku_visual import load_all
+from cku_visual import load_all, EXTERNAL_ASSETS
 from dimension_registry import load_dimensions
+from external_public_sources import load_assets as load_external_assets
 
 ROOT = Path(__file__).resolve().parent
 REPORT = ROOT / "data" / "cku-public" / "visual_review_report.json"
 DECISIONS = ROOT / "data" / "cku-public" / "visual_review_decisions.jsonl"
-PUBLIC_SOURCES = {"S02", "S03", "S04", "S05"}
+PUBLIC_SOURCES = {"S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09"}
 
 
 def _now():
@@ -28,7 +29,13 @@ def _public_assets(db_path):
         rows = con.execute("SELECT asset_id, name_en, name_zh, primary_domain FROM cku_assets WHERE public_safe=1").fetchall()
     finally:
         con.close()
-    return {row[0]: {"name_en": row[1], "name_zh": row[2], "domain": row[3]} for row in rows}
+    result = {row[0]: {"name_en": row[1], "name_zh": row[2], "domain": row[3]} for row in rows}
+    for item in load_external_assets(EXTERNAL_ASSETS):
+        result[item["asset_id"]] = {
+            "name_en": item["name_en"], "name_zh": item.get("name_zh", ""),
+            "domain": item["primary_domain"],
+        }
+    return result
 
 
 def audit(db_path, output=None, formal_db=None):
