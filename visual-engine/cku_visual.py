@@ -13,6 +13,7 @@ from dimension_registry import load_dimensions
 ROOT = Path(__file__).resolve().parent
 CANDIDATES = ROOT / "data" / "cku-public" / "visual_candidates.jsonl"
 AUTO_CANDIDATES = ROOT / "data" / "cku-public" / "visual_candidates_auto.jsonl"
+EXPANSION_CANDIDATES = ROOT / "data" / "cku-public" / "visual_candidates_expansion.jsonl"
 ALLOWED_STATUSES = {"creative_candidate", "auto_candidate"}
 REQUIRED = (
     "mapping_id", "source_asset_id", "source_name_en", "source_ids", "source_license",
@@ -63,8 +64,12 @@ def load(path=CANDIDATES):
 
 def load_all():
     items = load(CANDIDATES)
-    if AUTO_CANDIDATES.exists():
-        items += load(AUTO_CANDIDATES)
+    for path in (AUTO_CANDIDATES, EXPANSION_CANDIDATES):
+        if path.exists():
+            items += load(path)
+    ids = [item["mapping_id"] for item in items]
+    if len(ids) != len(set(ids)):
+        raise ValueError("duplicate visual mapping across candidate files")
     return items
 
 

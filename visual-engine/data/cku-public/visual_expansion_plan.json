@@ -1,0 +1,304 @@
+{
+  "blocked_needs_public_sources": [
+    "天体物理",
+    "量子物理",
+    "数学拓扑",
+    "海洋科学",
+    "建筑空间",
+    "高级时装",
+    "东方幻想",
+    "生成艺术",
+    "未来科幻"
+  ],
+  "by_cku_domain": {
+    "BIO": {
+      "approx_visual_domains": [
+        "微观生物",
+        "植物形态",
+        "仿生学"
+      ],
+      "formal": 42,
+      "pending": 45,
+      "pipeline": 87
+    },
+    "CHM": {
+      "approx_visual_domains": [
+        "材料科学"
+      ],
+      "formal": 20,
+      "pending": 30,
+      "pipeline": 50
+    },
+    "GIS": {
+      "approx_visual_domains": [
+        "地质矿物"
+      ],
+      "formal": 0,
+      "pending": 1,
+      "pipeline": 1
+    },
+    "JWL": {
+      "approx_visual_domains": [
+        "珠宝金工"
+      ],
+      "formal": 2,
+      "pending": 2,
+      "pipeline": 4
+    },
+    "MAT": {
+      "approx_visual_domains": [
+        "材料科学"
+      ],
+      "formal": 4,
+      "pending": 8,
+      "pipeline": 12
+    },
+    "MED": {
+      "approx_visual_domains": [
+        "微观生物"
+      ],
+      "formal": 25,
+      "pending": 45,
+      "pipeline": 70
+    },
+    "MFG": {
+      "approx_visual_domains": [
+        "工业设计"
+      ],
+      "formal": 5,
+      "pending": 15,
+      "pipeline": 20
+    },
+    "OPT": {
+      "approx_visual_domains": [
+        "材料科学",
+        "电影摄影"
+      ],
+      "formal": 2,
+      "pending": 4,
+      "pipeline": 6
+    },
+    "PHI": {
+      "approx_visual_domains": [
+        "哲学意识"
+      ],
+      "formal": 0,
+      "pending": 10,
+      "pipeline": 10
+    },
+    "PSY": {
+      "approx_visual_domains": [
+        "哲学意识"
+      ],
+      "formal": 0,
+      "pending": 25,
+      "pipeline": 25
+    },
+    "SOC": {
+      "approx_visual_domains": [
+        "世界神话",
+        "艺术史"
+      ],
+      "formal": 0,
+      "pending": 15,
+      "pipeline": 15
+    }
+  },
+  "by_visual_domain": {
+    "世界神话": {
+      "formal_approx": 0,
+      "pending_approx": 15,
+      "pipeline_approx": 15,
+      "target_1000": 50,
+      "target_10000": 500,
+      "target_300": 15
+    },
+    "东方幻想": {
+      "formal_approx": 0,
+      "pending_approx": 0,
+      "pipeline_approx": 0,
+      "target_1000": 50,
+      "target_10000": 500,
+      "target_300": 15
+    },
+    "仿生学": {
+      "formal_approx": 42,
+      "pending_approx": 45,
+      "pipeline_approx": 87,
+      "target_1000": 50,
+      "target_10000": 500,
+      "target_300": 15
+    },
+    "哲学意识": {
+      "formal_approx": 0,
+      "pending_approx": 35,
+      "pipeline_approx": 35,
+      "target_1000": 50,
+      "target_10000": 500,
+      "target_300": 15
+    },
+    "地质矿物": {
+      "formal_approx": 0,
+      "pending_approx": 1,
+      "pipeline_approx": 1,
+      "target_1000": 50,
+      "target_10000": 500,
+      "target_300": 15
+    },
+    "天体物理": {
+      "formal_approx": 0,
+      "pending_approx": 0,
+      "pipeline_approx": 0,
+      "target_1000": 50,
+      "target_10000": 500,
+      "target_300": 15
+    },
+    "工业设计": {
+      "formal_approx": 5,
+      "pending_approx": 15,
+      "pipeline_approx": 20,
+      "target_1000": 50,
+      "target_10000": 500,
+      "target_300": 15
+    },
+    "建筑空间": {
+      "formal_approx": 0,
+      "pending_approx": 0,
+      "pipeline_approx": 0,
+      "target_1000": 50,
+      "target_10000": 500,
+      "target_300": 15
+    },
+    "微观生物": {
+      "formal_approx": 67,
+      "pending_approx": 90,
+      "pipeline_approx": 157,
+      "target_1000": 50,
+      "target_10000": 500,
+      "target_300": 15
+    },
+    "数学拓扑": {
+      "formal_approx": 0,
+      "pending_approx": 0,
+      "pipeline_approx": 0,
+      "target_1000": 50,
+      "target_10000": 500,
+      "target_300": 15
+    },
+    "未来科幻": {
+      "formal_approx": 0,
+      "pending_approx": 0,
+      "pipeline_approx": 0,
+      "target_1000": 50,
+      "target_10000": 500,
+      "target_300": 15
+    },
+    "材料科学": {
+      "formal_approx": 26,
+      "pending_approx": 42,
+      "pipeline_approx": 68,
+      "target_1000": 50,
+      "target_10000": 500,
+      "target_300": 15
+    },
+    "植物形态": {
+      "formal_approx": 42,
+      "pending_approx": 45,
+      "pipeline_approx": 87,
+      "target_1000": 50,
+      "target_10000": 500,
+      "target_300": 15
+    },
+    "海洋科学": {
+      "formal_approx": 0,
+      "pending_approx": 0,
+      "pipeline_approx": 0,
+      "target_1000": 50,
+      "target_10000": 500,
+      "target_300": 15
+    },
+    "珠宝金工": {
+      "formal_approx": 2,
+      "pending_approx": 2,
+      "pipeline_approx": 4,
+      "target_1000": 50,
+      "target_10000": 500,
+      "target_300": 15
+    },
+    "生成艺术": {
+      "formal_approx": 0,
+      "pending_approx": 0,
+      "pipeline_approx": 0,
+      "target_1000": 50,
+      "target_10000": 500,
+      "target_300": 15
+    },
+    "电影摄影": {
+      "formal_approx": 2,
+      "pending_approx": 4,
+      "pipeline_approx": 6,
+      "target_1000": 50,
+      "target_10000": 500,
+      "target_300": 15
+    },
+    "艺术史": {
+      "formal_approx": 0,
+      "pending_approx": 15,
+      "pipeline_approx": 15,
+      "target_1000": 50,
+      "target_10000": 500,
+      "target_300": 15
+    },
+    "量子物理": {
+      "formal_approx": 0,
+      "pending_approx": 0,
+      "pipeline_approx": 0,
+      "target_1000": 50,
+      "target_10000": 500,
+      "target_300": 15
+    },
+    "高级时装": {
+      "formal_approx": 0,
+      "pending_approx": 0,
+      "pipeline_approx": 0,
+      "target_1000": 50,
+      "target_10000": 500,
+      "target_300": 15
+    }
+  },
+  "covered_visual_domains": [
+    "微观生物",
+    "仿生学",
+    "地质矿物",
+    "植物形态",
+    "工业设计",
+    "珠宝金工",
+    "世界神话",
+    "哲学意识",
+    "电影摄影",
+    "艺术史",
+    "材料科学"
+  ],
+  "formal_visual_assets": 100,
+  "generated_at": "2026-12-31T02:58:56Z",
+  "milestone_per_visual_domain": {
+    "1000": 50,
+    "10000": 500,
+    "300": 15
+  },
+  "missing_visual_domains": [
+    "天体物理",
+    "量子物理",
+    "数学拓扑",
+    "海洋科学",
+    "建筑空间",
+    "高级时装",
+    "东方幻想",
+    "生成艺术",
+    "未来科幻"
+  ],
+  "notice": "Approximate bridge from CKU source domains to 20 visual domains. Pending candidates are not formal assets; missing domains need new public, license-compatible sources before any formal promotion.",
+  "pending_candidates": 200,
+  "pipeline_total": 300,
+  "schema_version": 1
+}

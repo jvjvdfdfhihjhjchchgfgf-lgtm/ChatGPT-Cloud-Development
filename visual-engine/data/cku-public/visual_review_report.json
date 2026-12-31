@@ -1,13 +1,13 @@
 {
-  "candidates": 100,
+  "candidates": 300,
   "counts": {
     "auto_pending": 0,
-    "auto_pre_review": 88,
+    "auto_pre_review": 288,
     "curated": 12,
     "needs_fix": 0,
     "ready_for_human_review": 0
   },
-  "generated_at": "2026-12-30T22:51:15Z",
+  "generated_at": "2026-12-31T02:58:56Z",
   "notice": "Pre-review is deterministic and not human approval. Auto candidates remain pending_review; promotion requires a human decision.",
   "promoted_formal_assets": 100,
   "records": [
@@ -1809,6 +1809,3606 @@
       "review_status": "pending_review",
       "source_asset_id": "CKU-JWL-000109",
       "source_name_en": "emerald",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-101",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001796",
+      "source_name_en": "surface layer protein A, Bacteria",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-102",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001988",
+      "source_name_en": "crystal protein, Dictyostelium",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-103",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-002196",
+      "source_name_en": "Pigment Epithelium of Eye",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-104",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001944",
+      "source_name_en": "GB9N ceramic",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-105",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-000617",
+      "source_name_en": "Menkes Kinky Hair Syndrome",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-106",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-000619",
+      "source_name_en": "Retinoblastoma",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-107",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-000627",
+      "source_name_en": "Synapses",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-108",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-000738",
+      "source_name_en": "Fluorescence Recovery After Photobleaching",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-109",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-000750",
+      "source_name_en": "Kearns-Sayre Syndrome",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-110",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-000776",
+      "source_name_en": "Exfoliation Syndrome",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-111",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-000791",
+      "source_name_en": "Myopathies, Nemaline",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-112",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-000795",
+      "source_name_en": "Visual Acuity",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-113",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-000799",
+      "source_name_en": "Fasciculation",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-114",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-000856",
+      "source_name_en": "Muscle, Smooth",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-115",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-000881",
+      "source_name_en": "Merkel Cells",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-116",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-000941",
+      "source_name_en": "Posterior Horn Cells",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-117",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001016",
+      "source_name_en": "OEP75 protein precursor, plant",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-118",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001089",
+      "source_name_en": "bagasse",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-119",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001090",
+      "source_name_en": "capsular polysaccharide K1",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-120",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001129",
+      "source_name_en": "beta-netrin",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-121",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001131",
+      "source_name_en": "Quartz Crystal Microbalance Techniques",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-122",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001169",
+      "source_name_en": "oxidative potential water",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-123",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001194",
+      "source_name_en": "fibroin, silkworm",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-124",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001269",
+      "source_name_en": "S2P metalloprotease, Methanocaldococcus jannaschii",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-125",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001296",
+      "source_name_en": "dental polyglass",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-126",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001338",
+      "source_name_en": "phosphoenolpyruvate-trehalose phosphotransferase, bacteria",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-127",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001374",
+      "source_name_en": "CBD-LG fusion protein",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-128",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001394",
+      "source_name_en": "Mta72 protein, bacteria",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-129",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001414",
+      "source_name_en": "Eye Infections",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-130",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001425",
+      "source_name_en": "rap protein, bacteria",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-131",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001511",
+      "source_name_en": "Aida protein, synthetic",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-132",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001555",
+      "source_name_en": "Mylc2pl protein, mouse",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-133",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001637",
+      "source_name_en": "flgI protein, Bacteria",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-134",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001646",
+      "source_name_en": "Cell Surface Display Techniques",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-135",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001677",
+      "source_name_en": "phage shock protein, Bacteria",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-136",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001722",
+      "source_name_en": "sem-4 protein, C elegans",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-137",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001747",
+      "source_name_en": "DegS protein, Bacteria",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-138",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001750",
+      "source_name_en": "Taps protein, mouse",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-139",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001824",
+      "source_name_en": "P60 protein, bacteria",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-140",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001832",
+      "source_name_en": "LuxS protein, Bacteria",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-141",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001844",
+      "source_name_en": "Optimal Pressed Ceramic",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-142",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001858",
+      "source_name_en": "FlaD protein, Bacteria",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-143",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001914",
+      "source_name_en": "SigB protein, Bacteria",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-144",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001948",
+      "source_name_en": "sensory neuron membrane protein 1",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-145",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MED-001950",
+      "source_name_en": "Toyonite",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-146",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-000899",
+      "source_name_en": "cerebellar cortex structural organization",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-147",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-000902",
+      "source_name_en": "cerebellar cortex formation",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-148",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-000910",
+      "source_name_en": "cerebellar cortex morphogenesis",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-149",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-000147",
+      "source_name_en": "Neural Networks, Computer",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-150",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001020",
+      "source_name_en": "horizontal cell localization",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-151",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001208",
+      "source_name_en": "plasma membrane light-harvesting complex",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-152",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001258",
+      "source_name_en": "endocytic targeting sequence binding",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-153",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-002013",
+      "source_name_en": "S-layer",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-154",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-000149",
+      "source_name_en": "Capillary Permeability",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-155",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-000170",
+      "source_name_en": "Plants, Edible",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-156",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-000178",
+      "source_name_en": "Genes, myc",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-157",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-000186",
+      "source_name_en": "Virus Activation",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-158",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-000892",
+      "source_name_en": "lung growth",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-159",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-000898",
+      "source_name_en": "basal layer of collagen and cuticulin-based cuticle extracellular matrix",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-160",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-000923",
+      "source_name_en": "nuclear lamina",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-161",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-000942",
+      "source_name_en": "hepaticobiliary system process",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-162",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-000947",
+      "source_name_en": "AP-type membrane coat adaptor complex",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-163",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-000985",
+      "source_name_en": "septin band",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-164",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001013",
+      "source_name_en": "mucus layer",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-165",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001056",
+      "source_name_en": "divisome complex",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-166",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001062",
+      "source_name_en": "thylakoid light-harvesting complex",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-167",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001087",
+      "source_name_en": "neck portion of tanycyte",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-168",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001088",
+      "source_name_en": "pre-B cell receptor complex",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-169",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001090",
+      "source_name_en": "stereocilium tip",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-170",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001093",
+      "source_name_en": "response to fluid shear stress",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-171",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001099",
+      "source_name_en": "eisosome",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-172",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001113",
+      "source_name_en": "clathrin complex",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-173",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001121",
+      "source_name_en": "response to psychosocial stress",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-174",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001128",
+      "source_name_en": "contractile ring",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-175",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001132",
+      "source_name_en": "silicate transmembrane transporter activity",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-176",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001140",
+      "source_name_en": "meprin A complex",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-177",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001157",
+      "source_name_en": "compact myelin",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-178",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001158",
+      "source_name_en": "glideosome",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-179",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001160",
+      "source_name_en": "B cell receptor complex",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-180",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001171",
+      "source_name_en": "integrin complex",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-181",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001204",
+      "source_name_en": "prostate gland epithelium morphogenesis",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-182",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001225",
+      "source_name_en": "pigment granule maturation",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-183",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001226",
+      "source_name_en": "pore-forming activity",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-184",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001227",
+      "source_name_en": "stress response to metal ion",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-185",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001264",
+      "source_name_en": "bacterial biofilm matrix surface",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-186",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001309",
+      "source_name_en": "glycogen granule",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-187",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001311",
+      "source_name_en": "phragmoplast",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-188",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001330",
+      "source_name_en": "signaling receptor complex",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-189",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001386",
+      "source_name_en": "tellurite transmembrane transporter activity",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-190",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-BIO-001387",
+      "source_name_en": "cell adhesion involved in sprouting angiogenesis",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-191",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-000845",
+      "source_name_en": "DNA Restriction Enzymes",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-192",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-000878",
+      "source_name_en": "Receptors, Neurotransmitter",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-193",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-001109",
+      "source_name_en": "Tungsten",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-194",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-001139",
+      "source_name_en": "Polymethacrylic Acids",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-195",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-001421",
+      "source_name_en": "Retinol-Binding Proteins, Interstitial",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-196",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-001161",
+      "source_name_en": "Cellulases",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-197",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-000863",
+      "source_name_en": "Nogo Proteins",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-198",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-000872",
+      "source_name_en": "14-3-3 Proteins",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-199",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-000875",
+      "source_name_en": "Discs Large Homolog 1 Protein",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-200",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-000896",
+      "source_name_en": "Autophagy-Related Protein 7",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-201",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-000904",
+      "source_name_en": "Receptors, Collagen",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-202",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-000907",
+      "source_name_en": "Myosin Subfragments",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-203",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-000919",
+      "source_name_en": "Serotonin Plasma Membrane Transport Proteins",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-204",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-000942",
+      "source_name_en": "Receptor, Fibroblast Growth Factor, Type 1",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-205",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-000953",
+      "source_name_en": "Receptors, Somatomedin",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-206",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-000964",
+      "source_name_en": "Collagen Type IV",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-207",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-000992",
+      "source_name_en": "GABA Plasma Membrane Transport Proteins",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-208",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-000998",
+      "source_name_en": "Receptors, Biogenic Amine",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-209",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-001024",
+      "source_name_en": "Succinic Acid",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-210",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-001028",
+      "source_name_en": "Magnesium Sulfate",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-211",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-001044",
+      "source_name_en": "Receptors, Calcitonin Gene-Related Peptide",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-212",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-001045",
+      "source_name_en": "Cell Adhesion Molecules, Neuronal",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-213",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-001048",
+      "source_name_en": "Mineral Fibers",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-214",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-001103",
+      "source_name_en": "Penicillin-Binding Proteins",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-215",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-001114",
+      "source_name_en": "Blood Coagulation Factor Inhibitors",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-216",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-001115",
+      "source_name_en": "Adaptor Proteins, Vesicular Transport",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-217",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-001129",
+      "source_name_en": "Receptors, Transforming Growth Factor beta",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-218",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-001153",
+      "source_name_en": "Acrylamides",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-219",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-001157",
+      "source_name_en": "Ataxia Telangiectasia Mutated Proteins",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-220",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-CHM-001174",
+      "source_name_en": "Polymethyl Methacrylate",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-221",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000071",
+      "source_name_en": "Night Vision",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-222",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000084",
+      "source_name_en": "Mesopic Vision",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-223",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000037",
+      "source_name_en": "Cognitive Behavioral Therapy",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-224",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000038",
+      "source_name_en": "Existentialism",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-225",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000062",
+      "source_name_en": "Color Vision",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-226",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000064",
+      "source_name_en": "Cognitive Psychology",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-227",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000065",
+      "source_name_en": "Type B Personality",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-228",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000072",
+      "source_name_en": "Type D Personality",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-229",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000089",
+      "source_name_en": "Healthy Lifestyle",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-230",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000148",
+      "source_name_en": "Vision, Entoptic",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-231",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000156",
+      "source_name_en": "Ceremonial Behavior",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-232",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000169",
+      "source_name_en": "Psychology, Social",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-233",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000183",
+      "source_name_en": "Emotional Eating",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-234",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000031",
+      "source_name_en": "Compulsive Sexual Behavior Disorder",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-235",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000035",
+      "source_name_en": "Attention Deficit Disorder with Hyperactivity",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-236",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000039",
+      "source_name_en": "Eye Movement Desensitization Reprocessing",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-237",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000041",
+      "source_name_en": "Sleep Stages",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-238",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000042",
+      "source_name_en": "Wandering Behavior",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-239",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000044",
+      "source_name_en": "Bone Conduction",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-240",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000045",
+      "source_name_en": "Compulsive Behavior",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-241",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000046",
+      "source_name_en": "Schizotypal Personality Disorder",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-242",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000047",
+      "source_name_en": "Self Psychology",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-243",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000050",
+      "source_name_en": "Behavior, Addictive",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-244",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000059",
+      "source_name_en": "Mating Preference, Animal",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-245",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PSY-000063",
+      "source_name_en": "Autism Spectrum Disorder",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-246",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-SOC-000046",
+      "source_name_en": "Qi",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-247",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-SOC-000056",
+      "source_name_en": "Mythology",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-248",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-SOC-000071",
+      "source_name_en": "Horticulture",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-249",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-SOC-000045",
+      "source_name_en": "Animal Care Committees",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-250",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-SOC-000047",
+      "source_name_en": "Forensic Anthropology",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-251",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-SOC-000049",
+      "source_name_en": "United States Office of National Drug Control Policy",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-252",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-SOC-000050",
+      "source_name_en": "National Institute of Arthritis and Musculoskeletal and Skin Diseases (U.S.)",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-253",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-SOC-000052",
+      "source_name_en": "Cultural Evolution",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-254",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-SOC-000053",
+      "source_name_en": "Nurses, Public Health",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-255",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-SOC-000054",
+      "source_name_en": "United States Department of Agriculture",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-256",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-SOC-000055",
+      "source_name_en": "National Eye Institute (U.S.)",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-257",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-SOC-000058",
+      "source_name_en": "Civil Rights",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-258",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-SOC-000059",
+      "source_name_en": "Legendary Creatures",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-259",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-SOC-000060",
+      "source_name_en": "Video Games",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-260",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-SOC-000062",
+      "source_name_en": "Drug and Narcotic Control",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-261",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MFG-000353",
+      "source_name_en": "Cotton Fiber",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-262",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MFG-000319",
+      "source_name_en": "Magnetic Iron Oxide Nanoparticles",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-263",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MFG-000301",
+      "source_name_en": "Social Marketing",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-264",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MFG-000327",
+      "source_name_en": "Nanowires",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-265",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MFG-000335",
+      "source_name_en": "Manufacturing and Industrial Facilities",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-266",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MFG-000346",
+      "source_name_en": "Paint",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-267",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MFG-000372",
+      "source_name_en": "Wool Fiber",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-268",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MFG-000298",
+      "source_name_en": "Food Packaging",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-269",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MFG-000302",
+      "source_name_en": "Hazard Analysis and Critical Control Points",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-270",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MFG-000305",
+      "source_name_en": "Nanoparticles",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-271",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MFG-000311",
+      "source_name_en": "Food Inspection",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-272",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MFG-000312",
+      "source_name_en": "Magnetite Nanoparticles",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-273",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MFG-000316",
+      "source_name_en": "Crop Production",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-274",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MFG-000318",
+      "source_name_en": "Access to Healthy Foods",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-275",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MFG-000325",
+      "source_name_en": "Technology, Industry, and Agriculture",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-276",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PHI-000012",
+      "source_name_en": "Vitalism",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-277",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PHI-000018",
+      "source_name_en": "Logic",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-278",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PHI-000021",
+      "source_name_en": "Religion",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-279",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PHI-000023",
+      "source_name_en": "Ethics Committees, Research",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-280",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PHI-000028",
+      "source_name_en": "Ethicists",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-281",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PHI-000029",
+      "source_name_en": "Ethical Theory",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-282",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PHI-000031",
+      "source_name_en": "Metaphysics",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-283",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PHI-000039",
+      "source_name_en": "Bioethics",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-284",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PHI-000040",
+      "source_name_en": "Alchemy",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-285",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-PHI-000077",
+      "source_name_en": "Religious Philosophies",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-286",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MAT-001820",
+      "source_name_en": "calcium sulfate",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-287",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MAT-001821",
+      "source_name_en": "chromium",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-288",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MAT-001822",
+      "source_name_en": "copper",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-289",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MAT-001823",
+      "source_name_en": "feldspar",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-290",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MAT-001824",
+      "source_name_en": "gallium arsenide",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-291",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MAT-001825",
+      "source_name_en": "germanium",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-292",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MAT-001826",
+      "source_name_en": "hydroxyapatite",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-293",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-MAT-001827",
+      "source_name_en": "iron",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-294",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-OPT-000263",
+      "source_name_en": "calcium fluoride",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-295",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-OPT-000264",
+      "source_name_en": "coumarin",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-296",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-OPT-000265",
+      "source_name_en": "fluorescein",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-297",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-OPT-000266",
+      "source_name_en": "fullerene",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-298",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-JWL-000110",
+      "source_name_en": "fluorite",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-299",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-JWL-000111",
+      "source_name_en": "hematite",
+      "validation_status": "auto_candidate"
+    },
+    {
+      "checks": {
+        "dimensions": true,
+        "not_formal": true,
+        "prompt": true,
+        "public_sources": true,
+        "source_link": true,
+        "unique_source": true,
+        "visual_features": true
+      },
+      "formal_asset": false,
+      "mapping_id": "CVA-300",
+      "recommendation": "auto_pre_review",
+      "review_status": "pending_review",
+      "source_asset_id": "CKU-GIS-000260",
+      "source_name_en": "Seychelles",
       "validation_status": "auto_candidate"
     }
   ],
