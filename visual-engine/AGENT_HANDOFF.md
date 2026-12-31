@@ -218,3 +218,15 @@ Commit 317197b18ee014c8f3f41f4e76d606af4302bdd4 adds role_policy lexical require
 - `visual-engine/dist/` 已按 commit `eddb602...` / run `52938458083` / artifact `18317938103` 重建（PARTIAL，1,000 完整 / 1,000 映射 / 12 Source / 剩余 9,000）：source ZIP `e5d4d6ec57faac1f03099ac9fcded9b91154bfbe700795786af5e6c17290f7bb`、data ZIP `d4141f32fd4fc98fc8b5ae7373965941fa502823c6b162ec81deadea924708c9`、SQLite `13c96c04aae1578013f5a19ac0f9b715036b38225517003045d13de1f36f2449`、`DATA_MANIFEST.json` `87bf61ef40a3c106455d07976141604619dfd67998a6830f7ecf801ad85aab77`、`RELEASE_INFO.json` `78817cea7bad62786b0b0608e7e3158e90635542b8ba74a4d1d57c6663f8d333`；`SHA256SUMS.txt` 全部 OK，两个 ZIP 255/87 entries，无泄漏。
 - 文档（RELEASE_NOTES/TEST_REPORT/ACCEPTANCE_REPORT/AUDIT_PACKAGE/PROJECT_OVERVIEW/MASTER_TASKS）已记录上述真实证据；dist 更新随文档提交推送。
 - 下一步：为仿生学（9）、地质矿物（27）、植物形态（14）、珠宝金工（9）、世界神话（9）、电影摄影（10）6 个低于 50 条的视觉域补充许可兼容公开来源，再走真实人工批次审核、版本化基线刷新与晋升；升级字段人工审核 0、机制 0，10,000 目标尚差 9,000，状态保持 PARTIAL。
+
+
+## M1–M4 功能补强与最终验证（2026-12-31，commit cb25238）
+
+- **状态保持 PARTIAL**：完整视觉资产 **1,063 / 10,000**（1,000 映射升级 + 63 legacy 迁移；尚差 8,937）；1,000 里程碑已达成。不新增任何视觉资产。
+- **M1 地基**：SQLite v2 schema 迁移历史、完整性/外键检查、备份恢复（损坏库拒绝恢复）；任务队列多进程并发、OS 强杀断点恢复、损坏库检测；安全回归（SQL 注入参数化、UI HTML 转义、Source URL 协议白名单、任务 payload 上限）。
+- **M2 迁移与队列**：`legacy_migration.py` 幂等迁移 63 条 legacy 种子（保 ID/特征/来源声明，规则派生、`quality_status=candidate`、未人工审核），完整资产 1,000 → 1,063；`research_importer.py` 断点/幂等研究记录导入；`alias_migration.py` 3 组同名概念可评审别名清单（禁自动合并/删除）。
+- **M3 引擎深化**：维度兼容/冲突规则可执行（`research/dimension-rules.json` + `dimension_engine.check_conflicts`），权重校准方法文档化；概念变体带机制说明与差异轴；导演方案完整/短版/高阶三档 + 变量表；评估 20 项确定性结构检查并明确拒绝图像评估。
+- **M4 产品化**：CLI `export`/`import`（只读导出 + 仅暂存导入）；合成 10k/100k 性能基准（`performance_benchmark.py`，明确 synthetic）；文档/工作流按 1,063/8,937 刷新。
+- **验证**：本地 `python3 -m unittest discover -s tests` → **371 tests OK**；commit `cb25238...` / Actions run [52950289908](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52950289908) success（371 tests + 全部 smoke + package）；artifact 下载校验 `SHA256SUMS.txt` 全部 OK；仓库外 clean-extract 后 371 tests OK，verify-baseline（`MAPBASE-47b94910be6a7389` v2）/ audit（1,063/1,063、20/20、PARTIAL、8,937、mapping accepted 1,000 / legacy 63 / enrichment 0）/ candidate_pipeline（1,063 完整、0 待审）/ alias_migration（3 组同名、3 未决）/ visual_cli validate 全部通过。
+- **`dist/` 重建**：按 commit `cb25238...` / run `52950289908` 重建为 PARTIAL（1,063 完整 / 1,000 映射 / 12 Source / 剩余 8,937）：source ZIP `47718146...699e25`、data ZIP `d953bb6d...0ab269`、SQLite `183fb946...186ee`、`DATA_MANIFEST.json` `4da2fa9a...af281f`、`RELEASE_INFO.json` `f5b03a6f...12dc1`，`SHA256SUMS.txt` 全部 OK。
+- **下一步**：为仿生学（9）、地质矿物（27）、植物形态（14）、珠宝金工（9）、世界神话（9）、电影摄影（10）6 个低于 50 条的领域补充许可兼容公开来源（需新增资产，超出本次“不新增资产”范围）；升级字段人工审核 0、机制 0，10,000 目标保持 PARTIAL。

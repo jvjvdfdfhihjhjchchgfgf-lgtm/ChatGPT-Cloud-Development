@@ -5,7 +5,7 @@
 - 仓库：`https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development`
 - 代码根：`visual-engine/`
 - 完整资产层历史提交：`8f7c56d03d277224bd79cdade4698d4a503eadc2`；抽样清单增量提交：`cbe82b3514760cc84c17f4229c484e243a9d353d`；wave2/wave3 接受与晋升改动将在本批次提交后记录新 commit/CI。
-- 当前 CI：提交 `eddb602523744f4324ef01796f4f076baff8b98f` 的 Actions run [52938458083](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52938458083) **success**（339 tests + smoke + package），artifact `18317938103` 已下载校验并仓库外 clean-extract（339 tests OK）；`dist/` 已按该 commit/run 重建为 PARTIAL（1,000 完整 / 1,000 映射 / 12 Source / 剩余 9,000），哈希见 `docs/RELEASE_NOTES.md` 与 `docs/TEST_REPORT.md`。此前 run `52933993146` 仅对应 400 完整资产与待审清单版本。
+- 当前 CI：commit `cb25238...` / Actions run [52950289908](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52950289908) **success**（371 tests + smoke + package），artifact 下载校验与仓库外 clean-extract（371 tests OK，verify-baseline/audit/pipeline/alias/CLI validate 通过）；`dist/` 已按该 commit/run 重建为 PARTIAL（1,063 完整 / 1,000 映射 / 12 Source / 剩余 8,937），哈希见 `docs/RELEASE_NOTES.md` 与 `docs/TEST_REPORT.md`。此前 run `52938458083` 仅对应 1,000 完整资产版本。
 
 ## 当前核心入口与事实
 
@@ -45,11 +45,11 @@ python3 -m unittest discover -s tests
 python3 release_package.py --out build/dist-verify --include-untracked
 ```
 
-当前结果：本地 **339 tests OK**；远端 CI run `52938458083` success（339 tests），artifact `18317938103` 下载校验与仓库外 clean-extract 通过；`dist/` 已按 commit `eddb602...` / run `52938458083` 重建为 PARTIAL（1,000 完整 / 1,000 映射 / 12 Source / 剩余 9,000）。
+当前结果：本地 **371 tests OK**；commit `cb25238...` / Actions run `52950289908` success（371 tests），artifact 下载校验与仓库外 clean-extract 通过；`dist/` 已按该 commit/run 重建为 PARTIAL（1,063 完整 / 1,000 映射 / 12 Source / 剩余 8,937）。
 
 ## 仍未完成（不得声称通过）
 
-- 10,000 条完整视觉资产（当前 1,000；9,000 缺口）；1,000 完整资产里程碑已达成，但 6 个领域仍低于每域 50 条。
+- 10,000 条完整视觉资产（当前 1,063 = 1,000 映射升级 + 63 legacy 迁移；8,937 缺口）；1,000 完整资产里程碑已达成，但 6 个领域仍低于每域 50 条。
 - 缺口领域补充许可兼容公开来源并再次人工审核晋升；任何晋升需真实 human batch、manifest 校验与版本化基线刷新。
 - 升级字段的独立人工复核；完整资产 `evidence_level=derived` / `quality_status=researched` 不是独立事实核验；研究机制 0 条。
 - 完整语义维度解析/可执行冲突规则、五差异变体、高阶商业导演模板、完整 18 项评估、真实图像生成与视觉质量评估、完整导入导出、多进程并发、浏览器 E2E、公网部署与最终 V1.0 验收。

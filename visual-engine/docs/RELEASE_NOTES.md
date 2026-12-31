@@ -70,3 +70,8 @@
 - **引擎**：维度兼容/冲突可执行规则；概念机制说明与变体差异轴；导演完整/短版/高阶三档与变量表；评估 20 项确定性结构检查并拒绝图像评估。
 - **产品化**：CLI export/import；合成 10k/100k 基准；文档按 1,063/8,937 刷新。
 - 状态保持 PARTIAL：10,000 数据门未达成（尚差 8,937），6 个领域低于每域 50；不得称为最终 V1.0。
+- **CI 与包（已验证）**：commit `cb25238...` / Actions run [52950289908](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52950289908) success（371 tests），artifact 下载校验与仓库外 clean-extract（371 tests OK，verify-baseline/audit/pipeline/alias/CLI validate 通过）全部通过；`dist/` 已按该 commit/run 重建（PARTIAL，1,063 完整 / 1,000 映射 / 12 Source / 剩余 8,937）：
+  - 源码 `Visual_Engine_Development_PARTIAL-src.zip`：`47718146b7f0edd4a2d244a922b0c7cf0cc6e2e8e900f88b6716f22b66a99e25`
+  - 数据 `Visual_Asset_Data_PARTIAL.zip`：`d953bb6db207ec9b968d12d6c8313f91d5268a61aaf4112416b4e85cc50ab269`
+  - SQLite `visual-v2.sqlite`：`183fb94642d9172bc252a05d6efc49c961089ad214f82ed773316d157b8186ee`
+  - `DATA_MANIFEST.json`：`4da2fa9a10717d5f0bb1dd440f256ec2c54926cc842b40e5541989c3adaf281f`；`RELEASE_INFO.json`：`f5b03a6fb0be41ab23ba637e1be85d5100b9e496e4aa7a6da324072ddc412dc1`。

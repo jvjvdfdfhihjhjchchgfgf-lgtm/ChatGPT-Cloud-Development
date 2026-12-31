@@ -116,4 +116,7 @@
 - **M2**：`tests/test_legacy_migration.py`（63 条迁移过严格 Asset v1、幂等、保 ID/特征、规则派生标注、不修改源 JSON）；`tests/test_research_importer.py`（导入幂等、变更重导、队列条目语义）；别名清单（保留 ID、决策为空、禁自动合并/删除）。
 - **M3**：维度规则（声明冲突/兼容检出、未声明组合不推断、brief 标记未评估维度）；概念机制（变体差异轴、机制说明）；导演三档 + 变量表；评估 20 项结构检查 + 拒绝图像评估。
 - **M4**：`tests/test_export_import.py`（导出 1,063 条 JSONL+manifest、导入仅暂存、坏记录报告）；`performance_benchmark.py` 合成 10k/100k 导入/查询时延（synthetic）。
-- 本地全量：**371 tests OK**。远端 CI 与 `dist/` 重建待本批次提交推送后核验。
+- 远端 CI：commit `cb252385...` 的 Actions run [52950289908](https://github.com/jvjvdfdfhihjhjchchgfgf-lgtm/ChatGPT-Cloud-Development/actions/runs/52950289908) **success**（371 tests + 全部 smoke + package）；artifact 下载校验 `SHA256SUMS.txt` 全部 OK（CI source ZIP 269 entries、data ZIP、SQLite；RELEASE_INFO 为 PARTIAL、commit `cb25238...`、ci_run `52950289908`、complete 1,063 / schema-valid 1,063 / mapping 1,000 / sources 12 / remaining 8,937）。
+- 仓库外 clean-extract（CI source ZIP）：`python3 -m unittest discover -s tests` → **371 tests OK**；`complete_assets.py verify-baseline`（`MAPBASE-47b94910be6a7389` v2）、`audit`（1,063/1,063、20/20、PARTIAL、8,937、mapping accepted 1,000 / legacy 迁移 63 / enrichment 0）、`candidate_pipeline.py`（1,063 完整、0 待审、all_checks_passed）、`alias_migration.py audit`（3 组同名、3 未决、0 自动合并/删除）、`visual_cli.py validate --require-formal`（valid=true）全部通过。
+- 本地 `dist/` 已按最终 commit `cb25238...` / run `52950289908` 重建（PARTIAL，1,063 完整 / 1,000 映射 / 12 Source / 剩余 8,937）：source ZIP `47718146...699e25`、data ZIP `d953bb6d...0ab269`、SQLite `183fb946...186ee`、`DATA_MANIFEST.json` `4da2fa9a...af281f`、`RELEASE_INFO.json` `f5b03a6f...12dc1`；`SHA256SUMS.txt` 全部 OK。
+- 本地全量：**371 tests OK**。
