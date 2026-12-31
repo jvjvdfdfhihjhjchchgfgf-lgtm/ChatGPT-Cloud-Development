@@ -86,7 +86,7 @@ jobs:
           python -m json.tool build/db-v2-stats.json > /dev/null
           python -m json.tool build/db-v2-backup.json > /dev/null
           python -m json.tool build/research-queue.json > /dev/null
-          python -c "import json; s=json.load(open('build/db-v2-stats.json')); assert s['counts']['assets']==63 and s['counts']['sources']==12 and s['counts']['dimensions']==36 and s['counts']['complete_assets']==1000; assert s['formal_asset_count']==0 and s['complete_visual_asset_count']==1000 and s['mapping_layer_visual_asset_count']==1000 and s['release_status']=='PARTIAL'; r=json.load(open('build/db-v2-complete-search.json')); assert r['count']>=1 and r['items'][0]['asset_id']=='VA-CVA-001'"
+          python -c "import json; s=json.load(open('build/db-v2-stats.json')); assert s['counts']['assets']==63 and s['counts']['sources']==12 and s['counts']['dimensions']==36 and s['counts']['complete_assets']==1063; assert s['formal_asset_count']==0 and s['complete_visual_asset_count']==1063 and s['mapping_layer_visual_asset_count']==1000 and s['release_status']=='PARTIAL'; r=json.load(open('build/db-v2-complete-search.json')); assert r['count']>=1 and r['items'][0]['asset_id']=='VA-CVA-001'"
       - name: Complete asset layer and six-engine trial smoke
         working-directory: visual-engine
         run: |
